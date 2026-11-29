@@ -2,10 +2,9 @@
 // Usage: bun run capture:run [--windowed | --no-pointer | --mobile phone|tablet] [--only <id prefix>]... [--until <scene id>]
 // Headless by default; --windowed runs only the scenes that need a real window on the desktop.
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import type { Page } from "playwright";
 import { liveSelector, normSelector } from "./css.ts";
 import type { AppInventory, CommandResult } from "./discover.ts";
-import { closeExtraPages, pagesOf, restoreLayout, snapshotLayout } from "./discover.ts";
+import { closeExtraPages, pageFor, restoreLayout, snapshotLayout } from "./discover.ts";
 import {
 	type CaptureOut,
 	ensureDirs,
@@ -15,14 +14,7 @@ import {
 	runScene,
 	saveRuntimeStyles,
 } from "./engine.ts";
-import {
-	close,
-	launch,
-	leaveMobile,
-	SCREENSHOTS,
-	type Session,
-	verifyIsolation,
-} from "./obsidian.ts";
+import { close, launch, leaveMobile, SCREENSHOTS, verifyIsolation } from "./obsidian.ts";
 import { allScenes, CAPTURE, themeSelectors } from "./plan.ts";
 import type { FixtureEntry, Scene } from "./types.ts";
 import { platformVariants } from "./variants.ts";
@@ -209,24 +201,3 @@ if (existsSync(`${FIXTURES}pixels`))
 		if (!keep.has(`pixels/${name}`)) rmSync(`${FIXTURES}pixels/${name}`);
 console.log(`${fixtures.length} fixtures, ${file.failed.length} failed`);
 for (const f of file.failed) console.log(`  ✗ ${f.id}: ${f.error}`);
-
-/** The page a scene runs in; popout and starter windows are opened from the main window. */
-async function pageFor(s: Session, scene: Scene): Promise<Page> {
-	if (!scene.opener) return s.page;
-	const before = pagesOf(s).length;
-	await install(s.page);
-	await scene.opener(makeCtx(s.page));
-	// An opener can open more than one window (settings, then a browser from it): take the newest.
-	await Bun.sleep(1000);
-	for (let i = 0; i < 40; i++) {
-		const pages = pagesOf(s);
-		if (pages.length > before) {
-			const p = pages[pages.length - 1] as Page;
-			await p.waitForLoadState("domcontentloaded");
-			await Bun.sleep(1500);
-			return p;
-		}
-		await Bun.sleep(250);
-	}
-	throw new Error(`${scene.id}: no new window opened`);
-}

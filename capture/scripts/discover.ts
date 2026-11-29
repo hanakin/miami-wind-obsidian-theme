@@ -471,3 +471,24 @@ export function viewScenes(inv: AppInventory): Scene[] {
 		}),
 	);
 }
+
+/** The page a scene runs in; popout and starter windows are opened from the main window. */
+export async function pageFor(s: Session, scene: Scene): Promise<Page> {
+	if (!scene.opener) return s.page;
+	const before = pagesOf(s).length;
+	await install(s.page);
+	await scene.opener(makeCtx(s.page));
+	// An opener can open more than one window (settings, then a browser from it): take the newest.
+	await Bun.sleep(1000);
+	for (let i = 0; i < 40; i++) {
+		const pages = pagesOf(s);
+		if (pages.length > before) {
+			const p = pages[pages.length - 1] as Page;
+			await p.waitForLoadState("domcontentloaded");
+			await Bun.sleep(1500);
+			return p;
+		}
+		await Bun.sleep(250);
+	}
+	throw new Error(`${scene.id}: no new window opened`);
+}
