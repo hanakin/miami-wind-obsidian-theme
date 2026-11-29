@@ -1,6 +1,6 @@
 // Turns the Obsidian SME's component inventory into the workbench's component pages.
 //
-//   bun run workbench:pages [path to workbench-components.json]
+//   bun run workbench:pages [path to workbench-components.json] [--all]
 //
 // The inventory lists each component's forms, its states, and every placement with the selector
 // to copy, the way there, and the capture that shows it. A page here groups the placements that
@@ -9,13 +9,17 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Kind, Page, Placement, Toggle } from "./pages.ts";
 
+const args = process.argv.slice(2);
+// Only the pages listed below are written. --all also writes a page for every other component
+// in the inventory: for when a design has been agreed and is rolled out to everything.
+const ALL = args.includes("--all");
 const SOURCE =
-	process.argv[2] ??
+	args.find((a) => !a.startsWith("--")) ??
 	`${process.env.HOME}/Holocron/Other/Obsidian/LLM/wiki/Obsidian SME Knowledge/workbench-components.json`;
 const ROOT = new URL("../../", import.meta.url).pathname;
 
-// Which components share a page, and where the page sits in the sidebar. A component the
-// inventory adds that is not listed here gets a page of its own under Global.
+// Which components share a page, and where the page sits in the sidebar. With --all, a
+// component not listed here gets a page of its own under Global.
 const PAGES: { id: string; title: string; section: string; components: string[] }[] = [
 	{
 		id: "buttons",
@@ -42,6 +46,7 @@ interface Variation {
 	form?: string | null;
 	platform?: string | null;
 	differs?: Record<string, unknown>;
+	whatDiffers?: string;
 	sharesElementsWith?: string[];
 	example?: { fixture?: string | null; match?: number | null } | null;
 }
@@ -102,6 +107,10 @@ function kind(c: Component): Kind {
 		...(v.example?.match ? { match: v.example.match } : {}),
 		group: group(v),
 		...(v.form && v.form !== baseForm && forms.has(v.form) ? { form: forms.get(v.form) } : {}),
+		// Said only when there is something to say; the names are variables, shown without backticks.
+		...(v.whatDiffers && !/^Looks the same/.test(v.whatDiffers)
+			? { differs: v.whatDiffers.replaceAll("`", "") }
+			: {}),
 		...((v.sharesElementsWith ?? []).length > 0
 			? { also: (v.sharesElementsWith ?? []).flatMap((id) => names.get(id) ?? []) }
 			: {}),
@@ -141,7 +150,7 @@ const listed = new Set(PAGES.flatMap((p) => p.components));
 const pages = [
 	...PAGES,
 	...inventory.components
-		.filter((c) => !listed.has(c.id))
+		.filter((c) => ALL && !listed.has(c.id))
 		.map((c) => ({ id: c.id, title: c.name, section: "global", components: [c.id] })),
 ];
 for (const p of pages) {
@@ -163,3 +172,6 @@ for (const p of pages) {
 	const looks = page.kinds.reduce((n, k) => n + new Set(k.variations.map((v) => v.group)).size, 0);
 	console.log(`${p.id}: ${page.kinds.length} kinds, ${places} placements in ${looks} looks.`);
 }
+const waiting = inventory.components.filter((c) => !listed.has(c.id)).length;
+if (!ALL && waiting > 0)
+	console.log(`${waiting} more components are in the inventory, not written (--all).`);

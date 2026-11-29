@@ -40,6 +40,11 @@ export interface Placement {
 	form?: string;
 	/** Other placements the selector also changes, by name. */
 	also?: string[];
+	/**
+	 * How it differs from the plain form in the theme as the inventory read it, naming the
+	 * theme's variables: "text --cyan (base: --grey-0)". The page also says it live.
+	 */
+	differs?: string;
 	where: Where;
 }
 

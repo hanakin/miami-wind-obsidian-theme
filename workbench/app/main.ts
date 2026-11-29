@@ -541,6 +541,8 @@ function lookCard(page: PageData, kind: KindData, places: Variation[], showing =
 					(places.length === 1 ? shown.name : `${places.length} places that look alike`),
 			),
 			h("p", { class: "differs", "data-path": at }, "…"),
+			// The inventory's reading, which names the theme's own variables.
+			shown.differs && h("p", { class: "named" }, `In the 2.0 theme: ${shown.differs}.`),
 		),
 		shots(shown, at),
 		h(

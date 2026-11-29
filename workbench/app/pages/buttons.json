@@ -48,6 +48,7 @@
 					"fixture": "modal.button",
 					"pick": ".setting-item-control button:not(.clickable-icon)",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"also": [
 						"Graph Animate button",
 						"Settings row CTA",
@@ -72,6 +73,7 @@
 					"pick": ".setting-item-control button.mod-cta",
 					"group": "look-2",
 					"form": "CTA (main action)",
+					"differs": "text --grey-9 (base: white); background --cyan (base: accent); cursor pointer (base: default)",
 					"also": [
 						"Settings row button"
 					],
@@ -93,6 +95,7 @@
 					"pick": ".setting-item-control button.mod-destructive",
 					"group": "look-3",
 					"form": "Destructive",
+					"differs": "text --cyan (base: --red); background --cyan-transparent (base: red at 10%); cursor pointer (base: default)",
 					"also": [
 						"Settings row button"
 					],
@@ -114,6 +117,7 @@
 					"pick": ".vertical-tab-content .modal-button-container button.mod-cta",
 					"group": "look-2",
 					"form": "CTA (main action)",
+					"differs": "text --grey-9 (base: white); background --cyan (base: accent); cursor pointer (base: default)",
 					"also": [
 						"Dialog main action",
 						"Dialog button"
@@ -135,6 +139,7 @@
 					"fixture": "command.sync:setup",
 					"pick": ".vertical-tab-content .modal-button-container button:not(.mod-cta)",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"also": [
 						"Dialog button"
 					],
@@ -155,6 +160,7 @@
 					"fixture": "command.app:show-debug-info",
 					"pick": ".modal-button-container button",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"also": [
 						"Dialog Cancel / Done",
 						"Dialog main action",
@@ -183,6 +189,7 @@
 					"fixture": "command.bookmarks:bookmark-current-heading",
 					"pick": ".modal-button-container .mod-cancel:not(.clickable-icon)",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"also": [
 						"Dialog button",
 						"Phone and tablet dialog buttons"
@@ -191,7 +198,7 @@
 						"view": "Confirmation dialogs",
 						"steps": [
 							"Open the command palette (Ctrl+P)",
-							"Run Bookmark heading under cursor...",
+							"Run Bookmarks: Bookmark heading under cursor...",
 							"The Cancel button"
 						],
 						"region": "bottom right of the dialog, next to the main action"
@@ -204,6 +211,7 @@
 					"fixture": "extra.modal.button.hover",
 					"pick": ".modal-button-container .mod-secondary:not(.clickable-icon)",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"also": [
 						"Dialog button",
 						"Dialog Remove action"
@@ -226,6 +234,7 @@
 					"pick": ".modal-button-container button.mod-cta",
 					"group": "look-2",
 					"form": "CTA (main action)",
+					"differs": "text --grey-9 (base: white); background --cyan (base: accent); cursor pointer (base: default)",
 					"also": [
 						"Dialog button",
 						"Sync sign up (main action)",
@@ -251,6 +260,7 @@
 					"pick": ".modal-button-container .mod-cta.mod-destructive",
 					"group": "look-4",
 					"form": "Destructive main action (API name: warning)",
+					"differs": "text --grey-9 (base: white); background --cyan (base: --red); cursor pointer (base: default)",
 					"also": [
 						"Dialog main action",
 						"Dialog button",
@@ -274,6 +284,7 @@
 					"pick": ".modal-button-container .mod-secondary.mod-destructive",
 					"group": "look-3",
 					"form": "Destructive",
+					"differs": "text --cyan (base: --red); background --cyan-transparent (base: red at 10%); cursor pointer (base: default)",
 					"also": [
 						"Dialog button",
 						"Dialog secondary button"
@@ -281,7 +292,7 @@
 					"where": {
 						"view": "The edit-bookmark dialog",
 						"steps": [
-							"Bookmark something, then run Bookmark current view again (its edit dialog opens)",
+							"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
 							"The Remove button"
 						],
 						"region": "bottom left of the dialog"
@@ -295,6 +306,7 @@
 					"pick": ".modal-button-container button.mod-loading",
 					"group": "look-5",
 					"form": "Loading",
+					"differs": "text --grey-9 (base: transparent); background --cyan (base: accent); cursor pointer (base: default)",
 					"also": [
 						"Dialog main action",
 						"Dialog button"
@@ -316,6 +328,7 @@
 					"fixture": "command.file-recovery:open",
 					"pick": ".modal-setting-titlebar-actions button",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"where": {
 						"view": "File recovery window",
 						"steps": [
@@ -333,11 +346,12 @@
 					"fixture": "qc.gap.manage-workspaces",
 					"pick": ".modal .list-item button.list-item-part",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"where": {
 						"view": "Manage workspaces dialog (Workspaces core plugin)",
 						"steps": [
 							"Turn on Settings → Core plugins → Workspaces",
-							"Ctrl+P → Manage workspace layouts"
+							"Ctrl+P → Workspaces: Manage workspace layouts"
 						],
 						"region": "right side of each list row"
 					}
@@ -350,6 +364,7 @@
 					"pick": ".community-modal-button-container button.mod-cta",
 					"group": "look-2",
 					"form": "CTA (main action)",
+					"differs": "text --grey-9 (base: white); background --cyan (base: accent); cursor pointer (base: default)",
 					"where": {
 						"view": "Community plugin or theme details",
 						"steps": [
@@ -366,6 +381,7 @@
 					"fixture": "extra.community.plugin-details",
 					"pick": ".community-modal-button-container button:not(.mod-cta)",
 					"group": "look-1",
+					"differs": "text --cyan (base: --grey-0); background --cyan-transparent (base: --interactive-normal); cursor pointer (base: default)",
 					"where": {
 						"view": "Community plugin or theme details",
 						"steps": [
@@ -420,6 +436,7 @@
 					"fixture": "qc.copy-code-button.hover",
 					"pick": ".markdown-rendered button.copy-code-button",
 					"group": "look-7",
+					"differs": "text --text-muted (base: --grey-0); background transparent (base: --interactive-normal); font size 12px (base: 13px); height 28px (base: 30px); shadow none; icon size 16px; icon opacity 1; icon stroke 2px; padding 6px 8px",
 					"where": {
 						"view": "Reading view, code blocks",
 						"steps": [
@@ -436,6 +453,7 @@
 					"fixture": "qc.gap.unlinked-mention-button.hover",
 					"pick": ".search-result-file-match .search-result-file-match-replace-button",
 					"group": "look-8",
+					"differs": "font size 12px (base: 13px); height 22px (base: 30px); padding 8px",
 					"where": {
 						"view": "Backlinks pane, Unlinked mentions",
 						"steps": [
@@ -453,11 +471,12 @@
 					"fixture": "extra.slides",
 					"pick": ".slides-container .controls button",
 					"group": "look-9",
+					"differs": "shadow none; opacity 0.7 (base: 1); cursor not-allowed (base: default)",
 					"where": {
 						"view": "Slides presentation",
 						"steps": [
 							"Turn on Settings → Core plugins → Slides",
-							"Ctrl+P → Start presentation"
+							"Ctrl+P → Slides: Start presentation"
 						],
 						"region": "bottom right of the presentation"
 					}
@@ -470,10 +489,11 @@
 					"pick": ".slides-container button.copy-code-button",
 					"match": 1,
 					"group": "look-10",
+					"differs": "icon --grey-0; icon size 16px; icon opacity 1; icon stroke 2px",
 					"where": {
 						"view": "Slides presentation, code blocks",
 						"steps": [
-							"Ctrl+P → Start presentation, on a note with a code block"
+							"Ctrl+P → Slides: Start presentation, on a note with a code block"
 						],
 						"region": "after the code block's text; Obsidian doesn't restyle it here, so it looks like a plain button"
 					}
@@ -538,6 +558,7 @@
 					"fixture": "bases.toolbar",
 					"pick": ".bases-toolbar-item:not(.bases-toolbar-views-menu) .text-icon-button",
 					"group": "look-1",
+					"differs": "text --cyan (base: --text-muted); background --cyan-transparent (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Bases result count",
 						"Bases toolbar, sort or filter on",
@@ -561,6 +582,7 @@
 					"pick": ".bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button",
 					"group": "look-2",
 					"form": "With a menu arrow",
+					"differs": "text --grey-0 (base: --text-muted); background --cyan-transparent (base: transparent); cursor pointer (base: default)",
 					"where": {
 						"view": "Base view toolbar",
 						"steps": [
@@ -577,6 +599,7 @@
 					"fixture": "bases.toolbar",
 					"pick": ".bases-toolbar-result-count .text-icon-button",
 					"group": "look-1",
+					"differs": "text --cyan (base: --text-muted); background --cyan-transparent (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Bases toolbar button",
 						"Phone Bases toolbar"
@@ -599,6 +622,7 @@
 					"match": 1,
 					"group": "look-3",
 					"form": "Active (a filter or sort is on)",
+					"differs": "text --cyan (base: --magenta); background --cyan-transparent (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Bases toolbar button",
 						"Phone Bases toolbar"
@@ -619,6 +643,7 @@
 					"fixture": "bases.filter-add-button",
 					"pick": ".filter-group-actions .text-icon-button",
 					"group": "look-4",
+					"differs": "text --cyan (base: --text-muted); background --cyan-transparent (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Phone Add filter"
 					],
@@ -640,6 +665,7 @@
 					"pick": ".bases-toolbar-item .text-icon-button.is-disabled",
 					"group": "look-5",
 					"form": "Disabled",
+					"differs": "text --cyan (base: --text-muted); background --cyan-transparent (base: transparent); cursor pointer (base: not-allowed)",
 					"also": [
 						"Bases toolbar button"
 					],
@@ -675,6 +701,7 @@
 					"pick": ".bases-kanban-placeholder .text-icon-button.mod-pill",
 					"group": "look-7",
 					"form": "Pill",
+					"differs": "text align center (base: start)",
 					"where": {
 						"view": "Bases Kanban with no grouping",
 						"steps": [
@@ -690,6 +717,7 @@
 					"fixture": "properties.add-button",
 					"pick": ".metadata-container .metadata-add-button",
 					"group": "look-8",
+					"differs": "text --grey-10 (base: --text-muted); background --cyan (base: transparent); font size 14px (base: 13px); height 29px (base: 24.8906px); cursor pointer (base: default); padding 6px",
 					"also": [
 						"Phone Add property"
 					],
@@ -709,6 +737,7 @@
 					"fixture": "extra.properties-show-source.hover",
 					"pick": ".metadata-container .metadata-show-source-button",
 					"group": "look-9",
+					"differs": "text --grey-10 (base: --text-muted); background --cyan (base: transparent); font size 14px (base: 13px); height 29px (base: 24.8906px); cursor pointer (base: default); padding 6px",
 					"where": {
 						"view": "Note with broken properties",
 						"steps": [
@@ -725,6 +754,7 @@
 					"pick": ".empty-state-container .empty-state-action.mod-pill",
 					"group": "look-10",
 					"form": "Pill",
+					"differs": "height 38.8906px (base: 34.8906px); text align center (base: start)",
 					"where": {
 						"view": "Empty tab",
 						"steps": [
@@ -742,6 +772,7 @@
 					"pick": ".canvas-empty-embed-container .empty-state-action:not(.mod-destructive)",
 					"group": "look-7",
 					"form": "Pill",
+					"differs": "text align center (base: start)",
 					"where": {
 						"view": "Canvas card whose file is gone",
 						"steps": [
@@ -758,6 +789,7 @@
 					"pick": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
 					"group": "look-11",
 					"form": "Destructive pill",
+					"differs": "text align center (base: start)",
 					"where": {
 						"view": "Canvas card whose file is gone",
 						"steps": [

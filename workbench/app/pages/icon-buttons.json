@@ -13,7 +13,7 @@
 			"where": {
 				"view": "Ribbon",
 				"steps": [
-					"Always on screen (Settings → Appearance → Show ribbon)"
+					"Always on screen (Settings → Interface → Show ribbon)"
 				],
 				"region": "left edge of the window, below the sidebar toggle"
 			},
@@ -53,7 +53,7 @@
 					"where": {
 						"view": "Ribbon",
 						"steps": [
-							"Always on screen (Settings → Appearance → Show ribbon)"
+							"Always on screen (Settings → Interface → Show ribbon)"
 						],
 						"region": "left edge of the window, below the sidebar toggle"
 					}
@@ -80,6 +80,7 @@
 					"fixture": "chrome.tab-new.hover",
 					"pick": ".workspace-tab-header-new-tab .clickable-icon",
 					"group": "look-2",
+					"differs": "padding 4px",
 					"where": {
 						"view": "Tab bar",
 						"steps": [
@@ -95,6 +96,7 @@
 					"fixture": "chrome.tab-list.hover",
 					"pick": ".workspace-tab-header-tab-list .clickable-icon",
 					"group": "look-2",
+					"differs": "padding 4px",
 					"also": [
 						"Tab list arrow, menu open"
 					],
@@ -114,6 +116,7 @@
 					"pick": ".workspace-tabs .clickable-icon.has-active-menu",
 					"group": "look-3",
 					"form": "Its menu is open",
+					"differs": "background --cyan-transparent (base: white at 7%); padding 4px",
 					"also": [
 						"Tab list arrow",
 						"Phone header icons",
@@ -168,6 +171,7 @@
 					"pick": ".nav-header .nav-action-button.is-active",
 					"group": "look-4",
 					"form": "Active (its panel or option is on)",
+					"differs": "background --cyan-transparent (base: accent at 10%)",
 					"also": [
 						"Sidebar pane tool"
 					],
@@ -187,6 +191,7 @@
 					"fixture": "sidebar.search-options",
 					"pick": ".search-row .clickable-icon:not(.input-right-decorator)",
 					"group": "look-5",
+					"differs": "text --magenta (base: --cyan); background --cyan-transparent (base: transparent); icon opacity 1 (base: 0.85)",
 					"where": {
 						"view": "Search pane",
 						"steps": [
@@ -203,6 +208,7 @@
 					"fixture": "sidebar.search-options",
 					"pick": ".input-right-decorator.clickable-icon",
 					"group": "look-6",
+					"differs": "height 20px (base: 24px); padding 2px 4px",
 					"also": [
 						"Filter by hotkey icon",
 						"Any icon button in a dialog"
@@ -223,6 +229,7 @@
 					"fixture": "modal.clickable-icon.hover",
 					"pick": ".search-input-container.mod-hotkey .clickable-icon",
 					"group": "look-7",
+					"differs": "height 20px (base: 24px); padding 2px",
 					"also": [
 						"Icon inside a search field",
 						"Any icon button in a dialog"
@@ -243,6 +250,7 @@
 					"fixture": "extra.search-explain",
 					"pick": ".search-results-info .search-results-result-count",
 					"group": "look-8",
+					"differs": "font size 12px (base: 15px); icon --grey-10 (base: --cyan); icon size 10px (base: 16px)",
 					"where": {
 						"view": "Search pane",
 						"steps": [
@@ -260,10 +268,11 @@
 					"pick": ".view-header-nav-buttons .clickable-icon",
 					"group": "look-9",
 					"form": "As a button element",
+					"differs": "text --grey-5 (base: --cyan); opacity 0.4 (base: 1)",
 					"where": {
 						"view": "Note header",
 						"steps": [
-							"Open any note (Settings → Appearance → Show tab title bar)"
+							"Open any note (Settings → Interface → Show tab title bar)"
 						],
 						"region": "top left of the pane"
 					}
@@ -276,6 +285,7 @@
 					"pick": ".view-actions .view-action",
 					"group": "look-10",
 					"form": "As a button element",
+					"differs": "text --magenta (base: --cyan)",
 					"also": [
 						"Bookmarked note icon",
 						"Phone header icons",
@@ -297,6 +307,7 @@
 					"pick": ".view-actions .view-action.mod-bookmarked",
 					"group": "look-11",
 					"form": "Filled icon",
+					"differs": "text --magenta (base: --cyan); font size 13px (base: 15px); text align center (base: start)",
 					"also": [
 						"Note header action",
 						"Phone header icons"
@@ -304,7 +315,7 @@
 					"where": {
 						"view": "Note header, bookmarked note",
 						"steps": [
-							"Bookmark a note (Ctrl+P → Bookmark...)",
+							"Bookmark a note (Ctrl+P → Bookmarks: Bookmark...)",
 							"The filled bookmark"
 						],
 						"region": "top right of the pane"
@@ -334,6 +345,7 @@
 					"fixture": "extra.modal.header-button",
 					"pick": ".modal-header-button.clickable-icon",
 					"group": "look-13",
+					"differs": "padding 4px",
 					"where": {
 						"view": "Every dialog, including Settings",
 						"steps": [
@@ -368,6 +380,7 @@
 					"fixture": "extra.community.enabled",
 					"pick": ".setting-item-control .extra-setting-button",
 					"group": "look-14",
+					"differs": "weight 600 (base: 400); text align end (base: start); padding 4px",
 					"also": [
 						"Any icon button in a dialog",
 						"Settings row icon, disabled"
@@ -389,6 +402,7 @@
 					"pick": ".setting-item-control .extra-setting-button[aria-disabled='true']",
 					"group": "look-15",
 					"form": "Disabled",
+					"differs": "text align end (base: start); padding 4px",
 					"also": [
 						"Any icon button in a dialog",
 						"Settings row icon"
@@ -409,6 +423,7 @@
 					"fixture": "settings.hotkeys",
 					"pick": ".setting-item-control .setting-add-hotkey-button",
 					"group": "look-16",
+					"differs": "text align end (base: start); padding 4px",
 					"also": [
 						"Any icon button in a dialog"
 					],
@@ -428,6 +443,7 @@
 					"fixture": "qc.hotkeys.restore",
 					"pick": ".setting-item-control .setting-restore-hotkey-button",
 					"group": "look-16",
+					"differs": "text align end (base: start); padding 4px",
 					"also": [
 						"Any icon button in a dialog"
 					],
@@ -449,6 +465,7 @@
 					"pick": ".mod-community-modal .modal-sidebar button.clickable-icon",
 					"group": "look-17",
 					"form": "As a button element",
+					"differs": "text --grey-0 (base: --cyan); background --cyan-transparent (base: transparent); height 28px (base: 24px); cursor pointer (base: default); padding 6px 10px",
 					"also": [
 						"Any icon button in a dialog"
 					],
@@ -468,6 +485,7 @@
 					"fixture": "qc.dialog.unlinked-attachments",
 					"pick": ".modal-view-options-toolbar .modal-view-option",
 					"group": "look-18",
+					"differs": "text --magenta (base: --cyan); background accent at 10% (base: transparent); icon opacity 1 (base: 0.85)",
 					"also": [
 						"Any icon button in a dialog"
 					],
@@ -487,6 +505,7 @@
 					"fixture": "qc.gap.manage-workspaces",
 					"pick": ".list-item-part.clickable-icon",
 					"group": "look-19",
+					"differs": "height 30px (base: 24px); padding 4px",
 					"also": [
 						"Any icon button in a dialog",
 						"Search suggestion help icon"
@@ -494,7 +513,7 @@
 					"where": {
 						"view": "Manage workspaces dialog",
 						"steps": [
-							"Ctrl+P → Manage workspace layouts",
+							"Ctrl+P → Workspaces: Manage workspace layouts",
 							"The X on a row"
 						],
 						"region": "right end of the row"
@@ -507,6 +526,7 @@
 					"fixture": "extra.search-suggest",
 					"pick": ".suggestion-item .search-suggest-icon",
 					"group": "look-20",
+					"differs": "font size 12px (base: 15px); weight 600 (base: 400); padding 4px",
 					"also": [
 						"Delete layout"
 					],
@@ -526,6 +546,7 @@
 					"fixture": "extra.modal.close-button",
 					"pick": ".lightbox .modal-close-button",
 					"group": "look-21",
+					"differs": "text white (base: --cyan); padding 4px",
 					"where": {
 						"view": "Image zoom",
 						"steps": [
@@ -543,6 +564,7 @@
 					"match": 1,
 					"group": "look-22",
 					"form": "Warning",
+					"differs": "font size 16px (base: 15px)",
 					"where": {
 						"view": "Properties at the top of a note",
 						"steps": [
@@ -558,6 +580,7 @@
 					"fixture": "md.properties.live",
 					"pick": ".metadata-property-value .clickable-icon",
 					"group": "look-23",
+					"differs": "font size 16px (base: 15px); height 22px (base: 24px); icon size 14px (base: 16px); padding 4px",
 					"where": {
 						"view": "Properties, date values",
 						"steps": [
@@ -573,6 +596,7 @@
 					"fixture": "bases.properties-menu.icon",
 					"pick": ".menu .bases-toolbar-menu-item .clickable-icon.bases-toolbar-menu-item-icon",
 					"group": "look-24",
+					"differs": "text --magenta (base: --cyan); cursor pointer (base: default); padding 4px",
 					"where": {
 						"view": "Bases Properties and Views menus",
 						"steps": [
@@ -590,6 +614,7 @@
 					"fixture": "bases.properties-menu.back-button",
 					"pick": ".bases-toolbar-menu-container-header .clickable-icon",
 					"group": "look-25",
+					"differs": "background --grey-10 (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Any icon button in a menu"
 					],
@@ -609,6 +634,7 @@
 					"fixture": "bases.sort-menu",
 					"pick": ".base-toolbar-sort-item .clickable-icon",
 					"group": "look-26",
+					"differs": "background --grey-10 (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Any icon button in a menu"
 					],
@@ -630,6 +656,7 @@
 					"pick": ".filter-row-actions .clickable-icon",
 					"group": "look-12",
 					"form": "As a button element",
+					"differs": "cursor pointer (base: default)",
 					"also": [
 						"Any icon button in a menu"
 					],
@@ -650,6 +677,7 @@
 					"fixture": "qc.gap.formula-status",
 					"pick": ".bases-toolbar-menu-form .input-row .help-icon",
 					"group": "look-27",
+					"differs": "text --text-faint (base: --cyan); background --grey-10 (base: transparent); font size 13px (base: 15px); height 18px (base: 24px); cursor pointer (base: default); icon size 14px (base: 16px); padding 2px 4px",
 					"also": [
 						"Any icon button in a menu"
 					],
@@ -669,6 +697,7 @@
 					"fixture": "extra.bases.kanban",
 					"pick": ".bases-kanban-column-header .bases-kanban-column-create",
 					"group": "look-28",
+					"differs": "weight 600 (base: 400); opacity 0 (base: 1)",
 					"where": {
 						"view": "Bases Kanban",
 						"steps": [
@@ -686,6 +715,7 @@
 					"pick": ".canvas-menu .clickable-icon",
 					"group": "look-29",
 					"form": "As a button element",
+					"differs": "height 28px (base: 24px); padding 6px 8px",
 					"where": {
 						"view": "Canvas, card selected",
 						"steps": [
@@ -702,6 +732,7 @@
 					"fixture": "canvas.control-item",
 					"pick": ".canvas-controls .canvas-control-item",
 					"group": "look-30",
+					"differs": "height 32px (base: 24px); cursor pointer (base: default); icon opacity 1 (base: 0.85); padding 8px",
 					"where": {
 						"view": "Canvas",
 						"steps": [
@@ -717,6 +748,7 @@
 					"fixture": "canvas.card-menu-button",
 					"pick": ".canvas-card-menu .canvas-card-menu-button",
 					"group": "look-31",
+					"differs": "corner radius 0px (base: 4px); height 48px (base: 24px); cursor grab (base: default); icon size 32px (base: 16px); icon opacity 1 (base: 0.85); icon stroke 1.25px (base: 2px); padding 8px",
 					"where": {
 						"view": "Canvas",
 						"steps": [
@@ -732,6 +764,7 @@
 					"fixture": "graph.controls",
 					"pick": ".graph-controls .graph-controls-button",
 					"group": "look-13",
+					"differs": "padding 4px",
 					"where": {
 						"view": "Graph view",
 						"steps": [
@@ -747,6 +780,7 @@
 					"fixture": "extra.graph-color-group",
 					"pick": ".graph-color-group .clickable-icon",
 					"group": "look-2",
+					"differs": "padding 4px",
 					"where": {
 						"view": "Graph view settings",
 						"steps": [
@@ -781,6 +815,7 @@
 					"fixture": "qc.find.bar",
 					"pick": ".document-search .document-search-close-button",
 					"group": "look-33",
+					"differs": "font size 16px (base: 15px); height 30px (base: 24px)",
 					"where": {
 						"view": "Find in note",
 						"steps": [
@@ -797,6 +832,7 @@
 					"fixture": "qc.edit-block-button.hover",
 					"pick": ".markdown-source-view.mod-cm6 .edit-block-button",
 					"group": "look-34",
+					"differs": "font size 16px (base: 15px); cursor pointer (base: default); icon opacity 1 (base: 0.85)",
 					"where": {
 						"view": "Live Preview embeds, callouts, math, base blocks",
 						"steps": [
@@ -851,6 +887,7 @@
 					"fixture": "qc.pdf.annotation-popup",
 					"pick": ".popupMeta .clickable-icon",
 					"group": "look-35",
+					"differs": "font size 12px (base: 15px); height 21px (base: 24px); icon size 13px (base: 16px); icon stroke 2.5px (base: 2px)",
 					"where": {
 						"view": "PDF annotation popup",
 						"steps": [
@@ -867,6 +904,7 @@
 					"fixture": "qc.dialog.unlinked-attachments",
 					"pick": ".modal .clickable-icon:not(.modal-header-button)",
 					"group": "look-18",
+					"differs": "text --magenta (base: --cyan); background accent at 10% (base: transparent); icon opacity 1 (base: 0.85)",
 					"also": [
 						"Delete layout",
 						"Settings row icon",
@@ -895,6 +933,7 @@
 					"pick": ".menu .clickable-icon:not(.bases-toolbar-menu-item-icon)",
 					"match": 2,
 					"group": "look-26",
+					"differs": "background --grey-10 (base: transparent); cursor pointer (base: default)",
 					"also": [
 						"Filter row icons",
 						"Bases menu back and more",

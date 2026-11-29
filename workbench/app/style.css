@@ -604,3 +604,12 @@ button.place-name[aria-pressed="true"] {
 .where-card li {
 	display: list-item;
 }
+
+/* How a look differs, in the theme's own variable names. */
+.named {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--grey-500);
+	font-family: var(--mono);
+	font-size: 12px;
+}
