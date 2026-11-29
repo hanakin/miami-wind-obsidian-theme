@@ -2,826 +2,385 @@
 	"id": "buttons",
 	"title": "Buttons",
 	"section": "global",
-	"kinds": [
+	"types": [
 		{
-			"id": "button",
-			"place": "button/settings-plain",
+			"id": "button.plain",
 			"name": "Button",
 			"selector": "button:not(.clickable-icon)",
 			"fixture": "modal.button",
 			"pick": ".setting-item-control button:not(.clickable-icon)",
-			"where": {
-				"view": "Settings window, any page with a button row",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"General",
-					"Check for updates"
-				],
-				"region": "right end of the settings row"
-			},
-			"toggles": [
+			"states": [
 				{
-					"label": "Disabled",
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ":disabled",
 					"attr": [
 						"disabled",
 						""
 					]
-				},
-				{
-					"label": "Loading",
-					"class": "mod-loading"
-				},
-				{
-					"label": "Main action",
-					"class": "mod-cta"
-				},
-				{
-					"label": "Destructive",
-					"class": "mod-destructive"
 				}
+			]
+		},
+		{
+			"id": "button.cta",
+			"name": "CTA (main action)",
+			"selector": "button.mod-cta",
+			"fixture": "extra.community.restricted",
+			"pick": ".setting-item-control button.mod-cta",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ":disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				}
+			]
+		},
+		{
+			"id": "button.destructive",
+			"name": "Destructive",
+			"selector": "button.mod-destructive",
+			"fixture": "settings.file-recovery",
+			"pick": ".setting-item-control button.mod-destructive",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ":disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				}
+			]
+		},
+		{
+			"id": "button.destructive-cta",
+			"name": "Destructive main action (API name: warning)",
+			"selector": "button.mod-cta.mod-destructive",
+			"fixture": "qc.dialog.unlinked-attachments",
+			"pick": ".modal-button-container .mod-cta.mod-destructive",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ":disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				}
+			]
+		},
+		{
+			"id": "button.loading",
+			"name": "Loading",
+			"selector": "button.mod-cta.mod-loading",
+			"fixture": "qc.gap.button-loading",
+			"pick": ".modal-button-container button.mod-loading",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ":disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				}
+			]
+		},
+		{
+			"id": "text-icon-button.base",
+			"name": "Button with icon",
+			"selector": ".text-icon-button",
+			"fixture": "bases.toolbar",
+			"pick": ".bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count) .text-icon-button:not(.is-active)",
+			"match": 2,
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": ".is-disabled",
+					"class": "is-disabled"
+				}
+			]
+		},
+		{
+			"id": "text-icon-button.pill",
+			"name": "Pill",
+			"selector": ".text-icon-button.mod-pill",
+			"fixture": "qc.gap.kanban-empty",
+			"pick": ".bases-kanban-placeholder .text-icon-button.mod-pill",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": ".is-disabled",
+					"class": "is-disabled"
+				}
+			]
+		},
+		{
+			"id": "text-icon-button.pill-destructive",
+			"name": "Destructive pill",
+			"selector": ".text-icon-button.mod-pill.mod-destructive.mod-warning",
+			"fixture": "canvas.card-menu",
+			"pick": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": ".is-disabled",
+					"class": "is-disabled"
+				}
+			]
+		},
+		{
+			"id": "icon-button.base",
+			"name": "Icon button",
+			"selector": ".clickable-icon",
+			"fixture": "chrome.ribbon-icon.hover",
+			"pick": ".workspace-ribbon .side-dock-ribbon-action",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": "[aria-disabled=\"true\"]",
+					"attr": [
+						"aria-disabled",
+						"true"
+					]
+				},
+				{
+					"term": ".mod-filled",
+					"class": "mod-filled"
+				}
+			]
+		},
+		{
+			"id": "icon-button.warning",
+			"name": "Warning",
+			"selector": ".clickable-icon.mod-warning",
+			"fixture": "qc.gap.property-empty-date",
+			"pick": ".metadata-property .metadata-property-warning-icon",
+			"match": 1,
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": "[aria-disabled=\"true\"]",
+					"attr": [
+						"aria-disabled",
+						"true"
+					]
+				},
+				{
+					"term": ".mod-filled",
+					"class": "mod-filled"
+				}
+			]
+		},
+		{
+			"id": "icon-button.button-tag",
+			"name": "As a button element",
+			"selector": "button.clickable-icon",
+			"fixture": "chrome.view-header-nav.disabled",
+			"pick": ".view-header-nav-buttons .clickable-icon",
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				},
+				{
+					"term": ".is-active",
+					"class": "is-active"
+				},
+				{
+					"term": ".has-active-menu",
+					"class": "has-active-menu"
+				},
+				{
+					"term": "[aria-disabled=\"true\"]",
+					"attr": [
+						"aria-disabled",
+						"true"
+					]
+				},
+				{
+					"term": ".mod-filled",
+					"class": "mod-filled"
+				}
+			]
+		}
+	],
+	"places": [
+		{
+			"id": "button/settings-plain",
+			"name": "Settings row button",
+			"selector": ".setting-item-control button:not(.clickable-icon)",
+			"fixture": "modal.button",
+			"pick": ".setting-item-control button:not(.clickable-icon)",
+			"area": "Settings window",
+			"size": [
+				129.5,
+				30
 			],
-			"variations": [
+			"also": [
 				{
-					"id": "settings-plain",
-					"place": "button/settings-plain",
-					"name": "Settings row button",
-					"selector": ".setting-item-control button:not(.clickable-icon)",
-					"fixture": "modal.button",
-					"pick": ".setting-item-control button:not(.clickable-icon)",
-					"also": [
-						{
-							"place": "button/graph-animate",
-							"name": "Graph Animate button",
-							"where": {
-								"view": "Graph view settings",
-								"steps": [
-									"Open Graph view (Ctrl+G)",
-									"Open the gear panel",
-									"Display → Animate"
-								],
-								"region": "top right panel, Display section, right end of the row"
-							}
-						},
-						{
-							"place": "button/settings-cta",
-							"name": "Settings row CTA",
-							"where": {
-								"view": "Settings window, rows with a main action",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"Community plugins (while Restricted mode is on)",
-									"The Exit Restricted mode button"
-								],
-								"region": "right end of the settings row"
-							}
-						},
-						{
-							"place": "button/mobile-settings",
-							"name": "Phone and tablet settings buttons",
-							"where": {
-								"view": "Settings on a tablet (or phone)",
-								"steps": [
-									"On a tablet, open Settings",
-									"General",
-									"Check for updates"
-								],
-								"region": "right end of the settings row"
-							}
-						},
-						{
-							"place": "button/settings-destructive",
-							"name": "Settings row destructive button",
-							"where": {
-								"view": "Settings window, rows that delete something",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"File recovery, under Core plugins",
-									"The Clear button in the Clear history row"
-								],
-								"region": "right end of the settings row"
-							}
-						}
-					],
-					"where": {
-						"view": "Settings window, any page with a button row",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"General",
-							"Check for updates"
-						],
-						"region": "right end of the settings row"
-					}
-				},
-				{
-					"id": "settings-cta",
-					"place": "button/settings-cta",
-					"name": "Settings row CTA",
-					"selector": ".setting-item-control button.mod-cta",
-					"fixture": "extra.community.restricted",
-					"pick": ".setting-item-control button.mod-cta",
-					"also": [
-						{
-							"place": "button/settings-plain",
-							"name": "Settings row button",
-							"where": {
-								"view": "Settings window, any page with a button row",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"General",
-									"Check for updates"
-								],
-								"region": "right end of the settings row"
-							}
-						}
-					],
-					"where": {
-						"view": "Settings window, rows with a main action",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Community plugins (while Restricted mode is on)",
-							"The Exit Restricted mode button"
-						],
-						"region": "right end of the settings row"
-					}
-				},
-				{
-					"id": "settings-destructive",
-					"place": "button/settings-destructive",
-					"name": "Settings row destructive button",
-					"selector": ".setting-item-control button.mod-destructive",
-					"fixture": "settings.file-recovery",
-					"pick": ".setting-item-control button.mod-destructive",
-					"also": [
-						{
-							"place": "button/settings-plain",
-							"name": "Settings row button",
-							"where": {
-								"view": "Settings window, any page with a button row",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"General",
-									"Check for updates"
-								],
-								"region": "right end of the settings row"
-							}
-						}
-					],
-					"where": {
-						"view": "Settings window, rows that delete something",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"File recovery, under Core plugins",
-							"The Clear button in the Clear history row"
-						],
-						"region": "right end of the settings row"
-					}
-				},
-				{
-					"id": "settings-signup-cta",
-					"place": "button/settings-signup-cta",
-					"name": "Sync sign up (main action)",
-					"selector": ".vertical-tab-content .modal-button-container button.mod-cta",
-					"fixture": "modal.button-cta",
-					"pick": ".vertical-tab-content .modal-button-container button.mod-cta",
-					"also": [
-						{
-							"place": "button/dialog-cta",
-							"name": "Dialog main action",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open an image",
-									"More options (⋮) → Rename...",
-									"The Save button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Settings window, Sync page when signed out",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Sync",
-							"The Sign up button"
-						],
-						"region": "middle of the page, below the Sync intro"
-					}
-				},
-				{
-					"id": "settings-signup",
-					"place": "button/settings-signup",
-					"name": "Sync log in",
-					"selector": ".vertical-tab-content .modal-button-container button:not(.mod-cta)",
-					"fixture": "command.sync:setup",
-					"pick": ".vertical-tab-content .modal-button-container button:not(.mod-cta)",
-					"also": [
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Settings window, Sync page when signed out",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Sync",
-							"The Log in button"
-						],
-						"region": "middle of the page, below the Sync intro"
-					}
-				},
-				{
-					"id": "dialog-plain",
-					"place": "button/dialog-plain",
-					"name": "Dialog button",
-					"selector": ".modal-button-container button",
-					"fixture": "command.app:show-debug-info",
-					"pick": ".modal-button-container button",
-					"match": 1,
-					"also": [
-						{
-							"place": "button/dialog-cancel",
-							"name": "Dialog Cancel / Done",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Bookmarks: Bookmark heading under cursor...",
-									"The Cancel button"
-								],
-								"region": "bottom right of the dialog, next to the main action"
-							}
-						},
-						{
-							"place": "button/dialog-cta",
-							"name": "Dialog main action",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open an image",
-									"More options (⋮) → Rename...",
-									"The Save button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-secondary",
-							"name": "Dialog secondary button",
-							"where": {
-								"view": "Dialogs with a third action",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"Copy to clipboard"
-								],
-								"region": "bottom left of the dialog, away from the others"
-							}
-						},
-						{
-							"place": "button/dialog-destructive-secondary",
-							"name": "Dialog Remove action",
-							"where": {
-								"view": "The edit-bookmark dialog",
-								"steps": [
-									"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
-									"The Remove button"
-								],
-								"region": "bottom left of the dialog"
-							}
-						},
-						{
-							"place": "button/settings-signup-cta",
-							"name": "Sync sign up (main action)",
-							"where": {
-								"view": "Settings window, Sync page when signed out",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"Sync",
-									"The Sign up button"
-								],
-								"region": "middle of the page, below the Sync intro"
-							}
-						},
-						{
-							"place": "button/settings-signup",
-							"name": "Sync log in",
-							"where": {
-								"view": "Settings window, Sync page when signed out",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"Sync",
-									"The Log in button"
-								],
-								"region": "middle of the page, below the Sync intro"
-							}
-						},
-						{
-							"place": "button/mobile-dialog",
-							"name": "Phone and tablet dialog buttons",
-							"where": {
-								"view": "Any dialog on a phone or tablet",
-								"steps": [
-									"On a phone, long-press a file",
-									"Delete",
-									"The Cancel button"
-								],
-								"region": "bottom of the dialog, stacked full width on phones"
-							}
-						},
-						{
-							"place": "button/dialog-destructive-cta",
-							"name": "Dialog delete action",
-							"where": {
-								"view": "Delete confirmations (shown here: deleting a note with its attachments)",
-								"steps": [
-									"Settings → Files and links → Delete attachments when deleting files: Ask",
-									"Delete a note whose attachments nothing else uses",
-									"The Delete button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-loading",
-							"name": "Dialog button while working",
-							"where": {
-								"view": "Export to PDF, while it exports",
-								"steps": [
-									"Open a note",
-									"More options (⋮) → Export to PDF...",
-									"Click Export to PDF; the button while it works"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Any dialog's footer",
-						"steps": [
-							"Open the command palette (Ctrl+P)",
-							"Run Show debug info",
-							"The Sandbox vault button"
-						],
-						"region": "bottom right of the dialog"
-					}
-				},
-				{
-					"id": "dialog-cancel",
-					"place": "button/dialog-cancel",
-					"name": "Dialog Cancel / Done",
-					"selector": ".modal-button-container .mod-cancel:not(.clickable-icon)",
-					"fixture": "command.bookmarks:bookmark-current-heading",
-					"pick": ".modal-button-container .mod-cancel:not(.clickable-icon)",
-					"also": [
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/mobile-dialog",
-							"name": "Phone and tablet dialog buttons",
-							"where": {
-								"view": "Any dialog on a phone or tablet",
-								"steps": [
-									"On a phone, long-press a file",
-									"Delete",
-									"The Cancel button"
-								],
-								"region": "bottom of the dialog, stacked full width on phones"
-							}
-						}
-					],
-					"where": {
-						"view": "Confirmation dialogs",
-						"steps": [
-							"Open the command palette (Ctrl+P)",
-							"Run Bookmarks: Bookmark heading under cursor...",
-							"The Cancel button"
-						],
-						"region": "bottom right of the dialog, next to the main action"
-					}
-				},
-				{
-					"id": "dialog-secondary",
-					"place": "button/dialog-secondary",
-					"name": "Dialog secondary button",
-					"selector": ".modal-button-container .mod-secondary:not(.clickable-icon)",
-					"fixture": "extra.modal.button.hover",
-					"pick": ".modal-button-container .mod-secondary:not(.clickable-icon)",
-					"also": [
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-destructive-secondary",
-							"name": "Dialog Remove action",
-							"where": {
-								"view": "The edit-bookmark dialog",
-								"steps": [
-									"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
-									"The Remove button"
-								],
-								"region": "bottom left of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Dialogs with a third action",
-						"steps": [
-							"Open the command palette (Ctrl+P)",
-							"Run Show debug info",
-							"Copy to clipboard"
-						],
-						"region": "bottom left of the dialog, away from the others"
-					}
-				},
-				{
-					"id": "dialog-cta",
-					"place": "button/dialog-cta",
-					"name": "Dialog main action",
-					"selector": ".modal-button-container button.mod-cta",
-					"fixture": "qc.dialog.rename",
-					"pick": ".modal-button-container button.mod-cta",
-					"also": [
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/settings-signup-cta",
-							"name": "Sync sign up (main action)",
-							"where": {
-								"view": "Settings window, Sync page when signed out",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"Sync",
-									"The Sign up button"
-								],
-								"region": "middle of the page, below the Sync intro"
-							}
-						},
-						{
-							"place": "button/dialog-destructive-cta",
-							"name": "Dialog delete action",
-							"where": {
-								"view": "Delete confirmations (shown here: deleting a note with its attachments)",
-								"steps": [
-									"Settings → Files and links → Delete attachments when deleting files: Ask",
-									"Delete a note whose attachments nothing else uses",
-									"The Delete button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/mobile-dialog",
-							"name": "Phone and tablet dialog buttons",
-							"where": {
-								"view": "Any dialog on a phone or tablet",
-								"steps": [
-									"On a phone, long-press a file",
-									"Delete",
-									"The Cancel button"
-								],
-								"region": "bottom of the dialog, stacked full width on phones"
-							}
-						},
-						{
-							"place": "button/dialog-loading",
-							"name": "Dialog button while working",
-							"where": {
-								"view": "Export to PDF, while it exports",
-								"steps": [
-									"Open a note",
-									"More options (⋮) → Export to PDF...",
-									"Click Export to PDF; the button while it works"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Confirmation dialogs",
-						"steps": [
-							"Open an image",
-							"More options (⋮) → Rename...",
-							"The Save button"
-						],
-						"region": "bottom right of the dialog"
-					}
-				},
-				{
-					"id": "dialog-destructive-cta",
-					"place": "button/dialog-destructive-cta",
-					"name": "Dialog delete action",
-					"selector": ".modal-button-container .mod-cta.mod-destructive",
-					"fixture": "qc.dialog.unlinked-attachments",
-					"pick": ".modal-button-container .mod-cta.mod-destructive",
-					"also": [
-						{
-							"place": "button/dialog-cta",
-							"name": "Dialog main action",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open an image",
-									"More options (⋮) → Rename...",
-									"The Save button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/mobile-dialog",
-							"name": "Phone and tablet dialog buttons",
-							"where": {
-								"view": "Any dialog on a phone or tablet",
-								"steps": [
-									"On a phone, long-press a file",
-									"Delete",
-									"The Cancel button"
-								],
-								"region": "bottom of the dialog, stacked full width on phones"
-							}
-						}
-					],
-					"where": {
-						"view": "Delete confirmations (shown here: deleting a note with its attachments)",
-						"steps": [
-							"Settings → Files and links → Delete attachments when deleting files: Ask",
-							"Delete a note whose attachments nothing else uses",
-							"The Delete button"
-						],
-						"region": "bottom right of the dialog"
-					}
-				},
-				{
-					"id": "dialog-destructive-secondary",
-					"place": "button/dialog-destructive-secondary",
-					"name": "Dialog Remove action",
-					"selector": ".modal-button-container .mod-secondary.mod-destructive",
-					"fixture": "command.bookmarks:bookmark-current-view",
-					"pick": ".modal-button-container .mod-secondary.mod-destructive",
-					"also": [
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-secondary",
-							"name": "Dialog secondary button",
-							"where": {
-								"view": "Dialogs with a third action",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"Copy to clipboard"
-								],
-								"region": "bottom left of the dialog, away from the others"
-							}
-						}
-					],
-					"where": {
-						"view": "The edit-bookmark dialog",
-						"steps": [
-							"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
-							"The Remove button"
-						],
-						"region": "bottom left of the dialog"
-					}
-				},
-				{
-					"id": "dialog-loading",
-					"place": "button/dialog-loading",
-					"name": "Dialog button while working",
-					"selector": ".modal-button-container button.mod-loading",
-					"fixture": "qc.gap.button-loading",
-					"pick": ".modal-button-container button.mod-loading",
-					"also": [
-						{
-							"place": "button/dialog-cta",
-							"name": "Dialog main action",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open an image",
-									"More options (⋮) → Rename...",
-									"The Save button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
-					"where": {
-						"view": "Export to PDF, while it exports",
-						"steps": [
-							"Open a note",
-							"More options (⋮) → Export to PDF...",
-							"Click Export to PDF; the button while it works"
-						],
-						"region": "bottom right of the dialog"
-					}
-				},
-				{
-					"id": "recovery-titlebar",
-					"place": "button/recovery-titlebar",
-					"name": "File recovery Copy / Restore",
-					"selector": ".modal-setting-titlebar-actions button",
-					"fixture": "command.file-recovery:open",
-					"pick": ".modal-setting-titlebar-actions button",
-					"where": {
-						"view": "File recovery window",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"File recovery",
-							"View, in the Snapshots row",
-							"Pick a note and a snapshot",
-							"The Copy button"
-						],
-						"region": "top right of the preview pane"
-					}
-				},
-				{
-					"id": "workspaces-list",
-					"place": "button/workspaces-list",
-					"name": "Manage workspaces Load / Save",
-					"selector": ".modal .list-item button.list-item-part",
-					"fixture": "qc.gap.manage-workspaces",
-					"pick": ".modal .list-item button.list-item-part",
-					"match": 1,
-					"where": {
-						"view": "Manage workspaces dialog (Workspaces core plugin)",
-						"steps": [
-							"Turn on Settings → Core plugins → Workspaces",
-							"Ctrl+P → Workspaces: Manage workspace layouts",
-							"Type a name and Save, so the list has a layout",
-							"The Load button on that row"
-						],
-						"region": "right side of each list row"
-					}
-				},
-				{
-					"id": "community-install",
-					"place": "button/community-install",
-					"name": "Community browser Install / Use",
-					"selector": ".community-modal-button-container button.mod-cta",
-					"fixture": "extra.community.plugin-details",
-					"pick": ".community-modal-button-container button.mod-cta",
-					"where": {
-						"view": "Community plugin or theme details",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Community plugins → Browse",
-							"Open a plugin that isn't installed",
-							"The Install button"
-						],
-						"region": "top of the details pane, under the name"
-					}
-				},
-				{
-					"id": "community-plain",
-					"place": "button/community-plain",
-					"name": "Community browser other buttons",
-					"selector": ".community-modal-button-container button:not(.mod-cta)",
-					"fixture": "extra.community.plugin-details",
-					"pick": ".community-modal-button-container button:not(.mod-cta)",
-					"where": {
-						"view": "Community plugin or theme details",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Community plugins → Browse",
-							"Open a plugin",
-							"Copy share link"
-						],
-						"region": "top of the details pane, under the name"
-					}
-				},
-				{
-					"id": "graph-new-group",
-					"place": "button/graph-new-group",
-					"name": "Graph New group button",
-					"selector": ".graph-color-button-container button",
-					"fixture": "graph.controls",
-					"pick": ".graph-color-button-container button",
-					"where": {
-						"view": "Graph view settings",
-						"steps": [
-							"Open Graph view (Ctrl+G)",
-							"Open the gear panel",
-							"Groups → New group"
-						],
-						"region": "top right panel, Groups section, full width"
-					}
-				},
-				{
-					"id": "graph-animate",
 					"place": "button/graph-animate",
 					"name": "Graph Animate button",
-					"selector": ".graph-control-section .setting-item-control button",
-					"fixture": "graph.controls",
-					"pick": ".graph-control-section .setting-item-control button",
-					"also": [
-						{
-							"place": "button/settings-plain",
-							"name": "Settings row button",
-							"where": {
-								"view": "Settings window, any page with a button row",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"General",
-									"Check for updates"
-								],
-								"region": "right end of the settings row"
-							}
-						}
-					],
 					"where": {
 						"view": "Graph view settings",
 						"steps": [
@@ -833,153 +392,297 @@
 					}
 				},
 				{
-					"id": "copy-code",
-					"place": "button/copy-code",
-					"name": "Copy code button",
-					"selector": ".markdown-rendered button.copy-code-button",
-					"fixture": "qc.copy-code-button.hover",
-					"pick": ".markdown-rendered button.copy-code-button",
+					"place": "button/settings-cta",
+					"name": "Settings row CTA",
 					"where": {
-						"view": "Reading view, code blocks",
+						"view": "Settings window, rows with a main action",
 						"steps": [
-							"Open a note in Reading view",
-							"Hover over a code block",
-							"The copy icon"
+							"Open Settings (Ctrl+,)",
+							"Community plugins (while Restricted mode is on)",
+							"The Exit Restricted mode button"
 						],
-						"region": "top right of the code block; shown only while the block is hovered"
+						"region": "right end of the settings row"
 					}
 				},
 				{
-					"id": "unlinked-link",
-					"place": "button/unlinked-link",
-					"name": "Unlinked mention Link button",
-					"selector": ".search-result-file-match .search-result-file-match-replace-button",
-					"fixture": "qc.gap.unlinked-mention-button.hover",
-					"pick": ".search-result-file-match .search-result-file-match-replace-button",
+					"place": "button/mobile-settings",
+					"name": "Phone and tablet settings buttons",
 					"where": {
-						"view": "Backlinks pane, Unlinked mentions",
+						"view": "Settings on a tablet (or phone)",
 						"steps": [
-							"Open Backlinks in the right sidebar",
-							"Expand Unlinked mentions",
-							"Hover over a result",
-							"The Link button"
+							"On a tablet, open Settings",
+							"General",
+							"Check for updates"
 						],
-						"region": "right end of the result row; shown on hover"
+						"region": "right end of the settings row"
 					}
 				},
 				{
-					"id": "slides-nav",
-					"place": "button/slides-nav",
-					"name": "Slides arrows",
-					"selector": ".slides-container .controls button",
-					"fixture": "extra.slides",
-					"pick": ".slides-container .controls button",
+					"place": "button/settings-destructive",
+					"name": "Settings row destructive button",
 					"where": {
-						"view": "Slides presentation",
+						"view": "Settings window, rows that delete something",
 						"steps": [
-							"Turn on Settings → Core plugins → Slides",
-							"Ctrl+P → Slides: Start presentation",
-							"The left arrow"
+							"Open Settings (Ctrl+,)",
+							"File recovery, under Core plugins",
+							"The Clear button in the Clear history row"
 						],
-						"region": "bottom right of the presentation"
+						"region": "right end of the settings row"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings window, any page with a button row",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"General",
+					"Check for updates"
+				],
+				"region": "right end of the settings row"
+			}
+		},
+		{
+			"id": "button/settings-cta",
+			"name": "Settings row CTA",
+			"selector": ".setting-item-control button.mod-cta",
+			"fixture": "extra.community.restricted",
+			"pick": ".setting-item-control button.mod-cta",
+			"area": "Settings window",
+			"also": [
+				{
+					"place": "button/settings-plain",
+					"name": "Settings row button",
+					"where": {
+						"view": "Settings window, any page with a button row",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"General",
+							"Check for updates"
+						],
+						"region": "right end of the settings row"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings window, rows with a main action",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Community plugins (while Restricted mode is on)",
+					"The Exit Restricted mode button"
+				],
+				"region": "right end of the settings row"
+			}
+		},
+		{
+			"id": "button/settings-destructive",
+			"name": "Settings row destructive button",
+			"selector": ".setting-item-control button.mod-destructive",
+			"fixture": "settings.file-recovery",
+			"pick": ".setting-item-control button.mod-destructive",
+			"area": "Settings window",
+			"size": [
+				55.1,
+				30
+			],
+			"also": [
+				{
+					"place": "button/settings-plain",
+					"name": "Settings row button",
+					"where": {
+						"view": "Settings window, any page with a button row",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"General",
+							"Check for updates"
+						],
+						"region": "right end of the settings row"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings window, rows that delete something",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"File recovery, under Core plugins",
+					"The Clear button in the Clear history row"
+				],
+				"region": "right end of the settings row"
+			}
+		},
+		{
+			"id": "button/settings-signup-cta",
+			"name": "Sync sign up (main action)",
+			"selector": ".vertical-tab-content .modal-button-container button.mod-cta",
+			"fixture": "modal.button-cta",
+			"pick": ".vertical-tab-content .modal-button-container button.mod-cta",
+			"area": "Settings window",
+			"size": [
+				68.1,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-cta",
+					"name": "Dialog main action",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open an image",
+							"More options (⋮) → Rename...",
+							"The Save button"
+						],
+						"region": "bottom right of the dialog"
 					}
 				},
 				{
-					"id": "slides-copy",
-					"place": "button/slides-copy",
-					"name": "Slides copy code button",
-					"selector": ".slides-container button.copy-code-button",
-					"fixture": "extra.slides",
-					"pick": ".slides-container button.copy-code-button",
-					"match": 1,
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
 					"where": {
-						"view": "Slides presentation, code blocks",
+						"view": "Any dialog's footer",
 						"steps": [
-							"Ctrl+P → Slides: Start presentation, on a note with a code block",
-							"The copy icon in the code block's slide"
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
 						],
-						"region": "after the code block's text; Obsidian doesn't restyle it here, so it looks like a plain button"
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings window, Sync page when signed out",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Sync",
+					"The Sign up button"
+				],
+				"region": "middle of the page, below the Sync intro"
+			}
+		},
+		{
+			"id": "button/settings-signup",
+			"name": "Sync log in",
+			"selector": ".vertical-tab-content .modal-button-container button:not(.mod-cta)",
+			"fixture": "command.sync:setup",
+			"pick": ".vertical-tab-content .modal-button-container button:not(.mod-cta)",
+			"area": "Settings window",
+			"also": [
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings window, Sync page when signed out",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Sync",
+					"The Log in button"
+				],
+				"region": "middle of the page, below the Sync intro"
+			}
+		},
+		{
+			"id": "button/dialog-plain",
+			"name": "Dialog button",
+			"selector": ".modal-button-container button",
+			"fixture": "command.app:show-debug-info",
+			"pick": ".modal-button-container button",
+			"match": 1,
+			"area": "Any dialog's footer",
+			"size": [
+				106.4,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-cancel",
+					"name": "Dialog Cancel / Done",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Bookmarks: Bookmark heading under cursor...",
+							"The Cancel button"
+						],
+						"region": "bottom right of the dialog, next to the main action"
 					}
 				},
 				{
-					"id": "slides-resume",
-					"place": "button/slides-resume",
-					"name": "Slides Resume button",
-					"selector": ".slides-container .resume-button",
-					"fixture": "extra.slides",
-					"pick": ".slides-container .resume-button",
+					"place": "button/dialog-cta",
+					"name": "Dialog main action",
 					"where": {
-						"view": "Slides presentation, paused",
+						"view": "Confirmation dialogs",
 						"steps": [
-							"Ctrl+P → Slides: Start presentation",
-							"Press B to pause",
-							"Resume presentation"
+							"Open an image",
+							"More options (⋮) → Rename...",
+							"The Save button"
 						],
-						"region": "bottom right of the pause overlay"
+						"region": "bottom right of the dialog"
 					}
 				},
 				{
-					"id": "mobile-dialog",
+					"place": "button/dialog-secondary",
+					"name": "Dialog secondary button",
+					"where": {
+						"view": "Dialogs with a third action",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"Copy to clipboard"
+						],
+						"region": "bottom left of the dialog, away from the others"
+					}
+				},
+				{
+					"place": "button/dialog-destructive-secondary",
+					"name": "Dialog Remove action",
+					"where": {
+						"view": "The edit-bookmark dialog",
+						"steps": [
+							"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
+							"The Remove button"
+						],
+						"region": "bottom left of the dialog"
+					}
+				},
+				{
+					"place": "button/settings-signup-cta",
+					"name": "Sync sign up (main action)",
+					"where": {
+						"view": "Settings window, Sync page when signed out",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Sync",
+							"The Sign up button"
+						],
+						"region": "middle of the page, below the Sync intro"
+					}
+				},
+				{
+					"place": "button/settings-signup",
+					"name": "Sync log in",
+					"where": {
+						"view": "Settings window, Sync page when signed out",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Sync",
+							"The Log in button"
+						],
+						"region": "middle of the page, below the Sync intro"
+					}
+				},
+				{
 					"place": "button/mobile-dialog",
 					"name": "Phone and tablet dialog buttons",
-					"selector": ".is-mobile .modal-button-container button",
-					"fixture": "mobile.phone.confirm-modal",
-					"pick": ".is-mobile .modal-button-container button",
-					"phone": true,
-					"also": [
-						{
-							"place": "button/dialog-cancel",
-							"name": "Dialog Cancel / Done",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Bookmarks: Bookmark heading under cursor...",
-									"The Cancel button"
-								],
-								"region": "bottom right of the dialog, next to the main action"
-							}
-						},
-						{
-							"place": "button/dialog-plain",
-							"name": "Dialog button",
-							"where": {
-								"view": "Any dialog's footer",
-								"steps": [
-									"Open the command palette (Ctrl+P)",
-									"Run Show debug info",
-									"The Sandbox vault button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-cta",
-							"name": "Dialog main action",
-							"where": {
-								"view": "Confirmation dialogs",
-								"steps": [
-									"Open an image",
-									"More options (⋮) → Rename...",
-									"The Save button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						},
-						{
-							"place": "button/dialog-destructive-cta",
-							"name": "Dialog delete action",
-							"where": {
-								"view": "Delete confirmations (shown here: deleting a note with its attachments)",
-								"steps": [
-									"Settings → Files and links → Delete attachments when deleting files: Ask",
-									"Delete a note whose attachments nothing else uses",
-									"The Delete button"
-								],
-								"region": "bottom right of the dialog"
-							}
-						}
-					],
 					"where": {
 						"view": "Any dialog on a phone or tablet",
 						"steps": [
@@ -991,48 +694,837 @@
 					}
 				},
 				{
-					"id": "mobile-settings",
-					"place": "button/mobile-settings",
-					"name": "Phone and tablet settings buttons",
-					"selector": ".is-mobile .setting-item-control button",
-					"fixture": "mobile.tablet.settings",
-					"pick": ".is-mobile .setting-item-control button",
-					"phone": true,
-					"also": [
-						{
-							"place": "button/settings-plain",
-							"name": "Settings row button",
-							"where": {
-								"view": "Settings window, any page with a button row",
-								"steps": [
-									"Open Settings (Ctrl+,)",
-									"General",
-									"Check for updates"
-								],
-								"region": "right end of the settings row"
-							}
-						}
-					],
+					"place": "button/dialog-destructive-cta",
+					"name": "Dialog delete action",
 					"where": {
-						"view": "Settings on a tablet (or phone)",
+						"view": "Delete confirmations (shown here: deleting a note with its attachments)",
 						"steps": [
-							"On a tablet, open Settings",
+							"Settings → Files and links → Delete attachments when deleting files: Ask",
+							"Delete a note whose attachments nothing else uses",
+							"The Delete button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-loading",
+					"name": "Dialog button while working",
+					"where": {
+						"view": "Export to PDF, while it exports",
+						"steps": [
+							"Open a note",
+							"More options (⋮) → Export to PDF...",
+							"Click Export to PDF; the button while it works"
+						],
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Any dialog's footer",
+				"steps": [
+					"Open the command palette (Ctrl+P)",
+					"Run Show debug info",
+					"The Sandbox vault button"
+				],
+				"region": "bottom right of the dialog"
+			}
+		},
+		{
+			"id": "button/dialog-cancel",
+			"name": "Dialog Cancel / Done",
+			"selector": ".modal-button-container .mod-cancel:not(.clickable-icon)",
+			"fixture": "command.bookmarks:bookmark-current-heading",
+			"pick": ".modal-button-container .mod-cancel:not(.clickable-icon)",
+			"area": "Confirmation dialogs",
+			"size": [
+				64.5,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/mobile-dialog",
+					"name": "Phone and tablet dialog buttons",
+					"where": {
+						"view": "Any dialog on a phone or tablet",
+						"steps": [
+							"On a phone, long-press a file",
+							"Delete",
+							"The Cancel button"
+						],
+						"region": "bottom of the dialog, stacked full width on phones"
+					}
+				}
+			],
+			"where": {
+				"view": "Confirmation dialogs",
+				"steps": [
+					"Open the command palette (Ctrl+P)",
+					"Run Bookmarks: Bookmark heading under cursor...",
+					"The Cancel button"
+				],
+				"region": "bottom right of the dialog, next to the main action"
+			}
+		},
+		{
+			"id": "button/dialog-cta",
+			"name": "Dialog main action",
+			"selector": ".modal-button-container button.mod-cta",
+			"fixture": "qc.dialog.rename",
+			"pick": ".modal-button-container button.mod-cta",
+			"area": "Confirmation dialogs",
+			"size": [
+				53.6,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/settings-signup-cta",
+					"name": "Sync sign up (main action)",
+					"where": {
+						"view": "Settings window, Sync page when signed out",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Sync",
+							"The Sign up button"
+						],
+						"region": "middle of the page, below the Sync intro"
+					}
+				},
+				{
+					"place": "button/dialog-destructive-cta",
+					"name": "Dialog delete action",
+					"where": {
+						"view": "Delete confirmations (shown here: deleting a note with its attachments)",
+						"steps": [
+							"Settings → Files and links → Delete attachments when deleting files: Ask",
+							"Delete a note whose attachments nothing else uses",
+							"The Delete button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/mobile-dialog",
+					"name": "Phone and tablet dialog buttons",
+					"where": {
+						"view": "Any dialog on a phone or tablet",
+						"steps": [
+							"On a phone, long-press a file",
+							"Delete",
+							"The Cancel button"
+						],
+						"region": "bottom of the dialog, stacked full width on phones"
+					}
+				},
+				{
+					"place": "button/dialog-loading",
+					"name": "Dialog button while working",
+					"where": {
+						"view": "Export to PDF, while it exports",
+						"steps": [
+							"Open a note",
+							"More options (⋮) → Export to PDF...",
+							"Click Export to PDF; the button while it works"
+						],
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Confirmation dialogs",
+				"steps": [
+					"Open an image",
+					"More options (⋮) → Rename...",
+					"The Save button"
+				],
+				"region": "bottom right of the dialog"
+			}
+		},
+		{
+			"id": "button/dialog-secondary",
+			"name": "Dialog secondary button",
+			"selector": ".modal-button-container .mod-secondary:not(.clickable-icon)",
+			"fixture": "extra.modal.button.hover",
+			"pick": ".modal-button-container .mod-secondary:not(.clickable-icon)",
+			"area": "Dialogs with a third action",
+			"size": [
+				125.2,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-destructive-secondary",
+					"name": "Dialog Remove action",
+					"where": {
+						"view": "The edit-bookmark dialog",
+						"steps": [
+							"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
+							"The Remove button"
+						],
+						"region": "bottom left of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Dialogs with a third action",
+				"steps": [
+					"Open the command palette (Ctrl+P)",
+					"Run Show debug info",
+					"Copy to clipboard"
+				],
+				"region": "bottom left of the dialog, away from the others"
+			}
+		},
+		{
+			"id": "button/dialog-destructive-cta",
+			"name": "Dialog delete action",
+			"selector": ".modal-button-container .mod-cta.mod-destructive",
+			"fixture": "qc.dialog.unlinked-attachments",
+			"pick": ".modal-button-container .mod-cta.mod-destructive",
+			"area": "Delete confirmations",
+			"size": [
+				61.6,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-cta",
+					"name": "Dialog main action",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open an image",
+							"More options (⋮) → Rename...",
+							"The Save button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/mobile-dialog",
+					"name": "Phone and tablet dialog buttons",
+					"where": {
+						"view": "Any dialog on a phone or tablet",
+						"steps": [
+							"On a phone, long-press a file",
+							"Delete",
+							"The Cancel button"
+						],
+						"region": "bottom of the dialog, stacked full width on phones"
+					}
+				}
+			],
+			"where": {
+				"view": "Delete confirmations (shown here: deleting a note with its attachments)",
+				"steps": [
+					"Settings → Files and links → Delete attachments when deleting files: Ask",
+					"Delete a note whose attachments nothing else uses",
+					"The Delete button"
+				],
+				"region": "bottom right of the dialog"
+			}
+		},
+		{
+			"id": "button/dialog-destructive-secondary",
+			"name": "Dialog Remove action",
+			"selector": ".modal-button-container .mod-secondary.mod-destructive",
+			"fixture": "command.bookmarks:bookmark-current-view",
+			"pick": ".modal-button-container .mod-secondary.mod-destructive",
+			"area": "The edit-bookmark dialog",
+			"size": [
+				72.4,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-secondary",
+					"name": "Dialog secondary button",
+					"where": {
+						"view": "Dialogs with a third action",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"Copy to clipboard"
+						],
+						"region": "bottom left of the dialog, away from the others"
+					}
+				}
+			],
+			"where": {
+				"view": "The edit-bookmark dialog",
+				"steps": [
+					"Bookmark something, then run Bookmarks: Bookmark... again (its edit dialog opens)",
+					"The Remove button"
+				],
+				"region": "bottom left of the dialog"
+			}
+		},
+		{
+			"id": "button/dialog-loading",
+			"name": "Dialog button while working",
+			"selector": ".modal-button-container button.mod-loading",
+			"fixture": "qc.gap.button-loading",
+			"pick": ".modal-button-container button.mod-loading",
+			"area": "Export to PDF",
+			"size": [
+				105.6,
+				30
+			],
+			"also": [
+				{
+					"place": "button/dialog-cta",
+					"name": "Dialog main action",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open an image",
+							"More options (⋮) → Rename...",
+							"The Save button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Export to PDF, while it exports",
+				"steps": [
+					"Open a note",
+					"More options (⋮) → Export to PDF...",
+					"Click Export to PDF; the button while it works"
+				],
+				"region": "bottom right of the dialog"
+			}
+		},
+		{
+			"id": "button/recovery-titlebar",
+			"name": "File recovery Copy / Restore",
+			"selector": ".modal-setting-titlebar-actions button",
+			"fixture": "command.file-recovery:open",
+			"pick": ".modal-setting-titlebar-actions button",
+			"area": "File recovery window",
+			"size": [
+				54.4,
+				30
+			],
+			"where": {
+				"view": "File recovery window",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"File recovery",
+					"View, in the Snapshots row",
+					"Pick a note and a snapshot",
+					"The Copy button"
+				],
+				"region": "top right of the preview pane"
+			}
+		},
+		{
+			"id": "button/workspaces-list",
+			"name": "Manage workspaces Load / Save",
+			"selector": ".modal .list-item button.list-item-part",
+			"fixture": "qc.gap.manage-workspaces",
+			"pick": ".modal .list-item button.list-item-part",
+			"match": 1,
+			"area": "Manage workspaces dialog",
+			"size": [
+				52.9,
+				30
+			],
+			"where": {
+				"view": "Manage workspaces dialog (Workspaces core plugin)",
+				"steps": [
+					"Turn on Settings → Core plugins → Workspaces",
+					"Ctrl+P → Workspaces: Manage workspace layouts",
+					"Type a name and Save, so the list has a layout",
+					"The Load button on that row"
+				],
+				"region": "right side of each list row"
+			}
+		},
+		{
+			"id": "icon-button/workspaces-delete",
+			"name": "Delete layout",
+			"selector": ".list-item-part.clickable-icon",
+			"fixture": "qc.gap.manage-workspaces",
+			"pick": ".list-item-part.clickable-icon",
+			"area": "Manage workspaces dialog",
+			"size": [
+				24,
+				30
+			],
+			"also": [
+				{
+					"place": "icon-button/search-suggest-help",
+					"name": "Search suggestion help icon",
+					"where": {
+						"view": "Search field suggestions",
+						"steps": [
+							"Click into the Search field",
+							"The info icon"
+						],
+						"region": "top right of the suggestion list"
+					}
+				}
+			],
+			"where": {
+				"view": "Manage workspaces dialog",
+				"steps": [
+					"Ctrl+P → Workspaces: Manage workspace layouts",
+					"The X on a row"
+				],
+				"region": "right end of the row"
+			}
+		},
+		{
+			"id": "button/community-install",
+			"name": "Community browser Install / Use",
+			"selector": ".community-modal-button-container button.mod-cta",
+			"fixture": "extra.community.plugin-details",
+			"pick": ".community-modal-button-container button.mod-cta",
+			"area": "Community plugin or theme details",
+			"where": {
+				"view": "Community plugin or theme details",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Community plugins → Browse",
+					"Open a plugin that isn't installed",
+					"The Install button"
+				],
+				"region": "top of the details pane, under the name"
+			}
+		},
+		{
+			"id": "button/community-plain",
+			"name": "Community browser other buttons",
+			"selector": ".community-modal-button-container button:not(.mod-cta)",
+			"fixture": "extra.community.plugin-details",
+			"pick": ".community-modal-button-container button:not(.mod-cta)",
+			"area": "Community plugin or theme details",
+			"where": {
+				"view": "Community plugin or theme details",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Community plugins → Browse",
+					"Open a plugin",
+					"Copy share link"
+				],
+				"region": "top of the details pane, under the name"
+			}
+		},
+		{
+			"id": "button/graph-new-group",
+			"name": "Graph New group button",
+			"selector": ".graph-color-button-container button",
+			"fixture": "graph.controls",
+			"pick": ".graph-color-button-container button",
+			"area": "Graph view settings",
+			"size": [
+				214,
+				30
+			],
+			"where": {
+				"view": "Graph view settings",
+				"steps": [
+					"Open Graph view (Ctrl+G)",
+					"Open the gear panel",
+					"Groups → New group"
+				],
+				"region": "top right panel, Groups section, full width"
+			}
+		},
+		{
+			"id": "button/graph-animate",
+			"name": "Graph Animate button",
+			"selector": ".graph-control-section .setting-item-control button",
+			"fixture": "graph.controls",
+			"pick": ".graph-control-section .setting-item-control button",
+			"area": "Graph view settings",
+			"size": [
+				71.7,
+				30
+			],
+			"also": [
+				{
+					"place": "button/settings-plain",
+					"name": "Settings row button",
+					"where": {
+						"view": "Settings window, any page with a button row",
+						"steps": [
+							"Open Settings (Ctrl+,)",
 							"General",
 							"Check for updates"
 						],
 						"region": "right end of the settings row"
 					}
 				}
-			]
+			],
+			"where": {
+				"view": "Graph view settings",
+				"steps": [
+					"Open Graph view (Ctrl+G)",
+					"Open the gear panel",
+					"Display → Animate"
+				],
+				"region": "top right panel, Display section, right end of the row"
+			}
 		},
 		{
-			"id": "text-icon-button",
-			"place": "text-icon-button/bases-toolbar",
-			"name": "Button with icon",
-			"selector": ".text-icon-button",
+			"id": "icon-button/graph-group-delete",
+			"name": "Graph group delete",
+			"selector": ".graph-color-group .clickable-icon",
+			"fixture": "extra.graph-color-group",
+			"pick": ".graph-color-group .clickable-icon",
+			"area": "Graph view settings",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Graph view settings",
+				"steps": [
+					"Open Graph view (Ctrl+G)",
+					"Groups → New group",
+					"The X"
+				],
+				"region": "right end of the group row"
+			}
+		},
+		{
+			"id": "button/copy-code",
+			"name": "Copy code button",
+			"selector": ".markdown-rendered button.copy-code-button",
+			"fixture": "qc.copy-code-button.hover",
+			"pick": ".markdown-rendered button.copy-code-button",
+			"area": "Reading view",
+			"size": [
+				32,
+				28
+			],
+			"where": {
+				"view": "Reading view, code blocks",
+				"steps": [
+					"Open a note in Reading view",
+					"Hover over a code block",
+					"The copy icon"
+				],
+				"region": "top right of the code block; shown only while the block is hovered"
+			}
+		},
+		{
+			"id": "button/unlinked-link",
+			"name": "Unlinked mention Link button",
+			"selector": ".search-result-file-match .search-result-file-match-replace-button",
+			"fixture": "qc.gap.unlinked-mention-button.hover",
+			"pick": ".search-result-file-match .search-result-file-match-replace-button",
+			"area": "Backlinks pane",
+			"size": [
+				38,
+				22
+			],
+			"where": {
+				"view": "Backlinks pane, Unlinked mentions",
+				"steps": [
+					"Open Backlinks in the right sidebar",
+					"Expand Unlinked mentions",
+					"Hover over a result",
+					"The Link button"
+				],
+				"region": "right end of the result row; shown on hover"
+			}
+		},
+		{
+			"id": "button/slides-nav",
+			"name": "Slides arrows",
+			"selector": ".slides-container .controls button",
+			"fixture": "extra.slides",
+			"pick": ".slides-container .controls button",
+			"area": "Slides presentation",
+			"size": [
+				36,
+				30
+			],
+			"where": {
+				"view": "Slides presentation",
+				"steps": [
+					"Turn on Settings → Core plugins → Slides",
+					"Ctrl+P → Slides: Start presentation",
+					"The left arrow"
+				],
+				"region": "bottom right of the presentation"
+			}
+		},
+		{
+			"id": "button/slides-copy",
+			"name": "Slides copy code button",
+			"selector": ".slides-container button.copy-code-button",
+			"fixture": "extra.slides",
+			"pick": ".slides-container button.copy-code-button",
+			"match": 1,
+			"area": "Slides presentation",
+			"size": [
+				54.8,
+				41.1
+			],
+			"where": {
+				"view": "Slides presentation, code blocks",
+				"steps": [
+					"Ctrl+P → Slides: Start presentation, on a note with a code block",
+					"The copy icon in the code block's slide"
+				],
+				"region": "after the code block's text; Obsidian doesn't restyle it here, so it looks like a plain button"
+			}
+		},
+		{
+			"id": "button/slides-resume",
+			"name": "Slides Resume button",
+			"selector": ".slides-container .resume-button",
+			"fixture": "extra.slides",
+			"pick": ".slides-container .resume-button",
+			"area": "Slides presentation",
+			"size": [
+				184.1,
+				30
+			],
+			"where": {
+				"view": "Slides presentation, paused",
+				"steps": [
+					"Ctrl+P → Slides: Start presentation",
+					"Press B to pause",
+					"Resume presentation"
+				],
+				"region": "bottom right of the pause overlay"
+			}
+		},
+		{
+			"id": "button/mobile-dialog",
+			"name": "Phone and tablet dialog buttons",
+			"selector": ".is-mobile .modal-button-container button",
+			"fixture": "mobile.phone.confirm-modal",
+			"pick": ".is-mobile .modal-button-container button",
+			"area": "Any dialog on a phone or tablet",
+			"phone": true,
+			"size": [
+				362,
+				44
+			],
+			"also": [
+				{
+					"place": "button/dialog-cancel",
+					"name": "Dialog Cancel / Done",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Bookmarks: Bookmark heading under cursor...",
+							"The Cancel button"
+						],
+						"region": "bottom right of the dialog, next to the main action"
+					}
+				},
+				{
+					"place": "button/dialog-plain",
+					"name": "Dialog button",
+					"where": {
+						"view": "Any dialog's footer",
+						"steps": [
+							"Open the command palette (Ctrl+P)",
+							"Run Show debug info",
+							"The Sandbox vault button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-cta",
+					"name": "Dialog main action",
+					"where": {
+						"view": "Confirmation dialogs",
+						"steps": [
+							"Open an image",
+							"More options (⋮) → Rename...",
+							"The Save button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"place": "button/dialog-destructive-cta",
+					"name": "Dialog delete action",
+					"where": {
+						"view": "Delete confirmations (shown here: deleting a note with its attachments)",
+						"steps": [
+							"Settings → Files and links → Delete attachments when deleting files: Ask",
+							"Delete a note whose attachments nothing else uses",
+							"The Delete button"
+						],
+						"region": "bottom right of the dialog"
+					}
+				}
+			],
+			"where": {
+				"view": "Any dialog on a phone or tablet",
+				"steps": [
+					"On a phone, long-press a file",
+					"Delete",
+					"The Cancel button"
+				],
+				"region": "bottom of the dialog, stacked full width on phones"
+			}
+		},
+		{
+			"id": "button/mobile-settings",
+			"name": "Phone and tablet settings buttons",
+			"selector": ".is-mobile .setting-item-control button",
+			"fixture": "mobile.tablet.settings",
+			"pick": ".is-mobile .setting-item-control button",
+			"area": "Settings on a tablet",
+			"phone": true,
+			"size": [
+				161.6,
+				44
+			],
+			"also": [
+				{
+					"place": "button/settings-plain",
+					"name": "Settings row button",
+					"where": {
+						"view": "Settings window, any page with a button row",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"General",
+							"Check for updates"
+						],
+						"region": "right end of the settings row"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings on a tablet (or phone)",
+				"steps": [
+					"On a tablet, open Settings",
+					"General",
+					"Check for updates"
+				],
+				"region": "right end of the settings row"
+			}
+		},
+		{
+			"id": "text-icon-button/bases-toolbar",
+			"name": "Bases toolbar button",
+			"selector": ".bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count) .text-icon-button:not(.is-active)",
 			"fixture": "bases.toolbar",
 			"pick": ".bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count) .text-icon-button:not(.is-active)",
 			"match": 2,
+			"area": "Base view toolbar",
+			"size": [
+				89.3,
+				24.9
+			],
+			"also": [
+				{
+					"place": "text-icon-button/mobile-bases-toolbar",
+					"name": "Phone Bases toolbar",
+					"where": {
+						"view": "Base view on a phone or tablet",
+						"steps": [
+							"Open a base on a phone",
+							"The Display icon"
+						],
+						"region": "top of the base, icons only"
+					}
+				},
+				{
+					"place": "text-icon-button/bases-disabled",
+					"name": "Bases toolbar, disabled",
+					"where": {
+						"view": "A base whose view type isn't available",
+						"steps": [
+							"Open a base with an unknown view type",
+							"The Group button"
+						],
+						"region": "top right of the base"
+					}
+				}
+			],
 			"where": {
 				"view": "Base view toolbar",
 				"steps": [
@@ -1040,56 +1532,378 @@
 					"The Properties button"
 				],
 				"region": "top right of the base, above the table"
-			},
-			"toggles": [
+			}
+		},
+		{
+			"id": "text-icon-button/bases-view-name",
+			"name": "Bases view switcher",
+			"selector": ".bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button",
+			"fixture": "bases.toolbar",
+			"pick": ".bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button",
+			"area": "Base view toolbar",
+			"size": [
+				108.7,
+				24.9
+			],
+			"where": {
+				"view": "Base view toolbar",
+				"steps": [
+					"Open a .base file",
+					"The view name (Table view) with the up/down arrows"
+				],
+				"region": "top left of the base"
+			}
+		},
+		{
+			"id": "text-icon-button/bases-count",
+			"name": "Bases result count",
+			"selector": ".bases-toolbar-result-count .text-icon-button",
+			"fixture": "bases.toolbar",
+			"pick": ".bases-toolbar-result-count .text-icon-button",
+			"area": "Base view toolbar",
+			"size": [
+				62,
+				23.6
+			],
+			"also": [
 				{
-					"label": "Active",
-					"class": "is-active"
-				},
-				{
-					"label": "Menu open",
-					"class": "has-active-menu"
-				},
-				{
-					"label": "Disabled",
-					"class": "is-disabled"
+					"place": "text-icon-button/mobile-bases-toolbar",
+					"name": "Phone Bases toolbar",
+					"where": {
+						"view": "Base view on a phone or tablet",
+						"steps": [
+							"Open a base on a phone",
+							"The Display icon"
+						],
+						"region": "top of the base, icons only"
+					}
 				}
 			],
-			"variations": [
+			"where": {
+				"view": "Base view toolbar",
+				"steps": [
+					"Open a .base file",
+					"The “18 results” button"
+				],
+				"region": "top left of the base, next to the view name"
+			}
+		},
+		{
+			"id": "text-icon-button/bases-active",
+			"name": "Bases toolbar, sort or filter on",
+			"selector": ".bases-toolbar-item .text-icon-button.is-active",
+			"fixture": "bases.toolbar",
+			"pick": ".bases-toolbar-item .text-icon-button.is-active",
+			"match": 1,
+			"area": "Base view toolbar",
+			"size": [
+				53.8,
+				24.9
+			],
+			"also": [
 				{
-					"id": "bases-toolbar",
+					"place": "text-icon-button/mobile-bases-toolbar",
+					"name": "Phone Bases toolbar",
+					"where": {
+						"view": "Base view on a phone or tablet",
+						"steps": [
+							"Open a base on a phone",
+							"The Display icon"
+						],
+						"region": "top of the base, icons only"
+					}
+				}
+			],
+			"where": {
+				"view": "Base view toolbar",
+				"steps": [
+					"Open a .base file",
+					"Add a sort",
+					"The Sort button, now with a count"
+				],
+				"region": "top right of the base"
+			}
+		},
+		{
+			"id": "text-icon-button/bases-filter-add",
+			"name": "Bases Add filter",
+			"selector": ".filter-group-actions .text-icon-button",
+			"fixture": "bases.filter-add-button",
+			"pick": ".filter-group-actions .text-icon-button",
+			"area": "Base filter popup",
+			"size": [
+				81.3,
+				24.9
+			],
+			"also": [
+				{
+					"place": "text-icon-button/mobile-bases-filter",
+					"name": "Phone Add filter",
+					"where": {
+						"view": "Base filter sheet on a phone or tablet",
+						"steps": [
+							"Open a base on a phone",
+							"Display (the sliders icon) → Filter",
+							"Add filter"
+						],
+						"region": "bottom of the filter sheet"
+					}
+				}
+			],
+			"where": {
+				"view": "Base filter popup",
+				"steps": [
+					"Open a .base file",
+					"Filter",
+					"Add filter"
+				],
+				"region": "bottom of the filter popup"
+			}
+		},
+		{
+			"id": "text-icon-button/bases-disabled",
+			"name": "Bases toolbar, disabled",
+			"selector": ".bases-toolbar-item .text-icon-button.is-disabled",
+			"fixture": "qc.gap.unknown-view-base",
+			"pick": ".bases-toolbar-item .text-icon-button.is-disabled",
+			"area": "A base whose view type isn't available",
+			"also": [
+				{
 					"place": "text-icon-button/bases-toolbar",
 					"name": "Bases toolbar button",
-					"selector": ".bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count) .text-icon-button:not(.is-active)",
-					"fixture": "bases.toolbar",
-					"pick": ".bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count) .text-icon-button:not(.is-active)",
-					"match": 2,
-					"also": [
-						{
-							"place": "text-icon-button/mobile-bases-toolbar",
-							"name": "Phone Bases toolbar",
-							"where": {
-								"view": "Base view on a phone or tablet",
-								"steps": [
-									"Open a base on a phone",
-									"The Display icon"
-								],
-								"region": "top of the base, icons only"
-							}
-						},
-						{
-							"place": "text-icon-button/bases-disabled",
-							"name": "Bases toolbar, disabled",
-							"where": {
-								"view": "A base whose view type isn't available",
-								"steps": [
-									"Open a base with an unknown view type",
-									"The Group button"
-								],
-								"region": "top right of the base"
-							}
-						}
-					],
+					"where": {
+						"view": "Base view toolbar",
+						"steps": [
+							"Open a .base file",
+							"The Properties button"
+						],
+						"region": "top right of the base, above the table"
+					}
+				}
+			],
+			"where": {
+				"view": "A base whose view type isn't available",
+				"steps": [
+					"Open a base with an unknown view type",
+					"The Group button"
+				],
+				"region": "top right of the base"
+			}
+		},
+		{
+			"id": "text-icon-button/kanban-footer",
+			"name": "Kanban column New",
+			"selector": ".bases-kanban-column-footer .text-icon-button",
+			"fixture": "extra.bases.kanban",
+			"pick": ".bases-kanban-column-footer .text-icon-button",
+			"area": "Bases Kanban view",
+			"size": [
+				262,
+				24.9
+			],
+			"where": {
+				"view": "Bases Kanban view",
+				"steps": [
+					"Open a base in Kanban view",
+					"The New button under a column"
+				],
+				"region": "bottom of each column, full width"
+			}
+		},
+		{
+			"id": "text-icon-button/kanban-placeholder",
+			"name": "Kanban Choose property",
+			"selector": ".bases-kanban-placeholder .text-icon-button.mod-pill",
+			"fixture": "qc.gap.kanban-empty",
+			"pick": ".bases-kanban-placeholder .text-icon-button.mod-pill",
+			"area": "Bases Kanban with no grouping",
+			"size": [
+				146.1,
+				34.9
+			],
+			"where": {
+				"view": "Bases Kanban with no grouping",
+				"steps": [
+					"Open a base in Kanban view with no Group property",
+					"Choose property"
+				],
+				"region": "middle of the view"
+			}
+		},
+		{
+			"id": "text-icon-button/add-property",
+			"name": "Add property button",
+			"selector": ".metadata-container .metadata-add-button",
+			"fixture": "properties.add-button",
+			"pick": ".metadata-container .metadata-add-button",
+			"area": "Properties at the top of a note",
+			"size": [
+				112.2,
+				29
+			],
+			"also": [
+				{
+					"place": "text-icon-button/mobile-add-property",
+					"name": "Phone Add property",
+					"where": {
+						"view": "Properties on a phone or tablet",
+						"steps": [
+							"Open a note with properties on a phone",
+							"Add property, under the properties"
+						],
+						"region": "under the property list"
+					}
+				}
+			],
+			"where": {
+				"view": "Properties at the top of a note",
+				"steps": [
+					"Open a note that has properties",
+					"The Add property button under them"
+				],
+				"region": "under the property list, left"
+			}
+		},
+		{
+			"id": "icon-button/property-warning",
+			"name": "Property type warning",
+			"selector": ".metadata-property .metadata-property-warning-icon",
+			"fixture": "qc.gap.property-empty-date",
+			"pick": ".metadata-property .metadata-property-warning-icon",
+			"match": 1,
+			"area": "Properties at the top of a note",
+			"where": {
+				"view": "Properties at the top of a note",
+				"steps": [
+					"Give a number property a text value",
+					"The warning icon on that row"
+				],
+				"region": "right end of the property row"
+			}
+		},
+		{
+			"id": "text-icon-button/show-source",
+			"name": "Show source button",
+			"selector": ".metadata-container .metadata-show-source-button",
+			"fixture": "extra.properties-show-source.hover",
+			"pick": ".metadata-container .metadata-show-source-button",
+			"area": "Note with broken properties",
+			"size": [
+				92.9,
+				29
+			],
+			"where": {
+				"view": "Note with broken properties",
+				"steps": [
+					"Open a note whose frontmatter isn't valid YAML",
+					"The Show source button"
+				],
+				"region": "top of the note, in the invalid-properties message"
+			}
+		},
+		{
+			"id": "text-icon-button/empty-tab-actions",
+			"name": "New tab actions",
+			"selector": ".empty-state-container .empty-state-action.mod-pill",
+			"fixture": "view.empty.action.hover",
+			"pick": ".empty-state-container .empty-state-action.mod-pill",
+			"area": "Empty tab",
+			"size": [
+				163.3,
+				38.9
+			],
+			"where": {
+				"view": "Empty tab",
+				"steps": [
+					"Open a new tab (Ctrl+T)",
+					"New note"
+				],
+				"region": "center of the pane"
+			}
+		},
+		{
+			"id": "text-icon-button/canvas-missing-actions",
+			"name": "Canvas missing-file actions",
+			"selector": ".canvas-empty-embed-container .empty-state-action:not(.mod-destructive)",
+			"fixture": "canvas.card-menu",
+			"pick": ".canvas-empty-embed-container .empty-state-action:not(.mod-destructive)",
+			"area": "Canvas card whose file is gone",
+			"where": {
+				"view": "Canvas card whose file is gone",
+				"steps": [
+					"Open a canvas with a card whose file was deleted",
+					"New note, on that card"
+				],
+				"region": "center of the card"
+			}
+		},
+		{
+			"id": "text-icon-button/canvas-missing-remove",
+			"name": "Canvas missing-file Remove",
+			"selector": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
+			"fixture": "canvas.card-menu",
+			"pick": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
+			"area": "Canvas card whose file is gone",
+			"where": {
+				"view": "Canvas card whose file is gone",
+				"steps": [
+					"Open a canvas with a card whose file was deleted",
+					"Remove"
+				],
+				"region": "center of the card, last action"
+			}
+		},
+		{
+			"id": "text-icon-button/mobile-bases-filter",
+			"name": "Phone Add filter",
+			"selector": ".menu.mod-sheet .bases-filter-page .bases-query-container .filter-group-actions .text-icon-button",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".menu.mod-sheet .bases-filter-page .bases-query-container .filter-group-actions .text-icon-button",
+			"match": 2,
+			"area": "Base filter sheet on a phone or tablet",
+			"phone": true,
+			"size": [
+				96.5,
+				44
+			],
+			"also": [
+				{
+					"place": "text-icon-button/bases-filter-add",
+					"name": "Bases Add filter",
+					"where": {
+						"view": "Base filter popup",
+						"steps": [
+							"Open a .base file",
+							"Filter",
+							"Add filter"
+						],
+						"region": "bottom of the filter popup"
+					}
+				}
+			],
+			"where": {
+				"view": "Base filter sheet on a phone or tablet",
+				"steps": [
+					"Open a base on a phone",
+					"Display (the sliders icon) → Filter",
+					"Add filter"
+				],
+				"region": "bottom of the filter sheet"
+			}
+		},
+		{
+			"id": "text-icon-button/mobile-bases-toolbar",
+			"name": "Phone Bases toolbar",
+			"selector": ".is-mobile .bases-toolbar-item:not(.bases-toolbar-views-menu) .text-icon-button",
+			"fixture": "mobile.phone.bases",
+			"pick": ".is-mobile .bases-toolbar-item:not(.bases-toolbar-views-menu) .text-icon-button",
+			"match": 1,
+			"area": "Base view on a phone or tablet",
+			"phone": true,
+			"also": [
+				{
+					"place": "text-icon-button/bases-toolbar",
+					"name": "Bases toolbar button",
 					"where": {
 						"view": "Base view toolbar",
 						"steps": [
@@ -1100,73 +1914,8 @@
 					}
 				},
 				{
-					"id": "bases-view-name",
-					"place": "text-icon-button/bases-view-name",
-					"name": "Bases view switcher",
-					"selector": ".bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button",
-					"fixture": "bases.toolbar",
-					"pick": ".bases-toolbar .bases-toolbar-item.bases-toolbar-views-menu .text-icon-button",
-					"where": {
-						"view": "Base view toolbar",
-						"steps": [
-							"Open a .base file",
-							"The view name (Table view) with the up/down arrows"
-						],
-						"region": "top left of the base"
-					}
-				},
-				{
-					"id": "bases-count",
-					"place": "text-icon-button/bases-count",
-					"name": "Bases result count",
-					"selector": ".bases-toolbar-result-count .text-icon-button",
-					"fixture": "bases.toolbar",
-					"pick": ".bases-toolbar-result-count .text-icon-button",
-					"also": [
-						{
-							"place": "text-icon-button/mobile-bases-toolbar",
-							"name": "Phone Bases toolbar",
-							"where": {
-								"view": "Base view on a phone or tablet",
-								"steps": [
-									"Open a base on a phone",
-									"The Display icon"
-								],
-								"region": "top of the base, icons only"
-							}
-						}
-					],
-					"where": {
-						"view": "Base view toolbar",
-						"steps": [
-							"Open a .base file",
-							"The “18 results” button"
-						],
-						"region": "top left of the base, next to the view name"
-					}
-				},
-				{
-					"id": "bases-active",
 					"place": "text-icon-button/bases-active",
 					"name": "Bases toolbar, sort or filter on",
-					"selector": ".bases-toolbar-item .text-icon-button.is-active",
-					"fixture": "bases.toolbar",
-					"pick": ".bases-toolbar-item .text-icon-button.is-active",
-					"match": 1,
-					"also": [
-						{
-							"place": "text-icon-button/mobile-bases-toolbar",
-							"name": "Phone Bases toolbar",
-							"where": {
-								"view": "Base view on a phone or tablet",
-								"steps": [
-									"Open a base on a phone",
-									"The Display icon"
-								],
-								"region": "top of the base, icons only"
-							}
-						}
-					],
 					"where": {
 						"view": "Base view toolbar",
 						"steps": [
@@ -1178,120 +1927,39 @@
 					}
 				},
 				{
-					"id": "bases-filter-add",
-					"place": "text-icon-button/bases-filter-add",
-					"name": "Bases Add filter",
-					"selector": ".filter-group-actions .text-icon-button",
-					"fixture": "bases.filter-add-button",
-					"pick": ".filter-group-actions .text-icon-button",
-					"also": [
-						{
-							"place": "text-icon-button/mobile-bases-filter",
-							"name": "Phone Add filter",
-							"where": {
-								"view": "Base filter sheet on a phone or tablet",
-								"steps": [
-									"Open a base on a phone",
-									"Display (the sliders icon) → Filter",
-									"Add filter"
-								],
-								"region": "bottom of the filter sheet"
-							}
-						}
-					],
+					"place": "text-icon-button/bases-count",
+					"name": "Bases result count",
 					"where": {
-						"view": "Base filter popup",
+						"view": "Base view toolbar",
 						"steps": [
 							"Open a .base file",
-							"Filter",
-							"Add filter"
+							"The “18 results” button"
 						],
-						"region": "bottom of the filter popup"
+						"region": "top left of the base, next to the view name"
 					}
-				},
+				}
+			],
+			"where": {
+				"view": "Base view on a phone or tablet",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon"
+				],
+				"region": "top of the base, icons only"
+			}
+		},
+		{
+			"id": "text-icon-button/mobile-add-property",
+			"name": "Phone Add property",
+			"selector": ".is-mobile .metadata-add-button",
+			"fixture": "mobile.phone.command-palette",
+			"pick": ".is-mobile .metadata-add-button",
+			"area": "Properties on a phone or tablet",
+			"phone": true,
+			"also": [
 				{
-					"id": "bases-disabled",
-					"place": "text-icon-button/bases-disabled",
-					"name": "Bases toolbar, disabled",
-					"selector": ".bases-toolbar-item .text-icon-button.is-disabled",
-					"fixture": "qc.gap.unknown-view-base",
-					"pick": ".bases-toolbar-item .text-icon-button.is-disabled",
-					"also": [
-						{
-							"place": "text-icon-button/bases-toolbar",
-							"name": "Bases toolbar button",
-							"where": {
-								"view": "Base view toolbar",
-								"steps": [
-									"Open a .base file",
-									"The Properties button"
-								],
-								"region": "top right of the base, above the table"
-							}
-						}
-					],
-					"where": {
-						"view": "A base whose view type isn't available",
-						"steps": [
-							"Open a base with an unknown view type",
-							"The Group button"
-						],
-						"region": "top right of the base"
-					}
-				},
-				{
-					"id": "kanban-footer",
-					"place": "text-icon-button/kanban-footer",
-					"name": "Kanban column New",
-					"selector": ".bases-kanban-column-footer .text-icon-button",
-					"fixture": "extra.bases.kanban",
-					"pick": ".bases-kanban-column-footer .text-icon-button",
-					"where": {
-						"view": "Bases Kanban view",
-						"steps": [
-							"Open a base in Kanban view",
-							"The New button under a column"
-						],
-						"region": "bottom of each column, full width"
-					}
-				},
-				{
-					"id": "kanban-placeholder",
-					"place": "text-icon-button/kanban-placeholder",
-					"name": "Kanban Choose property",
-					"selector": ".bases-kanban-placeholder .text-icon-button.mod-pill",
-					"fixture": "qc.gap.kanban-empty",
-					"pick": ".bases-kanban-placeholder .text-icon-button.mod-pill",
-					"where": {
-						"view": "Bases Kanban with no grouping",
-						"steps": [
-							"Open a base in Kanban view with no Group property",
-							"Choose property"
-						],
-						"region": "middle of the view"
-					}
-				},
-				{
-					"id": "add-property",
 					"place": "text-icon-button/add-property",
 					"name": "Add property button",
-					"selector": ".metadata-container .metadata-add-button",
-					"fixture": "properties.add-button",
-					"pick": ".metadata-container .metadata-add-button",
-					"also": [
-						{
-							"place": "text-icon-button/mobile-add-property",
-							"name": "Phone Add property",
-							"where": {
-								"view": "Properties on a phone or tablet",
-								"steps": [
-									"Open a note with properties on a phone",
-									"Add property, under the properties"
-								],
-								"region": "under the property list"
-							}
-						}
-					],
 					"where": {
 						"view": "Properties at the top of a note",
 						"steps": [
@@ -1300,194 +1968,1352 @@
 						],
 						"region": "under the property list, left"
 					}
-				},
+				}
+			],
+			"where": {
+				"view": "Properties on a phone or tablet",
+				"steps": [
+					"Open a note with properties on a phone",
+					"Add property, under the properties"
+				],
+				"region": "under the property list"
+			}
+		},
+		{
+			"id": "icon-button/ribbon",
+			"name": "Ribbon icon",
+			"selector": ".workspace-ribbon .side-dock-ribbon-action",
+			"fixture": "chrome.ribbon-icon.hover",
+			"pick": ".workspace-ribbon .side-dock-ribbon-action",
+			"area": "Ribbon",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Ribbon",
+				"steps": [
+					"Settings → Interface → Show ribbon (on by default)",
+					"Open quick switcher, the first ribbon icon"
+				],
+				"region": "left edge of the window, below the sidebar toggle"
+			}
+		},
+		{
+			"id": "icon-button/vault-actions",
+			"name": "Help and Settings icons",
+			"selector": ".workspace-drawer-vault-actions .clickable-icon",
+			"fixture": "chrome.vault-actions-icon.hover",
+			"pick": ".workspace-drawer-vault-actions .clickable-icon",
+			"area": "Vault profile bar",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Vault profile bar",
+				"steps": [
+					"Open the left sidebar",
+					"The ? (help) icon"
+				],
+				"region": "bottom of the left sidebar, right of the vault name"
+			}
+		},
+		{
+			"id": "icon-button/tab-new",
+			"name": "New tab button",
+			"selector": ".workspace-tab-header-new-tab .clickable-icon",
+			"fixture": "chrome.tab-new.hover",
+			"pick": ".workspace-tab-header-new-tab .clickable-icon",
+			"area": "Tab bar",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Tab bar",
+				"steps": [
+					"The + in the tab bar (always on screen)"
+				],
+				"region": "right of the last tab"
+			}
+		},
+		{
+			"id": "icon-button/tab-list",
+			"name": "Tab list arrow",
+			"selector": ".workspace-tab-header-tab-list .clickable-icon",
+			"fixture": "chrome.tab-list.hover",
+			"pick": ".workspace-tab-header-tab-list .clickable-icon",
+			"area": "Tab bar",
+			"size": [
+				24,
+				24
+			],
+			"also": [
 				{
-					"id": "show-source",
-					"place": "text-icon-button/show-source",
-					"name": "Show source button",
-					"selector": ".metadata-container .metadata-show-source-button",
-					"fixture": "extra.properties-show-source.hover",
-					"pick": ".metadata-container .metadata-show-source-button",
+					"place": "icon-button/tab-list-open",
+					"name": "Tab list arrow, menu open",
 					"where": {
-						"view": "Note with broken properties",
+						"view": "Tab bar",
 						"steps": [
-							"Open a note whose frontmatter isn't valid YAML",
-							"The Show source button"
+							"Click the arrow at the right end of the tab bar"
 						],
-						"region": "top of the note, in the invalid-properties message"
-					}
-				},
-				{
-					"id": "empty-tab-actions",
-					"place": "text-icon-button/empty-tab-actions",
-					"name": "New tab actions",
-					"selector": ".empty-state-container .empty-state-action.mod-pill",
-					"fixture": "view.empty.action.hover",
-					"pick": ".empty-state-container .empty-state-action.mod-pill",
-					"where": {
-						"view": "Empty tab",
-						"steps": [
-							"Open a new tab (Ctrl+T)",
-							"New note"
-						],
-						"region": "center of the pane"
-					}
-				},
-				{
-					"id": "canvas-missing-actions",
-					"place": "text-icon-button/canvas-missing-actions",
-					"name": "Canvas missing-file actions",
-					"selector": ".canvas-empty-embed-container .empty-state-action:not(.mod-destructive)",
-					"fixture": "canvas.card-menu",
-					"pick": ".canvas-empty-embed-container .empty-state-action:not(.mod-destructive)",
-					"where": {
-						"view": "Canvas card whose file is gone",
-						"steps": [
-							"Open a canvas with a card whose file was deleted",
-							"New note, on that card"
-						],
-						"region": "center of the card"
-					}
-				},
-				{
-					"id": "canvas-missing-remove",
-					"place": "text-icon-button/canvas-missing-remove",
-					"name": "Canvas missing-file Remove",
-					"selector": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
-					"fixture": "canvas.card-menu",
-					"pick": ".canvas-empty-embed-container .empty-state-action.mod-pill.mod-destructive",
-					"where": {
-						"view": "Canvas card whose file is gone",
-						"steps": [
-							"Open a canvas with a card whose file was deleted",
-							"Remove"
-						],
-						"region": "center of the card, last action"
-					}
-				},
-				{
-					"id": "mobile-bases-filter",
-					"place": "text-icon-button/mobile-bases-filter",
-					"name": "Phone Add filter",
-					"selector": ".menu.mod-sheet .bases-filter-page .bases-query-container .filter-group-actions .text-icon-button",
-					"fixture": "mobile.phone.bases-filter",
-					"pick": ".menu.mod-sheet .bases-filter-page .bases-query-container .filter-group-actions .text-icon-button",
-					"match": 2,
-					"phone": true,
-					"also": [
-						{
-							"place": "text-icon-button/bases-filter-add",
-							"name": "Bases Add filter",
-							"where": {
-								"view": "Base filter popup",
-								"steps": [
-									"Open a .base file",
-									"Filter",
-									"Add filter"
-								],
-								"region": "bottom of the filter popup"
-							}
-						}
-					],
-					"where": {
-						"view": "Base filter sheet on a phone or tablet",
-						"steps": [
-							"Open a base on a phone",
-							"Display (the sliders icon) → Filter",
-							"Add filter"
-						],
-						"region": "bottom of the filter sheet"
-					}
-				},
-				{
-					"id": "mobile-bases-toolbar",
-					"place": "text-icon-button/mobile-bases-toolbar",
-					"name": "Phone Bases toolbar",
-					"selector": ".is-mobile .bases-toolbar-item:not(.bases-toolbar-views-menu) .text-icon-button",
-					"fixture": "mobile.phone.bases",
-					"pick": ".is-mobile .bases-toolbar-item:not(.bases-toolbar-views-menu) .text-icon-button",
-					"match": 1,
-					"phone": true,
-					"also": [
-						{
-							"place": "text-icon-button/bases-toolbar",
-							"name": "Bases toolbar button",
-							"where": {
-								"view": "Base view toolbar",
-								"steps": [
-									"Open a .base file",
-									"The Properties button"
-								],
-								"region": "top right of the base, above the table"
-							}
-						},
-						{
-							"place": "text-icon-button/bases-active",
-							"name": "Bases toolbar, sort or filter on",
-							"where": {
-								"view": "Base view toolbar",
-								"steps": [
-									"Open a .base file",
-									"Add a sort",
-									"The Sort button, now with a count"
-								],
-								"region": "top right of the base"
-							}
-						},
-						{
-							"place": "text-icon-button/bases-count",
-							"name": "Bases result count",
-							"where": {
-								"view": "Base view toolbar",
-								"steps": [
-									"Open a .base file",
-									"The “18 results” button"
-								],
-								"region": "top left of the base, next to the view name"
-							}
-						}
-					],
-					"where": {
-						"view": "Base view on a phone or tablet",
-						"steps": [
-							"Open a base on a phone",
-							"The Display icon"
-						],
-						"region": "top of the base, icons only"
-					}
-				},
-				{
-					"id": "mobile-add-property",
-					"place": "text-icon-button/mobile-add-property",
-					"name": "Phone Add property",
-					"selector": ".is-mobile .metadata-add-button",
-					"fixture": "mobile.phone.command-palette",
-					"pick": ".is-mobile .metadata-add-button",
-					"phone": true,
-					"also": [
-						{
-							"place": "text-icon-button/add-property",
-							"name": "Add property button",
-							"where": {
-								"view": "Properties at the top of a note",
-								"steps": [
-									"Open a note that has properties",
-									"The Add property button under them"
-								],
-								"region": "under the property list, left"
-							}
-						}
-					],
-					"where": {
-						"view": "Properties on a phone or tablet",
-						"steps": [
-							"Open a note with properties on a phone",
-							"Add property, under the properties"
-						],
-						"region": "under the property list"
+						"region": "right end of the tab bar"
 					}
 				}
-			]
+			],
+			"where": {
+				"view": "Tab bar",
+				"steps": [
+					"The arrow at the right end of the tab bar (always on screen)"
+				],
+				"region": "right end of the tab bar"
+			}
+		},
+		{
+			"id": "icon-button/tab-list-open",
+			"name": "Tab list arrow, menu open",
+			"selector": ".workspace-tabs .clickable-icon.has-active-menu",
+			"fixture": "extra.tab-list.has-active-menu",
+			"pick": ".workspace-tabs .clickable-icon.has-active-menu",
+			"area": "Tab bar",
+			"size": [
+				24,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/tab-list",
+					"name": "Tab list arrow",
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"The arrow at the right end of the tab bar (always on screen)"
+						],
+						"region": "right end of the tab bar"
+					}
+				},
+				{
+					"place": "icon-button/mobile-view-action",
+					"name": "Phone header icons",
+					"where": {
+						"view": "Note header on a phone or tablet",
+						"steps": [
+							"Open a note on a phone",
+							"More options (⋮)"
+						],
+						"region": "top right of the screen"
+					}
+				},
+				{
+					"place": "icon-button/view-action",
+					"name": "Note header action",
+					"where": {
+						"view": "Note header (Bookmark, Edit/Read, More options)",
+						"steps": [
+							"Open any note",
+							"More options (⋮)"
+						],
+						"region": "top right of the pane"
+					}
+				}
+			],
+			"where": {
+				"view": "Tab bar",
+				"steps": [
+					"Click the arrow at the right end of the tab bar"
+				],
+				"region": "right end of the tab bar"
+			}
+		},
+		{
+			"id": "icon-button/sidebar-toggle",
+			"name": "Sidebar toggle",
+			"selector": ".sidebar-toggle-button .clickable-icon",
+			"fixture": "chrome.sidebar-toggle.hover",
+			"pick": ".sidebar-toggle-button .clickable-icon",
+			"area": "Window corners",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Window corners",
+				"steps": [
+					"The right sidebar toggle (always on screen)"
+				],
+				"region": "top right of the window"
+			}
+		},
+		{
+			"id": "icon-button/sidebar-tools",
+			"name": "Sidebar pane tool",
+			"selector": ".nav-header .nav-action-button",
+			"fixture": "chrome.nav-button.hover",
+			"pick": ".nav-header .nav-action-button",
+			"area": "File explorer",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/sidebar-tools-active",
+					"name": "Sidebar pane tool, on",
+					"where": {
+						"view": "Tags pane",
+						"steps": [
+							"Open Tags",
+							"Show nested tags, turned on"
+						],
+						"region": "top of the pane, in a row"
+					}
+				}
+			],
+			"where": {
+				"view": "File explorer, Search, Backlinks, Outline, Tags and other sidebar panes",
+				"steps": [
+					"Open Files in the left sidebar",
+					"New note"
+				],
+				"region": "top of the pane, in a row"
+			}
+		},
+		{
+			"id": "icon-button/sidebar-tools-active",
+			"name": "Sidebar pane tool, on",
+			"selector": ".nav-header .nav-action-button.is-active",
+			"fixture": "sidebar.tags",
+			"pick": ".nav-header .nav-action-button.is-active",
+			"area": "Tags pane",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/sidebar-tools",
+					"name": "Sidebar pane tool",
+					"where": {
+						"view": "File explorer, Search, Backlinks, Outline, Tags and other sidebar panes",
+						"steps": [
+							"Open Files in the left sidebar",
+							"New note"
+						],
+						"region": "top of the pane, in a row"
+					}
+				}
+			],
+			"where": {
+				"view": "Tags pane",
+				"steps": [
+					"Open Tags",
+					"Show nested tags, turned on"
+				],
+				"region": "top of the pane, in a row"
+			}
+		},
+		{
+			"id": "icon-button/search-settings",
+			"name": "Search settings icon",
+			"selector": ".search-row .clickable-icon:not(.input-right-decorator)",
+			"fixture": "sidebar.search-options",
+			"pick": ".search-row .clickable-icon:not(.input-right-decorator)",
+			"area": "Search pane",
+			"where": {
+				"view": "Search pane",
+				"steps": [
+					"Open Search (Ctrl+Shift+F)",
+					"The sliders icon"
+				],
+				"region": "right of the search field"
+			}
+		},
+		{
+			"id": "icon-button/field-decorator",
+			"name": "Icon inside a search field",
+			"selector": ".input-right-decorator.clickable-icon",
+			"fixture": "sidebar.search-options",
+			"pick": ".input-right-decorator.clickable-icon",
+			"area": "Search pane",
+			"also": [
+				{
+					"place": "icon-button/hotkey-filter",
+					"name": "Filter by hotkey icon",
+					"where": {
+						"view": "Settings → Hotkeys",
+						"steps": [
+							"Settings → Hotkeys",
+							"The keyboard icon in the filter field"
+						],
+						"region": "right end, inside the field"
+					}
+				}
+			],
+			"where": {
+				"view": "Search pane (Match case), PDF find bar, Hotkeys filter",
+				"steps": [
+					"Open Search (Ctrl+Shift+F)",
+					"The Aa icon in the field"
+				],
+				"region": "right end, inside the field"
+			}
+		},
+		{
+			"id": "icon-button/search-count",
+			"name": "Search result count",
+			"selector": ".search-results-info .search-results-result-count",
+			"fixture": "extra.search-explain",
+			"pick": ".search-results-info .search-results-result-count",
+			"area": "Search pane",
+			"size": [
+				81,
+				23.6
+			],
+			"where": {
+				"view": "Search pane",
+				"steps": [
+					"Open Search (Ctrl+Shift+F)",
+					"Search for something",
+					"The “31 results” button"
+				],
+				"region": "left of the sort order, under the search field"
+			}
+		},
+		{
+			"id": "icon-button/hotkey-filter",
+			"name": "Filter by hotkey icon",
+			"selector": ".search-input-container.mod-hotkey .clickable-icon",
+			"fixture": "modal.clickable-icon.hover",
+			"pick": ".search-input-container.mod-hotkey .clickable-icon",
+			"area": "Settings → Hotkeys",
+			"size": [
+				20,
+				20
+			],
+			"also": [
+				{
+					"place": "icon-button/field-decorator",
+					"name": "Icon inside a search field",
+					"where": {
+						"view": "Search pane (Match case), PDF find bar, Hotkeys filter",
+						"steps": [
+							"Open Search (Ctrl+Shift+F)",
+							"The Aa icon in the field"
+						],
+						"region": "right end, inside the field"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings → Hotkeys",
+				"steps": [
+					"Settings → Hotkeys",
+					"The keyboard icon in the filter field"
+				],
+				"region": "right end, inside the field"
+			}
+		},
+		{
+			"id": "icon-button/hotkey-add",
+			"name": "Add hotkey",
+			"selector": ".setting-item-control .setting-add-hotkey-button",
+			"fixture": "qc.hotkey-conflict.restore",
+			"pick": ".setting-item-control .setting-add-hotkey-button",
+			"area": "Settings → Hotkeys",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Settings → Hotkeys",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Hotkeys",
+					"The + on the first row, Add alias"
+				],
+				"region": "right end of the row"
+			}
+		},
+		{
+			"id": "icon-button/hotkey-restore",
+			"name": "Restore hotkey",
+			"selector": ".setting-item-control .setting-restore-hotkey-button",
+			"fixture": "qc.hotkeys.restore",
+			"pick": ".setting-item-control .setting-restore-hotkey-button",
+			"area": "Settings → Hotkeys",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Settings → Hotkeys, changed command",
+				"steps": [
+					"Settings → Hotkeys",
+					"Change a hotkey",
+					"The restore arrow"
+				],
+				"region": "right end of the row, before +"
+			}
+		},
+		{
+			"id": "icon-button/view-nav",
+			"name": "Back and forward",
+			"selector": ".view-header-nav-buttons .clickable-icon",
+			"fixture": "chrome.view-header-nav.disabled",
+			"pick": ".view-header-nav-buttons .clickable-icon",
+			"area": "Note header",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Note header",
+				"steps": [
+					"Open any note (Settings → Interface → Show tab title bar)",
+					"Navigate back, the left arrow"
+				],
+				"region": "top left of the pane"
+			}
+		},
+		{
+			"id": "icon-button/view-action",
+			"name": "Note header action",
+			"selector": ".view-actions .view-action",
+			"fixture": "chrome.view-action.hover",
+			"pick": ".view-actions .view-action",
+			"match": 2,
+			"area": "Note header",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/view-bookmarked",
+					"name": "Bookmarked note icon",
+					"where": {
+						"view": "Note header, bookmarked note",
+						"steps": [
+							"Bookmark a note (Ctrl+P → Bookmarks: Bookmark...)",
+							"The filled bookmark"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"place": "icon-button/mobile-view-action",
+					"name": "Phone header icons",
+					"where": {
+						"view": "Note header on a phone or tablet",
+						"steps": [
+							"Open a note on a phone",
+							"More options (⋮)"
+						],
+						"region": "top right of the screen"
+					}
+				},
+				{
+					"place": "icon-button/tab-list-open",
+					"name": "Tab list arrow, menu open",
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"Click the arrow at the right end of the tab bar"
+						],
+						"region": "right end of the tab bar"
+					}
+				}
+			],
+			"where": {
+				"view": "Note header (Bookmark, Edit/Read, More options)",
+				"steps": [
+					"Open any note",
+					"More options (⋮)"
+				],
+				"region": "top right of the pane"
+			}
+		},
+		{
+			"id": "icon-button/view-bookmarked",
+			"name": "Bookmarked note icon",
+			"selector": ".view-actions .view-action.mod-bookmarked",
+			"fixture": "chrome.view-action.hover",
+			"pick": ".view-actions .view-action.mod-bookmarked",
+			"area": "Note header",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/view-action",
+					"name": "Note header action",
+					"where": {
+						"view": "Note header (Bookmark, Edit/Read, More options)",
+						"steps": [
+							"Open any note",
+							"More options (⋮)"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"place": "icon-button/mobile-view-action",
+					"name": "Phone header icons",
+					"where": {
+						"view": "Note header on a phone or tablet",
+						"steps": [
+							"Open a note on a phone",
+							"More options (⋮)"
+						],
+						"region": "top right of the screen"
+					}
+				}
+			],
+			"where": {
+				"view": "Note header, bookmarked note",
+				"steps": [
+					"Bookmark a note (Ctrl+P → Bookmarks: Bookmark...)",
+					"The filled bookmark"
+				],
+				"region": "top right of the pane"
+			}
+		},
+		{
+			"id": "icon-button/webview-reload",
+			"name": "Web viewer reload",
+			"selector": ".view-header-reload-button .clickable-icon",
+			"fixture": "view.type.webviewer",
+			"pick": ".view-header-reload-button .clickable-icon",
+			"area": "Web viewer header",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Web viewer header",
+				"steps": [
+					"Turn on Core plugins → Web viewer",
+					"Open a web page",
+					"The reload icon"
+				],
+				"region": "left of the address bar"
+			}
+		},
+		{
+			"id": "icon-button/dialog-close",
+			"name": "Dialog close X",
+			"selector": ".modal-header-button.clickable-icon",
+			"fixture": "extra.modal.header-button",
+			"pick": ".modal-header-button.clickable-icon",
+			"area": "Every dialog",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Every dialog, including Settings",
+				"steps": [
+					"Ctrl+P → Show debug info",
+					"The × in the corner"
+				],
+				"region": "top right corner of the dialog"
+			}
+		},
+		{
+			"id": "icon-button/settings-back",
+			"name": "Settings sub-page back",
+			"selector": ".setting-page-titlebar .setting-page-back-button",
+			"fixture": "extra.settings-subpage",
+			"pick": ".setting-page-titlebar .setting-page-back-button",
+			"area": "Settings sub-page",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Settings sub-page",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Appearance → CSS snippets",
+					"The back arrow next to the page title"
+				],
+				"region": "top left of the page"
+			}
+		},
+		{
+			"id": "icon-button/settings-extra",
+			"name": "Settings row icon",
+			"selector": ".setting-item-control .extra-setting-button",
+			"fixture": "extra.community.enabled",
+			"pick": ".setting-item-control .extra-setting-button",
+			"area": "Settings rows",
+			"size": [
+				24,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/settings-extra-disabled",
+					"name": "Settings row icon, disabled",
+					"where": {
+						"view": "Settings rows with nothing to restore",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Editor → Indent visual width, at its default",
+							"The restore icon next to the slider"
+						],
+						"region": "right end of the row"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings rows (gear, reload, folder, restore default)",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Community plugins",
+					"The reload icon next to Installed plugins"
+				],
+				"region": "right end of the row, before the toggle"
+			}
+		},
+		{
+			"id": "icon-button/settings-extra-disabled",
+			"name": "Settings row icon, disabled",
+			"selector": ".setting-item-control .extra-setting-button[aria-disabled='true']",
+			"fixture": "modal.slider",
+			"pick": ".setting-item-control .extra-setting-button[aria-disabled='true']",
+			"area": "Settings rows with nothing to restore",
+			"size": [
+				24,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/settings-extra",
+					"name": "Settings row icon",
+					"where": {
+						"view": "Settings rows (gear, reload, folder, restore default)",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Community plugins",
+							"The reload icon next to Installed plugins"
+						],
+						"region": "right end of the row, before the toggle"
+					}
+				}
+			],
+			"where": {
+				"view": "Settings rows with nothing to restore",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Editor → Indent visual width, at its default",
+					"The restore icon next to the slider"
+				],
+				"region": "right end of the row"
+			}
+		},
+		{
+			"id": "icon-button/community-sort",
+			"name": "Community browser sort",
+			"selector": ".mod-community-modal .modal-sidebar button.clickable-icon",
+			"fixture": "extra.community.plugin-browser",
+			"pick": ".mod-community-modal .modal-sidebar button.clickable-icon",
+			"area": "Community plugins or themes browser",
+			"size": [
+				36,
+				28
+			],
+			"where": {
+				"view": "Community plugins or themes browser",
+				"steps": [
+					"Settings → Community plugins → Browse",
+					"The sort icon"
+				],
+				"region": "top left, next to the search field"
+			}
+		},
+		{
+			"id": "icon-button/file-browser-view",
+			"name": "Tree / gallery switch",
+			"selector": ".modal-view-options-toolbar .modal-view-option",
+			"fixture": "qc.dialog.unlinked-attachments",
+			"pick": ".modal-view-options-toolbar .modal-view-option",
+			"area": "Dialog asking which attachments to delete too",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Dialog asking which attachments to delete too",
+				"steps": [
+					"Settings → Files and links → Delete attachments when deleting files: Ask",
+					"Delete a note whose attachments nothing else uses",
+					"The File tree icon"
+				],
+				"region": "top of the dialog"
+			}
+		},
+		{
+			"id": "icon-button/search-suggest-help",
+			"name": "Search suggestion help icon",
+			"selector": ".suggestion-item .search-suggest-icon",
+			"fixture": "extra.search-suggest",
+			"pick": ".suggestion-item .search-suggest-icon",
+			"area": "Search field suggestions",
+			"size": [
+				24,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/workspaces-delete",
+					"name": "Delete layout",
+					"where": {
+						"view": "Manage workspaces dialog",
+						"steps": [
+							"Ctrl+P → Workspaces: Manage workspace layouts",
+							"The X on a row"
+						],
+						"region": "right end of the row"
+					}
+				}
+			],
+			"where": {
+				"view": "Search field suggestions",
+				"steps": [
+					"Click into the Search field",
+					"The info icon"
+				],
+				"region": "top right of the suggestion list"
+			}
+		},
+		{
+			"id": "icon-button/lightbox-close",
+			"name": "Image viewer close X",
+			"selector": ".lightbox .modal-close-button",
+			"fixture": "extra.modal.close-button",
+			"pick": ".lightbox .modal-close-button",
+			"area": "Image zoom",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Image zoom",
+				"steps": [
+					"Open a note with an image in Reading view",
+					"Click the image",
+					"The × in the corner"
+				],
+				"region": "top right of the window"
+			}
+		},
+		{
+			"id": "icon-button/property-date-link",
+			"name": "Open daily note icon",
+			"selector": ".metadata-property-value .clickable-icon",
+			"fixture": "md.properties.live",
+			"pick": ".metadata-property-value .clickable-icon",
+			"area": "Properties",
+			"size": [
+				22,
+				22
+			],
+			"where": {
+				"view": "Properties, date values",
+				"steps": [
+					"Open a note with a date property",
+					"The link icon next to the date"
+				],
+				"region": "right of the date"
+			}
+		},
+		{
+			"id": "icon-button/menu-icon-bases-chevron",
+			"name": "Bases menu row arrow",
+			"selector": ".menu .bases-toolbar-menu-item .clickable-icon.bases-toolbar-menu-item-icon",
+			"fixture": "bases.properties-menu.icon",
+			"pick": ".menu .bases-toolbar-menu-item .clickable-icon.bases-toolbar-menu-item-icon",
+			"area": "Bases Properties and Views menus",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Bases Properties and Views menus",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"The arrow on a row"
+				],
+				"region": "right end of the row"
+			}
+		},
+		{
+			"id": "icon-button/bases-menu-back",
+			"name": "Bases popup page icon",
+			"selector": ".bases-toolbar-menu-container-header .clickable-icon",
+			"fixture": "bases.properties-menu.back-button",
+			"pick": ".bases-toolbar-menu-container-header .clickable-icon",
+			"area": "Bases edit-property page",
+			"size": [
+				28,
+				24.9
+			],
+			"where": {
+				"view": "Bases edit-property page",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"The arrow on a row",
+					"The ⋮ at the top"
+				],
+				"region": "top right of the popup"
+			}
+		},
+		{
+			"id": "icon-button/bases-menu-done",
+			"name": "Bases popup Done check",
+			"selector": ".bases-toolbar-menu-header-end .clickable-icon",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-menu-header-end .clickable-icon",
+			"area": "Bases popups on phones",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Bases popups on phones (hidden on desktop)",
+				"steps": [
+					"Open a base on a phone",
+					"Display → Filter",
+					"The check"
+				],
+				"region": "top right of the sheet"
+			}
+		},
+		{
+			"id": "icon-button/bases-sort-delete",
+			"name": "Bases sort row delete",
+			"selector": ".base-toolbar-sort-item .clickable-icon",
+			"fixture": "bases.sort-menu",
+			"pick": ".base-toolbar-sort-item .clickable-icon",
+			"area": "Bases Sort menu",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Bases Sort menu",
+				"steps": [
+					"Open a base with a sort",
+					"Sort",
+					"The trash icon"
+				],
+				"region": "right end of the sort row"
+			}
+		},
+		{
+			"id": "icon-button/bases-filter-row",
+			"name": "Filter row icons",
+			"selector": ".filter-row-actions .clickable-icon",
+			"fixture": "bases.filter-row-actions.hover",
+			"pick": ".filter-row-actions .clickable-icon",
+			"area": "Bases filter popup",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Bases filter popup",
+				"steps": [
+					"Open a base",
+					"Filter",
+					"Advanced filter, on a filter row"
+				],
+				"region": "right end of the filter row"
+			}
+		},
+		{
+			"id": "icon-button/bases-formula-help",
+			"name": "Formula help icon",
+			"selector": ".bases-toolbar-menu-form .input-row .help-icon",
+			"fixture": "qc.gap.formula-status",
+			"pick": ".bases-toolbar-menu-form .input-row .help-icon",
+			"area": "Bases formula editor",
+			"size": [
+				22,
+				18
+			],
+			"where": {
+				"view": "Bases formula editor",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"Add formula",
+					"The ? next to the Formula label"
+				],
+				"region": "right of the Formula label"
+			}
+		},
+		{
+			"id": "icon-button/kanban-add",
+			"name": "Kanban column add",
+			"selector": ".bases-kanban-column-header .bases-kanban-column-create",
+			"fixture": "extra.bases.kanban",
+			"pick": ".bases-kanban-column-header .bases-kanban-column-create",
+			"area": "Bases Kanban",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Bases Kanban",
+				"steps": [
+					"Open a base in Kanban view",
+					"The + in a column header"
+				],
+				"region": "top right of the column"
+			}
+		},
+		{
+			"id": "icon-button/canvas-menu",
+			"name": "Canvas selection menu icon",
+			"selector": ".canvas-menu .clickable-icon",
+			"fixture": "canvas.selection-menu.hover",
+			"pick": ".canvas-menu .clickable-icon",
+			"area": "Canvas",
+			"size": [
+				32,
+				28
+			],
+			"where": {
+				"view": "Canvas, card selected",
+				"steps": [
+					"Open a canvas",
+					"Click a card",
+					"Remove, the trash icon"
+				],
+				"region": "floating menu above the card"
+			}
+		},
+		{
+			"id": "icon-button/canvas-controls",
+			"name": "Canvas control",
+			"selector": ".canvas-controls .canvas-control-item",
+			"fixture": "canvas.control-item",
+			"pick": ".canvas-controls .canvas-control-item",
+			"area": "Canvas",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas",
+					"Canvas settings, the gear"
+				],
+				"region": "top right of the canvas, stacked"
+			}
+		},
+		{
+			"id": "icon-button/canvas-card-menu",
+			"name": "Canvas add-card button",
+			"selector": ".canvas-card-menu .canvas-card-menu-button",
+			"fixture": "canvas.card-menu-button",
+			"pick": ".canvas-card-menu .canvas-card-menu-button",
+			"area": "Canvas",
+			"size": [
+				48,
+				48
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas",
+					"Drag to add card, the first button"
+				],
+				"region": "bottom center of the canvas"
+			}
+		},
+		{
+			"id": "icon-button/graph-controls",
+			"name": "Graph settings icons",
+			"selector": ".graph-controls .graph-controls-button",
+			"fixture": "graph.controls",
+			"pick": ".graph-controls .graph-controls-button",
+			"area": "Graph view",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Graph view",
+				"steps": [
+					"Open Graph view (Ctrl+G)",
+					"Open the settings panel with the gear",
+					"Close, the ×"
+				],
+				"region": "top right of the graph"
+			}
+		},
+		{
+			"id": "icon-button/find-buttons",
+			"name": "Find and replace icons",
+			"selector": ".document-search-container .document-search-button",
+			"fixture": "qc.find.bar",
+			"pick": ".document-search-container .document-search-button",
+			"area": "Find in note",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Find in note",
+				"steps": [
+					"Open a note in editing view",
+					"Ctrl+F",
+					"Previous, the up arrow"
+				],
+				"region": "top right of the note, in the find bar"
+			}
+		},
+		{
+			"id": "icon-button/find-close",
+			"name": "Find close X",
+			"selector": ".document-search .document-search-close-button",
+			"fixture": "qc.find.bar",
+			"pick": ".document-search .document-search-close-button",
+			"area": "Find in note",
+			"size": [
+				28,
+				30
+			],
+			"where": {
+				"view": "Find in note",
+				"steps": [
+					"Open a note in editing view",
+					"Ctrl+F",
+					"The × (Exit search)"
+				],
+				"region": "right end of the find bar"
+			}
+		},
+		{
+			"id": "icon-button/edit-block",
+			"name": "Edit this block",
+			"selector": ".markdown-source-view.mod-cm6 .edit-block-button",
+			"fixture": "qc.edit-block-button.hover",
+			"pick": ".markdown-source-view.mod-cm6 .edit-block-button",
+			"area": "Live Preview embeds",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Live Preview embeds, callouts, math, base blocks",
+				"steps": [
+					"Open a note in Live Preview",
+					"Hover over a callout or embed",
+					"Edit this block"
+				],
+				"region": "top right of the block; shown on hover"
+			}
+		},
+		{
+			"id": "icon-button/pdf-toolbar",
+			"name": "PDF toolbar icon",
+			"selector": ".pdf-toolbar .clickable-icon:not(.input-right-decorator)",
+			"fixture": "pdf.toolbar-button.hover",
+			"pick": ".pdf-toolbar .clickable-icon:not(.input-right-decorator)",
+			"area": "PDF viewer toolbar",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/pdf-find",
+					"name": "PDF find bar icons",
+					"where": {
+						"view": "PDF viewer, find bar",
+						"steps": [
+							"Open a PDF",
+							"Ctrl+F",
+							"The up arrow (previous match)"
+						],
+						"region": "top right of the PDF"
+					}
+				}
+			],
+			"where": {
+				"view": "PDF viewer toolbar",
+				"steps": [
+					"Open a PDF",
+					"Toggle sidebar, the first icon"
+				],
+				"region": "top left of the PDF"
+			}
+		},
+		{
+			"id": "icon-button/pdf-find",
+			"name": "PDF find bar icons",
+			"selector": ".pdf-findbar .pdf-toolbar-button",
+			"fixture": "pdf.findbar",
+			"pick": ".pdf-findbar .pdf-toolbar-button",
+			"area": "PDF viewer",
+			"size": [
+				28,
+				24
+			],
+			"also": [
+				{
+					"place": "icon-button/pdf-toolbar",
+					"name": "PDF toolbar icon",
+					"where": {
+						"view": "PDF viewer toolbar",
+						"steps": [
+							"Open a PDF",
+							"Toggle sidebar, the first icon"
+						],
+						"region": "top left of the PDF"
+					}
+				}
+			],
+			"where": {
+				"view": "PDF viewer, find bar",
+				"steps": [
+					"Open a PDF",
+					"Ctrl+F",
+					"The up arrow (previous match)"
+				],
+				"region": "top right of the PDF"
+			}
+		},
+		{
+			"id": "icon-button/pdf-annotation-copy",
+			"name": "PDF annotation Copy",
+			"selector": ".popupMeta .clickable-icon",
+			"fixture": "qc.pdf.annotation-popup",
+			"pick": ".popupMeta .clickable-icon",
+			"area": "PDF annotation popup",
+			"size": [
+				25,
+				21
+			],
+			"where": {
+				"view": "PDF annotation popup",
+				"steps": [
+					"Open a PDF with annotations",
+					"Click an annotation",
+					"Copy"
+				],
+				"region": "top right of the popup"
+			}
+		},
+		{
+			"id": "icon-button/mobile-view-action",
+			"name": "Phone header icons",
+			"selector": ".is-mobile .view-header .view-action",
+			"fixture": "mobile.phone.menu",
+			"pick": ".is-mobile .view-header .view-action",
+			"match": 3,
+			"area": "Note header on a phone or tablet",
+			"phone": true,
+			"also": [
+				{
+					"place": "icon-button/view-action",
+					"name": "Note header action",
+					"where": {
+						"view": "Note header (Bookmark, Edit/Read, More options)",
+						"steps": [
+							"Open any note",
+							"More options (⋮)"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"place": "icon-button/view-bookmarked",
+					"name": "Bookmarked note icon",
+					"where": {
+						"view": "Note header, bookmarked note",
+						"steps": [
+							"Bookmark a note (Ctrl+P → Bookmarks: Bookmark...)",
+							"The filled bookmark"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"place": "icon-button/tab-list-open",
+					"name": "Tab list arrow, menu open",
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"Click the arrow at the right end of the tab bar"
+						],
+						"region": "right end of the tab bar"
+					}
+				}
+			],
+			"where": {
+				"view": "Note header on a phone or tablet",
+				"steps": [
+					"Open a note on a phone",
+					"More options (⋮)"
+				],
+				"region": "top right of the screen"
+			}
+		},
+		{
+			"id": "icon-button/mobile-drawer",
+			"name": "Phone drawer icons",
+			"selector": ".is-mobile .workspace-drawer-header-icon",
+			"fixture": "mobile.phone.left-drawer",
+			"pick": ".is-mobile .workspace-drawer-header-icon",
+			"area": "Sidebar drawer on a phone or tablet",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Sidebar drawer on a phone or tablet",
+				"steps": [
+					"Open the left drawer on a phone",
+					"The gear"
+				],
+				"region": "top right of the drawer"
+			}
+		},
+		{
+			"id": "icon-button/mobile-drawer-ribbon",
+			"name": "Phone and tablet drawer ribbon",
+			"selector": ".workspace-drawer-ribbon .side-dock-ribbon-action",
+			"fixture": "mobile.tablet.left-drawer",
+			"pick": ".workspace-drawer-ribbon .side-dock-ribbon-action",
+			"area": "Sidebar drawer on a phone or tablet",
+			"phone": true,
+			"size": [
+				36,
+				36
+			],
+			"where": {
+				"view": "Sidebar drawer on a phone or tablet",
+				"steps": [
+					"Open the left drawer on a tablet",
+					"Open quick switcher, the first icon"
+				],
+				"region": "left edge of the drawer"
+			}
+		},
+		{
+			"id": "icon-button/mobile-navbar",
+			"name": "Phone navigation bar",
+			"selector": ".mobile-navbar-action .clickable-icon",
+			"fixture": "mobile.phone.command-palette",
+			"pick": ".mobile-navbar-action .clickable-icon",
+			"area": "Bottom bar on a phone",
+			"phone": true,
+			"where": {
+				"view": "Bottom bar on a phone",
+				"steps": [
+					"Open any note on a phone",
+					"Navigate back, in the bottom bar"
+				],
+				"region": "bottom edge of the screen"
+			}
+		},
+		{
+			"id": "icon-button/mobile-bases-back",
+			"name": "Phone Bases sheet back",
+			"selector": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back",
+			"area": "Bases popups on a phone",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Bases popups on a phone",
+				"steps": [
+					"Open a base on a phone",
+					"Display → Filter",
+					"The back arrow"
+				],
+				"region": "top left of the sheet"
+			}
+		},
+		{
+			"id": "icon-button/mobile-settings-back",
+			"name": "Phone settings back",
+			"selector": ".modal-title .modal-setting-back-button",
+			"fixture": "mobile.phone.settings-page",
+			"pick": ".modal-title .modal-setting-back-button",
+			"area": "Settings page on a phone",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Settings page on a phone",
+				"steps": [
+					"Open Settings on a phone",
+					"Open a page",
+					"The back arrow"
+				],
+				"region": "top left of the page"
+			}
+		},
+		{
+			"id": "icon-button/mobile-prompt-cta",
+			"name": "Phone quick switcher new note",
+			"selector": ".prompt-input-cta .clickable-icon",
+			"fixture": "mobile.phone.quick-switcher",
+			"pick": ".prompt-input-cta .clickable-icon",
+			"area": "Quick switcher on a phone",
+			"phone": true,
+			"size": [
+				36,
+				32
+			],
+			"where": {
+				"view": "Quick switcher on a phone",
+				"steps": [
+					"Open the quick switcher on a phone",
+					"The new-note icon"
+				],
+				"region": "right end of the search field"
+			}
+		},
+		{
+			"id": "icon-button/mobile-tab-switcher",
+			"name": "Phone tab switcher icons",
+			"selector": ".mobile-tab-switcher-menubar .clickable-icon",
+			"fixture": "mobile.phone.tab-switcher",
+			"pick": ".mobile-tab-switcher-menubar .clickable-icon",
+			"area": "Tab switcher on a phone or tablet",
+			"phone": true,
+			"size": [
+				38,
+				34
+			],
+			"where": {
+				"view": "Tab switcher on a phone or tablet",
+				"steps": [
+					"Open the tab switcher on a phone",
+					"The +"
+				],
+				"region": "bottom bar"
+			}
 		}
 	]
 }

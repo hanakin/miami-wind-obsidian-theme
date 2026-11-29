@@ -59,14 +59,15 @@ const inScript = (text: string) =>
 const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
 /**
- * Runs after the replay, in a live picture. It finds the element to show, makes the picture
- * behave as it does in Obsidian (pointing, pressing and the keyboard reach the element, and only
- * it), tells the workbench where the element sits, and takes the workbench's
- * switches: states to hold, classes and attributes to set.
+ * Runs after the replay, in a live picture. It finds the element to show and leaves only it on
+ * the page: everything else in the window is hidden, and the page takes the color the element
+ * really sits on, which the workbench is told so the row can carry it on. Pointing, pressing and the keyboard reach the element, and only it, as in
+ * Obsidian. It tells the workbench where the element is, and takes the workbench's word on
+ * states to hold, classes and attributes to set, and a new stylesheet after a theme edit.
  *
- * `pick` is the element's selector inside the capture (null: the capture's own target). `page`
- * is the workbench's origin, the only one listened to and reported to. `match` says which match of
- * `pick` is meant.
+ * `pick` is the element's selector inside the capture (null: the capture's own target); `match`
+ * says which match of it is meant. `page` is the workbench's origin, the only one listened to
+ * and reported to.
  */
 const live = (pick: string | null, page: string, match: number) => `
 	const pick = ${asData(pick)};
@@ -115,32 +116,104 @@ const live = (pick: string | null, page: string, match: number) => `
 	}
 	if (!el) return tell({ mwRect: null });
 	hold(el, []);
-	// Captured far down a long list: brought into the window, so there is something to show.
-	const at = el.getBoundingClientRect();
-	if (at.bottom <= 0 || at.top >= innerHeight || at.right <= 0 || at.left >= innerWidth) {
-		el.scrollIntoView({ block: "center", inline: "center" });
+	// Never cut. An element scrolled partly out of what holds it (the end of a toolbar, a row far
+	// down a list) is scrolled back in. One that still does not fit inside something that cuts
+	// its overflow is let out of it: that holder stops cutting, here in the picture only.
+	// (Scrolled by hand: scrollIntoView would also scroll the workbench page around the picture.)
+	for (let a = el.parentElement; a; a = a.parentElement) {
+		const r = el.getBoundingClientRect();
+		const root = a === document.documentElement;
+		const c = root ? { left: 0, top: 0, right: innerWidth, bottom: innerHeight } : a.getBoundingClientRect();
+		if (r.top < c.top) a.scrollTop -= c.top - r.top;
+		else if (r.bottom > c.bottom) a.scrollTop += Math.min(r.bottom - c.bottom, r.top - c.top);
+		if (r.left < c.left) a.scrollLeft -= c.left - r.left;
+		else if (r.right > c.right) a.scrollLeft += Math.min(r.right - c.right, r.left - c.left);
 	}
+	const uncut = () => {
+		const r = el.getBoundingClientRect();
+		for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+			const style = getComputedStyle(a);
+			if (style.overflowX === "visible" && style.overflowY === "visible") continue;
+			const c = a.getBoundingClientRect();
+			if (r.left < c.left - 0.5 || r.top < c.top - 0.5 || r.right > c.right + 0.5 || r.bottom > c.bottom + 0.5) {
+				a.style.setProperty("overflow", "visible", "important");
+			}
+		}
+	};
+	uncut();
 
+	// Only the element is left to see. What it sits in is hidden but still there, so every rule
+	// that reaches the element through it still applies, and pointing at the element still points
+	// at what it sits in. The page behind takes the color the element really has behind it: each
+	// background it sits in, from the window's down, one over the other.
+	const behind = () => {
+		const chain = [];
+		for (let a = el.parentElement; a; a = a.parentElement) chain.unshift(a);
+		let [r, g, b] = [0, 0, 0];
+		for (const a of chain) {
+			const c = /rgba?\\(([^)]+)\\)/.exec(getComputedStyle(a).backgroundColor);
+			if (!c) continue;
+			const [cr, cg, cb, ca = 1] = c[1].split(/[,/ ]+/).filter(Boolean).map(Number);
+			r = cr * ca + r * (1 - ca);
+			g = cg * ca + g * (1 - ca);
+			b = cb * ca + b * (1 - ca);
+		}
+		return "rgb(" + Math.round(r) + ", " + Math.round(g) + ", " + Math.round(b) + ")";
+	};
+	const alone = document.createElement("style");
+	alone.textContent = "body { visibility: hidden !important; } [data-mw-shown] { visibility: visible !important; }";
+	let ground = "";
+	const isolate = () => {
+		ground = behind();
+		document.documentElement.style.setProperty("background", ground, "important");
+		el.setAttribute("data-mw-shown", "");
+		if (!alone.isConnected) document.head.appendChild(alone);
+	};
+	isolate();
+
+	// How far the element's shadow and outline reach beyond its box, so the picture is never cut
+	// through them. The focus ring is a shadow too, so some room is always kept.
+	const reach = () => {
+		const style = getComputedStyle(el);
+		let far = 8;
+		for (const shadow of style.boxShadow.split(/,(?![^(]*\\))/)) {
+			if (/inset|none/.test(shadow)) continue;
+			const n = shadow.replace(/rgba?\\([^)]*\\)|#\\w+/g, "").match(/-?[\\d.]+px/g)?.map(parseFloat) ?? [];
+			const [x = 0, y = 0, blur = 0, spread = 0] = n;
+			far = Math.max(far, Math.max(Math.abs(x), Math.abs(y)) + blur + spread);
+		}
+		if (style.outlineStyle !== "none") far = Math.max(far, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset));
+		return Math.min(40, Math.ceil(far));
+	};
 	const report = () => {
 		const r = el.getBoundingClientRect();
 		const shown = r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-		// The line or block around a small element, so the crop can show what is beside it.
-		let around = el;
-		while (around.parentElement && around.getBoundingClientRect().width < 240) around = around.parentElement;
-		const c = around.getBoundingClientRect();
-		tell({
-			mwRect: shown ? [r.x, r.y, r.width, r.height] : null,
-			mwAround: [c.x, c.width],
-		});
+		tell({ mwRect: shown ? [r.x, r.y, r.width, r.height] : null, mwReach: reach(), mwGround: ground });
 	};
+
 	// The keyboard reaches this element only, and only when Obsidian lets it take focus.
 	for (const f of document.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]")) {
 		if (!el.contains(f)) f.setAttribute("tabindex", "-1");
 	}
 
 	addEventListener("message", (e) => {
-		if (e.source !== parent || e.origin !== PAGE) return;
-		const set = e.data && e.data.mwSet;
+		if (e.source !== parent || e.origin !== PAGE || !e.data) return;
+		// After a theme edit: the same picture, with the new stylesheet in place of the old.
+		if (typeof e.data.mwSheet === "string") {
+			const link = document.getElementById("replay");
+			if (!link || link.getAttribute("href") === e.data.mwSheet) return report();
+			const next = link.cloneNode();
+			next.href = e.data.mwSheet;
+			next.addEventListener("load", () => {
+				link.remove();
+				isolate();
+				report();
+			});
+			next.addEventListener("error", () => tell({ mwRect: null }));
+			link.after(next);
+			return;
+		}
+		const set = e.data.mwSet;
 		if (!set || !Array.isArray(set.states) || !Array.isArray(set.toggles)) return;
 		hold(el, set.states.filter((s) => KNOWN.includes(s)));
 		for (const t of set.toggles) {

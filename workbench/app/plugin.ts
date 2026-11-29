@@ -23,10 +23,10 @@ import type { Plugin } from "vite";
 import { type Addresses, addresses } from "./address.ts";
 import { frameCsp, frameDocument, replayCall } from "./frame.ts";
 import { liveCss } from "./live-css.ts";
-import { type Page, placement, problem } from "./pages.ts";
+import { type Page, problem, shown } from "./pages.ts";
 import { parseChoice, resolveSide, type Side, sha256 } from "./sides.ts";
 import type { ViewerData } from "./types.ts";
-import { picture } from "./where.ts";
+import { available, picture } from "./where.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const APP = `${ROOT}capture/.app`;
@@ -107,29 +107,21 @@ export function readPages(captures: Map<string, Captured>): { pages: Page[]; pro
 /** The page data: the component pages, each picture with its capture's window size and place. */
 function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 	const { pages, problems } = readPages(captures);
-	const sized = <T extends { fixture: string }>(p: T) => {
-		const capture = captures.get(p.fixture);
-		const box = capture?.evidence?.box;
-		return {
-			...p,
-			size: capture?.viewport ?? ([1600, 1000] as [number, number]),
-			box:
-				Array.isArray(box) && box.length === 4 && box.every((n) => Number.isFinite(n))
-					? (box as [number, number, number, number])
-					: undefined,
-		};
-	};
+	// The window size each capture was taken at: a picture's document is exactly that big.
+	const windowed = <T extends { fixture: string }>(x: T) => ({
+		...x,
+		window: captures.get(x.fixture)?.viewport ?? ([1600, 1000] as [number, number]),
+	});
 	return {
 		frameOrigin: at.frames,
 		appCss: existsSync(paths.app),
 		cmCss: existsSync(`${APP}/runtime`),
 		problems,
+		where: available(),
 		pages: pages.map((page) => ({
 			...page,
-			kinds: page.kinds.map((kind) => ({
-				...sized(kind),
-				variations: kind.variations.map(sized),
-			})),
+			types: page.types.map(windowed),
+			places: page.places.map(windowed),
 		})),
 	};
 }
@@ -199,11 +191,23 @@ function publish(css: string): string {
 	return hash;
 }
 
+// A capture taken on a phone or tablet: the finger's rules apply (live-css.ts).
+const touches = (fixture: Captured) => fixture.id.startsWith("mobile.");
+const tokensOf = (fixture: Captured) =>
+	fixture.runtimeStyles ?? fixture.styles ?? ["app", "runtime", "theme"];
+const HIDE_STANDINS =
+	"[data-capture-placeholder], [data-capture-placeholder] * {visibility:hidden!important}";
+
+/** The stylesheet one capture links under one side's theme, published: the hash that names it. */
+function sheetFor(fixture: Captured, side: string, origin: string): string {
+	return publish(
+		`${stylesheets(tokensOf(fixture), side, touches(fixture), origin)}\n${HIDE_STANDINS}`,
+	);
+}
+
 /** Everything capture's replay needs to draw one fixture with one side's theme. */
 function replayInput(fixture: Captured, side: string, origin: string) {
-	// A capture taken on a phone or tablet: the finger's rules apply (live-css.ts).
-	const touch = fixture.id.startsWith("mobile.");
-	const tokens = fixture.runtimeStyles ?? fixture.styles ?? ["app", "runtime", "theme"];
+	const touch = touches(fixture);
 	const file = (name: string) => readFileSync(`${ROOT}capture/fixtures/${name}`).toString("base64");
 	const imageUrl = (name: string) =>
 		`data:${IMAGE_TYPES[name.split(".").pop() ?? ""] ?? "image/png"};base64,${file(name)}`;
@@ -224,9 +228,7 @@ function replayInput(fixture: Captured, side: string, origin: string) {
 		frames[key] = stylesheets(key.split(" ").filter(Boolean), side, touch, origin);
 	}
 	return {
-		stylesheet: publish(
-			`${stylesheets(tokens, side, touch, origin)}\n[data-capture-placeholder], [data-capture-placeholder] * {visibility:hidden!important}`,
-		),
+		stylesheet: sheetFor(fixture, side, origin),
 		input: {
 			html,
 			sizes: (fixture.imageSizes ?? []).map((im) => ({
@@ -279,9 +281,9 @@ function guarded(handle: Handler): Handler {
  * origin when a proxy stands in front): a live picture's document, the stylesheet it links, and
  * Obsidian's own fonts and images. GET only, by the frames' own names only.
  *
- * A picture is asked for by side and by place on a component page, never by a selector:
- *   /frame/<side hash>/<page>/<kind>            the kind itself
- *   /frame/<side hash>/<page>/<kind>/<variation>
+ * A picture is asked for by side and by what it shows on a component page, never by a selector:
+ *   /frame/<side hash>/<page>/type/<type id>
+ *   /frame/<side hash>/<page>/place/<component>/<place>
  */
 export function frameHandler(
 	at: Addresses,
@@ -296,9 +298,9 @@ export function frameHandler(
 			return void send(res, 404, "text/plain", "Not found");
 		}
 		const url = new URL(req.url ?? "/", origin);
-		const [, area, a, b, c, d] = url.pathname.split("/").map(decodeURIComponent);
-		if (area === "frame" && a && sheets.has(a) && b && c) {
-			const place = placement(pages(), b, c, d || undefined);
+		const [, area, a, b, c, d, e] = url.pathname.split("/").map(decodeURIComponent);
+		if (area === "frame" && a && sheets.has(a) && b && c && d) {
+			const place = shown(pages(), b, c, e ? `${d}/${e}` : d);
 			const fixture = place && captures.get(place.fixture);
 			if (!place || !fixture) return void send(res, 404, "text/plain", "Not found");
 			const nonce = randomUUID();
@@ -440,13 +442,35 @@ export function viewer(): Plugin {
 						.catch(() => send(res, 400, "text/plain", "Bad request"));
 					return;
 				}
-				const shot = /^\/where\/([a-z0-9-]+)--([a-z0-9-]+)\.png$/.exec(url.pathname);
+				const shot = /^\/where\/([\w.-]+\.png)$/.exec(url.pathname);
 				if (shot) {
-					// A place's screenshot, by the place's id: only a picture the index names.
-					const png = picture(`${shot[1]}/${shot[2]}`);
+					// A screenshot of a place, by file name: only a picture the index names.
+					const png = picture(shot[1] ?? "");
 					if (!png) return send(res, 404, "text/plain", "Not found");
 					res.setHeader("Cache-Control", "max-age=300");
 					return send(res, 200, "image/png", png);
+				}
+				if (url.pathname === "/api/sheet") {
+					// After a theme edit: the stylesheet one picture should link now, so the picture
+					// can take it without being drawn again from nothing.
+					const q = url.searchParams;
+					const side = q.get("side") ?? "";
+					const place = shown(
+						readPages(captures).pages,
+						q.get("page") ?? "",
+						q.get("kind") ?? "",
+						q.get("id") ?? "",
+					);
+					const fixture = place && captures.get(place.fixture);
+					if (!fixture || !sheets.has(side)) return send(res, 404, "text/plain", "Not found");
+					return send(
+						res,
+						200,
+						"application/json",
+						JSON.stringify({
+							href: `${at.frames}/css/replay/${sheetFor(fixture, side, at.frames)}.css`,
+						}),
+					);
 				}
 				if (url.pathname === "/api/data") {
 					return send(res, 200, "application/json", JSON.stringify(data(captures, at)));

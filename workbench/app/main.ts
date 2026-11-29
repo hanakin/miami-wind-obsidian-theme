@@ -1,24 +1,20 @@
 /// <reference types="vite/client" />
-// The workbench page: an editing tool. Each component page shows a real kind of component
-// live, side by side under two themes, and under it every place in Obsidian where it appears,
-// each as an entry of its own. Edit the theme a side points at and that side redraws.
+// The workbench page: an editing tool. A component page shows, at the top, each generic type of
+// the component live under two themes, with the states it has; under that, every use of the
+// component in Obsidian, one row each: its label, the live element under each theme, a button
+// that copies its selector, and a button that shows where it is. Edit the theme a side points
+// at and that side redraws.
 //
-// Nothing on the page describes, compares or judges: every name and sentence about a place
-// comes from the inventory (pages/*.json), and the rest is controls.
+// Nothing on the page describes, compares or judges: every name comes from the inventory
+// (pages/*.json), and the rest is controls.
 import { latest } from "./latest.ts";
-import type { Toggle, Where } from "./pages.ts";
+import type { State, Where } from "./pages.ts";
 import type { SideChoice } from "./sides.ts";
-import type { KindData, PageData, ResolvedSide, Variation, ViewerData, Which } from "./types.ts";
+import type { PageData, PlaceData, ResolvedSide, TypeData, ViewerData, Which } from "./types.ts";
 
-type Mode = Which | "both";
 type Child = Node | string | false | null | undefined;
 type Rect = [number, number, number, number];
 
-const MODES: [Mode, string][] = [
-	["left", "Left"],
-	["right", "Right"],
-	["both", "Side by side"],
-];
 // The sidebar mirrors the theme's source folders.
 const SECTIONS: [id: string, name: string][] = [
 	["global", "Global"],
@@ -26,17 +22,8 @@ const SECTIONS: [id: string, name: string][] = [
 	["sections", "Sections"],
 	["components", "Components"],
 ];
-// States the page can hold on a picture while you look at your code.
-const STATES: [state: string, label: string][] = [
-	["hover", "Pointed at"],
-	["active", "Pressed"],
-	["focus-visible", "Keyboard focus"],
-];
-// Room around the element in its picture, and the least a picture shows.
-const PAD = 20;
-const GAP = 12;
-// A surrounding line is shown whole when it is no wider than this.
-const MAX_AROUND = 560;
+// Room kept around an element until its picture says how far its shadow reaches.
+const REACH = 8;
 
 function h(tag: string, attrs: Record<string, string> = {}, ...children: Child[]): HTMLElement {
 	const el = document.createElement(tag);
@@ -119,7 +106,6 @@ async function load(): Promise<Record<Which, string | undefined> | null> {
 	return before;
 }
 
-let mode: Mode = MODES.find(([m]) => m === stored("mw-viewer-view"))?.[0] ?? "both";
 // --- Navigation ---------------------------------------------------------------------------
 
 /** The page the address asks for, or the first one. */
@@ -151,19 +137,17 @@ function renderNav(): void {
 	);
 }
 
-// --- Live pictures ------------------------------------------------------------------------
+// --- Live elements ------------------------------------------------------------------------
 
-/** "buttons/icon-button/ribbon": a picture's place on a component page. */
-const pathOf = (page: string, kind: string, variation?: string) =>
-	[page, kind, ...(variation ? [variation] : [])].join("/");
-const frameUrl = (sha: string, path: string) =>
-	`${data.frameOrigin}/frame/${sha}/${path.split("/").map(encodeURIComponent).join("/")}`;
+/** What a cell shows on a page: "type/button.cta" or "place/button/dialog-cancel". */
+const frameUrl = (sha: string, page: string, what: string) =>
+	`${data.frameOrigin}/frame/${sha}/${encodeURIComponent(page)}/${what.split("/").map(encodeURIComponent).join("/")}`;
 
-// Pictures load a few at a time, and only while they are on screen. Each one is a whole Obsidian
-// window; loading many at once locks the page, and one that is off screen never finishes
-// drawing (the browser pauses it), so it would only hold the others up.
-const MAX_LOADING = 3;
-const waiting: HTMLIFrameElement[] = [];
+// Elements load a few at a time, and only while they are on screen. Each one is drawn from a
+// whole Obsidian window; one that is off screen never finishes drawing (the browser pauses it),
+// so it would only hold the others up.
+const MAX_LOADING = 6;
+const waiting: HTMLElement[] = [];
 const loading = new Set<HTMLIFrameElement>();
 function finished(frame: HTMLIFrameElement): void {
 	if (loading.delete(frame)) pump();
@@ -171,276 +155,281 @@ function finished(frame: HTMLIFrameElement): void {
 function pump(): void {
 	for (const frame of loading) if (!frame.isConnected) loading.delete(frame);
 	while (loading.size < MAX_LOADING) {
-		const frame = waiting.shift();
-		if (!frame) return;
-		const crop = frame.parentElement;
-		if (!frame.isConnected || !frame.dataset.src || !crop) continue;
+		const el = waiting.shift();
+		if (!el) return;
+		if (!el.isConnected || el.querySelector("iframe")) continue;
+		const sha = hashOf(el.dataset.side as Which);
+		if (!sha) continue;
+		const frame = h("iframe", {
+			src: frameUrl(sha, el.dataset.page ?? "", el.dataset.what ?? ""),
+			title: el.dataset.title ?? "",
+			// Captured markup is untrusted. The frame is served from its own address, so "same
+			// origin" here means that address, never the workbench's; only the workbench's own
+			// script runs in it.
+			sandbox: "allow-scripts allow-same-origin",
+			width: el.dataset.w ?? "1600",
+			height: el.dataset.h ?? "1000",
+		}) as HTMLIFrameElement;
 		loading.add(frame);
-		frame.src = frame.dataset.src;
-		// One that never answers must not hold up the rest, and its box says so.
+		el.append(frame);
+		// One that never answers must not hold up the rest, and its cell says so.
 		setTimeout(() => {
 			if (!loading.has(frame)) return;
-			crop.dataset.note = "No picture: this one did not finish drawing.";
+			el.dataset.note = "did not draw";
 			finished(frame);
 		}, 8000);
 	}
 }
-const lazy = new IntersectionObserver((entries) => {
+// On screen: its turn to load. Scrolled away while loading: it gives the turn up at once.
+const onScreen = new IntersectionObserver((entries) => {
 	for (const e of entries) {
-		const frame = e.target.querySelector("iframe");
-		if (!frame) continue;
-		if (frame.getAttribute("src")) {
-			// One scrolled away while it was loading is paused by the browser: it gives up its turn
-			// at once, and finishes by itself when it is back on screen.
+		const el = e.target as HTMLElement;
+		const frame = el.querySelector("iframe");
+		const at = waiting.indexOf(el);
+		if (frame) {
 			if (!e.isIntersecting) loading.delete(frame);
 			continue;
 		}
-		const at = waiting.indexOf(frame);
-		if (e.isIntersecting && at === -1) waiting.push(frame);
+		if (e.isIntersecting && at === -1) waiting.push(el);
 		if (!e.isIntersecting && at !== -1) waiting.splice(at, 1);
 	}
 	pump();
 });
+// Far off screen: the element is let go, and its cell keeps its size. A page of a thousand rows
+// then holds only the few dozen live elements around what is on screen.
+const nearby = new IntersectionObserver(
+	(entries) => {
+		for (const e of entries) {
+			if (e.isIntersecting) continue;
+			const el = e.target as HTMLElement;
+			const frame = el.querySelector("iframe");
+			if (!frame) continue;
+			loading.delete(frame);
+			frame.remove();
+			el.classList.remove("ready");
+		}
+	},
+	{ rootMargin: "1500px 0px" },
+);
 
-/** Per crop: the element's box in the picture, and the line or block around it. */
+/** Per cell: the element's box in its window, and how far its shadow reaches beyond it. */
 const rects = new WeakMap<Element, Rect>();
-const arounds = new WeakMap<Element, [number, number]>();
-/** Crops whose picture has drawn. */
-const drawn = new WeakSet<Element>();
-/** One live picture of a placement under one side's theme. */
-function shot(
-	place: Variation | KindData,
-	path: string,
+const reaches = new WeakMap<Element, number>();
+
+/** Sizes a cell to its element and the reach of its shadow: never cut, never framed. */
+function layout(el: HTMLElement): void {
+	const r = rects.get(el);
+	if (!r) return;
+	const reach = reaches.get(el) ?? REACH;
+	const [winW, winH] = [Number(el.dataset.w), Number(el.dataset.h)];
+	// The element and its reach, kept inside the window it was drawn in.
+	const left = Math.max(0, r[0] - reach);
+	const top = Math.max(0, r[1] - reach);
+	const width = Math.min(winW, r[0] + r[2] + reach) - left;
+	const height = Math.min(winH, r[1] + r[3] + reach) - top;
+	// Shown at its real size; only one wider than its column is scaled down, whole.
+	const live = el.parentElement;
+	const pad = live ? Number.parseFloat(getComputedStyle(live).paddingLeft) * 2 : 0;
+	const room = live && live.clientWidth > pad ? live.clientWidth - pad : width;
+	const scale = Math.min(1, room / width);
+	el.style.width = `${width * scale}px`;
+	el.style.height = `${height * scale}px`;
+	const frame = el.querySelector("iframe");
+	if (frame) frame.style.transform = `scale(${scale}) translate(${-left}px, ${-top}px)`;
+}
+
+/** One live element under one side's theme. `size` is its known size, to hold its room. */
+function cell(
+	page: string,
+	what: string,
+	shown: { window: [number, number]; name: string; size?: [number, number] },
 	which: Which,
-	label: boolean,
 ): HTMLElement {
-	const sha = hashOf(which);
-	const name = label && h("span", { class: "shot-label" }, labelOf(which));
-	// A side that cannot be read has no picture; its picker says why.
-	if (!sha) {
-		return h(
-			"div",
-			{ class: "shot" },
-			name,
-			h("p", { class: "aside" }, "Nothing to show for this side."),
-		);
-	}
-	const frame = h("iframe", {
-		"data-src": frameUrl(sha, path),
+	const el = h("div", {
+		class: "cell",
+		"data-page": page,
+		"data-what": what,
 		"data-side": which,
-		"data-path": path,
-		title: `${place.name}, ${labelOf(which)}`,
-		// Captured markup is untrusted. The frame is served from its own address, so "same origin"
-		// here means that address, never the workbench's; only the workbench's own script runs in it.
-		sandbox: "allow-scripts allow-same-origin",
-		width: String(place.size[0]),
-		height: String(place.size[1]),
+		"data-title": `${shown.name}, ${labelOf(which)}`,
+		"data-w": String(shown.window[0]),
+		"data-h": String(shown.window[1]),
 	});
-	const crop = h("div", { class: "crop", "data-note": "Loading…" }, frame);
-	// The box takes its size before the picture arrives, from where the element sat when captured.
-	if (place.box && !place.pick) rects.set(crop, place.box);
-	lazy.observe(crop);
-	return h("div", { class: "shot" }, name, crop);
-}
-
-/** A span of at least `min` around [start, start + size], kept inside [0, limit]. */
-function span(start: number, size: number, min: number, limit: number): [number, number] {
-	const length = Math.min(limit, Math.max(size + 2 * PAD, min));
-	const from = Math.min(Math.max(0, start + size / 2 - length / 2), limit - length);
-	return [from, length];
-}
-
-/** Sizes a figure's crops. Side by side, pictures wider than half the row stack. */
-function layout(figure: Element): void {
-	const room = figure.clientWidth || 800;
-	const min = figure.classList.contains("stage") ? 320 : 240;
-	const boxes = [...figure.querySelectorAll(".crop")].flatMap((crop) => {
-		const r = rects.get(crop);
-		const frame = crop.querySelector("iframe");
-		if (!r || !frame) return [];
-		// A small element is shown with the line around it, so nothing beside it is cut in half.
-		const a = arounds.get(crop);
-		const whole = a && a[1] <= MAX_AROUND && a[0] <= r[0] && a[0] + a[1] >= r[0] + r[2];
-		const [left, width] = whole
-			? span(a[0], a[1], min, Number(frame.width))
-			: span(r[0], r[2], min, Number(frame.width));
-		const [top, height] = span(r[1], r[3], 0, Number(frame.height));
-		return [{ crop: crop as HTMLElement, frame, left, top, width, height }];
-	});
-	const half = (room - GAP) / 2 - 2;
-	const stacked = mode === "both" && boxes.some((b) => b.width > half);
-	figure.classList.toggle("stacked", stacked);
-	for (const b of boxes) {
-		// Pictures are shown at their real size; only one wider than the page is scaled down.
-		const scale = Math.min(1, (mode === "both" && !stacked ? half : room - 2) / b.width);
-		b.crop.style.width = `${b.width * scale}px`;
-		b.crop.style.height = `${b.height * scale}px`;
-		b.frame.style.transform = `scale(${scale}) translate(${-b.left}px, ${-b.top}px)`;
-		if (drawn.has(b.crop)) b.crop.classList.add("ready");
+	if (!hashOf(which)) {
+		el.dataset.note = "this side cannot be read";
+		return h("div", { class: "live" }, el);
 	}
+	const [w, hgt] = shown.size ?? [96, 30];
+	el.style.width = `${w + 2 * REACH}px`;
+	el.style.height = `${hgt + 2 * REACH}px`;
+	onScreen.observe(el);
+	nearby.observe(el);
+	return h("div", { class: "live" }, el);
 }
 
-/** The live pictures of one placement: one per side shown. */
-function shots(place: Variation | KindData, path: string, stage = false): HTMLElement {
-	const themes: Which[] = mode === "both" ? WHICH : [mode];
-	const figure = h(
-		"div",
-		{ class: stage ? "shots stage" : "shots", "data-path": path },
-		...themes.map((t) => shot(place, path, t, mode === "both")),
-	);
-	// Sized once it is on the page: the room it has is known only then.
-	requestAnimationFrame(() => layout(figure));
-	return figure;
-}
+// --- States (on the types at the top only) -------------------------------------------------
 
-// --- States and switches ------------------------------------------------------------------
-
-/** What is held on a kind's pictures: states, and Obsidian's own switches by label. */
-interface Held {
-	states: Set<string>;
-	toggles: Map<string, boolean>;
-}
-const held = new Map<string, Held>();
-const heldFor = (kindPath: string): Held => {
-	let state = held.get(kindPath);
-	if (!state) {
-		state = { states: new Set(), toggles: new Map() };
-		held.set(kindPath, state);
-	}
-	return state;
-};
+/** The states held on each type's example, by type id: the CSS names switched on. */
+const held = new Map<string, Set<string>>();
 /** What each frame was last told, so it is told again only when that changes. */
 const told = new WeakMap<HTMLIFrameElement, string>();
 
-/** "buttons/button/dialog-footer" → "buttons/button": the kind a picture belongs to. */
-const kindPath = (path: string) => path.split("/").slice(0, 2).join("/");
-const kindOf = (path: string): KindData | undefined => {
-	const [page, kind] = path.split("/");
-	return data.pages.find((p) => p.id === page)?.kinds.find((k) => k.id === kind);
-};
-
-/** Tells one picture what to hold. Every picture of a kind holds the same. */
-function tell(frame: HTMLIFrameElement): void {
-	const path = frame.dataset.path ?? "";
-	const state = held.get(kindPath(path));
-	const kind = kindOf(path);
-	if (!state || !kind || !frame.contentWindow) return;
+/** Tells one type's picture what to hold. */
+function tell(frame: HTMLIFrameElement, type: TypeData): void {
+	const on = held.get(type.id) ?? new Set<string>();
 	const set = {
-		states: [...state.states],
-		toggles: kind.toggles.flatMap((t: Toggle) =>
-			state.toggles.has(t.label) ? [{ ...t, on: state.toggles.get(t.label) }] : [],
+		states: type.states.flatMap((s) => (s.hold && on.has(s.term) ? [s.hold] : [])),
+		toggles: type.states.flatMap((s: State) =>
+			s.hold ? [] : [{ class: s.class, attr: s.attr, on: on.has(s.term) }],
 		),
 	};
 	const text = JSON.stringify(set);
-	if (told.get(frame) === text || (told.get(frame) === undefined && text === EMPTY)) return;
+	// Nothing held and nothing told yet: the picture is already as it should be.
+	if (told.get(frame) === text || (told.get(frame) === undefined && on.size === 0)) return;
 	told.set(frame, text);
-	frame.contentWindow.postMessage({ mwSet: set }, data.frameOrigin);
+	frame.contentWindow?.postMessage({ mwSet: set }, data.frameOrigin);
 }
-const EMPTY = JSON.stringify({ states: [], toggles: [] });
 
-addEventListener("message", (e: MessageEvent<{ mwRect?: unknown; mwAround?: unknown }>) => {
-	if (e.origin !== data.frameOrigin) return;
-	if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
-	const frame = [...document.querySelectorAll("iframe")].find((f) => f.contentWindow === e.source);
-	const crop = frame?.parentElement;
-	const figure = crop?.closest(".shots");
-	if (!frame || !crop || !figure) return;
-	lazy.unobserve(crop);
-	finished(frame);
-	const r = e.data.mwRect;
-	if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
-		// Not found or hidden in this capture: the box says so plainly.
-		crop.dataset.note = "No picture: it is hidden in this capture.";
-		crop.classList.remove("ready");
-		return;
-	}
-	rects.set(crop, r as Rect);
-	drawn.add(crop);
-	const a = e.data.mwAround;
-	if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(n))) {
-		arounds.set(crop, [Math.max(0, a[0]), a[1]]);
-	}
-	layout(figure);
-	// A picture that has just drawn (first time, or again after a theme edit) holds what the
-	// rest of its kind holds.
-	tell(frame);
-});
+// The redraw after a theme edit that is under way: when it began, and how many elements are
+// still to answer. The time it took is shown in the page's header.
+let redraw: { started: number; left: number } | undefined;
 
-// Crops are sized for the room they have; a resized window gives them a different room.
+addEventListener(
+	"message",
+	(e: MessageEvent<{ mwRect?: unknown; mwReach?: unknown; mwGround?: unknown }>) => {
+		if (e.origin !== data.frameOrigin) return;
+		if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
+		const frame = [...document.querySelectorAll("iframe")].find(
+			(f) => f.contentWindow === e.source,
+		);
+		const el = frame?.parentElement;
+		if (!frame || !el) return;
+		finished(frame);
+		if (redraw && frame.dataset.redrawing) {
+			delete frame.dataset.redrawing;
+			if (--redraw.left === 0) {
+				const took = Math.round(performance.now() - redraw.started);
+				const note = document.querySelector(".redrawn");
+				if (note) note.textContent = `Redrawn in ${took} ms`;
+				redraw = undefined;
+			}
+		}
+		const r = e.data.mwRect;
+		if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
+			// Not found or hidden in this capture: the cell says so plainly.
+			el.dataset.note = "hidden in this capture";
+			el.classList.remove("ready");
+			return;
+		}
+		rects.set(el, r as Rect);
+		if (typeof e.data.mwReach === "number") reaches.set(el, e.data.mwReach);
+		// The color the element really sits on in Obsidian runs across its whole space in the row,
+		// so it stands on its own ground and not in a box.
+		const ground = e.data.mwGround;
+		if (typeof ground === "string" && /^rgb\(\d+, \d+, \d+\)$/.test(ground) && el.parentElement) {
+			el.parentElement.style.background = ground;
+		}
+		delete el.dataset.note;
+		layout(el);
+		el.classList.add("ready");
+		// A type's picture that has just drawn holds what its switches say.
+		const what = el.dataset.what ?? "";
+		const type = what.startsWith("type/")
+			? currentPage()?.types.find((t) => `type/${t.id}` === what)
+			: undefined;
+		if (type) tell(frame, type);
+	},
+);
+
+// Cells are sized for the room they have; a resized window gives them a different room.
 addEventListener("resize", () => {
-	for (const figure of document.querySelectorAll(".shots")) layout(figure);
+	for (const el of document.querySelectorAll<HTMLElement>(".cell")) layout(el);
 });
 
 // --- Copy and where -----------------------------------------------------------------------
 
-/** A selector to read, with a button that copies it. */
-function copySelector(selector: string): HTMLElement {
-	const code = h("code", { class: "selector" }, selector);
-	const button = h("button", { type: "button", class: "copy" }, "Copy selector");
+/** A button that copies a selector. The selector itself is not shown: hover names it. */
+function copyButton(selector: string): HTMLElement {
+	const button = h("button", { type: "button", class: "copy", title: selector }, "Copy");
 	button.addEventListener("click", async () => {
 		let said = "Copied";
 		try {
 			await navigator.clipboard.writeText(selector);
 		} catch {
-			// The browser would not copy: the selector is selected, ready for Ctrl+C.
-			getSelection()?.selectAllChildren(code);
-			said = "Selected: press Ctrl+C";
+			// The browser would not copy: the selector is put where Ctrl+C can take it.
+			said = "Press Ctrl+C";
+			const field = h("input", { class: "copy-field", value: selector, readonly: "" });
+			button.after(field);
+			(field as HTMLInputElement).select();
+			field.addEventListener("blur", () => field.remove());
 		}
 		button.textContent = said;
 		setTimeout(() => {
-			button.textContent = "Copy selector";
+			button.textContent = "Copy";
 		}, 1400);
 	});
-	return h("div", { class: "selector-row" }, code, button);
+	return button;
 }
-
-// --- Where ---------------------------------------------------------------------------------
 
 /**
  * Every place the pages name, by its id in the inventory ("button/dialog-cancel"): its name,
- * where it is, and the address of its own entry when it has one on a page.
+ * where it is, what else its selector changes, and the page it has a row on, when it has one.
  */
-const places = new Map<string, { name: string; where: Where; entry?: string }>();
+interface Known {
+	name: string;
+	where: Where;
+	also: string[];
+	page?: string;
+}
+const places = new Map<string, Known>();
 for (const page of data.pages) {
-	for (const kind of page.kinds) {
-		for (const v of kind.variations) {
-			places.set(v.place, { name: v.name, where: v.where, entry: pathOf(page.id, kind.id, v.id) });
+	for (const p of page.places) {
+		places.set(p.id, {
+			name: p.name,
+			where: p.where,
+			also: (p.also ?? []).map((o) => o.place),
+			page: page.id,
+		});
+	}
+}
+// A place a selector also changes may have no row yet (its page is not built): it is still
+// named and shown, from what the inventory says about it.
+for (const p of data.pages.flatMap((page) => page.places)) {
+	for (const other of p.also ?? []) {
+		if (!places.has(other.place)) {
+			places.set(other.place, { name: other.name, where: other.where, also: [] });
 		}
 	}
 }
-// A place a selector also changes may have no entry yet (its page is not built): it is still
-// named and shown, from what the inventory says about it.
-for (const v of data.pages.flatMap((p) => p.kinds.flatMap((k) => k.variations))) {
-	for (const other of v.also ?? []) {
-		if (!places.has(other.place)) places.set(other.place, { name: other.name, where: other.where });
-	}
-}
-const pictureOf = (place: string) => `/where/${place.replace("/", "--")}.png`;
 /** Pictures already asked for, so each is fetched once and is there when pointed at. */
 const preloaded = new Set<string>();
 function preload(place: string): void {
-	if (!place || preloaded.has(place)) return;
-	preloaded.add(place);
-	new Image().src = pictureOf(place);
+	const file = data.where[place]?.file;
+	if (!file || preloaded.has(file)) return;
+	preloaded.add(file);
+	new Image().src = `/where/${file}`;
 }
 
-// One viewer for the whole page: a place's screenshot, as large as the window allows and never
-// cropped, with the place's name and the way there in a thin strip above it. Pointing at a
-// "Where" control or a place's name shows it; it ignores the pointer, so it cannot flicker or
-// get in the way, and goes when the pointer leaves. A click pins it: then the picture can be
-// shown at its full size and scrolled, and Escape or a click beside the picture closes it.
+// One viewer for the whole page: the screenshot of the screen a place is on, as large as the
+// window allows and never cropped, a red circle around the place, and the place's name and the
+// way there in a thin strip above it. Pointing at "Where" shows it; it ignores the pointer, so
+// it cannot flicker or get in the way, and goes when the pointer leaves. A click pins it: then
+// the picture can be shown at its full size and scrolled, the other places its selector changes
+// are listed, and Escape or a click beside the picture closes it.
 const viewer = h("div", { class: "viewer", hidden: "" });
 document.body.append(viewer);
 let viewerTimer: ReturnType<typeof setTimeout> | undefined;
 /** The control the pinned viewer was opened from: focus goes back there when it closes. */
 let pinnedFrom: HTMLElement | undefined;
 let returning = false;
+/** The place the pinned viewer was opened for, while another is looked at from its list. */
+let pinnedPlace: string | undefined;
 
 function closeViewer(): void {
 	clearTimeout(viewerTimer);
 	viewer.hidden = true;
 	viewer.classList.remove("pinned", "full");
 	viewer.replaceChildren();
+	pinnedPlace = undefined;
 	const back = pinnedFrom;
 	pinnedFrom = undefined;
 	if (back) {
@@ -451,51 +440,140 @@ function closeViewer(): void {
 	}
 }
 
-/** Brings an entry on screen, on whichever page it is: "buttons/button/dialog-cancel". */
-function goTo(path: string): void {
-	const [page] = path.split("/");
+/** Brings a place's own row on screen, on whichever page it is. */
+function goTo(place: string): void {
+	const page = places.get(place)?.page;
+	if (!page) return;
 	if (currentPage()?.id !== page) {
-		location.hash = `#${path}`;
+		location.hash = `#${page}/${place}`;
 		return;
 	}
-	history.replaceState(null, "", `#${path}`);
-	const entry = document.getElementById(`entry-${path.replaceAll("/", "--")}`);
-	entry?.scrollIntoView({ block: "start" });
-	entry?.classList.add("arrived");
-	setTimeout(() => entry?.classList.remove("arrived"), 1600);
-	entry?.querySelector<HTMLElement>("h4, h2")?.focus();
+	history.replaceState(null, "", `#${page}/${place}`);
+	const row = document.getElementById(`row-${place.replace("/", "--")}`);
+	if (!row) return;
+	// A row the filter hides is brought back first.
+	if (row.hidden) clearFilter();
+	row.scrollIntoView({ block: "center" });
+	row.classList.add("arrived");
+	setTimeout(() => row.classList.remove("arrived"), 1800);
+	row.querySelector<HTMLElement>(".copy")?.focus();
 }
+
+type Picture = HTMLElement & { fit?: () => void };
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/** The picture of one place: the screen it is on, with the ring drawn around the place. */
+function pictureOf(place: string, name: string): HTMLElement {
+	const shot = data.where[place];
+	const none = () => h("p", { class: "aside" }, "No screenshot of this place yet.");
+	if (!shot) return none();
+	const img = h("img", {
+		src: `/where/${shot.file}`,
+		alt: `${name}, circled in Obsidian`,
+	}) as HTMLImageElement;
+	const frame: Picture = h("div", { class: "picture" }, img);
+	// The ring is the capture agent's design: the middle of its line and its corner radius, in
+	// the picture's own pixels. Pure red with a thin light edge, drawn over the clean picture, the
+	// same thickness on screen at any size, and never cut where it reaches past the picture.
+	const ring = (natural: [number, number]) => {
+		if (!shot.circle || frame.querySelector("svg")) return;
+		const [x, y, w, hgt] = shot.circle;
+		const svg = document.createElementNS(SVG, "svg");
+		svg.setAttribute("viewBox", `0 0 ${natural[0]} ${natural[1]}`);
+		svg.setAttribute("class", "ring");
+		for (const part of ["edge", "line"]) {
+			const shape = document.createElementNS(SVG, "rect");
+			for (const [k, v] of Object.entries({ x, y, width: w, height: hgt, rx: shot.round ?? 0 })) {
+				shape.setAttribute(k, String(v));
+			}
+			shape.setAttribute("class", part);
+			svg.append(shape);
+		}
+		frame.append(svg);
+	};
+	// The picture fits the room it has, whole, whatever its shape; at full size it is shown at
+	// its own pixels.
+	frame.fit = () => {
+		const stage = frame.parentElement;
+		const natural: [number, number] = shot.size ?? [img.naturalWidth, img.naturalHeight];
+		if (!stage || !natural[0] || !natural[1]) return;
+		ring(natural);
+		const full = viewer.classList.contains("full");
+		const k = full
+			? 1
+			: Math.min((stage.clientWidth - 32) / natural[0], (stage.clientHeight - 32) / natural[1]);
+		frame.style.width = `${natural[0] * k}px`;
+		frame.style.height = `${natural[1] * k}px`;
+		if (full)
+			frame.querySelector(".ring .line")?.scrollIntoView({ block: "center", inline: "center" });
+	};
+	img.addEventListener("load", () => frame.fit?.());
+	img.addEventListener("error", () => frame.replaceWith(none()));
+	requestAnimationFrame(() => frame.fit?.());
+	return frame;
+}
+
+const refit = () => (viewer.querySelector(".picture") as Picture | null)?.fit?.();
+addEventListener("resize", refit);
 
 function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	const found = places.get(place);
 	if (!found) return;
 	clearTimeout(viewerTimer);
-	const { where, entry } = found;
-	const picture = h("img", { src: pictureOf(place), alt: `${found.name}, marked in Obsidian` });
-	const stage = h("div", { class: "viewer-stage" }, picture);
-	// No screenshot was taken of this place: the strip still says where it is.
-	picture.addEventListener("error", () =>
-		stage.replaceChildren(h("p", { class: "aside" }, "No screenshot of this place yet.")),
-	);
+	const { where, page } = found;
+	if (pinned && pinnedPlace === undefined) pinnedPlace = place;
+	const stage = h("div", { class: "viewer-stage" }, pictureOf(place, found.name));
 	const go = h("button", { type: "button", class: "viewer-go" }, `Go to ${found.name}`);
 	go.addEventListener("click", () => {
 		pinnedFrom = undefined;
 		closeViewer();
-		if (entry) goTo(entry);
+		goTo(place);
 	});
 	const size = h("button", { type: "button" }, "Full size");
 	const zoom = () => {
 		const full = viewer.classList.toggle("full");
 		size.textContent = full ? "Fit the window" : "Full size";
+		refit();
 	};
 	size.addEventListener("click", zoom);
-	picture.addEventListener("click", (e) => {
-		if (!viewer.classList.contains("pinned")) return;
+	stage.addEventListener("click", (e) => {
+		if (!viewer.classList.contains("pinned") || !(e.target as Element).closest(".picture")) return;
 		e.stopPropagation();
 		zoom();
 	});
 	const close = h("button", { type: "button" }, "Close (Esc)");
 	close.addEventListener("click", closeViewer);
+	// Only when the selector cannot be unique, and only in the pinned view: the other places it
+	// changes, each showing its own screenshot when pointed at or focused, and staying on a click.
+	const about = pinnedPlace ?? place;
+	const others = pinned ? (places.get(about)?.also ?? []) : [];
+	const also =
+		others.length > 0 &&
+		h(
+			"div",
+			{ class: "viewer-also" },
+			h("span", {}, `The selector of ${places.get(about)?.name ?? about} also changes:`),
+			...[about, ...others].map((other) => {
+				const link = h(
+					"button",
+					{ type: "button", class: "place-link", "aria-pressed": String(other === place) },
+					places.get(other)?.name ?? other,
+				);
+				const look = () => {
+					preload(other);
+					if (other !== place) showViewer(other, true, from);
+				};
+				link.addEventListener("pointerenter", look);
+				link.addEventListener("focus", () => {
+					if (link.matches(":focus-visible")) look();
+				});
+				link.dataset.place = other;
+				return link;
+			}),
+		);
+	// Looking from one place in the list to the next keeps the keyboard where it was.
+	const focused = (document.activeElement as HTMLElement | null)?.dataset.place;
 	viewer.replaceChildren(
 		h(
 			"div",
@@ -505,23 +583,26 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 			(where.steps ?? []).length > 0 &&
 				h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
 			h("span", {}, where.region),
-			// "Go to" is offered only for a place that has an entry of its own to go to.
-			pinned && h("span", { class: "viewer-actions" }, entry && go, size, close),
+			// "Go to" is offered only for a place that has a row of its own to go to.
+			pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
 		),
+		...(also ? [also] : []),
 		stage,
 	);
 	viewer.classList.toggle("pinned", pinned);
 	viewer.classList.remove("full");
 	viewer.hidden = false;
-	if (pinned) {
-		pinnedFrom = from;
-		(entry ? go : size).focus();
-	}
+	if (!pinned) return;
+	if (from && pinnedFrom === undefined) pinnedFrom = from;
+	const again = focused
+		? viewer.querySelector<HTMLElement>(`.place-link[data-place="${focused}"]`)
+		: undefined;
+	(again ?? (page ? go : size)).focus();
 }
 
 // A click beside the picture, or Escape, closes the pinned viewer; Tab stays inside it.
 viewer.addEventListener("click", (e) => {
-	if (viewer.classList.contains("pinned") && !(e.target as Element).closest("button, img")) {
+	if (viewer.classList.contains("pinned") && !(e.target as Element).closest("button, .picture")) {
 		closeViewer();
 	}
 });
@@ -535,12 +616,16 @@ addEventListener("keydown", (e: KeyboardEvent) => {
 	buttons[(at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length]?.focus();
 });
 
-/**
- * Makes a control show a place's screenshot: after a short wait while pointed at (so sweeping
- * across a list shows nothing), at once on keyboard focus, and pinned on a click.
- */
-function showsPlace(control: HTMLElement, place: string): HTMLElement {
+/** "Where": shows the screen the place is on, the place circled, with the way there. */
+function whereButton(place: string): HTMLElement {
+	const control = h(
+		"button",
+		{ type: "button", class: "where-button", "aria-haspopup": "dialog" },
+		"Where",
+	);
 	const pinned = () => viewer.classList.contains("pinned");
+	// After a short wait while pointed at (so sweeping down the rows shows nothing), at once on
+	// keyboard focus, and pinned on a click.
 	control.addEventListener("pointerenter", () => {
 		preload(place);
 		if (pinned()) return;
@@ -557,157 +642,72 @@ function showsPlace(control: HTMLElement, place: string): HTMLElement {
 	control.addEventListener("blur", () => {
 		if (!pinned()) closeViewer();
 	});
-	control.addEventListener("click", (e) => {
-		e.preventDefault();
-		showViewer(place, true, control);
-	});
+	control.addEventListener("click", () => showViewer(place, true, control));
 	return control;
 }
 
-/** "Where": shows the place's screenshot, with its name and the way there. */
-const whereControl = (place: string) =>
-	showsPlace(
-		h("button", { type: "button", class: "where-button", "aria-haspopup": "dialog" }, "Where"),
-		place,
-	);
-
-/** A place named anywhere on the page: its name, showing its own screenshot like "Where". */
-function placeLink(place: string): HTMLElement {
-	const found = places.get(place);
-	return showsPlace(
-		h(
-			"a",
-			{ class: "place-link", href: found?.entry ? `#${found.entry}` : "#", role: "button" },
-			found?.name ?? place,
-		),
-		place,
-	);
-}
-
-// A place's screenshot is fetched when its entry comes on screen, so it is there when asked for.
-const nearby = new IntersectionObserver((entries) => {
-	for (const e of entries) {
-		if (!e.isIntersecting) continue;
-		preload((e.target as HTMLElement).dataset.place ?? "");
-		nearby.unobserve(e.target);
-	}
-});
-
 // --- Component page -----------------------------------------------------------------------
 
-/** The switches over a kind: states to hold, and the ones Obsidian flips itself. */
-function switches(kind: KindData, path: string): HTMLElement {
-	const state = heldFor(path);
-	const apply = () => {
-		for (const frame of main.querySelectorAll<HTMLIFrameElement>("iframe[src]")) {
-			if (kindPath(frame.dataset.path ?? "") === path) tell(frame);
-		}
-	};
-	const chip = (label: string, on: boolean, flip: (on: boolean) => void) => {
-		const b = h("button", { type: "button", class: "chip", "aria-pressed": String(on) }, label);
-		b.addEventListener("click", () => {
-			const next = b.getAttribute("aria-pressed") !== "true";
-			b.setAttribute("aria-pressed", String(next));
-			flip(next);
-			apply();
+/** One generic type: its example under each theme, its selector to copy, and its states. */
+function typeRow(page: PageData, type: TypeData): HTMLElement {
+	const what = `type/${type.id}`;
+	const on = held.get(type.id) ?? new Set<string>();
+	held.set(type.id, on);
+	const row = h("div", { class: "row type" });
+	const states = type.states.map((s) => {
+		// Named exactly as CSS names it: ":hover", ":disabled", ".is-active".
+		const chip = h(
+			"button",
+			{ type: "button", class: "state", "aria-pressed": String(on.has(s.term)) },
+			s.term,
+		);
+		chip.addEventListener("click", () => {
+			const next = !on.has(s.term);
+			if (next) on.add(s.term);
+			else on.delete(s.term);
+			chip.setAttribute("aria-pressed", String(next));
+			for (const frame of row.querySelectorAll<HTMLIFrameElement>("iframe")) tell(frame, type);
 		});
-		return b;
-	};
-	return h(
-		"div",
-		{ class: "switches" },
-		h(
-			"div",
-			{ class: "switch-group", role: "group", "aria-label": "Hold a state" },
-			h("span", { class: "switch-label" }, "Hold"),
-			...STATES.map(([id, label]) =>
-				chip(label, state.states.has(id), (on) => {
-					if (on) state.states.add(id);
-					else state.states.delete(id);
-				}),
-			),
-		),
-		kind.toggles.length > 0 &&
-			h(
-				"div",
-				{ class: "switch-group", role: "group", "aria-label": "Obsidian's switches" },
-				h("span", { class: "switch-label" }, "Obsidian sets"),
-				...kind.toggles.map((t) =>
-					chip(t.label, state.toggles.get(t.label) ?? false, (on) =>
-						state.toggles.set(t.label, on),
-					),
-				),
-			),
-	);
-}
-
-/** One place in Obsidian: its own live component on both sides, its selector, and where it is. */
-function placeEntry(page: PageData, kind: KindData, v: Variation): HTMLElement {
-	const path = pathOf(page.id, kind.id, v.id);
-	const also = v.also ?? [];
-	const links = h("p", { class: "also" }, "This selector also changes: ");
-	also.forEach((other, i) => {
-		links.append(i > 0 ? ", " : "", placeLink(other.place));
+		return chip;
 	});
-	// The screenshots of the places it names are fetched once the list is pointed at.
-	links.addEventListener(
-		"pointerenter",
-		() => {
-			for (const other of also) preload(other.place);
-		},
-		{ once: true },
+	row.append(
+		h("span", { class: "label" }, type.name),
+		cell(page.id, what, type, "left"),
+		cell(page.id, what, type, "right"),
+		copyButton(type.selector),
+		h("div", { class: "states", role: "group", "aria-label": `States of ${type.name}` }, ...states),
 	);
-	const entry = h(
-		"article",
-		{ class: "place", id: `entry-${path.replaceAll("/", "--")}`, "data-place": v.place },
-		h("h4", { tabindex: "-1" }, v.name),
-		shots(v, path),
-		h("div", { class: "tools" }, copySelector(v.selector), whereControl(v.place)),
-		also.length > 0 && links,
-	);
-	nearby.observe(entry);
-	return entry;
+	return row;
 }
 
-/** One kind: the component itself, live, then every place it appears, by where that is. */
-function kindBlock(page: PageData, kind: KindData): HTMLElement {
-	const path = pathOf(page.id, kind.id);
-	// Listed by the part of Obsidian each place is in, in the inventory's order.
-	const areas = Map.groupBy(kind.variations, (v) => v.area ?? "");
-	const block = h(
-		"section",
-		{ class: "kind", id: `entry-${path.replaceAll("/", "--")}`, "data-place": kind.place },
-		h("header", { class: "kind-head" }, h("h2", { tabindex: "-1" }, kind.name)),
-		switches(kind, path),
-		shots(kind, path, true),
-		h("div", { class: "tools" }, copySelector(kind.selector), whereControl(kind.place)),
-		...[...areas].map(([area, list]) =>
-			h(
-				"section",
-				{ class: "area" },
-				area && h("h3", {}, area),
-				...list.map((v) => placeEntry(page, kind, v)),
-			),
-		),
-	);
-	nearby.observe(block);
-	return block;
-}
-
-function modeSwitch(): HTMLElement {
-	return h(
+/** One use of the component: label, the live element under each theme, Copy, Where. */
+function placeRow(page: PageData, place: PlaceData): HTMLElement {
+	const row = h(
 		"div",
-		{ class: "switch", role: "group", "aria-label": "View" },
-		...MODES.map(([m, label]) => {
-			const b = h("button", { type: "button", "aria-pressed": String(m === mode) }, label);
-			b.addEventListener("click", () => {
-				mode = m;
-				store("mw-viewer-view", m);
-				renderPage();
-			});
-			return b;
-		}),
+		{
+			class: "row",
+			id: `row-${place.id.replace("/", "--")}`,
+			"data-label": place.name.toLowerCase(),
+		},
+		h("span", { class: "label" }, place.name),
+		cell(page.id, `place/${place.id}`, place, "left"),
+		cell(page.id, `place/${place.id}`, place, "right"),
+		copyButton(place.selector),
+		whereButton(place.id),
 	);
+	// Its screenshot is fetched once the row is pointed at, so it is there when "Where" is.
+	row.addEventListener("pointerenter", () => preload(place.id), { once: true });
+	return row;
+}
+
+/** "Settings window" → "area-settings-window": a part of Obsidian, as a place to jump to. */
+const areaId = (area: string) => `area-${area.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+function clearFilter(): void {
+	const field = document.querySelector<HTMLInputElement>(".filter");
+	if (!field || field.value === "") return;
+	field.value = "";
+	field.dispatchEvent(new Event("input"));
 }
 
 // The kinds of side a picker offers, in plain words.
@@ -780,45 +780,62 @@ function sidePicker(which: Which): HTMLElement {
 			h(
 				"p",
 				{ class: "side-hint" },
-				"A theme folder or .css file on the machine the workbench runs on. ~/Holocron/… paths work. Edit it and this side redraws.",
+				"A theme folder or .css file on the machine the workbench runs on. ~/Holocron/… paths work. Save it and this side redraws.",
 			),
 		"error" in side && !empty && h("p", { class: "side-error" }, side.error),
 	);
 }
 
 function renderPage(): void {
-	// Pictures of the page being left no longer wait their turn, and are no longer watched.
-	lazy.disconnect();
+	// Elements of the page being left no longer wait their turn, and are no longer watched.
+	onScreen.disconnect();
 	nearby.disconnect();
-	closeViewer();
 	waiting.length = 0;
 	loading.clear();
+	closeViewer();
 	renderNav();
 	const page = currentPage();
 	const ready = data.appCss && data.cmCss;
+	// The parts of Obsidian, in the inventory's order.
+	const areas = page ? [...Map.groupBy(page.places, (p) => p.area)] : [];
+	const filter = h("input", {
+		type: "search",
+		class: "filter",
+		placeholder: "Filter by label",
+		"aria-label": "Filter rows by label",
+		spellcheck: "false",
+	}) as HTMLInputElement;
+	filter.addEventListener("input", () => {
+		const q = filter.value.trim().toLowerCase();
+		for (const row of main.querySelectorAll<HTMLElement>(".row[data-label]")) {
+			row.hidden = q !== "" && !(row.dataset.label ?? "").includes(q);
+		}
+		for (const part of main.querySelectorAll<HTMLElement>(".area, .subarea")) {
+			part.hidden = !part.querySelector(".row:not([hidden])");
+		}
+	});
+	const jump = h(
+		"select",
+		{ class: "jump", "aria-label": "Jump to a part of Obsidian" },
+		h("option", { value: "" }, "Jump to…"),
+		h("option", { value: "types" }, "Types"),
+		...areas.map(([area, list]) =>
+			h("option", { value: areaId(area) }, `${area} (${list.length})`),
+		),
+	) as HTMLSelectElement;
+	jump.addEventListener("change", () => {
+		document.getElementById(jump.value)?.scrollIntoView({ block: "start" });
+		jump.value = "";
+	});
 	const parts: Child[] = [
 		h(
 			"header",
 			{ class: "top" },
-			h(
-				"div",
-				{},
-				h("h1", {}, page?.title ?? "Miami Wind workbench"),
-				page &&
-					h(
-						"nav",
-						{ class: "kinds", "aria-label": "On this page" },
-						...page.kinds.map((k) => {
-							const a = h("a", { href: `#${page.id}/${k.id}` }, k.name);
-							a.addEventListener("click", (e) => {
-								e.preventDefault();
-								goTo(pathOf(page.id, k.id));
-							});
-							return a;
-						}),
-					),
-			),
-			modeSwitch(),
+			h("h1", {}, page?.title ?? "Miami Wind workbench"),
+			page && h("span", { class: "count" }, `${page.places.length} in Obsidian`),
+			h("span", { class: "redrawn", "aria-live": "polite" }),
+			page && jump,
+			page && filter,
 		),
 		h("div", { class: "sides" }, sidePicker("left"), sidePicker("right")),
 		!data.appCss &&
@@ -842,11 +859,37 @@ function renderPage(): void {
 		ready &&
 			page &&
 			h(
-				"p",
-				{ class: "how" },
-				"Every picture is live: point at it, press it, or Tab to it, and it behaves as it does in Obsidian.",
+				"div",
+				{ class: "heads row", "aria-hidden": "true" },
+				h("span", {}),
+				h("span", {}, labelOf("left")),
+				h("span", {}, labelOf("right")),
 			),
-		...(ready && page ? page.kinds.map((k) => kindBlock(page, k)) : []),
+		ready &&
+			page &&
+			h(
+				"section",
+				{ class: "types", id: "types" },
+				h("h2", {}, "Types"),
+				...page.types.map((t) => typeRow(page, t)),
+			),
+		...(ready && page
+			? areas.map(([area, list]) =>
+					h(
+						"section",
+						{ class: "area", id: areaId(area) },
+						h("h2", {}, area),
+						...[...Map.groupBy(list, (p) => p.subarea ?? "")].map(([sub, rows]) =>
+							h(
+								"div",
+								{ class: "subarea" },
+								sub && h("h3", {}, sub),
+								...rows.map((p) => placeRow(page, p)),
+							),
+						),
+					),
+				)
+			: []),
 	];
 	main.replaceChildren(...parts.filter((c): c is Node | string => Boolean(c)));
 	main.scrollTop = 0;
@@ -856,8 +899,8 @@ renderPage();
 // The address names a page, and may name a place on it: "#buttons/button/dialog-cancel".
 let rendered = currentPage()?.id;
 const arrive = () => {
-	const path = decodeURIComponent(location.hash.slice(1));
-	if (path.includes("/")) goTo(path);
+	const [, component, place] = decodeURIComponent(location.hash.slice(1)).split("/");
+	if (component && place) goTo(`${component}/${place}`);
 };
 arrive();
 addEventListener("hashchange", () => {
@@ -868,8 +911,12 @@ addEventListener("hashchange", () => {
 	arrive();
 });
 
-// A theme file one side points at changed on disk: that side's pictures redraw in place.
+// A theme file one side points at was saved: that side's elements take the new stylesheet in
+// place, without being drawn again from nothing. Only the elements on the page now are touched;
+// the rest pick the new theme up when they come on screen.
+const sheetFor = new Map<string, Promise<string | undefined>>();
 import.meta.hot?.on("mw:side-changed", async () => {
+	const started = performance.now();
 	const before = await load();
 	if (!before) return;
 	for (const which of WHICH) {
@@ -877,14 +924,27 @@ import.meta.hot?.on("mw:side-changed", async () => {
 		if (sha === before[which]) continue;
 		// A side that became readable, or stopped being so, changes what the page shows.
 		if (!sha || !before[which]) return renderPage();
-		for (const frame of document.querySelectorAll<HTMLIFrameElement>(
-			`iframe[data-side="${which}"]`,
-		)) {
-			const url = frameUrl(sha, frame.dataset.path ?? "");
-			frame.dataset.src = url;
-			told.delete(frame);
-			// Pictures not yet scrolled into view pick the new address up when they load.
-			if (frame.getAttribute("src")) frame.src = url;
+		const frames = [
+			...document.querySelectorAll<HTMLIFrameElement>(`.cell[data-side="${which}"] iframe`),
+		];
+		redraw = { started, left: frames.length };
+		for (const frame of frames) {
+			const el = frame.parentElement as HTMLElement;
+			const [kind = "", ...id] = (el.dataset.what ?? "").split("/");
+			const key = `${sha} ${el.dataset.page} ${el.dataset.what}`;
+			let href = sheetFor.get(key);
+			if (!href) {
+				href = fetch(
+					`/api/sheet?side=${sha}&page=${encodeURIComponent(el.dataset.page ?? "")}&kind=${kind}&id=${encodeURIComponent(id.join("/"))}`,
+				).then(async (res) => (res.ok ? ((await res.json()) as { href: string }).href : undefined));
+				sheetFor.set(key, href);
+			}
+			frame.dataset.redrawing = "1";
+			void href.then((url) => {
+				if (url) frame.contentWindow?.postMessage({ mwSheet: url }, data.frameOrigin);
+				// The stylesheet could not be had: the element is drawn again from nothing.
+				else frame.src = frameUrl(sha, el.dataset.page ?? "", el.dataset.what ?? "");
+			});
 		}
 	}
 });

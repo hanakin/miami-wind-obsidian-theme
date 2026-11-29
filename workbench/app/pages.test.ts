@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { type Page, placement, problem } from "./pages.ts";
+import { type Page, problem, shown } from "./pages.ts";
 import { type Captured, readPages } from "./plugin.ts";
 
 const index = JSON.parse(readFileSync("capture/fixtures.json", "utf8")) as { fixtures: Captured[] };
@@ -9,11 +9,14 @@ const captures = new Map(index.fixtures.map((f) => [f.id, f]));
 it("reads every component page on disk without a problem", () => {
 	const { pages, problems } = readPages(captures);
 	expect(problems).toEqual([]);
-	expect(pages.map((p) => p.id)).toEqual(["buttons", "icon-buttons"]);
-	// Every picture has an id of its own on its page, so its address names one place.
+	expect(pages.map((p) => p.id)).toEqual(["buttons"]);
 	for (const page of pages) {
-		const paths = page.kinds.flatMap((k) => [k.id, ...k.variations.map((v) => `${k.id}/${v.id}`)]);
-		expect(new Set(paths).size, page.id).toBe(paths.length);
+		// States are named as CSS names them, and nothing else.
+		for (const state of page.types.flatMap((t) => t.states)) {
+			expect(state.term, state.term).toMatch(/^(:[a-z-]+|\.[\w-]+|\[[\w-]+(="[^"]*")?\])$/);
+		}
+		// Every row is a place of its own.
+		expect(new Set(page.places.map((p) => p.id)).size).toBe(page.places.length);
 	}
 });
 
@@ -21,46 +24,68 @@ const page: Page = {
 	id: "buttons",
 	title: "Buttons",
 	section: "global",
-	kinds: [
+	types: [
 		{
-			id: "button",
-			place: "button/settings",
+			id: "button.plain",
 			name: "Button",
 			selector: "button",
 			fixture: "a",
-			toggles: [{ label: "Disabled", attr: ["disabled", ""] }],
-			where: { view: "Settings", region: "right" },
-			variations: [
-				{
-					id: "footer",
-					place: "button/footer",
-					name: "In a dialog",
-					selector: ".modal button",
-					fixture: "b",
-					pick: "button",
-					where: { view: "A dialog", region: "bottom" },
-				},
+			states: [
+				{ term: ":hover", hold: "hover" },
+				{ term: ":disabled", attr: ["disabled", ""] },
+				{ term: ".is-active", class: "is-active" },
 			],
+		},
+	],
+	places: [
+		{
+			id: "button/dialog-cancel",
+			name: "Cancel in a dialog",
+			selector: ".modal button",
+			fixture: "b",
+			pick: "button",
+			area: "Dialogs",
+			also: [{ place: "button/other", name: "Other", where: { view: "x", region: "y" } }],
+			where: { view: "A dialog", region: "bottom" },
 		},
 	],
 };
 
-it("finds the place a picture's address names", () => {
-	expect(placement([page], "buttons", "button")?.fixture).toBe("a");
-	expect(placement([page], "buttons", "button", "footer")?.pick).toBe("button");
-	expect(placement([page], "buttons", "button", "nope")).toBeUndefined();
-	expect(placement([page], "buttons", "nope")).toBeUndefined();
+it("finds what a picture's address names", () => {
+	expect(shown([page], "buttons", "type", "button.plain")?.fixture).toBe("a");
+	expect(shown([page], "buttons", "place", "button/dialog-cancel")?.pick).toBe("button");
+	expect(shown([page], "buttons", "place", "button/nope")).toBeUndefined();
+	expect(shown([page], "buttons", "other", "button.plain")).toBeUndefined();
+	expect(shown([page], "nope", "type", "button.plain")).toBeUndefined();
 });
 
 it("refuses page data it cannot draw, and says why", () => {
 	const known = new Set(["a", "b"]);
 	expect(problem(page, known)).toBeUndefined();
-	expect(problem(page, new Set(["a"]))).toBe('buttons/button/footer: there is no capture "b"');
+	expect(problem(page, new Set(["a"]))).toBe(
+		'buttons, place button/dialog-cancel: there is no capture "b"',
+	);
 	expect(problem({ ...page, id: "Bad Id" }, known)).toMatch(/needs an id/);
-	const noWhere = structuredClone(page);
-	Reflect.deleteProperty(noWhere.kinds[0] ?? {}, "where");
-	expect(problem(noWhere, known)).toMatch(/where needs a view and a region/);
-	const badToggle = structuredClone(page);
-	(badToggle.kinds[0] as { toggles: unknown[] }).toggles = [{ label: "x" }];
-	expect(problem(badToggle, known)).toMatch(/toggle needs/);
+	const edit = (change: (p: Page) => void) => {
+		const copy = structuredClone(page);
+		change(copy);
+		return problem(copy, known);
+	};
+	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "area"))).toMatch(
+		/part of Obsidian/,
+	);
+	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "where"))).toMatch(
+		/view and a region/,
+	);
+	expect(
+		edit((p) => p.places.push(structuredClone(p.places[0]) as Page["places"][number])),
+	).toMatch(/listed twice/);
+	// A state needs its CSS name and exactly one way to hold it.
+	expect(edit((p) => p.types[0]?.states.push({ term: ":focus" }))).toMatch(/state needs/);
+	expect(
+		edit((p) => p.types[0]?.states.push({ term: ":focus", hold: "focus", class: "x" })),
+	).toMatch(/state needs/);
+	expect(edit((p) => Reflect.deleteProperty(p.places[0]?.also?.[0] ?? {}, "name"))).toMatch(
+		/also changes/,
+	);
 });

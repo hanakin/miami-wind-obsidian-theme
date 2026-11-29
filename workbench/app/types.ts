@@ -1,17 +1,15 @@
 // Shapes shared by the workbench's server and page.
-import type { Kind, Page, Placement } from "./pages.ts";
+import type { Page, Place, Type } from "./pages.ts";
+import type { Shot } from "./where.ts";
 
-/** What the page needs to place a live picture before it has drawn. */
-interface Sized {
-	/** The window size the capture was taken at: the picture's document is exactly this big. */
-	size: [number, number];
-	/** Where the captured element sat in the live window: x, y, width, height. */
-	box?: [number, number, number, number];
+/** The window size the capture was taken at: the picture's document is exactly this big. */
+interface Windowed {
+	window: [number, number];
 }
 
-export type Variation = Placement & Sized;
-export type KindData = Omit<Kind, "variations"> & Sized & { variations: Variation[] };
-export type PageData = Omit<Page, "kinds"> & { kinds: KindData[] };
+export type TypeData = Type & Windowed;
+export type PlaceData = Place & Windowed;
+export type PageData = Omit<Page, "types" | "places"> & { types: TypeData[]; places: PlaceData[] };
 
 export interface ViewerData {
 	/** False until `bun run capture:extract-app-css` has run. */
@@ -21,6 +19,8 @@ export interface ViewerData {
 	/** Where live pictures are served: an address of their own, apart from the workbench's. */
 	frameOrigin: string;
 	pages: PageData[];
+	/** The screenshot on hand for each place, by place id. */
+	where: Record<string, Shot>;
 	/** Page files that could not be used, each with the reason. */
 	problems: string[];
 }

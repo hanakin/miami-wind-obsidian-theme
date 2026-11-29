@@ -1,64 +1,87 @@
 // The workbench's component pages: one per real kind of component (Buttons), not per selector
-// or source file. A page lists the kinds it covers; each kind is shown live at the top of its
-// block, and under it every place in Obsidian where it appears, each as an entry of its own.
+// or source file. A page has two parts:
+//
+//   types    the generic types of the component (a plain button, a main-action button, an icon
+//            button), each shown live once, with the selector that styles the whole type and
+//            the states it has, named as CSS names them;
+//   places   every use of the component in Obsidian, one row each, in the order of the parts
+//            of the app.
 //
 // The pages are data (pages/*.json), written from the Obsidian SME's inventory
-// (import-inventory.ts). Every name and every line of text in them is the inventory's; nothing
-// here describes, compares or judges. Each entry names the capture its markup comes from, so the
-// picture is Obsidian's own markup, never a hand-made copy.
+// (import-inventory.ts). Every name in them is the inventory's; nothing here describes,
+// compares or judges. Each entry names the capture its markup comes from, so what is drawn is
+// Obsidian's own markup, never a hand-made copy.
 
-/** Something Obsidian switches with a class or an attribute, offered as a switch on the page. */
-export interface Toggle {
-	label: string;
-	class?: string;
-	attr?: [name: string, value: string];
-}
-
-/** Where a placement is found in Obsidian, in plain words. */
-export interface Where {
-	/** The view it is on: "Settings", "A base". */
-	view: string;
-	/** How to get there, one step at a time, when that takes steps. */
-	steps?: string[];
-	/** Where it sits on screen: "top right of the note". */
-	region: string;
-}
-
-/** Another place a selector also matches: enough to name it and show where it is. */
-export interface Also {
-	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is named by it. */
-	place: string;
-	name: string;
-	where: Where;
-}
-
-/** One live picture: the capture it comes from and the element in it. */
-export interface Placement {
-	id: string;
-	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is named by it. */
-	place: string;
-	name: string;
-	/** The smallest selector that targets exactly this placement, to copy into the theme. */
-	selector: string;
+/** What a live picture draws: a capture, and the element in it. */
+export interface Shown {
 	/** The capture whose markup is drawn. */
 	fixture: string;
 	/** The element in that capture, when it is not the capture's own target. */
 	pick?: string;
 	/** Which match of `pick` in the capture, counted from 0, when it is not the first. */
 	match?: number;
-	/** The part of Obsidian it is in, for the heading it is listed under: "Settings window". */
-	area?: string;
-	/** True for a place that exists on phones and tablets only. */
-	phone?: boolean;
-	/** Other places the selector also matches, whether or not they have an entry on a page yet. */
-	also?: Also[];
+}
+
+/**
+ * A state a type has, under the name CSS gives it: ":hover", ":disabled", ".is-active". The
+ * page can hold it on the type's example. Exactly one of the three ways applies.
+ */
+export interface State {
+	term: string;
+	/** A pseudo-class, held with a mark the stylesheet answers to: "hover", "focus-visible". */
+	hold?: string;
+	/** A class Obsidian sets. */
+	class?: string;
+	/** An attribute Obsidian sets. */
+	attr?: [name: string, value: string];
+}
+
+/** A generic type of the component: one example, and the selector for all of its kind. */
+export interface Type extends Shown {
+	/** "button.cta" */
+	id: string;
+	name: string;
+	/** The selector that styles every element of this type. */
+	selector: string;
+	states: State[];
+}
+
+/** Where a place is found in Obsidian, in the inventory's words. */
+export interface Where {
+	/** The view it is on. */
+	view: string;
+	/** How to get there, one step at a time, when that takes steps. */
+	steps?: string[];
+	/** Where it sits on screen. */
+	region: string;
+}
+
+/** Another place a selector also matches: enough to name it and show where it is. */
+export interface Also {
+	/** The place's id in the inventory: "button/dialog-cancel". */
+	place: string;
+	name: string;
 	where: Where;
 }
 
-/** A kind of component: its canonical form, its switches and its placements. */
-export interface Kind extends Placement {
-	toggles: Toggle[];
-	variations: Placement[];
+/** One use of the component in Obsidian: one row. */
+export interface Place extends Shown {
+	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is found by it. */
+	id: string;
+	name: string;
+	/** The selector that targets this place, to copy into the theme. Not shown, only copied. */
+	selector: string;
+	/** The part of Obsidian it is in: the section it is listed under. */
+	area: string;
+	/** The part of that part, when the inventory names one. */
+	subarea?: string;
+	/** True for a place that exists on phones and tablets only. */
+	phone?: boolean;
+	/** The element's size in the capture (width, height), to hold its room before it draws. */
+	size?: [number, number];
+	/** Other places the selector also matches, when it cannot be unique. */
+	also?: Also[];
+	where: Where;
 }
 
 export interface Page {
@@ -66,62 +89,71 @@ export interface Page {
 	title: string;
 	/** Where it is listed in the sidebar: "global", "markdown", "sections" or "components". */
 	section: string;
-	kinds: Kind[];
+	types: Type[];
+	places: Place[];
 }
 
-/** The placement a frame address names: a kind itself, or one of its variations. */
-export function placement(
-	pages: Page[],
-	page: string,
-	kind: string,
-	variation?: string,
-): Placement | undefined {
-	const found = pages.find((p) => p.id === page)?.kinds.find((k) => k.id === kind);
-	return variation ? found?.variations.find((v) => v.id === variation) : found;
+/** What a picture's address names on a page: ["type", "button.cta"] or ["place", "button/x"]. */
+export function shown(pages: Page[], page: string, kind: string, id: string): Shown | undefined {
+	const found = pages.find((p) => p.id === page);
+	if (kind === "type") return found?.types.find((t) => t.id === id);
+	if (kind === "place") return found?.places.find((p) => p.id === id);
+	return undefined;
 }
 
 const text = (v: unknown): v is string => typeof v === "string" && v.length > 0;
-const id = (v: unknown): v is string => typeof v === "string" && /^[a-z0-9][a-z0-9-]*$/.test(v);
 
 /** Why a page's data cannot be used, or undefined when it can. `fixtures` are the known captures. */
 export function problem(page: unknown, fixtures: Set<string>): string | undefined {
 	const p = page as Partial<Page>;
-	if (!id(p?.id) || !text(p.title) || !text(p.section) || !Array.isArray(p.kinds)) {
-		return "a page needs an id, a title, a section and kinds";
+	if (!text(p?.id) || !/^[a-z0-9][a-z0-9-]*$/.test(p.id) || !text(p.title) || !text(p.section)) {
+		return "a page needs an id, a title and a section";
 	}
-	const check = (at: string, x: Partial<Placement>): string | undefined => {
-		if (!id(x.id) || !text(x.place) || !text(x.name) || !text(x.selector) || !text(x.fixture)) {
-			return `${at}: needs an id, a place, a name, a selector and a fixture`;
-		}
-		for (const other of x.also ?? []) {
-			if (!text(other?.place) || !text(other.name) || !text(other.where?.view)) {
-				return `${at}: a place it also changes needs a place id, a name and where it is`;
-			}
-		}
-		if (!fixtures.has(x.fixture)) return `${at}: there is no capture "${x.fixture}"`;
+	if (!Array.isArray(p.types) || !Array.isArray(p.places)) return `${p.id}: needs types and places`;
+	const drawn = (at: string, x: Partial<Shown>): string | undefined => {
+		if (!text(x.fixture) || !fixtures.has(x.fixture))
+			return `${at}: there is no capture "${x.fixture}"`;
 		if (x.pick !== undefined && !text(x.pick)) return `${at}: pick must be a selector`;
 		if (x.match !== undefined && !(Number.isInteger(x.match) && x.match >= 0)) {
 			return `${at}: match must be a whole number`;
 		}
-		if (!text(x.where?.view) || !text(x.where?.region))
-			return `${at}: where needs a view and a region`;
 		return undefined;
 	};
-	for (const k of p.kinds as Partial<Kind>[]) {
-		const at = `${p.id}/${k?.id}`;
-		const bad =
-			check(at, k ?? {}) ??
-			(!Array.isArray(k.toggles) || !Array.isArray(k.variations)
-				? `${at}: needs toggles and variations`
-				: undefined) ??
-			(k.toggles ?? [])
-				.map((t) =>
-					text(t?.label) && (text(t.class) || (Array.isArray(t.attr) && text(t.attr[0])))
-						? undefined
-						: `${at}: a toggle needs a label and a class or an attribute`,
-				)
-				.find(Boolean) ??
-			(k.variations ?? []).map((v) => check(`${at}/${v?.id}`, v ?? {})).find(Boolean);
+	for (const t of p.types as Partial<Type>[]) {
+		const at = `${p.id}, type ${t?.id}`;
+		if (!text(t?.id) || !text(t.name) || !text(t.selector) || !Array.isArray(t.states)) {
+			return `${at}: needs an id, a name, a selector and states`;
+		}
+		for (const s of t.states) {
+			const ways = [s?.hold, s?.class, s?.attr].filter((w) => w !== undefined).length;
+			if (!text(s?.term) || ways !== 1)
+				return `${at}: a state needs its CSS name and one way to hold it`;
+		}
+		const bad = drawn(at, t);
+		if (bad) return bad;
+	}
+	const ids = new Set<string>();
+	for (const x of p.places as Partial<Place>[]) {
+		const at = `${p.id}, place ${x?.id}`;
+		if (
+			!text(x?.id) ||
+			!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(x.id) ||
+			!text(x.name) ||
+			!text(x.selector)
+		) {
+			return `${at}: needs an id like "button/dialog-cancel", a name and a selector`;
+		}
+		if (ids.has(x.id)) return `${at}: listed twice`;
+		ids.add(x.id);
+		if (!text(x.area)) return `${at}: needs the part of Obsidian it is in`;
+		if (!text(x.where?.view) || !text(x.where?.region))
+			return `${at}: where needs a view and a region`;
+		for (const other of x.also ?? []) {
+			if (!text(other?.place) || !text(other.name) || !text(other.where?.view)) {
+				return `${at}: a place it also changes needs an id, a name and where it is`;
+			}
+		}
+		const bad = drawn(at, x);
 		if (bad) return bad;
 	}
 	return undefined;
