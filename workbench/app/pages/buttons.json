@@ -1,0 +1,317 @@
+{
+	"id": "buttons",
+	"title": "Buttons",
+	"section": "global",
+	"kinds": [
+		{
+			"id": "button",
+			"name": "Button",
+			"what": "A plain button: a word or two on a raised surface.",
+			"selector": "button",
+			"fixture": "modal.button",
+			"toggles": [
+				{
+					"label": "Disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				},
+				{
+					"label": "Loading",
+					"class": "mod-loading"
+				}
+			],
+			"where": {
+				"view": "Settings",
+				"path": "Settings → General",
+				"region": "right end of a settings row"
+			},
+			"variations": [
+				{
+					"id": "dialog-footer",
+					"name": "At the bottom of a dialog",
+					"selector": ".modal-button-container button",
+					"fixture": "extra.modal.button.hover",
+					"where": {
+						"view": "A dialog",
+						"path": "Command palette → Show debug info",
+						"region": "bottom of the dialog"
+					}
+				},
+				{
+					"id": "unlinked-mention",
+					"name": "“Link” beside an unlinked mention",
+					"selector": ".search-result-file-match-replace-button",
+					"fixture": "qc.gap.unlinked-mention-button.hover",
+					"where": {
+						"view": "Backlinks, in the right sidebar",
+						"path": "Right sidebar → Backlinks → Unlinked mentions → point at a match",
+						"region": "right end of the match"
+					},
+					"parentsHold": [
+						"hover"
+					]
+				}
+			]
+		},
+		{
+			"id": "cta",
+			"name": "Call to action",
+			"what": "The one button a dialog wants you to press.",
+			"selector": "button.mod-cta",
+			"fixture": "modal.button-cta",
+			"toggles": [
+				{
+					"label": "Disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				},
+				{
+					"label": "Loading",
+					"class": "mod-loading"
+				}
+			],
+			"where": {
+				"view": "Settings",
+				"path": "Settings → General",
+				"region": "under the account text"
+			},
+			"variations": [
+				{
+					"id": "loading",
+					"name": "While it works",
+					"selector": "button.mod-loading",
+					"fixture": "qc.gap.button-loading",
+					"where": {
+						"view": "The Export to PDF dialog",
+						"path": "A note → More options → Export to PDF → Export to PDF",
+						"region": "bottom right of the dialog"
+					}
+				}
+			]
+		},
+		{
+			"id": "destructive",
+			"name": "Destructive",
+			"what": "A button that deletes or cannot be undone. Obsidian's class is mod-destructive; older versions used mod-warning.",
+			"selector": "button.mod-destructive",
+			"fixture": "settings.file-recovery",
+			"pick": "button.mod-destructive",
+			"toggles": [
+				{
+					"label": "Disabled",
+					"attr": [
+						"disabled",
+						""
+					]
+				}
+			],
+			"where": {
+				"view": "Settings",
+				"path": "Settings → File recovery",
+				"region": "right end of the “Clear history” row"
+			},
+			"variations": [
+				{
+					"id": "confirm-delete",
+					"name": "The main button of a “delete?” dialog",
+					"selector": "button.mod-cta.mod-destructive",
+					"fixture": "qc.dialog.unlinked-attachments.gallery",
+					"pick": "button.mod-destructive",
+					"where": {
+						"view": "A dialog that asks before deleting",
+						"region": "bottom right of the dialog"
+					}
+				},
+				{
+					"id": "secondary",
+					"name": "A quieter “Remove”",
+					"selector": "button.mod-destructive.mod-secondary",
+					"fixture": "command.bookmarks:bookmark-current-view",
+					"pick": "button.mod-destructive",
+					"where": {
+						"view": "The bookmark dialog",
+						"path": "Command palette → Bookmark…, on a note that is already bookmarked",
+						"region": "bottom left of the dialog"
+					}
+				}
+			]
+		},
+		{
+			"id": "with-icon",
+			"name": "Button with icon",
+			"what": "An icon and a word, with no surface until you point at it.",
+			"selector": ".text-icon-button",
+			"fixture": "bases.filter-add-button",
+			"toggles": [
+				{
+					"label": "Active",
+					"class": "is-active"
+				}
+			],
+			"where": {
+				"view": "A base",
+				"path": "A base → Filter, in its toolbar",
+				"region": "bottom of the filter menu"
+			},
+			"variations": [
+				{
+					"id": "bases-toolbar",
+					"name": "In a base's toolbar",
+					"selector": ".bases-toolbar .text-icon-button",
+					"fixture": "extra.bases.toolbar-button.hover",
+					"where": {
+						"view": "A base",
+						"region": "top left of the base, in its toolbar"
+					}
+				},
+				{
+					"id": "add-property",
+					"name": "“Add property” under a note's properties",
+					"selector": ".metadata-add-button",
+					"fixture": "properties.add-button",
+					"where": {
+						"view": "A note with properties",
+						"region": "under the list of properties, at the top of the note"
+					}
+				},
+				{
+					"id": "show-source",
+					"name": "“Show source” on broken properties",
+					"selector": ".metadata-show-source-button",
+					"fixture": "extra.properties-show-source.hover",
+					"where": {
+						"view": "A note whose properties cannot be read",
+						"region": "under the error, at the top of the note"
+					}
+				}
+			]
+		},
+		{
+			"id": "icon-button",
+			"name": "Icon button",
+			"what": "An icon you can press, with no word beside it.",
+			"selector": ".clickable-icon",
+			"fixture": "chrome.nav-buttons",
+			"pick": ".nav-action-button",
+			"toggles": [
+				{
+					"label": "Active",
+					"class": "is-active"
+				},
+				{
+					"label": "Menu open",
+					"class": "has-active-menu"
+				},
+				{
+					"label": "Disabled",
+					"attr": [
+						"aria-disabled",
+						"true"
+					]
+				}
+			],
+			"where": {
+				"view": "Files, in the left sidebar",
+				"region": "top of the left sidebar, above the file list"
+			},
+			"variations": [
+				{
+					"id": "ribbon",
+					"name": "In the ribbon",
+					"selector": ".workspace-ribbon .clickable-icon",
+					"fixture": "chrome.ribbon-icon.hover",
+					"where": {
+						"view": "Every window",
+						"region": "the narrow strip at the far left"
+					}
+				},
+				{
+					"id": "tab-bar",
+					"name": "In the tab bar",
+					"selector": ".workspace-tabs .clickable-icon",
+					"fixture": "chrome.tab-new.hover",
+					"where": {
+						"view": "Every window",
+						"region": "top of the window, right of the tabs"
+					}
+				},
+				{
+					"id": "view-header",
+					"name": "In a note's header",
+					"selector": ".view-action",
+					"fixture": "chrome.view-action.hover",
+					"where": {
+						"view": "Any open note",
+						"region": "top right of the note"
+					}
+				},
+				{
+					"id": "view-nav-disabled",
+					"name": "Back and forward, when there is nowhere to go",
+					"selector": ".view-header-nav-buttons .clickable-icon",
+					"fixture": "chrome.view-header-nav.disabled",
+					"where": {
+						"view": "Any open note",
+						"region": "top left of the note"
+					}
+				},
+				{
+					"id": "dialog-close",
+					"name": "A dialog's close button",
+					"selector": ".modal-header-button",
+					"fixture": "extra.modal.header-button",
+					"where": {
+						"view": "A dialog",
+						"region": "top right corner of the dialog"
+					}
+				},
+				{
+					"id": "filter-row",
+					"name": "On a filter row in a base",
+					"selector": ".filter-row-actions .clickable-icon",
+					"fixture": "bases.filter-row-actions",
+					"where": {
+						"view": "A base",
+						"path": "A base → Filter, in its toolbar",
+						"region": "right end of a filter row"
+					}
+				},
+				{
+					"id": "canvas-controls",
+					"name": "Canvas controls",
+					"selector": ".canvas-control-item",
+					"fixture": "canvas.control-item",
+					"where": {
+						"view": "A canvas",
+						"region": "top right of the canvas"
+					}
+				},
+				{
+					"id": "pdf-toolbar",
+					"name": "In the PDF toolbar",
+					"selector": ".pdf-toolbar .clickable-icon",
+					"fixture": "pdf.toolbar-button.hover",
+					"where": {
+						"view": "An open PDF",
+						"region": "top left of the PDF, in its toolbar"
+					}
+				},
+				{
+					"id": "restore-hotkey",
+					"name": "“Restore default” beside a hotkey",
+					"selector": ".setting-restore-hotkey-button",
+					"fixture": "qc.hotkeys.restore",
+					"where": {
+						"view": "Settings",
+						"path": "Settings → Hotkeys",
+						"region": "right end of a hotkey row"
+					}
+				}
+			]
+		}
+	]
+}

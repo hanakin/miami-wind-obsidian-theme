@@ -1,23 +1,14 @@
 /// <reference types="vite/client" />
-import {
-	type Change,
-	changedIn,
-	insidePictures,
-	type PageSummary,
-	type PlaceVerdict,
-	pageSummary,
-	rowState,
-	stateFor,
-	unchecked,
-} from "./compare-states.ts";
+// The workbench page: an editing tool. Each component page shows a real kind of component
+// live, side by side under two themes, and under it every placement where it looks different.
+// Edit the theme a side points at and that side redraws. Nothing here checks or judges.
 import { latest } from "./latest.ts";
-import type { Results } from "./results.ts";
+import { differs, type Look } from "./look.ts";
+import type { Toggle, Where } from "./pages.ts";
 import type { SideChoice } from "./sides.ts";
-import type { CompareState, Fixture, ResolvedSide, ViewerData, Which } from "./types.ts";
-import { bySurface, kinds, plainReason, stateName, surfaceName } from "./words.ts";
+import type { KindData, PageData, ResolvedSide, Variation, ViewerData, Which } from "./types.ts";
 
 type Mode = Which | "both";
-type Status = CompareState["status"];
 type Child = Node | string | false | null | undefined;
 type Rect = [number, number, number, number];
 
@@ -26,38 +17,24 @@ const MODES: [Mode, string][] = [
 	["right", "Right"],
 	["both", "Side by side"],
 ];
-/**
- * What a dot or a badge shows: one of the three verdicts, or "unchecked" when nothing was checked
- * with the two sides on screen. That last one is a way of showing, not a fourth verdict.
- */
-type Shown = Status | "unchecked";
-// Worst first, in the short words the counts use.
-const STATES: [Shown, string][] = [
-	["different", "Differs"],
-	["not-proven", "Not proven"],
-	["unchecked", "Not checked"],
-	["same", "Same"],
+// The sidebar mirrors the theme's source folders.
+const SECTIONS: [id: string, name: string][] = [
+	["global", "Global"],
+	["markdown", "Markdown"],
+	["sections", "Sections"],
+	["components", "Components"],
 ];
-const LABEL: Record<Shown, string> = {
-	different: "Differs",
-	"not-proven": "Not proven",
-	unchecked: "Not checked with these sides",
-	same: "Same",
-};
-// Pictures shown for one place before the rest wait behind "Show all".
-const MAX_SHOWN = 4;
-// The desktop window size the fixtures were captured at (capture/scripts/obsidian.ts).
-const DESKTOP: [number, number] = [1600, 1000];
-// Room around the shown element, and the least a crop shows, so small things keep some context.
-const PAD = 16;
-// Less room above and below, so the crop does not show slices of the neighboring lines.
-const PAD_Y = 6;
-const MIN_W = 320;
-const GAP = 8;
-// How many captures to try when looking for one that shows a state for the standard look.
-const MAX_TRIES = 6;
-// Changes listed under a capture before the rest fold behind a click.
-const MAX_CHANGES = 3;
+// States the page can hold on a picture while you look at your code.
+const STATES: [state: string, label: string][] = [
+	["hover", "Pointed at"],
+	["active", "Pressed"],
+	["focus-visible", "Keyboard focus"],
+];
+// Room around the element in its picture, and the least a picture shows.
+const PAD = 20;
+const GAP = 12;
+// A surrounding line is shown whole when it is no wider than this.
+const MAX_AROUND = 560;
 
 function h(tag: string, attrs: Record<string, string> = {}, ...children: Child[]): HTMLElement {
 	const el = document.createElement(tag);
@@ -75,15 +52,7 @@ function must(id: string): HTMLElement {
 const nav = must("nav");
 const main = must("main");
 const data = (await (await fetch("/api/data")).json()) as ViewerData;
-const fixtures = new Map(data.fixtures.map((f) => [f.id, f]));
-const usage = new Map(data.usage.map((u) => [u.component, u]));
-const names = Object.keys(data.components).sort();
-// Shared components the build knows that no capture is tagged with still get a page.
-const buildOnly = [...usage.keys()].filter((n) => !data.components[n]).sort();
 
-/** Every capture the component appears in, its own and larger ones around it. */
-const capturesOf = (name: string) =>
-	(data.components[name]?.fixtures ?? []).flatMap((id) => fixtures.get(id) ?? []);
 // --- The two sides -----------------------------------------------------------------------
 
 function stored(key: string): string | null {
@@ -126,272 +95,73 @@ async function resolveSides(): Promise<Record<Which, ResolvedSide>> {
 	return (await res.json()) as Record<Which, ResolvedSide>;
 }
 let sides = await resolveSides();
-const shaOf = (side: ResolvedSide) => ("sha256" in side ? side.sha256 : undefined);
-const hashOf = (which: Which) => shaOf(sides[which]);
+const hashOf = (which: Which) => {
+	const side = sides[which];
+	return "sha256" in side ? side.sha256 : undefined;
+};
 const labelOf = (which: Which) => {
 	const side = sides[which];
 	return "label" in side ? side.label : which === "left" ? "Left" : "Right";
 };
 
-/**
- * What is on record for the two sides now shown: each capture's result from a check made with
- * exactly this CSS on both sides. Captures never checked with these sides have no entry.
- */
-async function fetchResults(of: Record<Which, ResolvedSide>): Promise<Results | null> {
-	const [before, after] = [shaOf(of.left), shaOf(of.right)];
-	if (!before || !after) return null;
-	return (await (
-		await fetch(`/api/results?before=${before}&after=${after}`)
-	).json()) as Results | null;
-}
-const none = { generated: "", compare: null, touched: {}, changes: {}, diffs: {} };
-let live: Omit<Results, "compare"> & { compare: Results["compare"] | null } =
-	(await fetchResults(sides)) ?? none;
-
-/** A component's places counted by verdict: the page header and the sidebar dot both use this. */
-const summaryOf = (name: string) =>
-	pageSummary(
-		name,
-		data.components[name]?.surfaces ?? [],
-		capturesOf(name),
-		live.compare,
-		live.touched,
-	);
-/**
- * A shared build component (a mixin in src/components/) has no captures of its own: its dot is
- * the worst of the items it is used on.
- */
-function summarize(): Map<string, PageSummary> {
-	const all = new Map(names.map((n) => [n, summaryOf(n)]));
-	for (const name of buildOnly) {
-		const used = (data.componentItems[name] ?? []).flatMap((n) => all.get(n)?.worst ?? []);
-		all.set(name, {
-			same: 0,
-			different: 0,
-			"not-proven": 0,
-			unchecked: 0,
-			noCapture: 0,
-			worst: STATES.find(([status]) => used.includes(status))?.[0],
-		});
-	}
-	return all;
-}
-let summaries = summarize();
-
 const newest = latest();
 /**
- * Re-reads what each side points at and the results for exactly those two sides, and puts both
- * on the page together. An answer that comes back after a newer request started is dropped whole
- * (null): sides and results on screen always belong to the same request. Otherwise returns what
- * was on screen before.
+ * Re-reads what each side points at. An answer that comes back after a newer request started is
+ * dropped (null). Otherwise returns the hashes that were on screen before.
  */
-async function load(): Promise<{ hashes: Record<Which, string | undefined>; had: boolean } | null> {
-	const loaded = await newest(async () => {
-		const next = await resolveSides();
-		return { next, results: await fetchResults(next) };
-	});
+async function load(): Promise<Record<Which, string | undefined> | null> {
+	const loaded = await newest(resolveSides);
 	if (!loaded) return null;
-	const was = {
-		hashes: { left: hashOf("left"), right: hashOf("right") },
-		had: live.compare !== null,
-	};
-	sides = loaded.value.next;
-	live = loaded.value.results ?? none;
-	summaries = summarize();
-	return was;
+	const before = { left: hashOf("left"), right: hashOf("right") };
+	sides = loaded.value;
+	return before;
 }
 
-/** Why something is not proven, in plain words. */
-const why = plainReason;
-
 let mode: Mode = MODES.find(([m]) => m === stored("mw-viewer-view"))?.[0] ?? "both";
+/** The side whose look the "what differs" lines describe: the one being edited when it shows. */
+const described = (): Which => (mode === "left" ? "left" : "right");
 
 // --- Navigation ---------------------------------------------------------------------------
 
-// Items styled from more than one place in src/, with the files: the organization check's list.
-const overlapFiles = new Map(data.organization.overlaps.map((o) => [o.item, o.files]));
+/** The page the address asks for, or the first one. */
+const currentPage = (): PageData | undefined => {
+	const id = decodeURIComponent(location.hash.slice(1)).split("/")[0];
+	return data.pages.find((p) => p.id === id) ?? data.pages[0];
+};
 
-function navLink(name: string): HTMLElement {
-	const worst = summaries.get(name)?.worst;
-	const files = overlapFiles.get(name);
-	return h(
-		"a",
-		{ href: `#${name}`, "data-name": name },
-		h("span", { class: "nav-name" }, name),
-		files &&
-			h(
-				"span",
-				{ class: "overlap", title: `Styled in more than one place:\n${files.join("\n")}` },
-				"move",
-			),
-		worst && h("span", { class: `dot ${worst}`, title: LABEL[worst] }),
-	);
-}
-
-/** "sections/file-explorer" → "File explorer"; "pdf" → "PDF". */
-function sectionName(id: string): string {
-	const name = (id.split("/").pop() ?? id).replaceAll("-", " ");
-	return name.length <= 3 ? name.toUpperCase() : name.charAt(0).toUpperCase() + name.slice(1);
-}
-
-/** A collapsed section: its name, its worst state and plain counts, and its content when opened. */
-function sectionFold(label: string, items: string[], ...content: Child[]): HTMLElement {
-	const all = items.flatMap((n) => summaries.get(n) ?? []);
-	const count = (status: Shown) => all.filter((s) => s.worst === status).length;
-	const worst = STATES.find(([status]) => count(status) > 0)?.[0];
-	const counts = STATES.toReversed()
-		.filter(([status]) => count(status) > 0)
-		.map(
-			([status, name]) =>
-				`${count(status)} ${status === "different" ? "differ" : name.toLowerCase()}`,
-		)
-		.join(", ");
-	return h(
-		"details",
-		{ class: "section" },
-		h(
-			"summary",
-			{},
-			// The dot stays beside the name when the counts move to a line of their own.
-			h(
-				"span",
-				{ class: "section-head" },
-				h("span", { class: "chevron", "aria-hidden": "true" }, "›"),
-				h("span", { class: "section-name" }, label),
-				worst && h("span", { class: `dot ${worst}`, title: LABEL[worst] }),
-			),
-			h(
-				"span",
-				{ class: "section-counts" },
-				counts ||
-					(items.length === 0
-						? "no items yet"
-						: `${items.length} ${items.length === 1 ? "item" : "items"}`),
-			),
-		),
-		...content,
-	);
-}
-
-/** The files of one section, each with the items it styles. */
-const groups = (list: { file: string; items: string[] }[]) =>
-	list.map((g) =>
-		h(
-			"div",
-			{ class: "group" },
-			g.file && h("h3", {}, g.file.split("/").pop() ?? g.file),
-			...g.items.map((n) => navLink(n)),
-			// The file is in the source tree, and no captured item is styled from it yet.
-			g.items.length === 0 && h("p", { class: "empty" }, "no items yet"),
-		),
-	);
-
-/** What the dots mean, with how many components sit in each state. */
-function legend(): HTMLElement {
-	return h(
-		"ul",
-		{ class: "legend", "aria-label": "Left against right, by component" },
-		h("li", { class: "legend-title" }, `${names.length} items:`),
-		...STATES.toReversed().map(([status, label]) => {
-			const n = names.filter((name) => summaries.get(name)?.worst === status).length;
-			// "Not checked" is listed only when something is.
-			return (
-				(status !== "unchecked" || n > 0) &&
-				h(
-					"li",
-					{},
-					h("span", { class: `dot ${status}` }),
-					`${n} ${status === "different" ? "differ" : label.toLowerCase()}`,
-				)
+function renderNav(): void {
+	const current = currentPage();
+	nav.replaceChildren(
+		h("div", { class: "brand" }, "Miami Wind workbench"),
+		...SECTIONS.map(([id, name]) => {
+			const pages = data.pages.filter((p) => p.section === id);
+			return h(
+				"section",
+				{ class: "nav-section" },
+				h("h2", {}, name),
+				...pages.map((p) =>
+					h(
+						"a",
+						p === current ? { href: `#${p.id}`, "aria-current": "page" } : { href: `#${p.id}` },
+						p.title,
+					),
+				),
+				pages.length === 0 && h("p", { class: "empty" }, "No pages yet"),
 			);
 		}),
 	);
 }
 
-/** Opens the sections that hold a link matching `show`, and closes the rest. */
-function openSections(show: (a: HTMLAnchorElement) => boolean): void {
-	for (const section of nav.querySelectorAll<HTMLDetailsElement>("details.section")) {
-		section.open = [...section.querySelectorAll("a")].some(show);
-	}
-}
+// --- Live pictures ------------------------------------------------------------------------
 
-/**
- * The sidebar mirrors the theme's source: one collapsed section per source folder, and inside it
- * the items each file styles. Everything starts closed except the section of the page on screen.
- */
-function renderNav(): void {
-	const { sections } = data.organization;
-	const itemsOf = (list: { items: string[] }[]) => list.flatMap((g) => g.items);
-	const top = (id: string) => sections.find((s) => s.id === id)?.groups ?? [];
-	const apps = sections.filter((s) => s.id.startsWith("sections/"));
-	// Items no source file styles on their own, by where they are used.
-	const rest = Map.groupBy(
-		itemsOf(top("other")),
-		(n) => data.components[n]?.surfaces[0] ?? "other",
-	);
-	const filter = h("input", {
-		type: "search",
-		placeholder: "Filter items",
-		"aria-label": "Filter items",
-		spellcheck: "false",
-	}) as HTMLInputElement;
-	filter.addEventListener("input", () => {
-		const q = filter.value.trim().toLowerCase();
-		// While filtering, files and sections with no match are hidden (style.css).
-		nav.classList.toggle("filtering", q !== "");
-		for (const a of nav.querySelectorAll("a")) a.hidden = !a.dataset.name?.includes(q);
-		// A search opens the sections with a match; clearing it closes all but the current one.
-		openSections((a) => (q ? !a.hidden : a.getAttribute("aria-current") === "page"));
-	});
-	const parts: Child[] = [
-		h(
-			"div",
-			{ class: "nav-top" },
-			h("div", { class: "brand" }, "Miami Wind workbench"),
-			filter,
-			legend(),
-			untiedCount() > 0 &&
-				h(
-					"a",
-					{ href: `#${UNTIED}`, "data-name": UNTIED, class: "untied" },
-					h("span", { class: "nav-name" }, "Changes not tied to a component"),
-					h("span", { class: "nav-count" }, String(untiedCount())),
-				),
-		),
-		sectionFold("Global", itemsOf(top("global")), ...groups(top("global"))),
-		sectionFold("Markdown", itemsOf(top("markdown")), ...groups(top("markdown"))),
-		sectionFold(
-			"Sections",
-			apps.flatMap((s) => itemsOf(s.groups)),
-			...apps.map((s) => sectionFold(sectionName(s.id), itemsOf(s.groups), ...groups(s.groups))),
-		),
-		buildOnly.length > 0 &&
-			sectionFold(
-				"Components",
-				buildOnly,
-				h("div", { class: "group" }, ...buildOnly.map((n) => navLink(n))),
-			),
-		sectionFold(
-			"Obsidian's own (no theme rule)",
-			itemsOf(top("other")),
-			...[...rest.keys()]
-				.sort(bySurface)
-				.map((surface) =>
-					sectionFold(
-						surfaceName(surface),
-						rest.get(surface) ?? [],
-						h("div", { class: "group" }, ...(rest.get(surface) ?? []).map((n) => navLink(n))),
-					),
-				),
-		),
-	];
-	nav.replaceChildren(...parts.filter((c): c is Node | string => Boolean(c)));
-}
-
-// --- Fixture frames -----------------------------------------------------------------------
+/** "buttons/icon-button/ribbon": a picture's place on a component page. */
+const pathOf = (page: string, kind: string, variation?: string) =>
+	[page, kind, ...(variation ? [variation] : [])].join("/");
+const frameUrl = (sha: string, path: string) =>
+	`${data.frameOrigin}/frame/${sha}/${path.split("/").map(encodeURIComponent).join("/")}`;
 
 // Pictures load a few at a time, and only while they are on screen. Each one is a whole Obsidian
-// window; loading hundreds at once locks the page, and one that is off screen never finishes
+// window; loading many at once locks the page, and one that is off screen never finishes
 // drawing (the browser pauses it), so it would only hold the others up.
 const MAX_LOADING = 3;
 const waiting: HTMLIFrameElement[] = [];
@@ -400,8 +170,6 @@ function finished(frame: HTMLIFrameElement): void {
 	if (loading.delete(frame)) pump();
 }
 function pump(): void {
-	// A picture taken off the page while loading (another capture is tried in its place) will
-	// never answer: its turn is over.
 	for (const frame of loading) if (!frame.isConnected) loading.delete(frame);
 	while (loading.size < MAX_LOADING) {
 		const frame = waiting.shift();
@@ -414,7 +182,7 @@ function pump(): void {
 		// One that never answers must not hold up the rest, and its box says so.
 		setTimeout(() => {
 			if (!loading.has(frame)) return;
-			crop.dataset.note = "No picture: this capture did not finish drawing.";
+			crop.dataset.note = "No picture: this one did not finish drawing.";
 			finished(frame);
 		}, 8000);
 	}
@@ -424,556 +192,366 @@ const lazy = new IntersectionObserver((entries) => {
 		const frame = e.target.querySelector("iframe");
 		if (!frame || frame.getAttribute("src")) continue;
 		const at = waiting.indexOf(frame);
-		// A picture being tried in place of another goes first: its row is already waiting.
-		if (e.isIntersecting && at === -1) {
-			if (frame.dataset.first) waiting.unshift(frame);
-			else waiting.push(frame);
-		}
+		if (e.isIntersecting && at === -1) waiting.push(frame);
 		if (!e.isIntersecting && at !== -1) waiting.splice(at, 1);
 	}
 	pump();
 });
 
-/** One fixture under one theme, cropped to the shown element once the frame reports it. */
-const frameUrl = (sha: string, id: string, focus?: string) =>
-	`${data.frameOrigin}/frame/${sha}/${encodeURIComponent(id)}${focus ? `?focus=${encodeURIComponent(focus)}` : ""}`;
+/** Per crop: the element's box in the picture, and the line or block around it. */
+const rects = new WeakMap<Element, Rect>();
+const arounds = new WeakMap<Element, [number, number]>();
+/** Crops whose picture has drawn. */
+const drawn = new WeakSet<Element>();
+/** How each picture's element looks, by "path side": what the "what differs" lines read. */
+const looks = new Map<string, Look>();
 
-function shot(f: Fixture, which: Which, label: boolean, focus?: string): HTMLElement {
+/** One live picture of a placement under one side's theme. */
+function shot(
+	place: Variation | KindData,
+	path: string,
+	which: Which,
+	label: boolean,
+): HTMLElement {
 	const sha = hashOf(which);
-	const name = h("span", { class: "shot-label" }, labelOf(which));
+	const name = label && h("span", { class: "shot-label" }, labelOf(which));
 	// A side that cannot be read has no picture; its picker says why.
-	if (!sha)
+	if (!sha) {
 		return h(
 			"div",
 			{ class: "shot" },
-			label && name,
+			name,
 			h("p", { class: "aside" }, "Nothing to show for this side."),
 		);
+	}
 	const frame = h("iframe", {
-		"data-src": frameUrl(sha, f.id, focus),
+		"data-src": frameUrl(sha, path),
 		"data-side": which,
-		"data-fixture": f.id,
-		"data-focus": focus ?? "",
-		title: `${f.id} (${labelOf(which)})`,
+		"data-path": path,
+		title: `${place.name}, ${labelOf(which)}`,
 		// Captured markup is untrusted. The frame is served from its own address, so "same origin"
-		// here means that address, never the workbench's; only the replay script may run in it.
+		// here means that address, never the workbench's; only the workbench's own script runs in it.
 		sandbox: "allow-scripts allow-same-origin",
-		width: String((f.viewport ?? DESKTOP)[0]),
-		height: String((f.viewport ?? DESKTOP)[1]),
-		tabindex: "-1",
+		width: String(place.size[0]),
+		height: String(place.size[1]),
 	});
-	const crop = h("div", { class: "crop", "data-note": "Loading picture…" }, frame);
-	// The box takes its final size before the picture arrives, from where the element sat when
-	// captured, so pictures loading later do not push the page around. Known only for a capture
-	// of the component itself.
-	if (f.box && (!focus || focus === f.component)) rects.set(crop, f.box);
+	const crop = h("div", { class: "crop", "data-note": "Loading…" }, frame);
+	// The box takes its size before the picture arrives, from where the element sat when captured.
+	if (place.box && !place.pick) rects.set(crop, place.box);
 	lazy.observe(crop);
-	return h("div", { class: "shot" }, label && name, crop);
+	return h("div", { class: "shot" }, name, crop);
 }
 
-/** Per crop: the box the frame reported. Per figure: what to do when its component is not found. */
-const rects = new WeakMap<Element, Rect>();
-/** Per crop: the left edge and width of the line or block around a small element. */
-const arounds = new WeakMap<Element, [number, number]>();
-// A surrounding line is shown whole when it is no wider than this; wider ones are cut around the item.
-const MAX_AROUND = 760;
-const onMissing = new WeakMap<Element, () => void>();
-/** Crops whose frame has reported: the picture is there to show. */
-const drawn = new WeakSet<Element>();
-
 /** A span of at least `min` around [start, start + size], kept inside [0, limit]. */
-function span(
-	start: number,
-	size: number,
-	min: number,
-	limit: number,
-	pad = PAD,
-): [number, number] {
-	const length = Math.min(limit, Math.max(size + 2 * pad, min));
+function span(start: number, size: number, min: number, limit: number): [number, number] {
+	const length = Math.min(limit, Math.max(size + 2 * PAD, min));
 	const from = Math.min(Math.max(0, start + size / 2 - length / 2), limit - length);
 	return [from, length];
 }
 
-/** Sizes a figure's crops. Side by side, captures wider than half the row stack at full size. */
+/** Sizes a figure's crops. Side by side, pictures wider than half the row stack. */
 function layout(figure: Element): void {
-	const room = figure.closest(".captures")?.clientWidth ?? DESKTOP[0];
+	const room = figure.clientWidth || 800;
+	const min = figure.classList.contains("stage") ? 320 : 240;
 	const boxes = [...figure.querySelectorAll(".crop")].flatMap((crop) => {
 		const r = rects.get(crop);
 		const frame = crop.querySelector("iframe");
 		if (!r || !frame) return [];
-		// A small item is shown with the whole line around it, so no word is cut in half.
+		// A small element is shown with the line around it, so nothing beside it is cut in half.
 		const a = arounds.get(crop);
 		const whole = a && a[1] <= MAX_AROUND && a[0] <= r[0] && a[0] + a[1] >= r[0] + r[2];
 		const [left, width] = whole
-			? span(a[0], a[1], MIN_W, Number(frame.width))
-			: span(r[0], r[2], MIN_W, Number(frame.width));
-		const [top, height] = span(r[1], r[3], 0, Number(frame.height), PAD_Y);
+			? span(a[0], a[1], min, Number(frame.width))
+			: span(r[0], r[2], min, Number(frame.width));
+		const [top, height] = span(r[1], r[3], 0, Number(frame.height));
 		return [{ crop: crop as HTMLElement, frame, left, top, width, height }];
 	});
 	const half = (room - GAP) / 2 - 2;
 	const stacked = mode === "both" && boxes.some((b) => b.width > half);
-	figure.querySelector(".shots")?.classList.toggle("stacked", stacked);
+	figure.classList.toggle("stacked", stacked);
 	for (const b of boxes) {
+		// Pictures are shown at their real size; only one wider than the page is scaled down.
 		const scale = Math.min(1, (mode === "both" && !stacked ? half : room - 2) / b.width);
 		b.crop.style.width = `${b.width * scale}px`;
 		b.crop.style.height = `${b.height * scale}px`;
 		b.frame.style.transform = `scale(${scale}) translate(${-b.left}px, ${-b.top}px)`;
-		// A box sized ahead from the recorded position shows its picture only once it is drawn.
 		if (drawn.has(b.crop)) b.crop.classList.add("ready");
 	}
 }
 
-addEventListener("message", (e: MessageEvent<{ mwRect?: unknown; mwAround?: unknown }>) => {
-	if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
-	const frame = [...document.querySelectorAll("iframe")].find((f) => f.contentWindow === e.source);
-	const crop = frame?.parentElement;
-	const figure = crop?.closest("figure");
-	if (!frame || !crop || !figure) return;
-	finished(frame);
-	const r = e.data.mwRect;
-	if (Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0)) {
-		rects.set(crop, r as Rect);
-		drawn.add(crop);
-		const a = e.data.mwAround;
-		if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(n))) {
-			arounds.set(crop, [Math.max(0, a[0]), a[1]]);
-		}
-		layout(figure);
-		return;
-	}
-	// Not found or not visible. For a picture picked from several, the first side decides whether to try another.
-	const retry = onMissing.get(figure);
-	if (retry && crop === figure.querySelector(".crop")) return retry();
-	// No empty box: the caption stays and says why there is no picture. Verdicts never depend on this.
-	crop.parentElement?.remove();
-	if (!figure.querySelector(".shot") && !figure.querySelector(".unseen")) {
-		figure
-			.querySelector("figcaption")
-			?.append(
-				h(
-					"span",
-					{ class: "aside unseen" },
-					"No picture: the item is hidden when this capture is replayed.",
-				),
-			);
-	}
-});
-
-// Crops are sized for the room they have; a resized window gives them a different room.
-addEventListener("resize", () => {
-	for (const figure of document.querySelectorAll("figure")) layout(figure);
-});
-
-/** A CSS value: a swatch for a color (the value itself on hover), the plain value otherwise. */
-function value(v: string | null): HTMLElement {
-	if (v && CSS.supports("color", v)) {
-		const swatch = h("span", { class: "swatch", title: v, role: "img", "aria-label": v });
-		swatch.style.background = v;
-		return swatch;
-	}
-	// A long value (a font list) is cut short on the page and kept whole on hover.
-	const text = v ?? "none";
-	return text.length > 48
-		? h("code", { title: text }, `${text.slice(0, 46)}…`)
-		: h("code", {}, text);
-}
-
-/** One change in plain words: what changed, from what to what, and on which item. */
-function changeLine(c: Change, component: string): HTMLElement {
-	// Which item changed, relative to the component this page is about.
-	// A change on the component's own element needs no "on the …": the page is about it. Every
-	// other line names the item it is on.
-	const where = c.own?.includes(component)
-		? ""
-		: c.maybe.includes(component)
-			? ` on ${c.items} (can't tell if this is the ${component})`
-			: ` on ${c.items}`;
-	return h(
-		"li",
-		{ title: `${c.code.join(", ")}\n${c.properties.join(", ")}\n${c.before} → ${c.after}` },
-		`${c.what}: `,
-		value(c.before),
-		" → ",
-		value(c.after),
-		where,
-	);
-}
-
-/** A change no component can claim: it sits on items that are surely none of them. */
-const untied = (c: Change) => c.components.length === 0;
-// Those changes get a page of their own, so that judging each component by its own items hides nothing.
-const UNTIED = "~untied";
-const untiedCaptures = () => data.fixtures.filter((f) => live.changes[f.id]?.list.some(untied));
-const untiedCount = () =>
-	untiedCaptures().reduce((n, f) => n + (live.changes[f.id]?.list.filter(untied).length ?? 0), 0);
-
-/** What differs in a capture, in plain words: the first few changes, the rest behind a click. */
-function whatDiffers(
-	f: Fixture,
-	component: string,
-	only?: (c: Change) => boolean,
-): HTMLElement | false {
-	const all = live.changes[f.id];
-	if (!all) return false;
-	// The component's own changes come first; the rest keep their order (most common first).
-	const mine = (c: Change) => Number(c.own?.includes(component) ?? false);
-	const list = (only ? all.list.filter(only) : all.list).toSorted((a, b) => mine(b) - mine(a));
-	// A filtered list is complete as shown; the full one may have been cut by the server.
-	const found = { ...all, list, total: only ? list.length : all.total };
-	if (list.length === 0) return false;
-	const line = (c: Change) => changeLine(c, component);
-	const more = found.list.slice(MAX_CHANGES);
-	const picture =
-		found.diffImage && h("img", { alt: `Changed pixels in ${f.id}`, loading: "lazy" });
-	const details = (more.length > 0 || picture) && h("details", {});
-	if (details) {
-		const hidden = found.total - MAX_CHANGES;
-		details.append(
-			h(
-				"summary",
-				{},
-				[
-					hidden > 0 && `${hidden} more ${hidden === 1 ? "change" : "changes"}`,
-					picture && "picture of the changed pixels",
-				]
-					.filter(Boolean)
-					.join(" and "),
-			),
-		);
-		if (more.length) details.append(h("ul", {}, ...more.map(line)));
-		if (picture) {
-			details.append(picture);
-			// Fetched only when opened: these are full-window pictures.
-			details.addEventListener(
-				"toggle",
-				() =>
-					picture.setAttribute(
-						"src",
-						`/diff/${hashOf("left")}/${hashOf("right")}/${encodeURIComponent(f.id)}`,
-					),
-				{ once: true },
-			);
-		}
-	}
-	return h(
-		"div",
-		{ class: "differs" },
-		h("ul", {}, ...found.list.slice(0, MAX_CHANGES).map(line)),
-		details,
-	);
-}
-
-/** A capture's verdict under its picture: the state, then each reason on its own line. */
-function verdictLines(verdict: CompareState): HTMLElement | false {
-	if (verdict.status === "same") return false;
-	if (unchecked(verdict)) {
-		// With nothing checked at all, the notice at the top says so once; here it would repeat
-		// under every picture. With some captures checked, it says which ones are not.
-		return (
-			live.compare !== null &&
-			h("ul", { class: "reasons verdict unchecked" }, h("li", {}, LABEL.unchecked))
-		);
-	}
-	const reasons = verdict.status === "not-proven" ? verdict.reasons.map(why) : [];
-	return h(
-		"ul",
-		{ class: `reasons verdict ${verdict.status}` },
-		...(reasons.length ? reasons : [""]).map((r, i) =>
-			h("li", {}, i === 0 ? `${LABEL[verdict.status]}${r ? `: ${r}` : ""}` : r),
-		),
-	);
-}
-
-/**
- * One capture with its pictures. `focus` names the component to crop to when the fixture captured
- * something larger around it; the verdict shown is always about that component.
- */
-function capture(f: Fixture, focus?: string, only?: (c: Change) => boolean): HTMLElement {
+/** The live pictures of one placement: one per side shown. */
+function shots(place: Variation | KindData, path: string, stage = false): HTMLElement {
 	const themes: Which[] = mode === "both" ? WHICH : [mode];
-	const component = focus ?? f.component;
-	// A larger capture previewed for another component: the row above already gives the verdict.
-	const around = f.component !== component;
-	// Unless that larger capture differs on this very component: then it says so.
-	const verdict =
-		around && !changedIn(component, f, live.compare, live.touched)
-			? undefined
-			: stateFor(component, f.id, live.compare, live.touched);
-	const shots = h(
-		"div",
-		{ class: "shots" },
-		...themes.map((t) => shot(f, t, mode === "both", focus)),
-	);
 	const figure = h(
-		"figure",
-		{ class: "capture" },
-		shots,
-		h(
-			"figcaption",
-			// The capture's own name is for looking it up, not for reading: it shows on hover.
-			{
-				title: [`Capture: ${f.id}`, around && `A capture of ${f.component}`, f.note]
-					.filter(Boolean)
-					.join("\n"),
-			},
-			h("span", { class: "state" }, stateName(f.state)),
-		),
-		verdict && verdictLines(verdict),
-		whatDiffers(f, component, only),
+		"div",
+		{ class: stage ? "shots stage" : "shots", "data-path": path },
+		...themes.map((t) => shot(place, path, t, mode === "both")),
 	);
 	// Sized once it is on the page: the room it has is known only then.
 	requestAnimationFrame(() => layout(figure));
 	return figure;
 }
 
-/**
- * The first of `candidates` in which the component is really found and visible, tried one at a
- * time as the frames report back. When none qualifies, `none()` takes its place. This picks a
- * picture only; verdicts never depend on it.
- */
-function firstShowing(
-	candidates: Fixture[],
-	focus: string,
-	none?: () => Node,
-	retry = false,
-): Node {
-	const [f, ...rest] = candidates;
-	if (!f) return none?.() ?? document.createComment("no capture shows this state");
-	const figure = capture(f, focus);
-	// A second try takes the place of a picture the reader is already waiting for: it loads first.
-	if (retry) for (const frame of figure.querySelectorAll("iframe")) frame.dataset.first = "1";
-	onMissing.set(figure, () => {
-		const section = figure.closest("section");
-		figure.replaceWith(firstShowing(rest, focus, none, true));
-		// A "Standard look" left with nothing to show goes away.
-		if (section?.classList.contains("shared") && !section.querySelector("figure")) section.remove();
-	});
-	return figure;
+// --- States and switches ------------------------------------------------------------------
+
+/** What is held on a kind's pictures: states, and Obsidian's own switches by label. */
+interface Held {
+	states: Set<string>;
+	toggles: Map<string, boolean>;
+}
+const held = new Map<string, Held>();
+const heldFor = (kindPath: string): Held => {
+	let state = held.get(kindPath);
+	if (!state) {
+		state = { states: new Set(), toggles: new Map() };
+		held.set(kindPath, state);
+	}
+	return state;
+};
+/** What each frame was last told, so it is told again only when that changes. */
+const told = new WeakMap<HTMLIFrameElement, string>();
+
+/** "buttons/button/dialog-footer" → "buttons/button": the kind a picture belongs to. */
+const kindPath = (path: string) => path.split("/").slice(0, 2).join("/");
+const kindOf = (path: string): KindData | undefined => {
+	const [page, kind] = path.split("/");
+	return data.pages.find((p) => p.id === page)?.kinds.find((k) => k.id === kind);
+};
+
+/** Tells one picture what to hold. Every picture of a kind holds the same. */
+function tell(frame: HTMLIFrameElement): void {
+	const path = frame.dataset.path ?? "";
+	const state = held.get(kindPath(path));
+	const kind = kindOf(path);
+	if (!state || !kind || !frame.contentWindow) return;
+	const set = {
+		states: [...state.states],
+		toggles: kind.toggles.flatMap((t: Toggle) =>
+			state.toggles.has(t.label) ? [{ ...t, on: state.toggles.get(t.label) }] : [],
+		),
+	};
+	const text = JSON.stringify(set);
+	if (told.get(frame) === text || (told.get(frame) === undefined && text === EMPTY)) return;
+	told.set(frame, text);
+	frame.contentWindow.postMessage({ mwSet: set }, data.frameOrigin);
+}
+const EMPTY = JSON.stringify({ states: [], toggles: [] });
+
+addEventListener(
+	"message",
+	(e: MessageEvent<{ mwRect?: unknown; mwAround?: unknown; mwLook?: unknown }>) => {
+		if (e.origin !== data.frameOrigin) return;
+		if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
+		const frame = [...document.querySelectorAll("iframe")].find(
+			(f) => f.contentWindow === e.source,
+		);
+		const crop = frame?.parentElement;
+		const figure = crop?.closest(".shots");
+		if (!frame || !crop || !figure) return;
+		finished(frame);
+		const r = e.data.mwRect;
+		if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
+			// Not found or hidden in this capture: the box says so plainly.
+			crop.dataset.note = "No picture: it is hidden in this capture.";
+			crop.classList.remove("ready");
+			return;
+		}
+		rects.set(crop, r as Rect);
+		drawn.add(crop);
+		const a = e.data.mwAround;
+		if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(n))) {
+			arounds.set(crop, [Math.max(0, a[0]), a[1]]);
+		}
+		if (typeof e.data.mwLook === "object" && e.data.mwLook !== null) {
+			looks.set(`${frame.dataset.path} ${frame.dataset.side}`, e.data.mwLook as Look);
+			describe(kindPath(frame.dataset.path ?? ""));
+		}
+		layout(figure);
+		// A picture that has just drawn (first time, or again after a theme edit) holds what the
+		// rest of its kind holds.
+		tell(frame);
+	},
+);
+
+// Crops are sized for the room they have; a resized window gives them a different room.
+addEventListener("resize", () => {
+	for (const figure of document.querySelectorAll(".shots")) layout(figure);
+});
+
+/** Writes each variation's "what differs" line for one kind, from the looks on hand. */
+function describe(kind: string): void {
+	const side = described();
+	const base = looks.get(`${kind} ${side}`);
+	for (const line of main.querySelectorAll<HTMLElement>(".differs")) {
+		const path = line.dataset.path ?? "";
+		if (kindPath(path) !== kind) continue;
+		const here = looks.get(`${path} ${side}`);
+		if (!base || !here) continue;
+		const found = differs(base, here);
+		const words: (Node | string)[] = [];
+		for (const [i, d] of found.entries()) {
+			if (i > 0) words.push(", ");
+			words.push(d.text);
+			if (d.color) {
+				const swatch = h("span", {
+					class: "swatch",
+					title: d.color,
+					role: "img",
+					"aria-label": d.color,
+				});
+				swatch.style.background = d.color;
+				words.push(swatch);
+			}
+		}
+		line.replaceChildren(...(found.length === 0 ? ["Looks the same as the one above."] : words));
+	}
 }
 
-/** The first few of a place's pictures; the rest are made only when asked for. */
-function limited(makers: (() => Node)[], max = MAX_SHOWN): Node[] {
-	const rest = makers.slice(max);
-	const first = makers.slice(0, max).map((make) => make());
-	if (rest.length === 0) return first;
-	const all = h("button", { type: "button", class: "show-all" }, `Show all ${makers.length}`);
-	all.addEventListener("click", () => all.replaceWith(...rest.map((make) => make())));
-	return [...first, all];
+// --- Copy and where -----------------------------------------------------------------------
+
+/** A selector to read, with a button that copies it. */
+function copySelector(selector: string): HTMLElement {
+	const code = h("code", { class: "selector" }, selector);
+	const button = h("button", { type: "button", class: "copy" }, "Copy selector");
+	button.addEventListener("click", async () => {
+		let said = "Copied";
+		try {
+			await navigator.clipboard.writeText(selector);
+		} catch {
+			// The browser would not copy: the selector is selected, ready for Ctrl+C.
+			getSelection()?.selectAllChildren(code);
+			said = "Selected: press Ctrl+C";
+		}
+		button.textContent = said;
+		setTimeout(() => {
+			button.textContent = "Copy selector";
+		}, 1400);
+	});
+	return h("div", { class: "selector-row" }, code, button);
+}
+
+/** "Where": the view, the way there, the spot on screen, and a picture of the place. */
+function whereControl(where: Where, path: string, name: string): HTMLElement {
+	const row = (term: string, text: string | undefined) =>
+		text && h("div", {}, h("dt", {}, term), h("dd", {}, text));
+	return h(
+		"div",
+		{ class: "where" },
+		h("button", { type: "button", class: "where-button", "aria-haspopup": "true" }, "Where"),
+		h(
+			"div",
+			{ class: "where-card", role: "group", "aria-label": `Where to find: ${name}` },
+			h(
+				"dl",
+				{},
+				row("View", where.view),
+				row("How to get there", where.path),
+				row("On screen", where.region),
+			),
+			// A picture of the place as Obsidian draws it without any theme, the element outlined.
+			h("img", {
+				src: `/where/${path.replaceAll("/", "--")}.png`,
+				alt: `${name}, outlined in its place in Obsidian`,
+				loading: "lazy",
+			}),
+			h(
+				"p",
+				{ class: "aside" },
+				"Default Obsidian, the element outlined. Only what holds it is drawn.",
+			),
+		),
+	);
 }
 
 // --- Component page -----------------------------------------------------------------------
 
-const bySize = (a: Fixture, b: Fixture) => a.size - b.size;
-
-/** A list that stays folded until asked for. */
-function fold(summary: string, ...content: Child[]): HTMLElement {
-	return h("details", {}, h("summary", {}, summary), ...content);
-}
-
-/** How this place departs from the component's standard look (component-diffs.json), in one line. */
-function sharedLookLine(component: string, surface: string): HTMLElement | false {
-	const all = Object.values(live.diffs?.[component] ?? {});
-	// Styled differently in every place means there is no standard to differ from: say nothing.
-	if (all.length > 1 && all.every((x) => !x.same)) return false;
-	const d = live.diffs?.[component]?.[surface];
-	// Nothing to say when it matches. This is about the component across places, not left against right.
-	if (!d || d.same) return false;
+/** The switches over a kind: states to hold, and the ones Obsidian flips itself. */
+function switches(kind: KindData, path: string): HTMLElement {
+	const state = heldFor(path);
+	const apply = () => {
+		for (const frame of main.querySelectorAll<HTMLIFrameElement>("iframe[src]")) {
+			if (kindPath(frame.dataset.path ?? "") === path) tell(frame);
+		}
+	};
+	const chip = (label: string, on: boolean, flip: (on: boolean) => void) => {
+		const b = h("button", { type: "button", class: "chip", "aria-pressed": String(on) }, label);
+		b.addEventListener("click", () => {
+			const next = b.getAttribute("aria-pressed") !== "true";
+			b.setAttribute("aria-pressed", String(next));
+			flip(next);
+			apply();
+		});
+		return b;
+	};
 	return h(
 		"div",
-		{ class: "look" },
-		fold(
-			`Styled differently here than the standard ${component}`,
-			h("p", {}, `In: ${kinds(d.props)}.`),
-			h("ul", { class: "props" }, ...d.props.map((p) => h("li", {}, p))),
-		),
-	);
-}
-
-/** Each not-proven reason on its own line, with how many of the place's captures it applies to. */
-function reasonLines(place: PlaceVerdict): HTMLElement | false {
-	if (place.state.status !== "not-proven") return false;
-	return h(
-		"ul",
-		{ class: "reason" },
-		...place.reasons.map(([reason, n]) =>
-			h(
-				"li",
-				{},
-				place.captures === 1 ? why(reason) : `${n} of ${place.captures} captures: ${why(reason)}`,
-			),
-		),
-	);
-}
-
-/** One place: its verdict from the data, and the captures (or one close-up) that show it. */
-function surfaceRow(component: string, surface: string, all: Fixture[]): HTMLElement {
-	const here = all.filter((f) => f.surface === surface);
-	const place = rowState(component, surface, all, live.compare, live.touched);
-	const status = place?.state.status ?? "not-proven";
-	const shownAs: Shown = !place || unchecked(place.state) ? "unchecked" : status;
-	const captures = h("div", { class: "captures" });
-	const row = h(
-		"section",
-		{ class: "surface" },
-		h(
-			"header",
-			{},
-			h("h3", {}, surfaceName(surface)),
-			h(
-				"span",
-				{ class: `badge ${shownAs}` },
-				shownAs === "unchecked" ? LABEL.unchecked : `Left vs right: ${LABEL[status]}`,
-			),
-			place?.inside &&
-				h(
-					"p",
-					{ class: "reason" },
-					`There is no capture of the ${component} alone here. It is checked inside ${here.length === 1 ? "one capture of something larger" : `${here.length} captures of larger things`}.`,
-				),
-			place && shownAs !== "unchecked" && reasonLines(place),
-			sharedLookLine(component, surface),
-		),
-		captures,
-	);
-	// The component's own captures; failing that, one close-up from a larger capture. With no
-	// close-up to show, the row shrinks to a single line. Either way, every larger capture that
-	// differs on this item itself is shown, with only those changes: none is left to a stand-in.
-	const { changed, rest } = insidePictures(component, here, live.compare, live.touched);
-	const changedPictures = changed.map(
-		(f) => () => capture(f, component, (c) => c.components.includes(component)),
-	);
-	// Captures that differ come first, so "Show all" never hides a change.
-	const differsFirst = (a: Fixture, b: Fixture) =>
-		Number(live.compare?.[b.id]?.status === "different") -
-		Number(live.compare?.[a.id]?.status === "different");
-	captures.append(
-		...(place?.inside
-			? [
-					...limited(changedPictures),
-					firstShowing(rest.toSorted(bySize).slice(0, MAX_TRIES), component, () => {
-						if (changed.length > 0) return document.createComment("the changes are shown");
-						row.classList.add("bare");
-						return h(
-							"p",
-							{ class: "reason" },
-							`No picture: the ${component} is hidden or covered in these captures.`,
-						);
-					}),
-				]
-			: limited([
-					...changedPictures,
-					...here
-						.filter((f) => f.component === component)
-						.toSorted(differsFirst)
-						.map((f) => () => capture(f)),
-				])),
-	);
-	return row;
-}
-
-/** One capture per state: the smallest capture of the component itself, default first. */
-function sharedLook(component: string, own: Fixture[]): HTMLElement | false {
-	const states = Map.groupBy(own.toSorted(bySize), (f) => f.state);
-	if (states.size === 0) return false;
-	const order = [...states.keys()].sort(
-		(a, b) => Number(b === "default") - Number(a === "default"),
-	);
-	return h(
-		"section",
-		{ class: "shared" },
-		h("h2", {}, "Standard look"),
+		{ class: "switches" },
 		h(
 			"div",
-			{ class: "captures" },
-			...limited(
-				order.map((s) => () => firstShowing((states.get(s) ?? []).slice(0, MAX_TRIES), component)),
-				6,
+			{ class: "switch-group", role: "group", "aria-label": "Hold a state" },
+			h("span", { class: "switch-label" }, "Hold"),
+			...STATES.map(([id, label]) =>
+				chip(label, state.states.has(id), (on) => {
+					if (on) state.states.add(id);
+					else state.states.delete(id);
+				}),
 			),
 		),
-	);
-}
-
-/**
- * Where a shared build component (a mixin in src/components/) is used: the items its rules
- * style, each with its own state, and the source files that include it.
- */
-function usedOn(component: string): HTMLElement | false {
-	const u = usage.get(component);
-	if (!u || data.components[component]) return false;
-	const items = data.componentItems[component] ?? [];
-	// The build names each file without its folder; the source tree knows where it is.
-	const paths = data.organization.sections.flatMap((s) => s.groups.map((g) => g.file));
-	const files = [...new Set(u.usages.map((x) => x.surface))]
-		.sort()
-		.map((file) => `src/${paths.find((p) => p.endsWith(`/${file}`)) ?? file}`);
-	return h(
-		"section",
-		{ class: "used-on" },
-		h("h2", {}, "Used on"),
-		items.length === 0
-			? h("p", { class: "also" }, "No captured item is styled with it yet.")
-			: h(
-					"ul",
-					{ class: "used" },
-					...items.map((item) => {
-						const worst = summaries.get(item)?.worst;
-						return h(
-							"li",
-							{},
-							h(
-								"a",
-								{ href: `#${item}` },
-								worst && h("span", { class: `dot ${worst}`, title: LABEL[worst] }),
-								item,
-							),
-							h(
-								"span",
-								{ class: "aside" },
-								counts(item, data.components[item]?.surfaces.length ?? 0),
-							),
-						);
-					}),
-				),
-		h("p", { class: "also" }, `Included from: ${files.join(", ")}.`),
-	);
-}
-
-function usageTable(component: string): HTMLElement | false {
-	const u = usage.get(component);
-	if (!u) return false;
-	return h(
-		"section",
-		{},
-		fold(
-			`Build details (${u.usages.length} ${u.usages.length === 1 ? "rule" : "rules"})`,
+		kind.toggles.length > 0 &&
 			h(
-				"table",
-				{},
-				h(
-					"thead",
-					{},
-					h("tr", {}, h("th", {}, "Source"), h("th", {}, "Selector"), h("th", {}, "Sets")),
-				),
-				h(
-					"tbody",
-					{},
-					...u.usages.map((x) =>
-						h(
-							"tr",
-							{},
-							h("td", {}, x.surface),
-							h("td", {}, h("code", {}, x.selector)),
-							h(
-								"td",
-								{},
-								...Object.entries(x.properties).map(([k, v]) =>
-									h("code", { class: "decl" }, `${k}: ${v}`),
-								),
-							),
-						),
+				"div",
+				{ class: "switch-group", role: "group", "aria-label": "Obsidian's switches" },
+				h("span", { class: "switch-label" }, "Obsidian sets"),
+				...kind.toggles.map((t) =>
+					chip(t.label, state.toggles.get(t.label) ?? false, (on) =>
+						state.toggles.set(t.label, on),
 					),
 				),
 			),
+	);
+}
+
+/** One kind: the component itself, live, then every placement where it looks different. */
+function kindBlock(page: PageData, kind: KindData): HTMLElement {
+	const path = pathOf(page.id, kind.id);
+	return h(
+		"section",
+		{ class: "kind", id: `kind-${kind.id}` },
+		h("header", { class: "kind-head" }, h("h2", {}, kind.name), h("p", {}, kind.what)),
+		switches(kind, path),
+		shots(kind, path, true),
+		h(
+			"div",
+			{ class: "tools" },
+			copySelector(kind.selector),
+			whereControl(kind.where, path, kind.name),
 		),
+		kind.variations.length > 0 &&
+			h(
+				"div",
+				{ class: "variations" },
+				h("h3", {}, `Where it looks different (${kind.variations.length})`),
+				...kind.variations.map((v) => {
+					const at = pathOf(page.id, kind.id, v.id);
+					return h(
+						"article",
+						{ class: "variation" },
+						h(
+							"header",
+							{},
+							h("h4", {}, v.name),
+							h("p", { class: "differs", "data-path": at }, "…"),
+						),
+						shots(v, at),
+						h(
+							"div",
+							{ class: "tools" },
+							copySelector(v.selector),
+							whereControl(v.where, at, v.name),
+						),
+					);
+				}),
+			),
 	);
 }
 
@@ -993,25 +571,6 @@ function modeSwitch(): HTMLElement {
 	);
 }
 
-/** "21 places: 14 same, 0 differ, 4 not proven, 3 no capture". */
-function counts(name: string, places: number): string {
-	const s = summaries.get(name);
-	if (!s) return "";
-	const count = `${places} ${places === 1 ? "place" : "places"}`;
-	// Nothing checked with these sides: say that once, not three zeros.
-	if (s.unchecked > 0 && s.same + s.different + s["not-proven"] === 0) {
-		return `${count}, not checked with these sides`;
-	}
-	const parts = [
-		`${s.same} same`,
-		`${s.different} differ`,
-		`${s["not-proven"]} not proven`,
-		s.unchecked > 0 && `${s.unchecked} not checked`,
-		s.noCapture > 0 && `${s.noCapture} no capture`,
-	];
-	return `${places} ${places === 1 ? "place" : "places"}: ${parts.filter(Boolean).join(", ")}`;
-}
-
 // The kinds of side a picker offers, in plain words.
 const KINDS: [SideChoice["kind"], string][] = [
 	["default", "Default Obsidian"],
@@ -1021,11 +580,10 @@ const KINDS: [SideChoice["kind"], string][] = [
 	["path", "Folder or file…"],
 ];
 
-/** Points both sides at the current choices, then redraws everything that depends on them. */
+/** Points both sides at the current choices, then redraws the page. */
 async function applySides(): Promise<void> {
 	store("mw-viewer-sides", JSON.stringify(choices));
 	if (!(await load())) return;
-	renderNav();
 	renderPage();
 }
 
@@ -1083,181 +641,21 @@ function sidePicker(which: Which): HTMLElement {
 			h(
 				"p",
 				{ class: "side-hint" },
-				"A theme folder or .css file on the machine the workbench runs on. ~/Holocron/… paths work.",
+				"A theme folder or .css file on the machine the workbench runs on. ~/Holocron/… paths work. Edit it and this side redraws.",
 			),
 		"error" in side && !empty && h("p", { class: "side-error" }, side.error),
 	);
 }
 
-/** "Checked Miami Wind 1.x against Current build, Nov 25, 2026." Shown only for a report of these sides. */
-function reportLine(): string | false {
-	if (!live.compare) return false;
-	const date = new Date(live.generated).toLocaleDateString("en-US", {
-		year: "numeric",
-		month: "short",
-		day: "numeric",
-	});
-	const checked = data.fixtures.filter((f) => live.compare?.[f.id]).length;
-	const part =
-		checked < data.fixtures.length
-			? ` ${checked.toLocaleString("en-US")} of ${data.fixtures.length.toLocaleString("en-US")} captures are checked.`
-			: "";
-	return `Checked ${labelOf("left")} against ${labelOf("right")}, last on ${date}.${part}`;
-}
-
-/** Starts a compare run on the two sides shown, for one component or for everything. */
-async function recheck(component?: string): Promise<void> {
-	await fetch("/api/recheck", {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ left: hashOf("left"), right: hashOf("right"), component }),
-	});
-	void watchRecheck();
-}
-
-// The component page on screen, for the notice to offer a re-check of just that component.
-let shown: string | undefined;
-// A run in progress, as last heard from the server.
-let checking: { running: boolean; code: number | null; log: string } | undefined;
-/** Follows a compare run until it ends. A finished run rewrites the report, which reloads the page. */
-async function watchRecheck(): Promise<void> {
-	checking = (await (await fetch("/api/recheck")).json()) as typeof checking;
-	const slot = document.querySelector(".recheck");
-	if (slot) slot.replaceWith(recheckNotice(shown) || "");
-	if (checking?.running) setTimeout(() => void watchRecheck(), 1500);
-}
-
-/**
- * When the results on hand were not made with the CSS now shown: say so, and offer to check again.
- * While a check runs, show how far it is.
- */
-function recheckNotice(component?: string): HTMLElement | false {
-	if (checking?.running) {
-		const progress = checking.log
-			.trim()
-			.split("\n")
-			.findLast((line) => /\d+\/\d+ checked/.test(line));
-		return h("p", { class: "message recheck" }, `Checking… ${progress ?? "starting"}`);
-	}
-	// 0 same, 1 differences, 2 not proven: all normal ends. Anything else is a failed run.
-	if (checking && checking.code !== null && checking.code > 2) {
-		return h(
-			"p",
-			{ class: "message warn recheck" },
-			`The check failed. ${checking.log.trim().split("\n").slice(-2).join(" ")}`,
-		);
-	}
-	if (!hashOf("left") || !hashOf("right")) return false;
-	// Captures on this page with no result made with these two sides.
-	const here = component !== undefined && component in data.components ? capturesOf(component) : [];
-	const unchecked = here.filter((f) => !live.compare?.[f.id]).length;
-	if (live.compare && unchecked === 0) return false;
-	const button = (label: string, name?: string) => {
-		const b = h("button", { type: "button" }, label);
-		b.addEventListener("click", () => void recheck(name));
-		return b;
-	};
-	return h(
-		"div",
-		{ class: "message warn recheck" },
-		h(
-			"p",
-			{},
-			live.compare
-				? `${unchecked} of ${here.length} captures here have not been checked with these two sides.`
-				: "Not checked with these two sides yet, so no result is shown.",
-		),
-		h(
-			"div",
-			{ class: "actions" },
-			component !== undefined &&
-				component in data.components &&
-				button(`Re-check ${component}`, component),
-			button("Re-check everything (about 35 minutes)"),
-		),
-	);
-}
-
-/** Every change that sits on no component's own items, each with the capture it is in. */
-function renderUntied(): void {
-	main.replaceChildren(
-		h(
-			"header",
-			{ class: "top" },
-			h(
-				"div",
-				{},
-				h("h1", {}, "Changes not tied to a component"),
-				h(
-					"p",
-					{},
-					`${untiedCount()} ${untiedCount() === 1 ? "change" : "changes"} in ${untiedCaptures().length} ${untiedCaptures().length === 1 ? "capture" : "captures"}, on items that belong to no component the workbench knows.`,
-				),
-				h("p", { class: "report" }, reportLine()),
-			),
-			modeSwitch(),
-		),
-		h("div", { class: "sides" }, sidePicker("left"), sidePicker("right")),
-		...[recheckNotice()].filter((n): n is HTMLElement => Boolean(n)),
-		h(
-			"section",
-			{},
-			...untiedCaptures().map((f) =>
-				h(
-					"section",
-					{ class: "surface" },
-					h(
-						"header",
-						{},
-						h("h3", {}, h("a", { href: `#${f.component}` }, f.component)),
-						h("p", { class: "reason" }, surfaceName(f.surface)),
-					),
-					h("div", { class: "captures" }, capture(f, undefined, untied)),
-				),
-			),
-		),
-	);
-	main.scrollTop = 0;
-}
-
 function renderPage(): void {
-	// With no page asked for, the first item of the sidebar's first section opens.
-	const first = data.organization.sections.flatMap((s) => s.groups).flatMap((g) => g.items)[0];
-	const name = decodeURIComponent(location.hash.slice(1)) || first || names[0] || "";
-	for (const a of nav.querySelectorAll("a")) {
-		if (a.dataset.name === name) a.setAttribute("aria-current", "page");
-		else a.removeAttribute("aria-current");
-	}
-	// The section holding this page opens; sections opened by hand stay as they are.
-	for (
-		let up = nav.querySelector('[aria-current="page"]')?.closest("details");
-		up;
-		up = up.parentElement?.closest("details")
-	) {
-		up.open = true;
-	}
 	// Pictures of the page being left no longer wait their turn, and are no longer watched.
 	lazy.disconnect();
 	waiting.length = 0;
 	loading.clear();
-	if (name === UNTIED) {
-		renderUntied();
-		return;
-	}
-	shown = name;
-	const entry = data.components[name];
-	const all = capturesOf(name);
-	const own = all.filter((f) => f.component === name);
-	const status = (surface: string) =>
-		rowState(name, surface, all, live.compare, live.touched)?.state.status;
-	const places = (entry?.surfaces ?? []).toSorted(bySurface);
-	// Places that differ come first; the sort is stable, so the rest keep their order.
-	const rows = places
-		.filter((s) => status(s) !== undefined)
-		.toSorted((a, b) => Number(status(b) === "different") - Number(status(a) === "different"));
-	const bare = places.filter((s) => status(s) === undefined);
+	looks.clear();
+	renderNav();
+	const page = currentPage();
 	const ready = data.appCss && data.cmCss;
-
 	const parts: Child[] = [
 		h(
 			"header",
@@ -1265,36 +663,29 @@ function renderPage(): void {
 			h(
 				"div",
 				{},
-				h("h1", {}, name),
-				h(
-					"p",
-					{},
-					entry
-						? counts(name, places.length)
-						: `A shared building block (src/components/${name}.css). It has no captures of its own; its state is the worst of the items it is used on${summaries.get(name)?.worst ? `: ${LABEL[summaries.get(name)?.worst ?? "same"]}` : ""}.`,
-				),
-				h("p", { class: "report" }, reportLine()),
+				h("h1", {}, page?.title ?? "Miami Wind workbench"),
+				page &&
+					h(
+						"nav",
+						{ class: "kinds", "aria-label": "On this page" },
+						...page.kinds.map((k) => {
+							const a = h("a", { href: `#${page.id}/${k.id}` }, k.name);
+							a.addEventListener("click", (e) => {
+								e.preventDefault();
+								document.getElementById(`kind-${k.id}`)?.scrollIntoView({ block: "start" });
+							});
+							return a;
+						}),
+					),
 			),
 			modeSwitch(),
 		),
 		h("div", { class: "sides" }, sidePicker("left"), sidePicker("right")),
-		overlapFiles.has(name) &&
-			h(
-				"div",
-				{ class: "message warn" },
-				h("p", {}, "Styled in more than one place: move to global/"),
-				h(
-					"ul",
-					{ class: "props" },
-					...(overlapFiles.get(name) ?? []).map((f) => h("li", {}, `src/${f}`)),
-				),
-			),
-		recheckNotice(name),
 		!data.appCss &&
 			h(
 				"p",
 				{ class: "message" },
-				"Obsidian's app CSS is not extracted yet, so captures cannot render. Run ",
+				"Obsidian's app CSS is not extracted yet, so nothing can be drawn. Run ",
 				h("code", {}, "bun run capture:extract-app-css"),
 				" and this page reloads.",
 			),
@@ -1303,63 +694,43 @@ function renderPage(): void {
 			h(
 				"p",
 				{ class: "message" },
-				"Obsidian's editor rules are not extracted yet, so captures cannot render. Run ",
+				"Obsidian's editor rules are not extracted yet, so nothing can be drawn. Run ",
 				h("code", {}, "bun run capture:extract-runtime-css"),
 				" and this page reloads.",
 			),
-		data.compareError && h("p", { class: "message warn" }, data.compareError),
-		ready && entry?.multiSurface && sharedLook(name, own),
+		...data.problems.map((p) => h("p", { class: "message" }, `A page could not be read. ${p}`)),
 		ready &&
-			rows.length > 0 &&
-			h(
-				"section",
-				{},
-				h("h2", {}, entry?.multiSurface ? "By place" : "Captures"),
-				...rows.map((s) => surfaceRow(name, s, all)),
-			),
-		bare.length > 0 &&
+			page &&
 			h(
 				"p",
-				{ class: "also" },
-				`Also used in: ${bare.map(surfaceName).join(", ")}. No capture there yet.`,
+				{ class: "how" },
+				"Every picture is live: point at it, press it, or Tab to it, and it behaves as it does in Obsidian.",
 			),
-		usedOn(name),
-		usageTable(name),
+		...(ready && page ? page.kinds.map((k) => kindBlock(page, k)) : []),
 	];
 	main.replaceChildren(...parts.filter((c): c is Node | string => Boolean(c)));
 	main.scrollTop = 0;
 }
 
-renderNav();
 renderPage();
-nav.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "center" });
 addEventListener("hashchange", renderPage);
-void watchRecheck();
 
-// A theme file one side points at changed on disk: redraw that side's pictures in place.
+// A theme file one side points at changed on disk: that side's pictures redraw in place.
 import.meta.hot?.on("mw:side-changed", async () => {
-	const was = await load();
-	if (!was) return;
-	const { hashes: before, had } = was;
-	const changed = WHICH.filter((w) => hashOf(w) !== before[w]);
-	if (changed.length === 0) return;
-	if (had || live.compare !== null || changed.some((w) => !before[w] || !hashOf(w))) {
-		// The results on screen were made with other CSS (or results exist for the new CSS):
-		// everything is redrawn.
-		renderNav();
-		renderPage();
-		return;
-	}
-	// No results either way: only the changed side's pictures need redrawing, in place.
-	for (const which of changed) {
+	const before = await load();
+	if (!before) return;
+	for (const which of WHICH) {
 		const sha = hashOf(which);
-		if (!sha) continue;
+		if (sha === before[which]) continue;
+		// A side that became readable, or stopped being so, changes what the page shows.
+		if (!sha || !before[which]) return renderPage();
 		for (const frame of document.querySelectorAll<HTMLIFrameElement>(
 			`iframe[data-side="${which}"]`,
 		)) {
-			const url = frameUrl(sha, frame.dataset.fixture ?? "", frame.dataset.focus || undefined);
+			const url = frameUrl(sha, frame.dataset.path ?? "");
 			frame.dataset.src = url;
-			// Frames not yet scrolled into view pick the new address up when they load.
+			told.delete(frame);
+			// Pictures not yet scrolled into view pick the new address up when they load.
 			if (frame.getAttribute("src")) frame.src = url;
 		}
 	}

@@ -1,6 +1,7 @@
-// Builds the document one fixture frame shows. The picture is drawn by capture's own replay code
-// (capture/scripts/replay.ts): the same steps the coverage check and the compare tool run, so a
-// picture here is what they judged. There is no second copy of those steps.
+// Builds the document one live picture shows. The markup is drawn by capture's own replay code
+// (capture/scripts/replay.ts): the same steps the coverage check and the compare tool run, so
+// there is no second copy of those steps. After that the picture is made live: it reacts to the
+// pointer and the keyboard as the element does in Obsidian.
 //
 // The captured markup is untrusted. It is stripped of scripts and inline handlers here, the frame
 // is sandboxed, and the response headers (frameCsp) let only this file's one script run.
@@ -14,12 +15,6 @@ export function sanitize(html: string): string {
 		.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
 		.replace(/<\/?script\b[^>]*>/gi, "")
 		.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-}
-
-/** The component to look for in a capture: its selector, and selectors that claim an element first. */
-export interface Focus {
-	is: string;
-	not: string[];
 }
 
 /** What the shared replay needs for one fixture: the same arguments the compare tool hands it. */
@@ -63,44 +58,120 @@ const inScript = (text: string) =>
 	text.replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "<\\!--");
 const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
-// Runs after the replay: tells the workbench where the element to show sits, or null when it is
-// missing or not visible. With a focus selector it looks for that component in the capture.
-const measure = (focus: Focus | null) => `
-	const focus = ${asData(focus)};
+/**
+ * Runs after the replay, in a live picture. It finds the element to show, makes the picture
+ * behave as it does in Obsidian (pointing, pressing and the keyboard reach the element, and only
+ * it), tells the workbench where the element sits and how it looks, and takes the workbench's
+ * switches: states to hold, classes and attributes to set.
+ *
+ * `pick` is the element's selector inside the capture (null: the capture's own target). `page`
+ * is the workbench's origin, the only one listened to and reported to. With `where`, the element
+ * is only outlined, for the "where is it" picture. `parents` are states the element's
+ * surroundings hold throughout (Placement.parentsHold).
+ */
+const live = (pick: string | null, page: string, where: boolean, parents: string[]) => `
+	const pick = ${asData(pick)};
+	// States the element's surroundings always hold here (an element shown only then).
+	const PARENTS = ${asData(parents)};
+	const PAGE = ${asData(page)};
 	const visible = (e) => e.getClientRects().length > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-	const target = document.querySelector("[data-capture-target]") ?? document.body;
 	// Really showing: the point at its middle is the element, not something over it.
 	const onTop = (e) => {
 		const r = e.getBoundingClientRect();
 		const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
 		return hit !== null && (e.contains(hit) || hit.contains(e));
 	};
-	const mine = (e) => e.matches(focus.is) && !focus.not.some((s) => e.matches(s)) && visible(e) && onTop(e);
-	const el = focus ? [target, ...target.querySelectorAll(focus.is)].find(mine) : visible(target) && target;
-	if (!el) return parent.postMessage({ mwRect: null }, "*");
-	const r = el.getBoundingClientRect();
-	const shown = r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-	// The line or block around a small element, so the crop can show whole words beside it.
-	let around = el;
-	while (around.parentElement && around.getBoundingClientRect().width < 240) around = around.parentElement;
-	const c = around.getBoundingClientRect();
-	parent.postMessage({ mwRect: shown ? [r.x, r.y, r.width, r.height] : null, mwAround: [c.x, c.width] }, "*");`;
+	const tell = (message) => {
+		document.documentElement.dataset.mw = JSON.stringify(message);
+		if (parent !== window) parent.postMessage(message, PAGE);
+	};
+	// A capture taken while pointed at carries that state's marks: the live picture starts at rest.
+	for (const e of document.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
+	const found = pick ? [...document.querySelectorAll(pick)] : [document.querySelector("[data-capture-target]")].filter(Boolean);
+	const KNOWN = ["hover", "active", "focus", "focus-visible", "focus-within"];
+	const UP = ["hover", "active", "focus-within"];
+	// States held from the workbench, as the marks the stylesheet answers to (live-css.ts). Like
+	// the real states, pointing and pressing also apply to everything the element sits in.
+	const hold = (el, states) => {
+		for (const e of document.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
+		if (states.length > 0) el.setAttribute("data-capture-state", states.join(" "));
+		const up = [...new Set([...PARENTS, ...states.filter((s) => UP.includes(s))])].filter((s) => KNOWN.includes(s));
+		if (up.length === 0) return;
+		for (let a = el.parentElement; a; a = a.parentElement) a.setAttribute("data-capture-state", up.join(" "));
+	};
+	// With its surroundings held, an element shown only then is there to find.
+	if (PARENTS.length > 0) for (const e of found) hold(e, []);
+	const el = found.find((e) => visible(e) && onTop(e)) ?? found.find(visible);
+	if (!el) return tell({ mwRect: null });
+	hold(el, []);
+
+	// What the workbench says about how a placement differs is read from these.
+	const LOOK = ["background-color", "color", "border-top-color", "border-top-width", "border-top-style", "border-top-left-radius", "padding-top", "padding-right", "padding-bottom", "padding-left", "height", "font-size", "font-weight", "box-shadow", "opacity"];
+	const report = () => {
+		const r = el.getBoundingClientRect();
+		const shown = r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+		// The line or block around a small element, so the crop can show what is beside it.
+		let around = el;
+		while (around.parentElement && around.getBoundingClientRect().width < 240) around = around.parentElement;
+		const c = around.getBoundingClientRect();
+		const style = getComputedStyle(el);
+		tell({
+			mwRect: shown ? [r.x, r.y, r.width, r.height] : null,
+			mwAround: [c.x, c.width],
+			mwLook: Object.fromEntries(LOOK.map((p) => [p, style.getPropertyValue(p)])),
+		});
+	};
+	if (${where}) {
+		// A picture of the place: the element is outlined, and nothing reacts.
+		const r = el.getBoundingClientRect();
+		const mark = document.createElement("div");
+		mark.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:2px solid #f472b6;border-radius:6px;left:" + (r.x - 5) + "px;top:" + (r.y - 5) + "px;width:" + (r.width + 10) + "px;height:" + (r.height + 10) + "px";
+		document.body.appendChild(mark);
+		return report();
+	}
+
+	// The keyboard reaches this element only, and only when Obsidian lets it take focus.
+	for (const f of document.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]")) {
+		if (!el.contains(f)) f.setAttribute("tabindex", "-1");
+	}
+
+	addEventListener("message", (e) => {
+		if (e.source !== parent || e.origin !== PAGE) return;
+		const set = e.data && e.data.mwSet;
+		if (!set || !Array.isArray(set.states) || !Array.isArray(set.toggles)) return;
+		hold(el, set.states.filter((s) => KNOWN.includes(s)));
+		for (const t of set.toggles) {
+			if (typeof t.class === "string") el.classList.toggle(t.class, Boolean(t.on));
+			if (Array.isArray(t.attr) && typeof t.attr[0] === "string") {
+				if (t.on) el.setAttribute(t.attr[0], String(t.attr[1] ?? ""));
+				else el.removeAttribute(t.attr[0]);
+			}
+		}
+		report();
+	});
+	report();`;
 
 /**
- * The frame's document: an empty page with the replay stylesheet, and one script that installs
- * capture's page helpers, runs the shared replay on the fixture, then reports where it landed.
- * `stylesheet` is the URL of the fixture's stylesheets in their recorded order; `quirks` replays a
- * fixture captured in quirks mode without a doctype, as it was.
+ * The frame's document: an empty page with the stylesheet, and one script that installs
+ * capture's page helpers, runs the shared replay on the fixture, then makes the picture live
+ * (see `live`). `stylesheet` is the URL of the fixture's stylesheets in their recorded order;
+ * `quirks` replays a fixture captured in quirks mode without a doctype, as it was.
  */
 export function frameDocument(o: {
 	call: { source: string; args: unknown };
 	stylesheet: string;
-	focus: Focus | null;
+	pick: string | null;
+	/** The workbench page's origin. */
+	page: string;
+	where: boolean;
+	parents?: string[];
 	nonce: string;
 	quirks: boolean;
 }): string {
 	const script = `
+// Nothing in the picture goes anywhere: a press shows its state and that is all.
 addEventListener("click", (e) => e.preventDefault(), true);
+addEventListener("submit", (e) => e.preventDefault(), true);
 addEventListener("load", async () => {
 	${INPAGE}
 	// After drawing, the replay notes for the compare tool which pixels around the target a
@@ -117,7 +188,7 @@ addEventListener("load", async () => {
 	}
 	delete document.elementsFromPoint;
 	await document.fonts.ready;
-	${measure(o.focus)}
+	${live(o.pick, o.page, o.where, o.parents ?? [])}
 });`;
 	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8"><link id="replay" rel="stylesheet" href="${o.stylesheet}"><script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }

@@ -3,6 +3,7 @@
 import { type Browser, chromium, type Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { frameCsp, frameDocument, replayCall } from "./frame.ts";
+import { liveCss } from "./live-css.ts";
 
 let browser: Browser;
 beforeAll(async () => {
@@ -16,7 +17,13 @@ const origin = "http://127.0.0.1:59999";
 const attr = (html: string) => html.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /** Serves one fixture through the workbench's frame, and lists every other request it makes. */
-async function open(page: Page, fixture: string, css = ""): Promise<string[]> {
+async function open(
+	page: Page,
+	fixture: string,
+	css = "",
+	pick: string | null = null,
+	where = false,
+): Promise<string[]> {
 	const requested: string[] = [];
 	const call = await replayCall({
 		html: fixture,
@@ -35,7 +42,10 @@ async function open(page: Page, fixture: string, css = ""): Promise<string[]> {
 				body: frameDocument({
 					call,
 					stylesheet: `${origin}/css/replay/x.css`,
-					focus: null,
+					pick,
+					// In these tests the frame is the page itself, so it listens to its own origin.
+					page: origin,
+					where,
 					nonce: "N1",
 					quirks: false,
 				}),
@@ -108,5 +118,133 @@ it("applies the fixture's stylesheet, with capture stand-ins kept out of sight",
 		getComputedStyle(document.querySelector("p") as Element).color,
 	]);
 	expect(seen).toEqual(["hidden", "rgb(9, 9, 9)"]);
+	await page.close();
+});
+
+const BUTTONS = [
+	'<!doctype html><html><head></head><body style="margin:0">',
+	'<a href="#x" id="other">elsewhere</a>',
+	// Captured while pointed at: the capture's mark must not hold the state in a live picture.
+	'<div data-capture-target="" data-capture-state="hover"><button class="b" data-capture-state="hover">Press</button></div>',
+	'<button class="b" id="second">Other</button>',
+	"</body></html>",
+].join("");
+const BUTTON_CSS = liveCss(
+	[
+		".b { color: rgb(1, 1, 1); background: rgb(10, 10, 10); border: 0; padding: 4px 8px; }",
+		".b:hover { color: rgb(2, 2, 2); }",
+		".b:active { color: rgb(3, 3, 3); }",
+		".b:focus-visible { color: rgb(4, 4, 4); }",
+		".b.is-active { background: rgb(5, 5, 5); }",
+		".b[disabled] { background: rgb(6, 6, 6); }",
+	].join("\n"),
+);
+const color = (page: Page, prop = "color") =>
+	page.evaluate(
+		(prop) =>
+			getComputedStyle(
+				document.querySelector("[data-capture-target] .b") as Element,
+			).getPropertyValue(prop),
+		prop,
+	);
+/** What the picture last told the workbench. */
+const told = (page: Page) =>
+	page.evaluate(
+		() =>
+			JSON.parse(document.documentElement.dataset.mw ?? "null") as {
+				mwRect: number[] | null;
+				mwLook?: Record<string, string>;
+			},
+	);
+
+it("is live: pointing, pressing and the keyboard act on the element as in Obsidian", async () => {
+	const page = await browser.newPage();
+	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
+	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+	// At rest, whatever state the capture was taken in.
+	expect(await color(page)).toBe("rgb(1, 1, 1)");
+	expect((await told(page)).mwLook?.["background-color"]).toBe("rgb(10, 10, 10)");
+	const box = (await told(page)).mwRect as number[];
+	const [x, y] = [(box[0] ?? 0) + 5, (box[1] ?? 0) + 5];
+	// Real hover under the pointer, real :active while pressed.
+	await page.mouse.move(x, y);
+	expect(await color(page)).toBe("rgb(2, 2, 2)");
+	await page.mouse.down();
+	expect(await color(page)).toBe("rgb(3, 3, 3)");
+	await page.mouse.up();
+	await page.mouse.move(0, 300);
+	expect(await color(page)).toBe("rgb(1, 1, 1)");
+	await page.close();
+});
+
+it("lets the keyboard reach the element, and nothing else in the window", async () => {
+	const page = await browser.newPage();
+	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
+	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+	await page.keyboard.press("Tab");
+	expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("Press");
+	expect(await color(page)).toBe("rgb(4, 4, 4)");
+	// The link before it and the button after it are out of reach.
+	await page.keyboard.press("Tab");
+	expect(await page.evaluate(() => document.activeElement?.id ?? "")).toBe("");
+	await page.close();
+});
+
+it("holds states and Obsidian's switches when the workbench says so, and reports the new look", async () => {
+	const page = await browser.newPage();
+	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
+	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+	const set = (mwSet: unknown) =>
+		page.evaluate(
+			([mwSet, origin]) => {
+				postMessage({ mwSet }, origin as string);
+				return new Promise((done) => setTimeout(done, 100));
+			},
+			[mwSet, origin],
+		);
+	await set({ states: ["hover"], toggles: [] });
+	expect(await color(page)).toBe("rgb(2, 2, 2)");
+	// Like real hover, the hold also applies to what the element sits in.
+	expect(
+		await page.evaluate(() =>
+			document.querySelector("[data-capture-target]")?.getAttribute("data-capture-state"),
+		),
+	).toBe("hover");
+	await set({ states: ["active"], toggles: [{ class: "is-active", on: true }] });
+	expect(await color(page)).toBe("rgb(3, 3, 3)");
+	expect((await told(page)).mwLook?.["background-color"]).toBe("rgb(5, 5, 5)");
+	await set({
+		states: [],
+		toggles: [
+			{ class: "is-active", on: false },
+			{ attr: ["disabled", ""], on: true },
+		],
+	});
+	expect(await color(page)).toBe("rgb(1, 1, 1)");
+	expect(await color(page, "background-color")).toBe("rgb(6, 6, 6)");
+	// A state the workbench does not know is not set, and a message from elsewhere is not heard.
+	await set({ states: ["evil x"], toggles: [] });
+	expect(await page.evaluate(() => document.querySelector("[data-capture-state]"))).toBeNull();
+	await page.close();
+});
+
+it("outlines the element and stays still for the picture of its place", async () => {
+	const page = await browser.newPage();
+	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b", true);
+	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+	const outline = await page.evaluate(() => {
+		const mark = document.body.lastElementChild as HTMLElement;
+		return [mark.style.borderColor, mark.style.pointerEvents];
+	});
+	expect(outline).toEqual(["rgb(244, 114, 182)", "none"]);
+	expect((await told(page)).mwRect).not.toBeNull();
+	await page.close();
+});
+
+it("says so when the element is not in the capture", async () => {
+	const page = await browser.newPage();
+	await open(page, BUTTONS, BUTTON_CSS, ".not-there");
+	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+	expect(await told(page)).toEqual({ mwRect: null });
 	await page.close();
 });
