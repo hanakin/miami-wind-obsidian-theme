@@ -182,9 +182,16 @@ function safeFds(pid: number): string[] {
 }
 
 export async function launch(
-	opts: { windowed?: boolean; noPointer?: boolean; mobile?: "phone" | "tablet" } = {},
+	opts: {
+		windowed?: boolean;
+		noPointer?: boolean;
+		mobile?: "phone" | "tablet";
+		/** Device scale factor (default 1, as every capture): 2 for sharp pictures. */
+		scale?: number;
+	} = {},
 ): Promise<Session> {
 	const windowed = opts.windowed === true;
+	const scale = opts.scale ?? 1;
 	await prepareVault();
 	const env: Record<string, string> = {};
 	for (const [k, v] of Object.entries(process.env)) {
@@ -204,14 +211,14 @@ export async function launch(
 		"--disable-gpu",
 		// Mike's vault uses the "system" base theme; his desktop is dark, a headless window is not.
 		"--force-dark-mode",
-		"--force-device-scale-factor=1",
+		`--force-device-scale-factor=${scale}`,
 		"--disable-backgrounding-occluded-windows",
 		"--disable-renderer-backgrounding",
 		...(windowed
 			? ["--ozone-platform=wayland"]
 			: [
 					"--ozone-platform=headless",
-					`--ozone-override-screen-size=${WIDTH},${HEIGHT}`,
+					`--ozone-override-screen-size=${WIDTH * scale},${HEIGHT * scale}`,
 					// Headless has no pointer device, so Blink reports (hover: none) and turns off
 					// Obsidian's @media (hover: hover) rules. Report a mouse, as on Mike's desktop.
 					...(opts.noPointer
