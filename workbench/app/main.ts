@@ -441,36 +441,55 @@ function whereControl(where: Where, path: string, name: string): HTMLElement {
 	const row = (term: string, value: Child) =>
 		value && h("div", {}, h("dt", {}, term), h("dd", {}, value));
 	const steps = where.steps ?? [];
-	return h(
-		"div",
-		{ class: "where" },
-		h("button", { type: "button", class: "where-button", "aria-haspopup": "true" }, "Where"),
-		h(
-			"div",
-			{ class: "where-card", role: "group", "aria-label": `Where to find: ${name}` },
-			h(
-				"dl",
-				{},
-				row("View", where.view),
-				row(
-					"How to get there",
-					steps.length > 0 && h("ol", {}, ...steps.map((step) => h("li", {}, step))),
-				),
-				row("On screen", where.region),
-			),
-			// A picture of the place as Obsidian draws it without any theme, the element outlined.
-			h("img", {
-				src: `/where/${path.replaceAll("/", "--")}.png`,
-				alt: `${name}, outlined in its place in Obsidian`,
-				loading: "lazy",
-			}),
-			h(
-				"p",
-				{ class: "aside" },
-				"Default Obsidian, the element outlined. Only what holds it is drawn.",
-			),
-		),
+	// A picture of the place as real Obsidian draws it without any theme, the element outlined.
+	const picture = h(
+		"figure",
+		{},
+		h("img", {
+			src: `/where/${path.replaceAll("/", "--")}.png`,
+			// Most are this size; saying so keeps the card's height known before the picture loads.
+			width: "560",
+			height: "340",
+			alt: `${name}, outlined in its place in Obsidian`,
+			loading: "lazy",
+		}),
+		h("figcaption", { class: "aside" }, "Default Obsidian, with the element outlined."),
 	);
+	// A placement no picture was shot for has the words only.
+	picture.querySelector("img")?.addEventListener("error", () => picture.remove());
+	const button = h(
+		"button",
+		{ type: "button", class: "where-button", "aria-haspopup": "true" },
+		"Where",
+	);
+	const card = h(
+		"div",
+		{ class: "where-card", role: "group", "aria-label": `Where to find: ${name}` },
+		h(
+			"dl",
+			{},
+			row("View", where.view),
+			row(
+				"How to get there",
+				steps.length > 0 && h("ol", {}, ...steps.map((step) => h("li", {}, step))),
+			),
+			row("On screen", where.region),
+		),
+		picture,
+	);
+	// The card opens under the button, moved as far as it must to stay whole inside the window.
+	const place = () =>
+		requestAnimationFrame(() => {
+			const at = button.getBoundingClientRect();
+			const size = card.getBoundingClientRect();
+			const left = Math.max(12, Math.min(at.left, innerWidth - size.width - 12));
+			const top = Math.max(12, Math.min(at.bottom + 6, innerHeight - size.height - 12));
+			card.style.left = `${left}px`;
+			card.style.top = `${top}px`;
+		});
+	button.addEventListener("pointerenter", place);
+	button.addEventListener("focus", place);
+	return h("div", { class: "where" }, button, card);
 }
 
 // --- Component page -----------------------------------------------------------------------

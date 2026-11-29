@@ -65,10 +65,10 @@ const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"
  * switches: states to hold, classes and attributes to set.
  *
  * `pick` is the element's selector inside the capture (null: the capture's own target). `page`
- * is the workbench's origin, the only one listened to and reported to. With `where`, the element
- * is only outlined, for the "where is it" picture. `match` says which match of `pick` is meant.
+ * is the workbench's origin, the only one listened to and reported to. `match` says which match of
+ * `pick` is meant.
  */
-const live = (pick: string | null, page: string, where: boolean, match: number) => `
+const live = (pick: string | null, page: string, match: number) => `
 	const pick = ${asData(pick)};
 	const MATCH = ${asData(match)};
 	// States the element's surroundings hold throughout: "hover" for an element Obsidian shows
@@ -137,15 +137,6 @@ const live = (pick: string | null, page: string, where: boolean, match: number) 
 			mwLook: Object.fromEntries(LOOK.map((p) => [p, style.getPropertyValue(p)])),
 		});
 	};
-	if (${where}) {
-		// A picture of the place: the element is outlined, and nothing reacts.
-		const r = el.getBoundingClientRect();
-		const mark = document.createElement("div");
-		mark.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:2px solid #f472b6;border-radius:6px;left:" + (r.x - 5) + "px;top:" + (r.y - 5) + "px;width:" + (r.width + 10) + "px;height:" + (r.height + 10) + "px";
-		document.body.appendChild(mark);
-		return report();
-	}
-
 	// The keyboard reaches this element only, and only when Obsidian lets it take focus.
 	for (const f of document.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]")) {
 		if (!el.contains(f)) f.setAttribute("tabindex", "-1");
@@ -179,7 +170,6 @@ export function frameDocument(o: {
 	pick: string | null;
 	/** The workbench page's origin. */
 	page: string;
-	where: boolean;
 	/** Which match of `pick` is meant, counted from 0. */
 	match?: number;
 	nonce: string;
@@ -205,7 +195,7 @@ addEventListener("load", async () => {
 	}
 	delete document.elementsFromPoint;
 	await document.fonts.ready;
-	${live(o.pick, o.page, o.where, o.match ?? 0)}
+	${live(o.pick, o.page, o.match ?? 0)}
 });`;
 	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8"><link id="replay" rel="stylesheet" href="${o.stylesheet}"><script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }

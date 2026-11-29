@@ -274,7 +274,6 @@ function guarded(handle: Handler): Handler {
  * A picture is asked for by side and by place on a component page, never by a selector:
  *   /frame/<side hash>/<page>/<kind>            the kind itself
  *   /frame/<side hash>/<page>/<kind>/<variation>
- * `?where` gives the still picture the "where is it" images are made from.
  */
 export function frameHandler(
 	at: Addresses,
@@ -309,7 +308,6 @@ export function frameHandler(
 							stylesheet: `${origin}/css/replay/${stylesheet}.css`,
 							pick: place.pick ?? null,
 							page: at.page,
-							where: url.searchParams.has("where"),
 							match: place.match,
 							nonce,
 							quirks: Boolean(fixture.quirks),

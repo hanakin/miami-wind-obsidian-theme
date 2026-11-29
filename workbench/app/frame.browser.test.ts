@@ -22,7 +22,6 @@ async function open(
 	fixture: string,
 	css = "",
 	pick: string | null = null,
-	where = false,
 ): Promise<string[]> {
 	const requested: string[] = [];
 	const call = await replayCall({
@@ -45,7 +44,6 @@ async function open(
 					pick,
 					// In these tests the frame is the page itself, so it listens to its own origin.
 					page: origin,
-					where,
 					nonce: "N1",
 					quirks: false,
 				}),
@@ -225,19 +223,6 @@ it("holds states and Obsidian's switches when the workbench says so, and reports
 	// A state the workbench does not know is not set, and a message from elsewhere is not heard.
 	await set({ states: ["evil x"], toggles: [] });
 	expect(await page.evaluate(() => document.querySelector("[data-capture-state]"))).toBeNull();
-	await page.close();
-});
-
-it("outlines the element and stays still for the picture of its place", async () => {
-	const page = await browser.newPage();
-	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b", true);
-	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
-	const outline = await page.evaluate(() => {
-		const mark = document.body.lastElementChild as HTMLElement;
-		return [mark.style.borderColor, mark.style.pointerEvents];
-	});
-	expect(outline).toEqual(["rgb(244, 114, 182)", "none"]);
-	expect((await told(page)).mwRect).not.toBeNull();
 	await page.close();
 });
 

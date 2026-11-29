@@ -42,7 +42,6 @@ it("puts one script in the frame, behind the nonce, and nothing can close it ear
 		stylesheet: "/css/replay/abc.css",
 		pick: "button</script><script>evil()",
 		page: "http://127.0.0.1:5175",
-		where: false,
 		nonce: "N1",
 		quirks: false,
 	});
@@ -59,7 +58,6 @@ it("puts one script in the frame, behind the nonce, and nothing can close it ear
 			stylesheet: "/s.css",
 			pick: null,
 			page: "http://127.0.0.1:5175",
-			where: false,
 			nonce: "N1",
 			quirks: true,
 		}).startsWith("<html>"),
