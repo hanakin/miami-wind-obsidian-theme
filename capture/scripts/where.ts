@@ -1,11 +1,11 @@
-// "Where is it" pictures for the workbench: each placement of a component, in place, in Obsidian's
-// own look (no theme, dark), sharp (device scale 2), with a red circle around exactly that element.
-// The whole window (the whole screen on phone and tablet), or the whole dialog, menu or popover with
-// some of the app around it. Settings are the whole Settings window.
-// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--input <workbench-components.json>] [--out <dir>]
+// "Where is it" pictures for the workbench: clean shots of Obsidian's own look (no theme, dark, device
+// scale 2), and for each placement of a component the red ring to draw around exactly that element.
+// Always the whole window (the whole screen on phone and tablet); Settings open in their own window.
+// Places on the same screen share one image.
+// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--input <workbench-components.json>] [--out <dir>] [--preview <dir>]
 // Runs the scenes the fixtures come from in its own isolated Obsidian (CAPTURE_INSTANCE=where-app) and
-// touches no fixture. Output: <out>/<Obsidian version>/ (default <work dir>/where), one PNG per
-// placement and index.json.
+// touches no fixture. Output: <out>/<Obsidian version>/ (default <work dir>/where): <screen>.png and
+// index.json. Not committed. --preview also writes each place with its ring drawn, to check by eye.
 import {
 	existsSync,
 	mkdirSync,
@@ -17,6 +17,7 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import optimise, { init as initOxipng } from "@jsquash/oxipng/optimise.js";
 import type { CDPSession, Page } from "playwright";
 import type { AppInventory, CommandResult } from "./discover.ts";
 import { closeExtraPages, pageFor, restoreLayout, snapshotLayout } from "./discover.ts";
@@ -27,11 +28,12 @@ import type { Ctx, ItemDef, Scene } from "./types.ts";
 
 const SCALE = 2;
 const RED = "#ff0000";
-/** Shown whole, with this much of the app around them (CSS px); everything else shows its window. */
+/** The main window: big enough for every panel, small enough that a panel is not tiny in it. */
+const WINDOW: [number, number] = [1400, 900];
 const POPUPS = ".modal:not(.mod-settings), .menu, .popover, .prompt, .suggestion-container";
-const AROUND = 140;
-/** And at least this much of the window, so a small menu is sharp when it fills a page. */
-const LEAST = [1000, 640] as const;
+/** The ring, in CSS px: red, with a thin white edge on both sides. */
+const RING = { red: 2.5, edge: 0.5 };
+const px = (v: number) => Math.round(v * SCALE);
 /** A better scene than the first that shows it. */
 const PREFER: Record<string, string> = {
 	// On a callout, as its steps say.
@@ -89,6 +91,7 @@ const components = args("--component").length
 	: ["button", "text-icon-button", "icon-button"];
 const only = args("--only");
 const outRoot = args("--out")[0] ?? join(WORK, "where");
+const previewDir = args("--preview")[0];
 
 interface Variation {
 	id: string;
@@ -117,35 +120,45 @@ interface Placement {
 	/** Fixtures that show it, best first. */
 	fixtures: string[];
 }
+interface Screen {
+	file: string;
+	/** The image's size in its own pixels. */
+	size: number[];
+	window: number[];
+	bytes: number;
+}
 interface Picture {
-	placement: string;
+	/** The clean image (screens), and the ring to draw on it, all in the image's own pixels. */
+	screen: string;
+	/** The middle of the ring's line: x, y, width, height, and its corner radius. */
+	circle: number[];
+	round: number;
+	/** Space between the element's own paint and the ring, in image pixels (smaller where something is close). */
+	clear: number;
+	/** How many sampled points of the line still lie on something else: 0 unless nothing fits. */
+	touches: number;
+	/** The element's box. */
+	box: number[];
 	/** The example as the component list names it: querySelectorAll(selector)[match] in this capture. */
 	capture: string;
 	selector: string;
 	match: number;
-	file: string;
+	label: string;
 	/** The capture whose scene the picture was taken in, when it is not the example's. */
 	takenIn?: string;
-	obsidianVersion: string;
-	/** Pixels of the picture per CSS pixel. */
-	deviceScale: number;
-	/** The picture's size in its own pixels. */
-	size: number[];
-	/** The element and the red circle drawn around it, in the picture's pixels: x, y, width, height. */
-	box: number[];
-	circle: number[];
-	/** The part of the window the picture shows, and the element in the window, in CSS pixels. */
-	region: number[];
-	element: number[];
-	window: number[];
-	label: string;
 	/** Set when the element only shows on hover and the picture holds that state. */
 	revealedBy?: "hover";
 	/** How the picture differs from the example, when it needed other steps. */
 	note?: string;
-	bytes: number;
 }
 
+await initOxipng(
+	await WebAssembly.compile(
+		readFileSync(
+			Bun.resolveSync("@jsquash/oxipng/codec/pkg/squoosh_oxipng_bg.wasm", import.meta.dir),
+		),
+	),
+);
 const inputText = readFileSync(input, "utf8");
 const file = JSON.parse(inputText) as {
 	generated?: string;
@@ -190,7 +203,10 @@ const checklist = JSON.parse(readFileSync(`${CAPTURE}checklist.json`, "utf8")) a
 	inventory: AppInventory;
 	commands: CommandResult[];
 };
+/** The last shot of the screen as it now is; a scroll, steps or a forced hover since drop it. */
+const taken: { item?: string; page?: Page; shot?: Buffer } = {};
 const pictures: Record<string, Picture> = {};
+const screens: Record<string, Screen> = {};
 const errors = new Map<string, string[]>();
 const fail = (p: Placement, fixture: string, why: string): void => {
 	errors.set(p.id, [...(errors.get(p.id) ?? []), `${fixture}: ${why}`]);
@@ -230,18 +246,26 @@ const partial = only.length > 0 || args("--component").length > 0;
 const before =
 	partial && existsSync(indexPath)
 		? (JSON.parse(readFileSync(indexPath, "utf8")) as {
-				pictures: Record<string, Picture>;
+				screens: typeof screens;
+				places: typeof pictures;
 				skipped: typeof skipped;
 			})
-		: { pictures: {}, skipped: [] };
+		: { screens: {}, places: {}, skipped: [] };
 const attempted = new Set([...todo.map((p) => p.id), ...skipped.map((s) => s.id)]);
-const all = Object.fromEntries(
-	[
-		...Object.entries(before.pictures).filter(([id]) => !attempted.has(id)),
-		...Object.entries(pictures),
-	].sort(([a], [b]) => a.localeCompare(b)),
+const byId = <T>(o: Record<string, T>) =>
+	Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+const places = byId({
+	...Object.fromEntries(Object.entries(before.places).filter(([id]) => !attempted.has(id))),
+	...pictures,
+});
+const used = new Set(Object.values(places).map((p) => p.screen));
+const keptScreens = byId(
+	Object.fromEntries(
+		Object.entries({ ...before.screens, ...screens }).filter(([id]) => used.has(id)),
+	),
 );
 const index = {
+	schema: 2,
 	obsidianVersion: version,
 	look: "default Obsidian: no theme, dark",
 	generated: new Date().toISOString(),
@@ -251,25 +275,37 @@ const index = {
 		generated: file.generated ?? null,
 		sha256: new Bun.CryptoHasher("sha256").update(inputText).digest("hex"),
 	},
-	key: "component/place",
-	mark: `a red circle (${RED}) drawn in the picture`,
 	deviceScale: SCALE,
-	pictures: all,
+	/** How to draw a place's ring on its screen, in image pixels. */
+	ring: {
+		shape: "rounded rectangle: circle is the middle of its line, round its corner radius",
+		edge: { color: "#ffffff", width: px(RING.red + 2 * RING.edge) },
+		line: { color: RED, width: px(RING.red) },
+		order: "edge first, line over it; no fill",
+		overflow: "it can reach past the image's edge by up to 24 px: do not clip it there",
+	},
+	screens: keptScreens,
+	places,
 	skipped: [...before.skipped.filter((s) => !attempted.has(s.id)), ...skipped].sort((a, b) =>
 		a.id.localeCompare(b.id),
 	),
 };
 writeFileSync(indexPath, `${JSON.stringify(index, null, "\t")}\n`);
-const kept = new Set(Object.values(all).map((p) => p.file));
+const kept = new Set(Object.values(keptScreens).map((x) => x.file));
 for (const name of readdirSync(outDir))
 	if (name.endsWith(".png") && !kept.has(name)) rmSync(join(outDir, name));
-const bytes = Object.values(all).reduce((n, p) => n + p.bytes, 0);
-console.log(`${outDir}: ${Object.keys(all).length} pictures, ${bytes} bytes`);
+const bytes = Object.values(keptScreens).reduce((n, x) => n + x.bytes, 0);
+console.log(
+	`${outDir}: ${Object.keys(places).length} places on ${Object.keys(keptScreens).length} screens, ${bytes} bytes`,
+);
+for (const [id, p] of Object.entries(places))
+	if (p.touches) console.log(`  ring touches something: ${id} (${p.touches})`);
 for (const s of index.skipped) console.log(`  skipped ${s.id}: ${s.reason}`);
 
 async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]): Promise<void> {
 	const session = await launch({
 		scale: SCALE,
+		size: WINDOW,
 		...(mode === "desktop" ? {} : { noPointer: true, mobile: mode }),
 	});
 	try {
@@ -282,6 +318,7 @@ async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]):
 		)) as string;
 		outDir = join(outRoot, version);
 		mkdirSync(outDir, { recursive: true });
+		if (previewDir) mkdirSync(previewDir, { recursive: true });
 		await main.evaluate(
 			'(async () => { app.customCss.setTheme(""); await new Promise((r) => setTimeout(r, 800)); })()',
 		);
@@ -342,6 +379,7 @@ async function runScene(
 		for (const item of items.slice(0, last + 1)) {
 			const here = wanted.get(item.id) ?? [];
 			try {
+				taken.item = undefined;
 				await prepare(page, item);
 				for (const p of here) await shoot(page, main, cdp, p, item.id);
 			} catch (e) {
@@ -373,8 +411,12 @@ interface Found {
 	visible: boolean;
 	why: string;
 	box: [number, number, number, number];
-	/** The popups to show whole (its own, and any other open one), or none: the window. */
+	/** The open dialog, menu or popover it is in, if any. */
 	popups: [number, number, number, number][];
+	/** What it paints itself: its box when that shows, else its icon and text. */
+	own: [number, number, number, number][];
+	/** What is drawn around it: icons, text, fields and filled buttons of others. */
+	near: [number, number, number, number][];
 	label: string;
 	window: [number, number];
 }
@@ -404,7 +446,37 @@ async function pick(page: Page, p: Placement): Promise<Found | null> {
 			const r = e.getBoundingClientRect();
 			const rect = (x) => { const b = x.getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
 			const popups = e.closest(${JSON.stringify(POPUPS)}) ? [...document.querySelectorAll(${JSON.stringify(POPUPS)})].filter((x) => x.getClientRects().length).map(rect) : [];
-			return { visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: [r.x, r.y, r.width, r.height], popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
+			// What paints: text runs, icons, pictures and fields, and controls with a fill or border.
+			const fill = (x) => { const c = getComputedStyle(x); return (!/^rgba\\(.*, 0\\)$|transparent/.test(c.backgroundColor)) || c.backgroundImage !== "none" || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== "none"; };
+			const paints = (root, skip) => {
+				const out = [];
+				const seen = (b, x) => b.width > 0.5 && b.height > 0.5 && b.right > r.left - 60 && b.left < r.right + 60 && b.bottom > r.top - 60 && b.top < r.bottom + 60 && getComputedStyle(x).visibility === "visible";
+				const range = document.createRange();
+				const walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+				for (let n = walk.currentNode; n; n = walk.nextNode()) {
+					if (n.nodeType === 3) {
+						if (!n.data.trim() || (skip && skip.contains(n))) continue;
+						range.selectNodeContents(n);
+						for (const b of range.getClientRects()) if (seen(b, n.parentElement)) out.push([n.parentElement, b]);
+						continue;
+					}
+					if (skip && (skip === n || skip.contains(n) || n.contains(skip))) continue;
+					if (n.parentElement?.closest("svg")) continue;
+					if (n.matches("svg, img, input, select, textarea, video, audio") || (n.matches("button, .clickable-icon, .checkbox-container, .dropdown, [role=button], .tag, .multi-select-pill") && fill(n))) { const b = n.getBoundingClientRect(); if (seen(b, n)) out.push([n, b]); }
+				}
+				// Only the parts on top, in 8 px tiles: not the page under a dialog or menu.
+				const tiles = [];
+				for (const [x, b] of out)
+					for (let ty = Math.max(b.top, r.top - 60); ty < Math.min(b.bottom, r.bottom + 60); ty += 8)
+						for (let tx = Math.max(b.left, r.left - 60); tx < Math.min(b.right, r.right + 60); tx += 8) {
+							const w = Math.min(8, b.right - tx), h = Math.min(8, b.bottom - ty);
+							const hit = document.elementFromPoint(tx + w / 2, ty + h / 2);
+							if (!hit || hit === x || x.contains(hit) || hit.contains(x)) tiles.push([tx, ty, w, h]);
+						}
+				return tiles;
+			};
+			const inner = fill(e) ? [] : paints(e, null);
+			return { own: inner.length ? inner : [[r.x, r.y, r.width, r.height]], near: paints(document.body, e), visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: [r.x, r.y, r.width, r.height], popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
@@ -425,9 +497,11 @@ async function shoot(
 	let found = await pick(page, p);
 	if (!found) return fail(p, fixture, "the named element is not in this window");
 	let hover = false;
+	let moved = false;
 	const forced: number[] = [];
 	try {
 		if (!found.visible) {
+			moved = true;
 			await page.evaluate('window.__where.scrollIntoView({ block: "center", inline: "nearest" })');
 			await Bun.sleep(400);
 			found = (await pick(page, p)) ?? found;
@@ -464,8 +538,13 @@ async function shoot(
 		await Bun.sleep(200);
 		const dpr = (await page.evaluate("devicePixelRatio")) as number;
 		if (dpr !== SCALE) throw new Error(`device scale ${dpr}`);
-		const shot = await page.screenshot();
-		pictures[p.id] = draw(shot, p, fixture, found, hover);
+		// Places of one item on an untouched screen share the shot itself.
+		if (steps || moved || hover) taken.item = undefined;
+		const same = taken.item === fixture && taken.page === page;
+		const shot = same && taken.shot ? taken.shot : await page.screenshot();
+		// (What a forced hover showed is gone for the next place.)
+		if (!hover) Object.assign(taken, { item: fixture, page, shot });
+		pictures[p.id] = await record(shot, p, fixture, found, hover);
 	} finally {
 		for (const nodeId of forced)
 			await cdp
@@ -474,108 +553,170 @@ async function shoot(
 	}
 }
 
-/** Cuts the picture out of the window shot and draws the red circle. */
-function draw(shot: Buffer, p: Placement, fixture: string, f: Found, hover: boolean): Picture {
-	const [ww, wh] = f.window;
-	const [ex, ey, ew, eh] = f.box;
-	let [x0, y0, x1, y1] = [0, 0, ww, wh];
-	// A phone or tablet always shows its whole screen.
-	if (f.popups.length && kind(sceneOf.get(fixture)) === "desktop") {
-		for (const [px, py, pw, ph] of f.popups)
-			if (px < -1 || py < -1 || px + pw > ww + 1 || py + ph > wh + 1)
-				throw new Error("the dialog or menu does not fit in the window");
-		x0 = Math.max(0, Math.floor(Math.min(ex, ...f.popups.map((b) => b[0])) - AROUND));
-		y0 = Math.max(0, Math.floor(Math.min(ey, ...f.popups.map((b) => b[1])) - AROUND));
-		x1 = Math.min(ww, Math.ceil(Math.max(ex + ew, ...f.popups.map((b) => b[0] + b[2])) + AROUND));
-		y1 = Math.min(wh, Math.ceil(Math.max(ey + eh, ...f.popups.map((b) => b[1] + b[3])) + AROUND));
-	}
-	// (Widened evenly, and slid back inside the window.)
-	const widen = (a: number, b: number, least: number, max: number) => {
-		const more = Math.max(0, Math.min(least, max) - (b - a));
-		const from = Math.max(0, Math.min(max - (b - a) - more, Math.floor(a - more / 2)));
-		return [from, from + (b - a) + more] as const;
+type Box = [number, number, number, number];
+interface Ring {
+	/** The middle of the ring's line, in window CSS px, and its corner radius. */
+	box: Box;
+	round: number;
+	gap: number;
+	touches: number;
+}
+
+/**
+ * The ring: a circle around an icon, a rounded shape around a wide button, with as much clearance
+ * as fits without its line touching the element or anything drawn beside it.
+ */
+function ringAround(f: Found): Ring {
+	const [x0 = 0, y0 = 0, x1 = 0, y1 = 0] = [
+		Math.min(...f.own.map((b) => b[0])),
+		Math.min(...f.own.map((b) => b[1])),
+		Math.max(...f.own.map((b) => b[0] + b[2])),
+		Math.max(...f.own.map((b) => b[1] + b[3])),
+	];
+	const [w, h] = [x1 - x0, y1 - y0];
+	const half = RING.red / 2 + RING.edge;
+	const shapes: Ring[] = [];
+	const circle = (gap: number) => {
+		const r = Math.hypot(w, h) / 2 + gap + half;
+		shapes.push({ box: [x0 + w / 2 - r, y0 + h / 2 - r, 2 * r, 2 * r], round: r, gap, touches: 0 });
 	};
-	[x0, x1] = widen(x0, x1, LEAST[0], ww);
-	[y0, y1] = widen(y0, y1, LEAST[1], wh);
-	// The circle clears the element's corners; a wide element gets a rounded shape.
-	const wide = ew > eh * 1.6;
-	const r = Math.hypot(ew, eh) / 2 + 6;
-	const pad = 11;
-	const [cx, cy, cw, ch] = wide
-		? [ex - pad, ey - pad, ew + 2 * pad, eh + 2 * pad]
-		: [ex + ew / 2 - r, ey + eh / 2 - r, 2 * r, 2 * r];
-	// Room for a circle that would cross the picture's edge (a button in a window's corner).
-	const edge = 6;
-	const grow = [x0 - (cx - edge), y0 - (cy - edge), cx + cw + edge - x1, cy + ch + edge - y1].map(
-		(v) => Math.max(0, Math.ceil(v)),
-	);
-	const [gl = 0, gt = 0, gr = 0, gb = 0] = grow;
-	const px = (v: number) => Math.round(v * SCALE);
-	const at = (x: number, y: number, w: number, h: number) =>
-		[px(x - x0 + gl), px(y - y0 + gt), px(w), px(h)] as const;
-	const circle = at(cx, cy, cw, ch);
-	const round = wide ? Math.min(circle[3] / 2, px(26)) : circle[3] / 2;
-	const shape = `roundrectangle ${circle[0]},${circle[1]} ${circle[0] + circle[2]},${circle[1] + circle[3]} ${round},${round}`;
-	const size = [px(x1 - x0 + gl + gr), px(y1 - y0 + gt + gb)] as const;
-	const name = `${p.id.replace("/", ".")}.png`;
-	const path = join(outDir, name);
-	const tmp = `${path}.full.png`;
-	writeFileSync(tmp, shot);
-	try {
-		const out = Bun.spawnSync([
-			"magick",
-			tmp,
-			"-crop",
-			`${px(x1 - x0)}x${px(y1 - y0)}+${px(x0)}+${px(y0)}`,
-			"+repage",
-			"-background",
-			"#0b0b0b",
-			"-gravity",
-			"NorthWest",
-			...(gl || gt ? ["-splice", `${px(gl)}x${px(gt)}`] : []),
-			...(gr || gb ? ["-extent", `${size[0]}x${size[1]}`] : []),
-			"-fill",
-			"none",
-			"-stroke",
-			"#ffffff",
-			"-strokewidth",
-			"15",
-			"-draw",
-			shape,
-			"-stroke",
-			RED,
-			"-strokewidth",
-			"10",
-			"-draw",
-			shape,
-			"-strip",
-			"-define",
-			"png:compression-level=9",
-			path,
-		]);
-		if (out.exitCode !== 0) throw new Error(`magick: ${out.stderr}`);
-	} finally {
-		rmSync(tmp, { force: true });
+	const rounded = (gap: number, round: number) => {
+		const d = gap + half;
+		const height = h + 2 * d;
+		shapes.push({
+			box: [x0 - d, y0 - d, w + 2 * d, height],
+			round: Math.min(round, height / 2, (w + 2 * d) / 2),
+			gap,
+			touches: 0,
+		});
+	};
+	if (w <= h * 1.6) for (const gap of [7, 6, 5, 4, 3, 2]) circle(gap);
+	for (const gap of [8, 7, 6, 5, 4, 3, 2, 1])
+		for (const round of [22, 14, 9, 6]) rounded(gap, round);
+	const others = [...f.near, ...f.own];
+	let best = shapes[0] as Ring;
+	let least = Number.POSITIVE_INFINITY;
+	for (const s of shapes) {
+		const hits = touches(s, half, others);
+		if (hits < least) [best, least] = [{ ...s, touches: hits }, hits];
+		if (!hits) break;
 	}
-	const tenth = (v: number[]) => v.map((n) => Math.round(n * 10) / 10);
-	return {
-		placement: p.id,
+	return best;
+}
+
+/** How many points of a ring's line lie on one of the boxes. */
+function touches(s: Ring, half: number, boxes: Box[]): number {
+	const [x, y, w, h] = s.box;
+	const r = s.round;
+	let n = 0;
+	// Around the outline, at both edges of the line and its middle.
+	const steps = 240;
+	for (let i = 0; i < steps; i++) {
+		const a = (i / steps) * 2 * Math.PI;
+		const [dx, dy] = [Math.cos(a), Math.sin(a)];
+		const cx = dx > 0 ? x + w - r : x + r;
+		const cy = dy > 0 ? y + h - r : y + r;
+		const points: [number, number][] = [];
+		for (const d of [-half, 0, half]) points.push([cx + dx * (r + d), cy + dy * (r + d)]);
+		// The straight sides.
+		const t = i / steps;
+		for (const d of [-half, 0, half])
+			points.push(
+				[x + r + t * (w - 2 * r), y - d],
+				[x + r + t * (w - 2 * r), y + h + d],
+				[x - d, y + r + t * (h - 2 * r)],
+				[x + w + d, y + r + t * (h - 2 * r)],
+			);
+		for (const [px, py] of points)
+			if (boxes.some((b) => px > b[0] && px < b[0] + b[2] && py > b[1] && py < b[1] + b[3])) n++;
+	}
+	return n;
+}
+
+/** Keeps a clean window shot once, without losing a pixel; the same screen is the same file. */
+async function keep(shot: Buffer, f: Found): Promise<string> {
+	const id = new Bun.CryptoHasher("sha256").update(shot).digest("hex").slice(0, 16);
+	if (screens[id]) return id;
+	const name = `${id}.png`;
+	const path = join(outDir, name);
+	const small = await optimise(
+		shot.buffer.slice(shot.byteOffset, shot.byteOffset + shot.byteLength) as ArrayBuffer,
+		{ level: 3, interlace: false, optimiseAlpha: false },
+	);
+	writeFileSync(path, new Uint8Array(small));
+	const [w, h] = f.window;
+	screens[id] = {
+		file: name,
+		size: [px(w), px(h)],
+		window: [w, h],
+		bytes: statSync(path).size,
+	};
+	return id;
+}
+
+/** A place's picture: its screen and the ring to draw on it. */
+async function record(
+	shot: Buffer,
+	p: Placement,
+	fixture: string,
+	f: Found,
+	hover: boolean,
+): Promise<Picture> {
+	const [ww, wh] = f.window;
+	for (const [x, y, w, h] of f.popups)
+		if (
+			kind(sceneOf.get(fixture)) === "desktop" &&
+			(x < -1 || y < -1 || x + w > ww + 1 || y + h > wh + 1)
+		)
+			throw new Error("its dialog or menu does not fit in the window");
+	const ring = ringAround(f);
+	const image = (b: Box) => b.map(px);
+	const picture: Picture = {
+		screen: await keep(shot, f),
+		circle: image(ring.box),
+		round: px(ring.round),
+		clear: px(ring.gap),
+		touches: ring.touches,
+		box: image(f.box),
 		capture: p.capture,
 		selector: p.selector,
 		match: p.match,
-		file: name,
-		...(fixture === p.capture ? {} : { takenIn: fixture }),
-		obsidianVersion: version,
-		deviceScale: SCALE,
-		size: [...size],
-		box: [...at(ex, ey, ew, eh)],
-		circle: [...circle],
-		region: [x0, y0, x1 - x0, y1 - y0],
-		element: tenth([ex, ey, ew, eh]),
-		window: [ww, wh],
 		label: f.label,
+		...(fixture === p.capture ? {} : { takenIn: fixture }),
 		...(hover ? { revealedBy: "hover" as const } : {}),
 		...(STEPS[p.id] ? { note: STEPS[p.id]?.note ?? "" } : {}),
-		bytes: statSync(path).size,
 	};
+	if (previewDir) preview(p.id, picture);
+	return picture;
+}
+
+/** The place with its ring drawn as the index says, to check by eye (24 px of room for the overflow). */
+function preview(id: string, p: Picture): void {
+	const room = 24;
+	const [x = 0, y = 0, w = 0, h = 0] = p.circle.map((v, i) => (i < 2 ? v + room : v));
+	const shape = `roundrectangle ${x},${y} ${x + w},${y + h} ${p.round},${p.round}`;
+	const stroke = (color: string, width: number) => [
+		"-stroke",
+		color,
+		"-strokewidth",
+		String(width),
+		"-draw",
+		shape,
+	];
+	const out = Bun.spawnSync([
+		"magick",
+		join(outDir, screens[p.screen]?.file ?? ""),
+		"-alpha",
+		"off",
+		"-bordercolor",
+		"#0b0b0b",
+		"-border",
+		String(room),
+		"-fill",
+		"none",
+		...stroke("#ffffff", px(RING.red + 2 * RING.edge)),
+		...stroke(RED, px(RING.red)),
+		join(previewDir ?? "", `${id.replace("/", ".")}.png`),
+	]);
+	if (out.exitCode !== 0) throw new Error(`magick: ${out.stderr}`);
 }

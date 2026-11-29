@@ -104,7 +104,7 @@ async function styleSettingsDir(): Promise<string> {
 }
 
 /** Copies the sample vault and theme into the throwaway work dir. Fresh every run. */
-async function prepareVault(): Promise<void> {
+async function prepareVault(width: number, height: number): Promise<void> {
 	if (!WORK.startsWith(join(homedir(), "Work/"))) throw new Error(`Refusing work dir ${WORK}`);
 	rmSync(VAULT, { recursive: true, force: true });
 	rmSync(CONFIG_HOME, { recursive: true, force: true });
@@ -131,7 +131,7 @@ async function prepareVault(): Promise<void> {
 	);
 	writeFileSync(
 		join(USER_DATA, `${VAULT_ID}.json`),
-		JSON.stringify({ x: 0, y: 0, width: WIDTH, height: HEIGHT, isMaximized: false }),
+		JSON.stringify({ x: 0, y: 0, width, height, isMaximized: false }),
 	);
 }
 
@@ -188,11 +188,14 @@ export async function launch(
 		mobile?: "phone" | "tablet";
 		/** Device scale factor (default 1, as every capture): 2 for sharp pictures. */
 		scale?: number;
+		/** The main window's size (default WIDTH x HEIGHT, as every capture). */
+		size?: [number, number];
 	} = {},
 ): Promise<Session> {
 	const windowed = opts.windowed === true;
 	const scale = opts.scale ?? 1;
-	await prepareVault();
+	const [width, height] = opts.size ?? [WIDTH, HEIGHT];
+	await prepareVault(width, height);
 	const env: Record<string, string> = {};
 	for (const [k, v] of Object.entries(process.env)) {
 		if (v !== undefined && !SESSION_VARS.includes(k)) env[k] = v;
@@ -218,7 +221,7 @@ export async function launch(
 			? ["--ozone-platform=wayland"]
 			: [
 					"--ozone-platform=headless",
-					`--ozone-override-screen-size=${WIDTH * scale},${HEIGHT * scale}`,
+					`--ozone-override-screen-size=${width * scale},${height * scale}`,
 					// Headless has no pointer device, so Blink reports (hover: none) and turns off
 					// Obsidian's @media (hover: hover) rules. Report a mouse, as on Mike's desktop.
 					...(opts.noPointer
@@ -285,7 +288,7 @@ export async function launch(
 		const emulated = (await page.evaluate("!!localStorage.getItem('EmulateMobile')")) as boolean;
 		if (size || emulated) {
 			await page.evaluate(
-				`(() => { ${size ? "localStorage.setItem('EmulateMobile', '1')" : "localStorage.removeItem('EmulateMobile')"}; require("electron").remote.getCurrentWindow().setContentSize(${size?.[0] ?? WIDTH}, ${size?.[1] ?? HEIGHT}); })()`,
+				`(() => { ${size ? "localStorage.setItem('EmulateMobile', '1')" : "localStorage.removeItem('EmulateMobile')"}; require("electron").remote.getCurrentWindow().setContentSize(${size?.[0] ?? width}, ${size?.[1] ?? height}); })()`,
 			);
 			await Bun.sleep(400);
 			await page.evaluate("location.reload()").catch(() => undefined);
