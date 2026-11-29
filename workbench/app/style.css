@@ -594,7 +594,13 @@ button.place-name[aria-pressed="true"] {
 	margin-top: 16px;
 }
 
+/* The steps to get there, numbered. */
 .where-card ol {
 	margin: 0;
-	padding-left: 18px;
+	padding-left: 22px;
+	list-style: decimal outside;
+}
+
+.where-card li {
+	display: list-item;
 }
