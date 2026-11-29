@@ -177,7 +177,6 @@ function pump(): void {
 		const crop = frame.parentElement;
 		if (!frame.isConnected || !frame.dataset.src || !crop) continue;
 		loading.add(frame);
-		lazy.unobserve(crop);
 		frame.src = frame.dataset.src;
 		// One that never answers must not hold up the rest, and its box says so.
 		setTimeout(() => {
@@ -190,7 +189,13 @@ function pump(): void {
 const lazy = new IntersectionObserver((entries) => {
 	for (const e of entries) {
 		const frame = e.target.querySelector("iframe");
-		if (!frame || frame.getAttribute("src")) continue;
+		if (!frame) continue;
+		if (frame.getAttribute("src")) {
+			// One scrolled away while it was loading is paused by the browser: it gives up its turn
+			// at once, and finishes by itself when it is back on screen.
+			if (!e.isIntersecting) loading.delete(frame);
+			continue;
+		}
 		const at = waiting.indexOf(frame);
 		if (e.isIntersecting && at === -1) waiting.push(frame);
 		if (!e.isIntersecting && at !== -1) waiting.splice(at, 1);
@@ -348,6 +353,7 @@ addEventListener(
 		const crop = frame?.parentElement;
 		const figure = crop?.closest(".shots");
 		if (!frame || !crop || !figure) return;
+		lazy.unobserve(crop);
 		finished(frame);
 		const r = e.data.mwRect;
 		if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
