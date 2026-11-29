@@ -16,8 +16,8 @@ export interface Toggle {
 export interface Where {
 	/** The view it is on: "Settings", "A base". */
 	view: string;
-	/** How to get there, when that takes steps: "Settings → Hotkeys". */
-	path?: string;
+	/** How to get there, one step at a time, when that takes steps. */
+	steps?: string[];
 	/** Where it sits on screen: "top right of the note". */
 	region: string;
 }
@@ -32,11 +32,14 @@ export interface Placement {
 	fixture: string;
 	/** The element in that capture, when it is not the capture's own target. */
 	pick?: string;
-	/**
-	 * States the element's surroundings hold, for an element Obsidian shows only then: a button
-	 * that appears while its row is pointed at needs "hover" on what it sits in.
-	 */
-	parentsHold?: string[];
+	/** Which match of `pick` in the capture, counted from 0, when it is not the first. */
+	match?: number;
+	/** Placements that look alike share a group: they are shown as one look. */
+	group?: string;
+	/** The form of the component this is, when it is not the plain one: "CTA (main action)". */
+	form?: string;
+	/** Other placements the selector also changes, by name. */
+	also?: string[];
 	where: Where;
 }
 
@@ -46,6 +49,8 @@ export interface Kind extends Placement {
 	what: string;
 	toggles: Toggle[];
 	variations: Placement[];
+	/** Placements known but not shown, each with the reason, in plain words. */
+	leftOut?: string[];
 }
 
 export interface Page {
@@ -82,11 +87,8 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		}
 		if (!fixtures.has(x.fixture)) return `${at}: there is no capture "${x.fixture}"`;
 		if (x.pick !== undefined && !text(x.pick)) return `${at}: pick must be a selector`;
-		if (
-			x.parentsHold !== undefined &&
-			!(Array.isArray(x.parentsHold) && x.parentsHold.every(text))
-		) {
-			return `${at}: parentsHold must be a list of states`;
+		if (x.match !== undefined && !(Number.isInteger(x.match) && x.match >= 0)) {
+			return `${at}: match must be a whole number`;
 		}
 		if (!text(x.where?.view) || !text(x.where?.region))
 			return `${at}: where needs a view and a region`;

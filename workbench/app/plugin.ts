@@ -310,7 +310,7 @@ export function frameHandler(
 							pick: place.pick ?? null,
 							page: at.page,
 							where: url.searchParams.has("where"),
-							parents: place.parentsHold,
+							match: place.match,
 							nonce,
 							quirks: Boolean(fixture.quirks),
 						}),

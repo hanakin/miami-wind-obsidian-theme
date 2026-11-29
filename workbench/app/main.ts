@@ -438,8 +438,9 @@ function copySelector(selector: string): HTMLElement {
 
 /** "Where": the view, the way there, the spot on screen, and a picture of the place. */
 function whereControl(where: Where, path: string, name: string): HTMLElement {
-	const row = (term: string, text: string | undefined) =>
-		text && h("div", {}, h("dt", {}, term), h("dd", {}, text));
+	const row = (term: string, value: Child) =>
+		value && h("div", {}, h("dt", {}, term), h("dd", {}, value));
+	const steps = where.steps ?? [];
 	return h(
 		"div",
 		{ class: "where" },
@@ -451,7 +452,10 @@ function whereControl(where: Where, path: string, name: string): HTMLElement {
 				"dl",
 				{},
 				row("View", where.view),
-				row("How to get there", where.path),
+				row(
+					"How to get there",
+					steps.length > 0 && h("ol", {}, ...steps.map((step) => h("li", {}, step))),
+				),
 				row("On screen", where.region),
 			),
 			// A picture of the place as Obsidian draws it without any theme, the element outlined.
@@ -517,9 +521,71 @@ function switches(kind: KindData, path: string): HTMLElement {
 	);
 }
 
-/** One kind: the component itself, live, then every placement where it looks different. */
+/**
+ * One look: the placements that look alike, shown once. The picture is of one of them, and
+ * each is listed with its own selector and where to find it; picking another shows that one.
+ */
+function lookCard(page: PageData, kind: KindData, places: Variation[], showing = 0): HTMLElement {
+	const shown = places[showing] ?? (places[0] as Variation);
+	const at = pathOf(page.id, kind.id, shown.id);
+	const card = h(
+		"article",
+		{ class: "variation" },
+		h(
+			"header",
+			{},
+			h(
+				"h4",
+				{},
+				shown.form ??
+					(places.length === 1 ? shown.name : `${places.length} places that look alike`),
+			),
+			h("p", { class: "differs", "data-path": at }, "…"),
+		),
+		shots(shown, at),
+		h(
+			"ul",
+			{ class: "places" },
+			...places.map((v, i) => {
+				const path = pathOf(page.id, kind.id, v.id);
+				// With several places in one look, a name is a button that brings its picture up.
+				const name =
+					places.length === 1
+						? h("span", { class: "place-name" }, v.name)
+						: h(
+								"button",
+								{ type: "button", class: "place-name", "aria-pressed": String(i === showing) },
+								v.name,
+							);
+				if (places.length > 1) {
+					name.addEventListener("click", () => {
+						card.replaceWith(lookCard(page, kind, places, i));
+						describe(pathOf(page.id, kind.id));
+					});
+				}
+				return h(
+					"li",
+					{},
+					name,
+					h(
+						"div",
+						{ class: "tools" },
+						copySelector(v.selector),
+						whereControl(v.where, path, v.name),
+					),
+					(v.also ?? []).length > 0 &&
+						h("p", { class: "also" }, `This selector also changes: ${(v.also ?? []).join(", ")}.`),
+				);
+			}),
+		),
+	);
+	return card;
+}
+
+/** One kind: the component itself, live, then every look it takes in other places. */
 function kindBlock(page: PageData, kind: KindData): HTMLElement {
 	const path = pathOf(page.id, kind.id);
+	const looksOf = [...Map.groupBy(kind.variations, (v) => v.group ?? v.id).values()];
 	return h(
 		"section",
 		{ class: "kind", id: `kind-${kind.id}` },
@@ -536,27 +602,14 @@ function kindBlock(page: PageData, kind: KindData): HTMLElement {
 			h(
 				"div",
 				{ class: "variations" },
-				h("h3", {}, `Where it looks different (${kind.variations.length})`),
-				...kind.variations.map((v) => {
-					const at = pathOf(page.id, kind.id, v.id);
-					return h(
-						"article",
-						{ class: "variation" },
-						h(
-							"header",
-							{},
-							h("h4", {}, v.name),
-							h("p", { class: "differs", "data-path": at }, "…"),
-						),
-						shots(v, at),
-						h(
-							"div",
-							{ class: "tools" },
-							copySelector(v.selector),
-							whereControl(v.where, at, v.name),
-						),
-					);
-				}),
+				h(
+					"h3",
+					{},
+					`${kind.variations.length} places, ${looksOf.length} ${looksOf.length === 1 ? "look" : "looks"}`,
+				),
+				...looksOf.map((places) => lookCard(page, kind, places)),
+				(kind.leftOut ?? []).length > 0 &&
+					h("p", { class: "also" }, `Not shown yet: ${(kind.leftOut ?? []).join("; ")}.`),
 			),
 	);
 }

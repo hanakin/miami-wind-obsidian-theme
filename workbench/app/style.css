@@ -536,3 +536,65 @@ h1 {
 	border-radius: 3px;
 	vertical-align: -1px;
 }
+
+/* The places that share one look, each with its selector and where to find it. */
+.places {
+	display: grid;
+	gap: 10px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.places li {
+	display: grid;
+	grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+	gap: 4px 16px;
+	align-items: center;
+}
+
+.places .tools {
+	margin-top: 0;
+}
+
+.place-name {
+	padding: 4px 8px;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	color: var(--subtext);
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+}
+
+button.place-name {
+	cursor: pointer;
+}
+
+button.place-name:hover,
+button.place-name:focus-visible {
+	background: var(--surface);
+	color: var(--text);
+}
+
+button.place-name[aria-pressed="true"] {
+	background: var(--surface);
+	color: var(--pink);
+}
+
+.also {
+	grid-column: 2;
+	margin: 0;
+	color: var(--grey-500);
+	font-size: 12px;
+}
+
+.variations > .also {
+	margin-top: 16px;
+}
+
+.where-card ol {
+	margin: 0;
+	padding-left: 18px;
+}

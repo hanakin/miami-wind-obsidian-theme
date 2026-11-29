@@ -1,0 +1,927 @@
+{
+	"id": "icon-buttons",
+	"title": "Icon buttons",
+	"section": "global",
+	"kinds": [
+		{
+			"id": "icon-button",
+			"name": "Icon button",
+			"what": "An icon you can press, with no word beside it.",
+			"selector": ".clickable-icon",
+			"fixture": "chrome.ribbon-icon.hover",
+			"pick": ".workspace-ribbon .side-dock-ribbon-action",
+			"where": {
+				"view": "Ribbon",
+				"steps": [
+					"Always on screen (Settings → Appearance → Show ribbon)"
+				],
+				"region": "left edge of the window, below the sidebar toggle"
+			},
+			"toggles": [
+				{
+					"label": "Active",
+					"class": "is-active"
+				},
+				{
+					"label": "Menu open",
+					"class": "has-active-menu"
+				},
+				{
+					"label": "Disabled",
+					"attr": [
+						"aria-disabled",
+						"true"
+					]
+				},
+				{
+					"label": "Warning",
+					"class": "mod-warning"
+				},
+				{
+					"label": "Filled",
+					"class": "mod-filled"
+				}
+			],
+			"variations": [
+				{
+					"id": "ribbon",
+					"name": "Ribbon icon",
+					"selector": ".workspace-ribbon .side-dock-ribbon-action",
+					"fixture": "chrome.ribbon-icon.hover",
+					"pick": ".workspace-ribbon .side-dock-ribbon-action",
+					"group": "look-1",
+					"where": {
+						"view": "Ribbon",
+						"steps": [
+							"Always on screen (Settings → Appearance → Show ribbon)"
+						],
+						"region": "left edge of the window, below the sidebar toggle"
+					}
+				},
+				{
+					"id": "vault-actions",
+					"name": "Help and Settings icons",
+					"selector": ".workspace-drawer-vault-actions .clickable-icon",
+					"fixture": "chrome.vault-actions-icon.hover",
+					"pick": ".workspace-drawer-vault-actions .clickable-icon",
+					"group": "look-1",
+					"where": {
+						"view": "Vault profile bar",
+						"steps": [
+							"Open the left sidebar"
+						],
+						"region": "bottom of the left sidebar, right of the vault name"
+					}
+				},
+				{
+					"id": "tab-new",
+					"name": "New tab button",
+					"selector": ".workspace-tab-header-new-tab .clickable-icon",
+					"fixture": "chrome.tab-new.hover",
+					"pick": ".workspace-tab-header-new-tab .clickable-icon",
+					"group": "look-2",
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"Always on screen"
+						],
+						"region": "right of the last tab"
+					}
+				},
+				{
+					"id": "tab-list",
+					"name": "Tab list arrow",
+					"selector": ".workspace-tab-header-tab-list .clickable-icon",
+					"fixture": "chrome.tab-list.hover",
+					"pick": ".workspace-tab-header-tab-list .clickable-icon",
+					"group": "look-2",
+					"also": [
+						"Tab list arrow, menu open"
+					],
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"Always on screen; click for the tab menu"
+						],
+						"region": "right end of the tab bar"
+					}
+				},
+				{
+					"id": "tab-list-open",
+					"name": "Tab list arrow, menu open",
+					"selector": ".workspace-tabs .clickable-icon.has-active-menu",
+					"fixture": "extra.tab-list.has-active-menu",
+					"pick": ".workspace-tabs .clickable-icon.has-active-menu",
+					"group": "look-3",
+					"form": "Its menu is open",
+					"also": [
+						"Tab list arrow",
+						"Phone header icons",
+						"Note header action"
+					],
+					"where": {
+						"view": "Tab bar",
+						"steps": [
+							"Click the arrow at the right end of the tab bar"
+						],
+						"region": "right end of the tab bar"
+					}
+				},
+				{
+					"id": "sidebar-toggle",
+					"name": "Sidebar toggle",
+					"selector": ".sidebar-toggle-button .clickable-icon",
+					"fixture": "chrome.sidebar-toggle.hover",
+					"pick": ".sidebar-toggle-button .clickable-icon",
+					"group": "look-1",
+					"where": {
+						"view": "Window corners",
+						"steps": [
+							"Always on screen"
+						],
+						"region": "top left (ribbon or tab bar) and top right (tab bar)"
+					}
+				},
+				{
+					"id": "sidebar-tools",
+					"name": "Sidebar pane tool",
+					"selector": ".nav-header .nav-action-button",
+					"fixture": "chrome.nav-button.hover",
+					"pick": ".nav-header .nav-action-button",
+					"group": "look-1",
+					"also": [
+						"Sidebar pane tool, on"
+					],
+					"where": {
+						"view": "File explorer, Search, Backlinks, Outline, Tags and other sidebar panes",
+						"steps": [
+							"Open Files in the left sidebar"
+						],
+						"region": "top of the pane, in a row"
+					}
+				},
+				{
+					"id": "sidebar-tools-active",
+					"name": "Sidebar pane tool, on",
+					"selector": ".nav-header .nav-action-button.is-active",
+					"fixture": "sidebar.tags",
+					"pick": ".nav-header .nav-action-button.is-active",
+					"group": "look-4",
+					"form": "Active (its panel or option is on)",
+					"also": [
+						"Sidebar pane tool"
+					],
+					"where": {
+						"view": "File explorer (Auto-reveal), Search settings, Backlinks",
+						"steps": [
+							"Open Files in the left sidebar",
+							"Turn on Auto-reveal current file"
+						],
+						"region": "top of the pane, in a row"
+					}
+				},
+				{
+					"id": "search-settings",
+					"name": "Search settings icon",
+					"selector": ".search-row .clickable-icon:not(.input-right-decorator)",
+					"fixture": "sidebar.search-options",
+					"pick": ".search-row .clickable-icon:not(.input-right-decorator)",
+					"group": "look-5",
+					"where": {
+						"view": "Search pane",
+						"steps": [
+							"Open Search (Ctrl+Shift+F)",
+							"The sliders icon"
+						],
+						"region": "right of the search field"
+					}
+				},
+				{
+					"id": "field-decorator",
+					"name": "Icon inside a search field",
+					"selector": ".input-right-decorator.clickable-icon",
+					"fixture": "sidebar.search-options",
+					"pick": ".input-right-decorator.clickable-icon",
+					"group": "look-6",
+					"also": [
+						"Filter by hotkey icon",
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Search pane (Match case), PDF find bar, Hotkeys filter",
+						"steps": [
+							"Open Search (Ctrl+Shift+F)",
+							"The Aa icon in the field"
+						],
+						"region": "right end, inside the field"
+					}
+				},
+				{
+					"id": "hotkey-filter",
+					"name": "Filter by hotkey icon",
+					"selector": ".search-input-container.mod-hotkey .clickable-icon",
+					"fixture": "modal.clickable-icon.hover",
+					"pick": ".search-input-container.mod-hotkey .clickable-icon",
+					"group": "look-7",
+					"also": [
+						"Icon inside a search field",
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Settings → Hotkeys",
+						"steps": [
+							"Settings → Hotkeys",
+							"The keyboard icon in the filter field"
+						],
+						"region": "right end, inside the field"
+					}
+				},
+				{
+					"id": "search-count",
+					"name": "Search result count",
+					"selector": ".search-results-info .search-results-result-count",
+					"fixture": "extra.search-explain",
+					"pick": ".search-results-info .search-results-result-count",
+					"group": "look-8",
+					"where": {
+						"view": "Search pane",
+						"steps": [
+							"Open Search (Ctrl+Shift+F) and search for something",
+							"“31 results …”"
+						],
+						"region": "left of the sort order, under the search field"
+					}
+				},
+				{
+					"id": "view-nav",
+					"name": "Back and forward",
+					"selector": ".view-header-nav-buttons .clickable-icon",
+					"fixture": "chrome.view-header-nav.disabled",
+					"pick": ".view-header-nav-buttons .clickable-icon",
+					"group": "look-9",
+					"form": "As a button element",
+					"where": {
+						"view": "Note header",
+						"steps": [
+							"Open any note (Settings → Appearance → Show tab title bar)"
+						],
+						"region": "top left of the pane"
+					}
+				},
+				{
+					"id": "view-action",
+					"name": "Note header action",
+					"selector": ".view-actions .view-action",
+					"fixture": "chrome.view-action.hover",
+					"pick": ".view-actions .view-action",
+					"group": "look-10",
+					"form": "As a button element",
+					"also": [
+						"Bookmarked note icon",
+						"Phone header icons",
+						"Tab list arrow, menu open"
+					],
+					"where": {
+						"view": "Note header (Bookmark, Edit/Read, More options)",
+						"steps": [
+							"Open any note"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"id": "view-bookmarked",
+					"name": "Bookmarked note icon",
+					"selector": ".view-actions .view-action.mod-bookmarked",
+					"fixture": "chrome.view-action.hover",
+					"pick": ".view-actions .view-action.mod-bookmarked",
+					"group": "look-11",
+					"form": "Filled icon",
+					"also": [
+						"Note header action",
+						"Phone header icons"
+					],
+					"where": {
+						"view": "Note header, bookmarked note",
+						"steps": [
+							"Bookmark a note (Ctrl+P → Bookmark...)",
+							"The filled bookmark"
+						],
+						"region": "top right of the pane"
+					}
+				},
+				{
+					"id": "webview-reload",
+					"name": "Web viewer reload",
+					"selector": ".view-header-reload-button .clickable-icon",
+					"fixture": "view.type.webviewer",
+					"pick": ".view-header-reload-button .clickable-icon",
+					"group": "look-12",
+					"form": "As a button element",
+					"where": {
+						"view": "Web viewer header",
+						"steps": [
+							"Turn on Core plugins → Web viewer",
+							"Open a web page"
+						],
+						"region": "left of the address bar"
+					}
+				},
+				{
+					"id": "dialog-close",
+					"name": "Dialog close X",
+					"selector": ".modal-header-button.clickable-icon",
+					"fixture": "extra.modal.header-button",
+					"pick": ".modal-header-button.clickable-icon",
+					"group": "look-13",
+					"where": {
+						"view": "Every dialog, including Settings",
+						"steps": [
+							"Open Settings (Ctrl+,)"
+						],
+						"region": "top right corner of the dialog"
+					}
+				},
+				{
+					"id": "settings-back",
+					"name": "Settings sub-page back",
+					"selector": ".setting-page-titlebar .setting-page-back-button",
+					"fixture": "extra.settings-subpage",
+					"pick": ".setting-page-titlebar .setting-page-back-button",
+					"group": "look-1",
+					"also": [
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Settings sub-pages, community browser",
+						"steps": [
+							"Settings → Community plugins",
+							"Browse → open a plugin"
+						],
+						"region": "top left of the page"
+					}
+				},
+				{
+					"id": "settings-extra",
+					"name": "Settings row icon",
+					"selector": ".setting-item-control .extra-setting-button",
+					"fixture": "extra.community.enabled",
+					"pick": ".setting-item-control .extra-setting-button",
+					"group": "look-14",
+					"also": [
+						"Any icon button in a dialog",
+						"Settings row icon, disabled"
+					],
+					"where": {
+						"view": "Settings rows (gear, reload, folder, restore default)",
+						"steps": [
+							"Settings → Community plugins",
+							"The gear next to a plugin"
+						],
+						"region": "right end of the row, before the toggle"
+					}
+				},
+				{
+					"id": "settings-extra-disabled",
+					"name": "Settings row icon, disabled",
+					"selector": ".setting-item-control .extra-setting-button[aria-disabled='true']",
+					"fixture": "modal.slider",
+					"pick": ".setting-item-control .extra-setting-button[aria-disabled='true']",
+					"group": "look-15",
+					"form": "Disabled",
+					"also": [
+						"Any icon button in a dialog",
+						"Settings row icon"
+					],
+					"where": {
+						"view": "Settings rows with nothing to restore",
+						"steps": [
+							"Settings → Appearance",
+							"Restore default at its default value"
+						],
+						"region": "right end of the row"
+					}
+				},
+				{
+					"id": "hotkey-add",
+					"name": "Add hotkey",
+					"selector": ".setting-item-control .setting-add-hotkey-button",
+					"fixture": "settings.hotkeys",
+					"pick": ".setting-item-control .setting-add-hotkey-button",
+					"group": "look-16",
+					"also": [
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Settings → Hotkeys",
+						"steps": [
+							"Settings → Hotkeys",
+							"The + on a command"
+						],
+						"region": "right end of the row"
+					}
+				},
+				{
+					"id": "hotkey-restore",
+					"name": "Restore hotkey",
+					"selector": ".setting-item-control .setting-restore-hotkey-button",
+					"fixture": "qc.hotkeys.restore",
+					"pick": ".setting-item-control .setting-restore-hotkey-button",
+					"group": "look-16",
+					"also": [
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Settings → Hotkeys, changed command",
+						"steps": [
+							"Settings → Hotkeys",
+							"Change a hotkey",
+							"The restore arrow"
+						],
+						"region": "right end of the row, before +"
+					}
+				},
+				{
+					"id": "community-sort",
+					"name": "Community browser sort",
+					"selector": ".mod-community-modal .modal-sidebar button.clickable-icon",
+					"fixture": "extra.community.plugin-browser",
+					"pick": ".mod-community-modal .modal-sidebar button.clickable-icon",
+					"group": "look-17",
+					"form": "As a button element",
+					"also": [
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Community plugins or themes browser",
+						"steps": [
+							"Settings → Community plugins → Browse",
+							"The sort icon"
+						],
+						"region": "top left, next to the search field"
+					}
+				},
+				{
+					"id": "file-browser-view",
+					"name": "Tree / gallery switch",
+					"selector": ".modal-view-options-toolbar .modal-view-option",
+					"fixture": "qc.dialog.unlinked-attachments",
+					"pick": ".modal-view-options-toolbar .modal-view-option",
+					"group": "look-18",
+					"also": [
+						"Any icon button in a dialog"
+					],
+					"where": {
+						"view": "Dialog asking which attachments to delete too",
+						"steps": [
+							"Settings → Files and links → Delete attachments when deleting files: Ask",
+							"Delete a note whose attachments nothing else uses"
+						],
+						"region": "top of the dialog"
+					}
+				},
+				{
+					"id": "workspaces-delete",
+					"name": "Delete layout",
+					"selector": ".list-item-part.clickable-icon",
+					"fixture": "qc.gap.manage-workspaces",
+					"pick": ".list-item-part.clickable-icon",
+					"group": "look-19",
+					"also": [
+						"Any icon button in a dialog",
+						"Search suggestion help icon"
+					],
+					"where": {
+						"view": "Manage workspaces dialog",
+						"steps": [
+							"Ctrl+P → Manage workspace layouts",
+							"The X on a row"
+						],
+						"region": "right end of the row"
+					}
+				},
+				{
+					"id": "search-suggest-help",
+					"name": "Search suggestion help icon",
+					"selector": ".suggestion-item .search-suggest-icon",
+					"fixture": "extra.search-suggest",
+					"pick": ".suggestion-item .search-suggest-icon",
+					"group": "look-20",
+					"also": [
+						"Delete layout"
+					],
+					"where": {
+						"view": "Search field suggestions",
+						"steps": [
+							"Click into the Search field",
+							"The info icon"
+						],
+						"region": "top right of the suggestion list"
+					}
+				},
+				{
+					"id": "lightbox-close",
+					"name": "Image viewer close X",
+					"selector": ".lightbox .modal-close-button",
+					"fixture": "extra.modal.close-button",
+					"pick": ".lightbox .modal-close-button",
+					"group": "look-21",
+					"where": {
+						"view": "Image zoom",
+						"steps": [
+							"Click an image in a note"
+						],
+						"region": "top right of the window"
+					}
+				},
+				{
+					"id": "property-warning",
+					"name": "Property type warning",
+					"selector": ".metadata-property .metadata-property-warning-icon",
+					"fixture": "qc.gap.property-empty-date",
+					"pick": ".metadata-property .metadata-property-warning-icon",
+					"match": 1,
+					"group": "look-22",
+					"form": "Warning",
+					"where": {
+						"view": "Properties at the top of a note",
+						"steps": [
+							"Give a property a value that doesn't match its type"
+						],
+						"region": "right end of the property row"
+					}
+				},
+				{
+					"id": "property-date-link",
+					"name": "Open daily note icon",
+					"selector": ".metadata-property-value .clickable-icon",
+					"fixture": "md.properties.live",
+					"pick": ".metadata-property-value .clickable-icon",
+					"group": "look-23",
+					"where": {
+						"view": "Properties, date values",
+						"steps": [
+							"Open a note with a date property"
+						],
+						"region": "right of the date"
+					}
+				},
+				{
+					"id": "menu-icon-bases-chevron",
+					"name": "Bases menu row arrow",
+					"selector": ".menu .bases-toolbar-menu-item .clickable-icon.bases-toolbar-menu-item-icon",
+					"fixture": "bases.properties-menu.icon",
+					"pick": ".menu .bases-toolbar-menu-item .clickable-icon.bases-toolbar-menu-item-icon",
+					"group": "look-24",
+					"where": {
+						"view": "Bases Properties and Views menus",
+						"steps": [
+							"Open a base",
+							"Properties",
+							"The arrow on a row"
+						],
+						"region": "right end of the row"
+					}
+				},
+				{
+					"id": "bases-menu-back",
+					"name": "Bases menu back and more",
+					"selector": ".bases-toolbar-menu-container-header .clickable-icon",
+					"fixture": "bases.properties-menu.back-button",
+					"pick": ".bases-toolbar-menu-container-header .clickable-icon",
+					"group": "look-25",
+					"also": [
+						"Any icon button in a menu"
+					],
+					"where": {
+						"view": "Bases edit-property page",
+						"steps": [
+							"Open a base",
+							"Properties → arrow on a row"
+						],
+						"region": "top of the popup, both corners"
+					}
+				},
+				{
+					"id": "bases-sort-delete",
+					"name": "Bases sort row delete",
+					"selector": ".base-toolbar-sort-item .clickable-icon",
+					"fixture": "bases.sort-menu",
+					"pick": ".base-toolbar-sort-item .clickable-icon",
+					"group": "look-26",
+					"also": [
+						"Any icon button in a menu"
+					],
+					"where": {
+						"view": "Bases Sort menu",
+						"steps": [
+							"Open a base with a sort",
+							"Sort",
+							"The trash icon"
+						],
+						"region": "right end of the sort row"
+					}
+				},
+				{
+					"id": "bases-filter-row",
+					"name": "Filter row icons",
+					"selector": ".filter-row-actions .clickable-icon",
+					"fixture": "bases.filter-row-actions.hover",
+					"pick": ".filter-row-actions .clickable-icon",
+					"group": "look-12",
+					"form": "As a button element",
+					"also": [
+						"Any icon button in a menu"
+					],
+					"where": {
+						"view": "Bases filter popup",
+						"steps": [
+							"Open a base",
+							"Filter",
+							"The icons on a filter row"
+						],
+						"region": "right end of the filter row"
+					}
+				},
+				{
+					"id": "bases-formula-help",
+					"name": "Formula help icon",
+					"selector": ".bases-toolbar-menu-form .input-row .help-icon",
+					"fixture": "qc.gap.formula-status",
+					"pick": ".bases-toolbar-menu-form .input-row .help-icon",
+					"group": "look-27",
+					"also": [
+						"Any icon button in a menu"
+					],
+					"where": {
+						"view": "Bases formula editor",
+						"steps": [
+							"Open a base",
+							"Properties → Add formula"
+						],
+						"region": "right of the Formula label"
+					}
+				},
+				{
+					"id": "kanban-add",
+					"name": "Kanban column add",
+					"selector": ".bases-kanban-column-header .bases-kanban-column-create",
+					"fixture": "extra.bases.kanban",
+					"pick": ".bases-kanban-column-header .bases-kanban-column-create",
+					"group": "look-28",
+					"where": {
+						"view": "Bases Kanban",
+						"steps": [
+							"Open a base in Kanban view",
+							"The + in a column header"
+						],
+						"region": "top right of the column"
+					}
+				},
+				{
+					"id": "canvas-menu",
+					"name": "Canvas selection menu icon",
+					"selector": ".canvas-menu .clickable-icon",
+					"fixture": "canvas.selection-menu.hover",
+					"pick": ".canvas-menu .clickable-icon",
+					"group": "look-29",
+					"form": "As a button element",
+					"where": {
+						"view": "Canvas, card selected",
+						"steps": [
+							"Open a canvas",
+							"Click a card"
+						],
+						"region": "floating menu above the card"
+					}
+				},
+				{
+					"id": "canvas-controls",
+					"name": "Canvas control",
+					"selector": ".canvas-controls .canvas-control-item",
+					"fixture": "canvas.control-item",
+					"pick": ".canvas-controls .canvas-control-item",
+					"group": "look-30",
+					"where": {
+						"view": "Canvas",
+						"steps": [
+							"Open a canvas"
+						],
+						"region": "top right of the canvas, stacked"
+					}
+				},
+				{
+					"id": "canvas-card-menu",
+					"name": "Canvas add-card button",
+					"selector": ".canvas-card-menu .canvas-card-menu-button",
+					"fixture": "canvas.card-menu-button",
+					"pick": ".canvas-card-menu .canvas-card-menu-button",
+					"group": "look-31",
+					"where": {
+						"view": "Canvas",
+						"steps": [
+							"Open a canvas"
+						],
+						"region": "bottom center of the canvas"
+					}
+				},
+				{
+					"id": "graph-controls",
+					"name": "Graph settings icons",
+					"selector": ".graph-controls .graph-controls-button",
+					"fixture": "graph.controls",
+					"pick": ".graph-controls .graph-controls-button",
+					"group": "look-13",
+					"where": {
+						"view": "Graph view",
+						"steps": [
+							"Open Graph view (Ctrl+G)"
+						],
+						"region": "top right of the graph"
+					}
+				},
+				{
+					"id": "graph-group-delete",
+					"name": "Graph group delete",
+					"selector": ".graph-color-group .clickable-icon",
+					"fixture": "extra.graph-color-group",
+					"pick": ".graph-color-group .clickable-icon",
+					"group": "look-2",
+					"where": {
+						"view": "Graph view settings",
+						"steps": [
+							"Open Graph view (Ctrl+G)",
+							"Groups → New group",
+							"The X"
+						],
+						"region": "right end of the group row"
+					}
+				},
+				{
+					"id": "find-buttons",
+					"name": "Find and replace icons",
+					"selector": ".document-search-container .document-search-button",
+					"fixture": "qc.find.bar",
+					"pick": ".document-search-container .document-search-button",
+					"group": "look-32",
+					"form": "As a button element",
+					"where": {
+						"view": "Find in note",
+						"steps": [
+							"Open a note in editing view",
+							"Ctrl+F (or Ctrl+H for replace)"
+						],
+						"region": "top right of the note, in the find bar"
+					}
+				},
+				{
+					"id": "find-close",
+					"name": "Find close X",
+					"selector": ".document-search .document-search-close-button",
+					"fixture": "qc.find.bar",
+					"pick": ".document-search .document-search-close-button",
+					"group": "look-33",
+					"where": {
+						"view": "Find in note",
+						"steps": [
+							"Open a note",
+							"Ctrl+F"
+						],
+						"region": "right end of the find bar"
+					}
+				},
+				{
+					"id": "edit-block",
+					"name": "Edit this block",
+					"selector": ".markdown-source-view.mod-cm6 .edit-block-button",
+					"fixture": "qc.edit-block-button.hover",
+					"pick": ".markdown-source-view.mod-cm6 .edit-block-button",
+					"group": "look-34",
+					"where": {
+						"view": "Live Preview embeds, callouts, math, base blocks",
+						"steps": [
+							"Open a note in Live Preview",
+							"Hover over a callout or embed"
+						],
+						"region": "top right of the block; shown on hover"
+					}
+				},
+				{
+					"id": "pdf-toolbar",
+					"name": "PDF toolbar icon",
+					"selector": ".pdf-toolbar .clickable-icon:not(.input-right-decorator)",
+					"fixture": "pdf.toolbar-button.hover",
+					"pick": ".pdf-toolbar .clickable-icon:not(.input-right-decorator)",
+					"group": "look-1",
+					"also": [
+						"PDF find bar icons"
+					],
+					"where": {
+						"view": "PDF viewer toolbar",
+						"steps": [
+							"Open a PDF"
+						],
+						"region": "top of the PDF: sidebar, zoom and display options on the left, Open on the right"
+					}
+				},
+				{
+					"id": "pdf-find",
+					"name": "PDF find bar icons",
+					"selector": ".pdf-findbar .pdf-toolbar-button",
+					"fixture": "pdf.findbar",
+					"pick": ".pdf-findbar .pdf-toolbar-button",
+					"group": "look-12",
+					"form": "As a button element",
+					"also": [
+						"PDF toolbar icon"
+					],
+					"where": {
+						"view": "PDF viewer, find bar",
+						"steps": [
+							"Open a PDF",
+							"Ctrl+F"
+						],
+						"region": "top right of the PDF"
+					}
+				},
+				{
+					"id": "pdf-annotation-copy",
+					"name": "PDF annotation Copy",
+					"selector": ".popupMeta .clickable-icon",
+					"fixture": "qc.pdf.annotation-popup",
+					"pick": ".popupMeta .clickable-icon",
+					"group": "look-35",
+					"where": {
+						"view": "PDF annotation popup",
+						"steps": [
+							"Open a PDF with annotations",
+							"Hover over an annotation"
+						],
+						"region": "top right of the popup"
+					}
+				},
+				{
+					"id": "modal-generic",
+					"name": "Any icon button in a dialog",
+					"selector": ".modal .clickable-icon:not(.modal-header-button)",
+					"fixture": "qc.dialog.unlinked-attachments",
+					"pick": ".modal .clickable-icon:not(.modal-header-button)",
+					"group": "look-18",
+					"also": [
+						"Delete layout",
+						"Settings row icon",
+						"Community browser sort",
+						"Settings sub-page back",
+						"Settings row icon, disabled",
+						"Icon inside a search field",
+						"Filter by hotkey icon",
+						"Add hotkey",
+						"Restore hotkey",
+						"Tree / gallery switch"
+					],
+					"where": {
+						"view": "Any dialog (catch-all)",
+						"steps": [
+							"Open a dialog that has icon buttons, such as Settings → Community plugins"
+						],
+						"region": "varies"
+					}
+				},
+				{
+					"id": "menu-generic",
+					"name": "Any icon button in a menu",
+					"selector": ".menu .clickable-icon:not(.bases-toolbar-menu-item-icon)",
+					"fixture": "bases.sort-menu",
+					"pick": ".menu .clickable-icon:not(.bases-toolbar-menu-item-icon)",
+					"match": 2,
+					"group": "look-26",
+					"also": [
+						"Filter row icons",
+						"Bases menu back and more",
+						"Bases sort row delete",
+						"Bases popup Done check",
+						"Formula help icon"
+					],
+					"where": {
+						"view": "Any popup menu that has icon buttons (catch-all)",
+						"steps": [
+							"Open a base",
+							"Sort"
+						],
+						"region": "varies"
+					}
+				}
+			],
+			"leftOut": [
+				"Filter group remove (not in any capture)",
+				"Bases popup Done check (phone and tablet)",
+				"Phone header icons (phone and tablet)",
+				"Phone drawer icons (phone and tablet)",
+				"Phone navigation bar (phone and tablet)",
+				"Phone and tablet drawer ribbon (phone and tablet)",
+				"Phone quick switcher new note (phone and tablet)",
+				"Phone tab switcher icons (phone and tablet)"
+			]
+		}
+	]
+}

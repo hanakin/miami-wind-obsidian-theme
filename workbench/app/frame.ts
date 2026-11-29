@@ -66,13 +66,14 @@ const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"
  *
  * `pick` is the element's selector inside the capture (null: the capture's own target). `page`
  * is the workbench's origin, the only one listened to and reported to. With `where`, the element
- * is only outlined, for the "where is it" picture. `parents` are states the element's
- * surroundings hold throughout (Placement.parentsHold).
+ * is only outlined, for the "where is it" picture. `match` says which match of `pick` is meant.
  */
-const live = (pick: string | null, page: string, where: boolean, parents: string[]) => `
+const live = (pick: string | null, page: string, where: boolean, match: number) => `
 	const pick = ${asData(pick)};
-	// States the element's surroundings always hold here (an element shown only then).
-	const PARENTS = ${asData(parents)};
+	const MATCH = ${asData(match)};
+	// States the element's surroundings hold throughout: "hover" for an element Obsidian shows
+	// only while what it sits in is pointed at (found out below).
+	let PARENTS = [];
 	const PAGE = ${asData(page)};
 	const visible = (e) => e.getClientRects().length > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 	// Really showing: the point at its middle is the element, not something over it.
@@ -99,11 +100,26 @@ const live = (pick: string | null, page: string, where: boolean, parents: string
 		if (up.length === 0) return;
 		for (let a = el.parentElement; a; a = a.parentElement) a.setAttribute("data-capture-state", up.join(" "));
 	};
-	// With its surroundings held, an element shown only then is there to find.
-	if (PARENTS.length > 0) for (const e of found) hold(e, []);
-	const el = found.find((e) => visible(e) && onTop(e)) ?? found.find(visible);
+	const choose = () => {
+		const meant = found[MATCH];
+		if (meant && visible(meant)) return meant;
+		return found.find((e) => visible(e) && onTop(e)) ?? found.find(visible);
+	};
+	let el = choose();
+	if (!el && found.length > 0) {
+		// Not there at rest: some elements show only while what they sit in is pointed at (a
+		// "Link" button on its row). Hold that, and look again.
+		PARENTS = ["hover"];
+		hold(found[MATCH] ?? found[0], []);
+		el = choose();
+	}
 	if (!el) return tell({ mwRect: null });
 	hold(el, []);
+	// Captured far down a long list: brought into the window, so there is something to show.
+	const at = el.getBoundingClientRect();
+	if (at.bottom <= 0 || at.top >= innerHeight || at.right <= 0 || at.left >= innerWidth) {
+		el.scrollIntoView({ block: "center", inline: "center" });
+	}
 
 	// What the workbench says about how a placement differs is read from these.
 	const LOOK = ["background-color", "color", "border-top-color", "border-top-width", "border-top-style", "border-top-left-radius", "padding-top", "padding-right", "padding-bottom", "padding-left", "height", "font-size", "font-weight", "box-shadow", "opacity"];
@@ -164,7 +180,8 @@ export function frameDocument(o: {
 	/** The workbench page's origin. */
 	page: string;
 	where: boolean;
-	parents?: string[];
+	/** Which match of `pick` is meant, counted from 0. */
+	match?: number;
 	nonce: string;
 	quirks: boolean;
 }): string {
@@ -188,7 +205,7 @@ addEventListener("load", async () => {
 	}
 	delete document.elementsFromPoint;
 	await document.fonts.ready;
-	${live(o.pick, o.page, o.where, o.parents ?? [])}
+	${live(o.pick, o.page, o.where, o.match ?? 0)}
 });`;
 	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8"><link id="replay" rel="stylesheet" href="${o.stylesheet}"><script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }

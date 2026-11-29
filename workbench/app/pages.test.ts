@@ -9,7 +9,7 @@ const captures = new Map(index.fixtures.map((f) => [f.id, f]));
 it("reads every component page on disk without a problem", () => {
 	const { pages, problems } = readPages(captures);
 	expect(problems).toEqual([]);
-	expect(pages.map((p) => p.id)).toContain("buttons");
+	expect(pages.map((p) => p.id)).toEqual(["buttons", "icon-buttons"]);
 	// Every picture has an id of its own on its page, so its address names one place.
 	for (const page of pages) {
 		const paths = page.kinds.flatMap((k) => [k.id, ...k.variations.map((v) => `${k.id}/${v.id}`)]);
