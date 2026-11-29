@@ -27,3 +27,16 @@ it("leaves alone what cannot take a mark", () => {
 	];
 	for (const css of untouched) expect(liveCss(css), css).toBe(css);
 });
+
+it("for a phone capture, keeps the finger's rules and drops the mouse's", () => {
+	const css =
+		"@media (hover: none) { .a { color: red } } @media (hover: hover) { .b { color: blue } } @media (pointer: coarse) { .c { color: green } } @media (max-width: 600px) { .d { color: black } }";
+	const phone = liveCss(css, true);
+	expect(phone).toContain(".a { color: red }");
+	expect(phone).toContain(".c { color: green }");
+	expect(phone).not.toContain(".b");
+	expect(phone).not.toContain("hover: none");
+	expect(phone).toContain("@media (max-width: 600px)");
+	// On a desktop capture the browser's own answer stands.
+	expect(liveCss(css)).toBe(css);
+});

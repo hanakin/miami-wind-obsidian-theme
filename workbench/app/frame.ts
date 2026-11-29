@@ -61,7 +61,7 @@ const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"
 /**
  * Runs after the replay, in a live picture. It finds the element to show, makes the picture
  * behave as it does in Obsidian (pointing, pressing and the keyboard reach the element, and only
- * it), tells the workbench where the element sits and how it looks, and takes the workbench's
+ * it), tells the workbench where the element sits, and takes the workbench's
  * switches: states to hold, classes and attributes to set.
  *
  * `pick` is the element's selector inside the capture (null: the capture's own target). `page`
@@ -121,8 +121,6 @@ const live = (pick: string | null, page: string, match: number) => `
 		el.scrollIntoView({ block: "center", inline: "center" });
 	}
 
-	// What the workbench says about how a placement differs is read from these.
-	const LOOK = ["background-color", "color", "border-top-color", "border-top-width", "border-top-style", "border-top-left-radius", "padding-top", "padding-right", "padding-bottom", "padding-left", "height", "font-size", "font-weight", "box-shadow", "opacity"];
 	const report = () => {
 		const r = el.getBoundingClientRect();
 		const shown = r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
@@ -130,11 +128,9 @@ const live = (pick: string | null, page: string, match: number) => `
 		let around = el;
 		while (around.parentElement && around.getBoundingClientRect().width < 240) around = around.parentElement;
 		const c = around.getBoundingClientRect();
-		const style = getComputedStyle(el);
 		tell({
 			mwRect: shown ? [r.x, r.y, r.width, r.height] : null,
 			mwAround: [c.x, c.width],
-			mwLook: Object.fromEntries(LOOK.map((p) => [p, style.getPropertyValue(p)])),
 		});
 	};
 	// The keyboard reaches this element only, and only when Obsidian lets it take focus.

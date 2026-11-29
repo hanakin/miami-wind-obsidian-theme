@@ -24,8 +24,8 @@ const page: Page = {
 	kinds: [
 		{
 			id: "button",
+			place: "button/settings",
 			name: "Button",
-			what: "A button.",
 			selector: "button",
 			fixture: "a",
 			toggles: [{ label: "Disabled", attr: ["disabled", ""] }],
@@ -33,6 +33,7 @@ const page: Page = {
 			variations: [
 				{
 					id: "footer",
+					place: "button/footer",
 					name: "In a dialog",
 					selector: ".modal button",
 					fixture: "b",

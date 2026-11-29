@@ -151,7 +151,6 @@ const told = (page: Page) =>
 		() =>
 			JSON.parse(document.documentElement.dataset.mw ?? "null") as {
 				mwRect: number[] | null;
-				mwLook?: Record<string, string>;
 			},
 	);
 
@@ -161,7 +160,6 @@ it("is live: pointing, pressing and the keyboard act on the element as in Obsidi
 	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
 	// At rest, whatever state the capture was taken in.
 	expect(await color(page)).toBe("rgb(1, 1, 1)");
-	expect((await told(page)).mwLook?.["background-color"]).toBe("rgb(10, 10, 10)");
 	const box = (await told(page)).mwRect as number[];
 	const [x, y] = [(box[0] ?? 0) + 5, (box[1] ?? 0) + 5];
 	// Real hover under the pointer, real :active while pressed.
@@ -188,7 +186,7 @@ it("lets the keyboard reach the element, and nothing else in the window", async 
 	await page.close();
 });
 
-it("holds states and Obsidian's switches when the workbench says so, and reports the new look", async () => {
+it("holds states and Obsidian's switches when the workbench says so", async () => {
 	const page = await browser.newPage();
 	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
 	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
@@ -210,7 +208,7 @@ it("holds states and Obsidian's switches when the workbench says so, and reports
 	).toBe("hover");
 	await set({ states: ["active"], toggles: [{ class: "is-active", on: true }] });
 	expect(await color(page)).toBe("rgb(3, 3, 3)");
-	expect((await told(page)).mwLook?.["background-color"]).toBe("rgb(5, 5, 5)");
+	expect(await color(page, "background-color")).toBe("rgb(5, 5, 5)");
 	await set({
 		states: [],
 		toggles: [

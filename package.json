@@ -14,7 +14,6 @@
 		"capture:coverage": "bun capture/scripts/coverage.ts",
 		"build": "bun scripts/build.ts",
 		"workbench": "bun --bun vite --config workbench/app/vite.config.ts",
-		"workbench:where": "bun workbench/app/where.ts",
 		"workbench:pages": "bun workbench/app/import-inventory.ts",
 		"check:css": "bun scripts/check-css.ts",
 		"check:organization": "bun workbench/app/check-organization.ts",

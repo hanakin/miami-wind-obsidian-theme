@@ -1,43 +1,46 @@
-// Brings in the "where is it" pictures: for every placement on the component pages, a picture
-// of the place as real Obsidian draws it with no theme, cut around the element, the element
-// outlined. The capture agent shoots them (`bun run capture:where` in the capture worktree) and
-// lists them in an index keyed by capture, selector and match number.
+// The screenshots of places: where each place is in Obsidian, shot by the capture agent with no
+// theme and listed in an index by place id ("button/dialog-cancel"). They are large, so they are
+// not in the repository. The workbench reads them from one folder:
 //
-//   bun run workbench:where [folder with index.json]
+//   WORKBENCH_WHERE   the folder with index.json and the pictures
 //
-// They are a fixed set, copied to workbench/app/public/where/ and shown by the "Where" control.
-// Run this again after new pictures are shot (a new Obsidian version, more components).
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import type { Page, Placement } from "./pages.ts";
+// On a server that folder is a copy made when the workbench is deployed, so the pages do not
+// depend on the machine the pictures were shot on.
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { sep } from "node:path";
 
-const FROM = process.argv[2] ?? `${process.env.HOME}/Work/miami-wind-obsidian-capture/where/1.15.1`;
-const APP = import.meta.dirname;
-const OUT = `${APP}/public/where`;
+export const WHERE_FOLDER =
+	process.env.WORKBENCH_WHERE ??
+	`${process.env.HOME}/Work/miami-wind-obsidian-capture/where/1.15.1`;
 
-const index = JSON.parse(readFileSync(`${FROM}/index.json`, "utf8")) as {
-	pictures: Record<string, { file: string }>;
-};
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
-let copied = 0;
-const missing: string[] = [];
-for (const file of readdirSync(`${APP}/pages`).filter((f) => f.endsWith(".json"))) {
-	const page = JSON.parse(readFileSync(`${APP}/pages/${file}`, "utf8")) as Page;
-	for (const kind of page.kinds) {
-		const places: [string, Placement][] = [
-			[`${page.id}--${kind.id}`, kind],
-			...kind.variations.map((v): [string, Placement] => [`${page.id}--${kind.id}--${v.id}`, v]),
-		];
-		for (const [name, place] of places) {
-			const picture = index.pictures[`${place.fixture}|${place.pick ?? ""}|${place.match ?? 0}`];
-			if (!picture) {
-				missing.push(name.replaceAll("--", "/"));
-				continue;
-			}
-			copyFileSync(`${FROM}/${picture.file}`, `${OUT}/${name}.png`);
-			copied++;
-		}
-	}
+interface Index {
+	pictures: Record<string, { placement: string; file: string }>;
 }
-console.log(`Copied ${copied} pictures to workbench/app/public/where/.`);
-if (missing.length > 0) console.log(`No picture was shot for: ${missing.join(", ")}`);
+
+// The index, read again only when the file changes.
+let read: { mtime: number; files: Map<string, string> } | undefined;
+function files(folder: string): Map<string, string> {
+	const path = `${folder}/index.json`;
+	if (!existsSync(path)) return new Map();
+	const mtime = statSync(path).mtimeMs;
+	if (read?.mtime !== mtime) {
+		const index = JSON.parse(readFileSync(path, "utf8")) as Index;
+		read = {
+			mtime,
+			files: new Map(Object.values(index.pictures ?? {}).map((p) => [p.placement, p.file])),
+		};
+	}
+	return read.files;
+}
+
+/**
+ * The screenshot of one place, by the place's id, or undefined when there is none. Only a file
+ * the index names, and only when it really sits inside the folder.
+ */
+export function picture(place: string, folder = WHERE_FOLDER): Uint8Array | undefined {
+	const file = files(folder).get(place);
+	if (!file || !existsSync(`${folder}/${file}`)) return undefined;
+	const real = realpathSync(`${folder}/${file}`);
+	if (!real.startsWith(realpathSync(folder) + sep) || !statSync(real).isFile()) return undefined;
+	return readFileSync(real);
+}

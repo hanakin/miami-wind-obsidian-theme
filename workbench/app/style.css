@@ -294,11 +294,6 @@ h1 {
 	font-size: 18px;
 }
 
-.kind-head p {
-	margin: 0;
-	color: var(--grey-300);
-}
-
 /* What to hold on the pictures, and what Obsidian switches itself. */
 .switches {
 	display: flex;
@@ -427,64 +422,14 @@ h1 {
 	background: var(--base);
 }
 
-/* "Where": opens while pointed at or focused. */
-.where {
-	position: relative;
-}
-
-/* Placed by the page (main.ts) so it stays whole inside the window. */
-.where-card {
-	position: fixed;
-	z-index: 5;
-	display: none;
-	width: 594px;
-	max-width: 80vw;
-	padding: 14px 16px;
-	background: var(--mantle);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
-	box-shadow: 0 12px 32px rgb(0 0 0 / 50%);
-}
-
-.where:hover .where-card,
-.where:focus-within .where-card {
-	display: block;
-}
-
-.where-card dl {
-	display: grid;
-	gap: 8px;
-	margin: 0 0 12px;
-}
-
-.where-card dt {
-	color: var(--grey-400);
-	font-size: 11px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-.where-card dd {
-	margin: 0;
-}
-
-.where-card img {
-	display: block;
-	max-width: 100%;
-	height: auto;
-	margin-bottom: 8px;
-	border: 1px solid var(--border);
-	border-radius: 4px;
-}
-
-/* The line: below it, every placement where the component looks different. */
-.variations {
-	margin-top: 28px;
+/* A part of Obsidian (Settings, Dialogs), with the places in it. */
+.area {
+	margin-top: 32px;
 	padding-top: 20px;
 	border-top: 1px solid var(--border);
 }
 
-.variations h3 {
+.area h3 {
 	margin: 0 0 4px;
 	color: var(--grey-400);
 	font-weight: 600;
@@ -493,126 +438,155 @@ h1 {
 	text-transform: uppercase;
 }
 
-.variation {
-	margin-top: 20px;
+/* One place: its own live component, selector and where. */
+.place {
+	margin-top: 16px;
 	padding: 16px 20px;
 	background: var(--base);
+	border: 1px solid transparent;
 	border-radius: var(--radius);
+	scroll-margin-top: 96px;
 }
 
-.variation header {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 2px 16px;
-	align-items: baseline;
-	margin-bottom: 12px;
-}
-
-.variation h4 {
-	margin: 0;
+.place h4 {
+	margin: 0 0 12px;
 	font-weight: 600;
 	font-size: 14px;
 }
 
-/* What differs here, in plain words. */
-.differs {
-	margin: 0;
+.place .selector-row,
+.place .where-button {
+	background: var(--surface);
+}
+
+/* Where a jump from a place's name lands. */
+.arrived {
+	border-color: var(--pink);
+}
+
+/* Other places the selector matches, each a link that shows its own screenshot. */
+.also {
+	margin: 10px 0 0;
+	color: var(--grey-400);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.place-link {
+	color: var(--cyan);
+	text-decoration: underline;
+	text-decoration-color: var(--grey-700);
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.place-link:hover,
+.place-link:focus-visible {
+	color: var(--pink);
+	text-decoration-color: var(--pink);
+}
+
+/* The screenshot viewer: the whole window, the picture as large as fits and never cropped. While
+   only pointed at it ignores the pointer, so it cannot flicker; pinned, it takes clicks. */
+.viewer {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	background: color-mix(in srgb, var(--crust) 97%, transparent);
+	pointer-events: none;
+}
+
+.viewer[hidden] {
+	display: none;
+}
+
+.viewer.pinned {
+	background: var(--crust);
+	pointer-events: auto;
+}
+
+/* The place's name and the way there, in one thin strip above the picture. */
+.viewer-strip {
+	display: flex;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+	gap: 2px 20px;
+	align-items: baseline;
+	padding: 10px 20px;
+	background: var(--mantle);
+	border-bottom: 1px solid var(--border);
 	color: var(--grey-300);
 	font-size: 13px;
 }
 
-.variation .selector-row,
-.variation .where-button {
-	background: var(--surface);
+.viewer-strip strong {
+	color: var(--text);
+	font-weight: 600;
+	font-size: 14px;
 }
 
-.swatch {
-	display: inline-block;
-	width: 11px;
-	height: 11px;
-	margin-left: 5px;
-	border: 1px solid var(--border);
-	border-radius: 3px;
-	vertical-align: -1px;
+.viewer-steps {
+	color: var(--subtext);
 }
 
-/* The places that share one look, each with its selector and where to find it. */
-.places {
-	display: grid;
-	gap: 10px;
-	margin: 14px 0 0;
-	padding: 0;
-	list-style: none;
+.viewer-actions {
+	display: flex;
+	gap: 6px;
+	margin-left: auto;
 }
 
-.places li {
-	display: grid;
-	grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
-	gap: 4px 16px;
-	align-items: center;
-}
-
-.places .tools {
-	margin-top: 0;
-}
-
-.place-name {
-	padding: 4px 8px;
-	background: transparent;
+.viewer-actions button {
+	padding: 5px 12px;
+	background: var(--grey-900);
 	border: 1px solid transparent;
 	border-radius: 4px;
 	color: var(--subtext);
 	font: inherit;
 	font-size: 13px;
-	text-align: left;
-}
-
-button.place-name {
 	cursor: pointer;
 }
 
-button.place-name:hover,
-button.place-name:focus-visible {
-	background: var(--surface);
+.viewer-actions button:hover,
+.viewer-actions button:focus-visible {
+	background: var(--interactive);
+	border-color: var(--grey-500);
 	color: var(--text);
 }
 
-button.place-name[aria-pressed="true"] {
-	background: var(--surface);
+.viewer-actions .viewer-go {
 	color: var(--pink);
 }
 
-.also {
-	grid-column: 2;
-	margin: 0;
-	color: var(--grey-500);
-	font-size: 12px;
+.viewer-stage {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	padding: 16px;
 }
 
-.variations > .also {
-	margin-top: 16px;
+/* As large as the window allows, whole, never cropped. */
+.viewer-stage img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
-/* The steps to get there, numbered. */
-.where-card ol {
-	margin: 0;
-	padding-left: 22px;
-	list-style: decimal outside;
+.viewer.pinned img {
+	cursor: zoom-in;
 }
 
-.where-card li {
-	display: list-item;
+/* Full size: the picture at its own size, scrolled to see the rest. */
+.viewer.full .viewer-stage {
+	display: block;
+	overflow: auto;
 }
 
-/* How a look differs, in the theme's own variable names. */
-.named {
-	flex-basis: 100%;
-	margin: 0;
-	color: var(--grey-500);
-	font-family: var(--mono);
-	font-size: 12px;
-}
-
-.where-card figure {
-	margin: 0;
+.viewer.full img {
+	width: auto;
+	height: auto;
+	cursor: zoom-out;
 }

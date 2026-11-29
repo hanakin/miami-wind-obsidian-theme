@@ -26,6 +26,7 @@ import { liveCss } from "./live-css.ts";
 import { type Page, placement, problem } from "./pages.ts";
 import { parseChoice, resolveSide, type Side, sha256 } from "./sides.ts";
 import type { ViewerData } from "./types.ts";
+import { picture } from "./where.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const APP = `${ROOT}capture/.app`;
@@ -148,10 +149,11 @@ const IMAGE_TYPES: Record<string, string> = {
 
 // Stylesheets made live (live-css.ts), kept by what they were made from.
 const transformed = new Map<string, string>();
-function liveSheet(key: string, text: () => string): string {
+function liveSheet(name: string, text: () => string, touch: boolean): string {
+	const key = `${name}:${touch}`;
 	let css = transformed.get(key);
 	if (css === undefined) {
-		css = liveCss(text());
+		css = liveCss(text(), touch);
 		transformed.set(key, css);
 		for (const old of [...transformed.keys()].slice(0, Math.max(0, transformed.size - 200))) {
 			transformed.delete(old);
@@ -161,21 +163,25 @@ function liveSheet(key: string, text: () => string): string {
 }
 
 /** One stylesheet of a fixture's recorded list: the app's, the side's theme, or a runtime sheet. */
-function styleFor(token: string, side: string): string {
-	if (token === "theme") return liveSheet(`theme:${side}`, () => sheets.get(side) ?? "");
+function styleFor(token: string, side: string, touch: boolean): string {
+	if (token === "theme") return liveSheet(`theme:${side}`, () => sheets.get(side) ?? "", touch);
 	if (token === "app") {
 		const mtime = statSync(paths.app).mtimeMs;
-		return liveSheet(`app:${mtime}`, () => readFileSync(paths.app, "utf8"));
+		return liveSheet(`app:${mtime}`, () => readFileSync(paths.app, "utf8"), touch);
 	}
 	// Runtime sheets are named by a hash of their content.
 	if (!/^[0-9a-f]+$/.test(token) || !existsSync(`${APP}/runtime/${token}.css`)) return "";
-	return liveSheet(`runtime:${token}`, () => readFileSync(`${APP}/runtime/${token}.css`, "utf8"));
+	return liveSheet(
+		`runtime:${token}`,
+		() => readFileSync(`${APP}/runtime/${token}.css`, "utf8"),
+		touch,
+	);
 }
 
 /** A fixture's stylesheets in their recorded order, with app asset URLs pointed at the workbench. */
-function stylesheets(tokens: string[], side: string, origin: string): string {
+function stylesheets(tokens: string[], side: string, touch: boolean, origin: string): string {
 	return tokens
-		.map((t) => styleFor(t, side))
+		.map((t) => styleFor(t, side, touch))
 		.join("\n")
 		.replaceAll('url("./public/', `url("${origin}/assets/public/`)
 		.replaceAll('url("/lib/', `url("${origin}/assets/lib/`);
@@ -195,6 +201,8 @@ function publish(css: string): string {
 
 /** Everything capture's replay needs to draw one fixture with one side's theme. */
 function replayInput(fixture: Captured, side: string, origin: string) {
+	// A capture taken on a phone or tablet: the finger's rules apply (live-css.ts).
+	const touch = fixture.id.startsWith("mobile.");
 	const tokens = fixture.runtimeStyles ?? fixture.styles ?? ["app", "runtime", "theme"];
 	const file = (name: string) => readFileSync(`${ROOT}capture/fixtures/${name}`).toString("base64");
 	const imageUrl = (name: string) =>
@@ -213,11 +221,11 @@ function replayInput(fixture: Captured, side: string, origin: string) {
 	const frames: Record<string, string> = {};
 	for (const match of html.matchAll(/data-capture-frame-styles=(?:"|(?:&amp;)*&quot;)([^"&]*)/g)) {
 		const key = match[1] ?? "";
-		frames[key] = stylesheets(key.split(" ").filter(Boolean), side, origin);
+		frames[key] = stylesheets(key.split(" ").filter(Boolean), side, touch, origin);
 	}
 	return {
 		stylesheet: publish(
-			`${stylesheets(tokens, side, origin)}\n[data-capture-placeholder], [data-capture-placeholder] * {visibility:hidden!important}`,
+			`${stylesheets(tokens, side, touch, origin)}\n[data-capture-placeholder], [data-capture-placeholder] * {visibility:hidden!important}`,
 		),
 		input: {
 			html,
@@ -432,10 +440,18 @@ export function viewer(): Plugin {
 						.catch(() => send(res, 400, "text/plain", "Bad request"));
 					return;
 				}
+				const shot = /^\/where\/([a-z0-9-]+)--([a-z0-9-]+)\.png$/.exec(url.pathname);
+				if (shot) {
+					// A place's screenshot, by the place's id: only a picture the index names.
+					const png = picture(`${shot[1]}/${shot[2]}`);
+					if (!png) return send(res, 404, "text/plain", "Not found");
+					res.setHeader("Cache-Control", "max-age=300");
+					return send(res, 200, "image/png", png);
+				}
 				if (url.pathname === "/api/data") {
 					return send(res, 200, "application/json", JSON.stringify(data(captures, at)));
 				}
-				if (["api", "frame", "css", "assets"].includes(area ?? "")) {
+				if (["api", "frame", "css", "assets", "where"].includes(area ?? "")) {
 					return send(res, 404, "text/plain", "Not found");
 				}
 				passed.add(req);

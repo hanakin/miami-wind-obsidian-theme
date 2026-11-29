@@ -1,8 +1,10 @@
 // The workbench's component pages: one per real kind of component (Buttons), not per selector
 // or source file. A page lists the kinds it covers; each kind is shown live at the top of its
-// block, and under it every placement where Obsidian or the theme draws it differently.
+// block, and under it every place in Obsidian where it appears, each as an entry of its own.
 //
-// The pages are data (pages/*.json). Each entry names the capture its markup comes from, so the
+// The pages are data (pages/*.json), written from the Obsidian SME's inventory
+// (import-inventory.ts). Every name and every line of text in them is the inventory's; nothing
+// here describes, compares or judges. Each entry names the capture its markup comes from, so the
 // picture is Obsidian's own markup, never a hand-made copy.
 
 /** Something Obsidian switches with a class or an attribute, offered as a switch on the page. */
@@ -22,9 +24,19 @@ export interface Where {
 	region: string;
 }
 
+/** Another place a selector also matches: enough to name it and show where it is. */
+export interface Also {
+	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is named by it. */
+	place: string;
+	name: string;
+	where: Where;
+}
+
 /** One live picture: the capture it comes from and the element in it. */
 export interface Placement {
 	id: string;
+	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is named by it. */
+	place: string;
 	name: string;
 	/** The smallest selector that targets exactly this placement, to copy into the theme. */
 	selector: string;
@@ -34,28 +46,19 @@ export interface Placement {
 	pick?: string;
 	/** Which match of `pick` in the capture, counted from 0, when it is not the first. */
 	match?: number;
-	/** Placements that look alike share a group: they are shown as one look. */
-	group?: string;
-	/** The form of the component this is, when it is not the plain one: "CTA (main action)". */
-	form?: string;
-	/** Other placements the selector also changes, by name. */
-	also?: string[];
-	/**
-	 * How it differs from the plain form in the theme as the inventory read it, naming the
-	 * theme's variables: "text --cyan (base: --grey-0)". The page also says it live.
-	 */
-	differs?: string;
+	/** The part of Obsidian it is in, for the heading it is listed under: "Settings window". */
+	area?: string;
+	/** True for a place that exists on phones and tablets only. */
+	phone?: boolean;
+	/** Other places the selector also matches, whether or not they have an entry on a page yet. */
+	also?: Also[];
 	where: Where;
 }
 
 /** A kind of component: its canonical form, its switches and its placements. */
 export interface Kind extends Placement {
-	/** One plain sentence: what this is. */
-	what: string;
 	toggles: Toggle[];
 	variations: Placement[];
-	/** Placements known but not shown, each with the reason, in plain words. */
-	leftOut?: string[];
 }
 
 export interface Page {
@@ -87,8 +90,13 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		return "a page needs an id, a title, a section and kinds";
 	}
 	const check = (at: string, x: Partial<Placement>): string | undefined => {
-		if (!id(x.id) || !text(x.name) || !text(x.selector) || !text(x.fixture)) {
-			return `${at}: needs an id, a name, a selector and a fixture`;
+		if (!id(x.id) || !text(x.place) || !text(x.name) || !text(x.selector) || !text(x.fixture)) {
+			return `${at}: needs an id, a place, a name, a selector and a fixture`;
+		}
+		for (const other of x.also ?? []) {
+			if (!text(other?.place) || !text(other.name) || !text(other.where?.view)) {
+				return `${at}: a place it also changes needs a place id, a name and where it is`;
+			}
 		}
 		if (!fixtures.has(x.fixture)) return `${at}: there is no capture "${x.fixture}"`;
 		if (x.pick !== undefined && !text(x.pick)) return `${at}: pick must be a selector`;
@@ -103,8 +111,8 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		const at = `${p.id}/${k?.id}`;
 		const bad =
 			check(at, k ?? {}) ??
-			(!text(k.what) || !Array.isArray(k.toggles) || !Array.isArray(k.variations)
-				? `${at}: needs what, toggles and variations`
+			(!Array.isArray(k.toggles) || !Array.isArray(k.variations)
+				? `${at}: needs toggles and variations`
 				: undefined) ??
 			(k.toggles ?? [])
 				.map((t) =>

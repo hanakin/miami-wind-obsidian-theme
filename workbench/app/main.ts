@@ -1,9 +1,11 @@
 /// <reference types="vite/client" />
 // The workbench page: an editing tool. Each component page shows a real kind of component
-// live, side by side under two themes, and under it every placement where it looks different.
-// Edit the theme a side points at and that side redraws. Nothing here checks or judges.
+// live, side by side under two themes, and under it every place in Obsidian where it appears,
+// each as an entry of its own. Edit the theme a side points at and that side redraws.
+//
+// Nothing on the page describes, compares or judges: every name and sentence about a place
+// comes from the inventory (pages/*.json), and the rest is controls.
 import { latest } from "./latest.ts";
-import { differs, type Look } from "./look.ts";
 import type { Toggle, Where } from "./pages.ts";
 import type { SideChoice } from "./sides.ts";
 import type { KindData, PageData, ResolvedSide, Variation, ViewerData, Which } from "./types.ts";
@@ -118,9 +120,6 @@ async function load(): Promise<Record<Which, string | undefined> | null> {
 }
 
 let mode: Mode = MODES.find(([m]) => m === stored("mw-viewer-view"))?.[0] ?? "both";
-/** The side whose look the "what differs" lines describe: the one being edited when it shows. */
-const described = (): Which => (mode === "left" ? "left" : "right");
-
 // --- Navigation ---------------------------------------------------------------------------
 
 /** The page the address asks for, or the first one. */
@@ -208,9 +207,6 @@ const rects = new WeakMap<Element, Rect>();
 const arounds = new WeakMap<Element, [number, number]>();
 /** Crops whose picture has drawn. */
 const drawn = new WeakSet<Element>();
-/** How each picture's element looks, by "path side": what the "what differs" lines read. */
-const looks = new Map<string, Look>();
-
 /** One live picture of a placement under one side's theme. */
 function shot(
 	place: Variation | KindData,
@@ -342,76 +338,38 @@ function tell(frame: HTMLIFrameElement): void {
 }
 const EMPTY = JSON.stringify({ states: [], toggles: [] });
 
-addEventListener(
-	"message",
-	(e: MessageEvent<{ mwRect?: unknown; mwAround?: unknown; mwLook?: unknown }>) => {
-		if (e.origin !== data.frameOrigin) return;
-		if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
-		const frame = [...document.querySelectorAll("iframe")].find(
-			(f) => f.contentWindow === e.source,
-		);
-		const crop = frame?.parentElement;
-		const figure = crop?.closest(".shots");
-		if (!frame || !crop || !figure) return;
-		lazy.unobserve(crop);
-		finished(frame);
-		const r = e.data.mwRect;
-		if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
-			// Not found or hidden in this capture: the box says so plainly.
-			crop.dataset.note = "No picture: it is hidden in this capture.";
-			crop.classList.remove("ready");
-			return;
-		}
-		rects.set(crop, r as Rect);
-		drawn.add(crop);
-		const a = e.data.mwAround;
-		if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(n))) {
-			arounds.set(crop, [Math.max(0, a[0]), a[1]]);
-		}
-		if (typeof e.data.mwLook === "object" && e.data.mwLook !== null) {
-			looks.set(`${frame.dataset.path} ${frame.dataset.side}`, e.data.mwLook as Look);
-			describe(kindPath(frame.dataset.path ?? ""));
-		}
-		layout(figure);
-		// A picture that has just drawn (first time, or again after a theme edit) holds what the
-		// rest of its kind holds.
-		tell(frame);
-	},
-);
+addEventListener("message", (e: MessageEvent<{ mwRect?: unknown; mwAround?: unknown }>) => {
+	if (e.origin !== data.frameOrigin) return;
+	if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
+	const frame = [...document.querySelectorAll("iframe")].find((f) => f.contentWindow === e.source);
+	const crop = frame?.parentElement;
+	const figure = crop?.closest(".shots");
+	if (!frame || !crop || !figure) return;
+	lazy.unobserve(crop);
+	finished(frame);
+	const r = e.data.mwRect;
+	if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
+		// Not found or hidden in this capture: the box says so plainly.
+		crop.dataset.note = "No picture: it is hidden in this capture.";
+		crop.classList.remove("ready");
+		return;
+	}
+	rects.set(crop, r as Rect);
+	drawn.add(crop);
+	const a = e.data.mwAround;
+	if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(n))) {
+		arounds.set(crop, [Math.max(0, a[0]), a[1]]);
+	}
+	layout(figure);
+	// A picture that has just drawn (first time, or again after a theme edit) holds what the
+	// rest of its kind holds.
+	tell(frame);
+});
 
 // Crops are sized for the room they have; a resized window gives them a different room.
 addEventListener("resize", () => {
 	for (const figure of document.querySelectorAll(".shots")) layout(figure);
 });
-
-/** Writes each variation's "what differs" line for one kind, from the looks on hand. */
-function describe(kind: string): void {
-	const side = described();
-	const base = looks.get(`${kind} ${side}`);
-	for (const line of main.querySelectorAll<HTMLElement>(".differs")) {
-		const path = line.dataset.path ?? "";
-		if (kindPath(path) !== kind) continue;
-		const here = looks.get(`${path} ${side}`);
-		if (!base || !here) continue;
-		const found = differs(base, here);
-		const words: (Node | string)[] = [];
-		for (const [i, d] of found.entries()) {
-			if (i > 0) words.push(", ");
-			words.push(d.text);
-			if (d.color) {
-				const swatch = h("span", {
-					class: "swatch",
-					title: d.color,
-					role: "img",
-					"aria-label": d.color,
-				});
-				swatch.style.background = d.color;
-				words.push(swatch);
-			}
-		}
-		line.replaceChildren(...(found.length === 0 ? ["Looks the same as the one above."] : words));
-	}
-}
 
 // --- Copy and where -----------------------------------------------------------------------
 
@@ -436,61 +394,204 @@ function copySelector(selector: string): HTMLElement {
 	return h("div", { class: "selector-row" }, code, button);
 }
 
-/** "Where": the view, the way there, the spot on screen, and a picture of the place. */
-function whereControl(where: Where, path: string, name: string): HTMLElement {
-	const row = (term: string, value: Child) =>
-		value && h("div", {}, h("dt", {}, term), h("dd", {}, value));
-	const steps = where.steps ?? [];
-	// A picture of the place as real Obsidian draws it without any theme, the element outlined.
-	const picture = h(
-		"figure",
-		{},
-		h("img", {
-			src: `/where/${path.replaceAll("/", "--")}.png`,
-			// Most are this size; saying so keeps the card's height known before the picture loads.
-			width: "560",
-			height: "340",
-			alt: `${name}, outlined in its place in Obsidian`,
-			loading: "lazy",
-		}),
-		h("figcaption", { class: "aside" }, "Default Obsidian, with the element outlined."),
-	);
-	// A placement no picture was shot for has the words only.
-	picture.querySelector("img")?.addEventListener("error", () => picture.remove());
-	const button = h(
-		"button",
-		{ type: "button", class: "where-button", "aria-haspopup": "true" },
-		"Where",
-	);
-	const card = h(
-		"div",
-		{ class: "where-card", role: "group", "aria-label": `Where to find: ${name}` },
-		h(
-			"dl",
-			{},
-			row("View", where.view),
-			row(
-				"How to get there",
-				steps.length > 0 && h("ol", {}, ...steps.map((step) => h("li", {}, step))),
-			),
-			row("On screen", where.region),
-		),
-		picture,
-	);
-	// The card opens under the button, moved as far as it must to stay whole inside the window.
-	const place = () =>
-		requestAnimationFrame(() => {
-			const at = button.getBoundingClientRect();
-			const size = card.getBoundingClientRect();
-			const left = Math.max(12, Math.min(at.left, innerWidth - size.width - 12));
-			const top = Math.max(12, Math.min(at.bottom + 6, innerHeight - size.height - 12));
-			card.style.left = `${left}px`;
-			card.style.top = `${top}px`;
-		});
-	button.addEventListener("pointerenter", place);
-	button.addEventListener("focus", place);
-	return h("div", { class: "where" }, button, card);
+// --- Where ---------------------------------------------------------------------------------
+
+/**
+ * Every place the pages name, by its id in the inventory ("button/dialog-cancel"): its name,
+ * where it is, and the address of its own entry when it has one on a page.
+ */
+const places = new Map<string, { name: string; where: Where; entry?: string }>();
+for (const page of data.pages) {
+	for (const kind of page.kinds) {
+		for (const v of kind.variations) {
+			places.set(v.place, { name: v.name, where: v.where, entry: pathOf(page.id, kind.id, v.id) });
+		}
+	}
 }
+// A place a selector also changes may have no entry yet (its page is not built): it is still
+// named and shown, from what the inventory says about it.
+for (const v of data.pages.flatMap((p) => p.kinds.flatMap((k) => k.variations))) {
+	for (const other of v.also ?? []) {
+		if (!places.has(other.place)) places.set(other.place, { name: other.name, where: other.where });
+	}
+}
+const pictureOf = (place: string) => `/where/${place.replace("/", "--")}.png`;
+/** Pictures already asked for, so each is fetched once and is there when pointed at. */
+const preloaded = new Set<string>();
+function preload(place: string): void {
+	if (!place || preloaded.has(place)) return;
+	preloaded.add(place);
+	new Image().src = pictureOf(place);
+}
+
+// One viewer for the whole page: a place's screenshot, as large as the window allows and never
+// cropped, with the place's name and the way there in a thin strip above it. Pointing at a
+// "Where" control or a place's name shows it; it ignores the pointer, so it cannot flicker or
+// get in the way, and goes when the pointer leaves. A click pins it: then the picture can be
+// shown at its full size and scrolled, and Escape or a click beside the picture closes it.
+const viewer = h("div", { class: "viewer", hidden: "" });
+document.body.append(viewer);
+let viewerTimer: ReturnType<typeof setTimeout> | undefined;
+/** The control the pinned viewer was opened from: focus goes back there when it closes. */
+let pinnedFrom: HTMLElement | undefined;
+let returning = false;
+
+function closeViewer(): void {
+	clearTimeout(viewerTimer);
+	viewer.hidden = true;
+	viewer.classList.remove("pinned", "full");
+	viewer.replaceChildren();
+	const back = pinnedFrom;
+	pinnedFrom = undefined;
+	if (back) {
+		// Focus goes back where it came from, and that is not a request to look again.
+		returning = true;
+		back.focus();
+		returning = false;
+	}
+}
+
+/** Brings an entry on screen, on whichever page it is: "buttons/button/dialog-cancel". */
+function goTo(path: string): void {
+	const [page] = path.split("/");
+	if (currentPage()?.id !== page) {
+		location.hash = `#${path}`;
+		return;
+	}
+	history.replaceState(null, "", `#${path}`);
+	const entry = document.getElementById(`entry-${path.replaceAll("/", "--")}`);
+	entry?.scrollIntoView({ block: "start" });
+	entry?.classList.add("arrived");
+	setTimeout(() => entry?.classList.remove("arrived"), 1600);
+	entry?.querySelector<HTMLElement>("h4, h2")?.focus();
+}
+
+function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
+	const found = places.get(place);
+	if (!found) return;
+	clearTimeout(viewerTimer);
+	const { where, entry } = found;
+	const picture = h("img", { src: pictureOf(place), alt: `${found.name}, marked in Obsidian` });
+	const stage = h("div", { class: "viewer-stage" }, picture);
+	// No screenshot was taken of this place: the strip still says where it is.
+	picture.addEventListener("error", () =>
+		stage.replaceChildren(h("p", { class: "aside" }, "No screenshot of this place yet.")),
+	);
+	const go = h("button", { type: "button", class: "viewer-go" }, `Go to ${found.name}`);
+	go.addEventListener("click", () => {
+		pinnedFrom = undefined;
+		closeViewer();
+		if (entry) goTo(entry);
+	});
+	const size = h("button", { type: "button" }, "Full size");
+	const zoom = () => {
+		const full = viewer.classList.toggle("full");
+		size.textContent = full ? "Fit the window" : "Full size";
+	};
+	size.addEventListener("click", zoom);
+	picture.addEventListener("click", (e) => {
+		if (!viewer.classList.contains("pinned")) return;
+		e.stopPropagation();
+		zoom();
+	});
+	const close = h("button", { type: "button" }, "Close (Esc)");
+	close.addEventListener("click", closeViewer);
+	viewer.replaceChildren(
+		h(
+			"div",
+			{ class: "viewer-strip" },
+			h("strong", {}, found.name),
+			h("span", {}, where.view),
+			(where.steps ?? []).length > 0 &&
+				h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
+			h("span", {}, where.region),
+			// "Go to" is offered only for a place that has an entry of its own to go to.
+			pinned && h("span", { class: "viewer-actions" }, entry && go, size, close),
+		),
+		stage,
+	);
+	viewer.classList.toggle("pinned", pinned);
+	viewer.classList.remove("full");
+	viewer.hidden = false;
+	if (pinned) {
+		pinnedFrom = from;
+		(entry ? go : size).focus();
+	}
+}
+
+// A click beside the picture, or Escape, closes the pinned viewer; Tab stays inside it.
+viewer.addEventListener("click", (e) => {
+	if (viewer.classList.contains("pinned") && !(e.target as Element).closest("button, img")) {
+		closeViewer();
+	}
+});
+addEventListener("keydown", (e: KeyboardEvent) => {
+	if (viewer.hidden) return;
+	if (e.key === "Escape") return closeViewer();
+	if (e.key !== "Tab" || !viewer.classList.contains("pinned")) return;
+	const buttons = [...viewer.querySelectorAll<HTMLElement>("button")];
+	const at = buttons.indexOf(document.activeElement as HTMLElement);
+	e.preventDefault();
+	buttons[(at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length]?.focus();
+});
+
+/**
+ * Makes a control show a place's screenshot: after a short wait while pointed at (so sweeping
+ * across a list shows nothing), at once on keyboard focus, and pinned on a click.
+ */
+function showsPlace(control: HTMLElement, place: string): HTMLElement {
+	const pinned = () => viewer.classList.contains("pinned");
+	control.addEventListener("pointerenter", () => {
+		preload(place);
+		if (pinned()) return;
+		clearTimeout(viewerTimer);
+		viewerTimer = setTimeout(() => showViewer(place, false), 220);
+	});
+	control.addEventListener("pointerleave", () => {
+		if (!pinned()) closeViewer();
+	});
+	control.addEventListener("focus", () => {
+		// Focus that the pointer brought (a click) is not a request to look.
+		if (!pinned() && !returning && control.matches(":focus-visible")) showViewer(place, false);
+	});
+	control.addEventListener("blur", () => {
+		if (!pinned()) closeViewer();
+	});
+	control.addEventListener("click", (e) => {
+		e.preventDefault();
+		showViewer(place, true, control);
+	});
+	return control;
+}
+
+/** "Where": shows the place's screenshot, with its name and the way there. */
+const whereControl = (place: string) =>
+	showsPlace(
+		h("button", { type: "button", class: "where-button", "aria-haspopup": "dialog" }, "Where"),
+		place,
+	);
+
+/** A place named anywhere on the page: its name, showing its own screenshot like "Where". */
+function placeLink(place: string): HTMLElement {
+	const found = places.get(place);
+	return showsPlace(
+		h(
+			"a",
+			{ class: "place-link", href: found?.entry ? `#${found.entry}` : "#", role: "button" },
+			found?.name ?? place,
+		),
+		place,
+	);
+}
+
+// A place's screenshot is fetched when its entry comes on screen, so it is there when asked for.
+const nearby = new IntersectionObserver((entries) => {
+	for (const e of entries) {
+		if (!e.isIntersecting) continue;
+		preload((e.target as HTMLElement).dataset.place ?? "");
+		nearby.unobserve(e.target);
+	}
+});
 
 // --- Component page -----------------------------------------------------------------------
 
@@ -540,99 +641,57 @@ function switches(kind: KindData, path: string): HTMLElement {
 	);
 }
 
-/**
- * One look: the placements that look alike, shown once. The picture is of one of them, and
- * each is listed with its own selector and where to find it; picking another shows that one.
- */
-function lookCard(page: PageData, kind: KindData, places: Variation[], showing = 0): HTMLElement {
-	const shown = places[showing] ?? (places[0] as Variation);
-	const at = pathOf(page.id, kind.id, shown.id);
-	const card = h(
-		"article",
-		{ class: "variation" },
-		h(
-			"header",
-			{},
-			h(
-				"h4",
-				{},
-				shown.form ??
-					(places.length === 1 ? shown.name : `${places.length} places that look alike`),
-			),
-			h("p", { class: "differs", "data-path": at }, "…"),
-			// The inventory's reading, which names the theme's own variables.
-			shown.differs && h("p", { class: "named" }, `In the 2.0 theme: ${shown.differs}.`),
-		),
-		shots(shown, at),
-		h(
-			"ul",
-			{ class: "places" },
-			...places.map((v, i) => {
-				const path = pathOf(page.id, kind.id, v.id);
-				// With several places in one look, a name is a button that brings its picture up.
-				const name =
-					places.length === 1
-						? h("span", { class: "place-name" }, v.name)
-						: h(
-								"button",
-								{ type: "button", class: "place-name", "aria-pressed": String(i === showing) },
-								v.name,
-							);
-				if (places.length > 1) {
-					name.addEventListener("click", () => {
-						card.replaceWith(lookCard(page, kind, places, i));
-						describe(pathOf(page.id, kind.id));
-					});
-				}
-				return h(
-					"li",
-					{},
-					name,
-					h(
-						"div",
-						{ class: "tools" },
-						copySelector(v.selector),
-						whereControl(v.where, path, v.name),
-					),
-					(v.also ?? []).length > 0 &&
-						h("p", { class: "also" }, `This selector also changes: ${(v.also ?? []).join(", ")}.`),
-				);
-			}),
-		),
+/** One place in Obsidian: its own live component on both sides, its selector, and where it is. */
+function placeEntry(page: PageData, kind: KindData, v: Variation): HTMLElement {
+	const path = pathOf(page.id, kind.id, v.id);
+	const also = v.also ?? [];
+	const links = h("p", { class: "also" }, "This selector also changes: ");
+	also.forEach((other, i) => {
+		links.append(i > 0 ? ", " : "", placeLink(other.place));
+	});
+	// The screenshots of the places it names are fetched once the list is pointed at.
+	links.addEventListener(
+		"pointerenter",
+		() => {
+			for (const other of also) preload(other.place);
+		},
+		{ once: true },
 	);
-	return card;
+	const entry = h(
+		"article",
+		{ class: "place", id: `entry-${path.replaceAll("/", "--")}`, "data-place": v.place },
+		h("h4", { tabindex: "-1" }, v.name),
+		shots(v, path),
+		h("div", { class: "tools" }, copySelector(v.selector), whereControl(v.place)),
+		also.length > 0 && links,
+	);
+	nearby.observe(entry);
+	return entry;
 }
 
-/** One kind: the component itself, live, then every look it takes in other places. */
+/** One kind: the component itself, live, then every place it appears, by where that is. */
 function kindBlock(page: PageData, kind: KindData): HTMLElement {
 	const path = pathOf(page.id, kind.id);
-	const looksOf = [...Map.groupBy(kind.variations, (v) => v.group ?? v.id).values()];
-	return h(
+	// Listed by the part of Obsidian each place is in, in the inventory's order.
+	const areas = Map.groupBy(kind.variations, (v) => v.area ?? "");
+	const block = h(
 		"section",
-		{ class: "kind", id: `kind-${kind.id}` },
-		h("header", { class: "kind-head" }, h("h2", {}, kind.name), h("p", {}, kind.what)),
+		{ class: "kind", id: `entry-${path.replaceAll("/", "--")}`, "data-place": kind.place },
+		h("header", { class: "kind-head" }, h("h2", { tabindex: "-1" }, kind.name)),
 		switches(kind, path),
 		shots(kind, path, true),
-		h(
-			"div",
-			{ class: "tools" },
-			copySelector(kind.selector),
-			whereControl(kind.where, path, kind.name),
-		),
-		kind.variations.length > 0 &&
+		h("div", { class: "tools" }, copySelector(kind.selector), whereControl(kind.place)),
+		...[...areas].map(([area, list]) =>
 			h(
-				"div",
-				{ class: "variations" },
-				h(
-					"h3",
-					{},
-					`${kind.variations.length} places, ${looksOf.length} ${looksOf.length === 1 ? "look" : "looks"}`,
-				),
-				...looksOf.map((places) => lookCard(page, kind, places)),
-				(kind.leftOut ?? []).length > 0 &&
-					h("p", { class: "also" }, `Not shown yet: ${(kind.leftOut ?? []).join("; ")}.`),
+				"section",
+				{ class: "area" },
+				area && h("h3", {}, area),
+				...list.map((v) => placeEntry(page, kind, v)),
 			),
+		),
 	);
+	nearby.observe(block);
+	return block;
 }
 
 function modeSwitch(): HTMLElement {
@@ -730,9 +789,10 @@ function sidePicker(which: Which): HTMLElement {
 function renderPage(): void {
 	// Pictures of the page being left no longer wait their turn, and are no longer watched.
 	lazy.disconnect();
+	nearby.disconnect();
+	closeViewer();
 	waiting.length = 0;
 	loading.clear();
-	looks.clear();
 	renderNav();
 	const page = currentPage();
 	const ready = data.appCss && data.cmCss;
@@ -752,7 +812,7 @@ function renderPage(): void {
 							const a = h("a", { href: `#${page.id}/${k.id}` }, k.name);
 							a.addEventListener("click", (e) => {
 								e.preventDefault();
-								document.getElementById(`kind-${k.id}`)?.scrollIntoView({ block: "start" });
+								goTo(pathOf(page.id, k.id));
 							});
 							return a;
 						}),
@@ -793,7 +853,20 @@ function renderPage(): void {
 }
 
 renderPage();
-addEventListener("hashchange", renderPage);
+// The address names a page, and may name a place on it: "#buttons/button/dialog-cancel".
+let rendered = currentPage()?.id;
+const arrive = () => {
+	const path = decodeURIComponent(location.hash.slice(1));
+	if (path.includes("/")) goTo(path);
+};
+arrive();
+addEventListener("hashchange", () => {
+	if (currentPage()?.id !== rendered) {
+		rendered = currentPage()?.id;
+		renderPage();
+	}
+	arrive();
+});
 
 // A theme file one side points at changed on disk: that side's pictures redraw in place.
 import.meta.hot?.on("mw:side-changed", async () => {
