@@ -124,14 +124,10 @@ h1 {
 	font-size: 22px;
 }
 
-.count,
-.redrawn {
+.count {
+	margin-right: auto;
 	color: var(--grey-400);
 	font-size: 13px;
-}
-
-.redrawn {
-	margin-right: auto;
 }
 
 .jump,
@@ -260,11 +256,12 @@ main h3 {
 	min-height: 0;
 }
 
+/* Never cut short: a long label wraps. */
 .label {
-	overflow: hidden;
+	padding: 4px 0;
 	color: var(--subtext);
 	font-size: 13px;
-	text-overflow: ellipsis;
+	overflow-wrap: anywhere;
 }
 
 /* Where a jump from a place's name lands. */
@@ -272,8 +269,8 @@ main h3 {
 	color: var(--pink);
 }
 
-/* The element's own space in the row. It takes the color the element really sits on in
-   Obsidian (main.ts), edge to edge, so rows on one surface read as that surface. */
+/* The element's own space in the row. Each side has one ground, the page color of its theme
+   (main.ts is told it by the pictures), the same for every row and type: no tint per button. */
 .live {
 	display: flex;
 	align-items: center;
@@ -282,8 +279,16 @@ main h3 {
 	padding: 0 8px;
 }
 
-/* A live element: the element itself and the reach of its shadow, straight on the page, with
-   the color it really sits on behind it. No frame, no panel. */
+.live.left {
+	background: var(--ground-left, transparent);
+}
+
+.live.right {
+	background: var(--ground-right, transparent);
+}
+
+/* A live element: the element itself and the reach of its shadow, straight on its side's page
+   color. No frame, no panel. */
 .cell {
 	position: relative;
 	overflow: hidden;
@@ -300,6 +305,14 @@ main h3 {
 
 .cell.ready iframe {
 	visibility: visible;
+}
+
+/* While it is being drawn, a picture is held at the corner of the window, unseen: the browser
+   pauses a picture that is off screen, and this one may be for a row further down. */
+.cell iframe.drawing {
+	position: fixed;
+	visibility: hidden;
+	pointer-events: none;
 }
 
 /* Nothing to draw: the cell says why, in a few words. */
@@ -490,9 +503,10 @@ main h3 {
 	cursor: zoom-in;
 }
 
-/* The ring around the place, in the picture's own coordinates: pure red with a thin light edge.
-   Its line keeps the same thickness on screen at any size, and it is never cut where it reaches
-   past the picture's edge. */
+/* The ring around the place, drawn in the picture's own pixels as the capture agent designed
+   it: 5 px of pure red over a 7 px white edge. It grows and shrinks with the picture, so it
+   stays as clear of the element and its neighbors as it was designed to be, and it is never cut
+   where it reaches past the picture's edge. */
 .ring {
 	position: absolute;
 	inset: 0;
@@ -504,17 +518,16 @@ main h3 {
 
 .ring rect {
 	fill: none;
-	vector-effect: non-scaling-stroke;
 }
 
 .ring .edge {
 	stroke: #fff;
-	stroke-width: 5.5px;
+	stroke-width: 7;
 }
 
 .ring .line {
 	stroke: #f00;
-	stroke-width: 3.5px;
+	stroke-width: 5;
 }
 
 /* Full size: the picture at its own pixels, scrolled to see the rest. */

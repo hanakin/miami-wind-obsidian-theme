@@ -12,10 +12,13 @@
 // compares or judges. Each entry names the capture its markup comes from, so what is drawn is
 // Obsidian's own markup, never a hand-made copy.
 
-/** What a live picture draws: a capture, and the element in it. */
+/**
+ * What a live picture draws: a capture, and the element in it. A place or type no capture shows
+ * yet has none of this, and is listed without a live element.
+ */
 export interface Shown {
 	/** The capture whose markup is drawn. */
-	fixture: string;
+	fixture?: string;
 	/** The element in that capture, when it is not the capture's own target. */
 	pick?: string;
 	/** Which match of `pick` in the capture, counted from 0, when it is not the first. */
@@ -52,8 +55,8 @@ export interface Where {
 	view: string;
 	/** How to get there, one step at a time, when that takes steps. */
 	steps?: string[];
-	/** Where it sits on screen. */
-	region: string;
+	/** Where it sits on screen, when the inventory says. */
+	region?: string;
 }
 
 /** Another place a selector also matches: enough to name it and show where it is. */
@@ -68,7 +71,10 @@ export interface Also {
 export interface Place extends Shown {
 	/** The place's id in the inventory: "button/dialog-cancel". Its screenshot is found by it. */
 	id: string;
+	/** The place's name for its row: short, the heading above says the rest. */
 	name: string;
+	/** Its full name, for where it stands alone (the screenshot view), when that differs. */
+	title?: string;
 	/** The selector that targets this place, to copy into the theme. Not shown, only copied. */
 	selector: string;
 	/** The part of Obsidian it is in: the section it is listed under. */
@@ -81,6 +87,11 @@ export interface Place extends Shown {
 	size?: [number, number];
 	/** Other places the selector also matches, when it cannot be unique. */
 	also?: Also[];
+	/**
+	 * Places it also matches only when Settings is open inside the main window (Settings >
+	 * Interface, "Open settings in new window" turned off).
+	 */
+	alsoInMainWindow?: Also[];
 	where: Where;
 }
 
@@ -111,6 +122,7 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 	}
 	if (!Array.isArray(p.types) || !Array.isArray(p.places)) return `${p.id}: needs types and places`;
 	const drawn = (at: string, x: Partial<Shown>): string | undefined => {
+		if (x.fixture === undefined) return undefined;
 		if (!text(x.fixture) || !fixtures.has(x.fixture))
 			return `${at}: there is no capture "${x.fixture}"`;
 		if (x.pick !== undefined && !text(x.pick)) return `${at}: pick must be a selector`;
@@ -146,9 +158,8 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		if (ids.has(x.id)) return `${at}: listed twice`;
 		ids.add(x.id);
 		if (!text(x.area)) return `${at}: needs the part of Obsidian it is in`;
-		if (!text(x.where?.view) || !text(x.where?.region))
-			return `${at}: where needs a view and a region`;
-		for (const other of x.also ?? []) {
+		if (!text(x.where?.view)) return `${at}: where needs the view it is on`;
+		for (const other of [...(x.also ?? []), ...(x.alsoInMainWindow ?? [])]) {
 			if (!text(other?.place) || !text(other.name) || !text(other.where?.view)) {
 				return `${at}: a place it also changes needs an id, a name and where it is`;
 			}

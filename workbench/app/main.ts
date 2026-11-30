@@ -143,24 +143,34 @@ function renderNav(): void {
 const frameUrl = (sha: string, page: string, what: string) =>
 	`${data.frameOrigin}/frame/${sha}/${encodeURIComponent(page)}/${what.split("/").map(encodeURIComponent).join("/")}`;
 
-// Elements load a few at a time, and only while they are on screen. Each one is drawn from a
-// whole Obsidian window; one that is off screen never finishes drawing (the browser pauses it),
-// so it would only hold the others up.
-const MAX_LOADING = 6;
-const waiting: HTMLElement[] = [];
+// Elements are drawn a few at a time: each one is drawn from a whole Obsidian window. The ones
+// on screen go first; then the ones a few screens further on, so reading down the page finds
+// them already drawn. While it is being drawn, a picture is held where the browser counts it as
+// on screen (style.css): one that is off screen would be paused and never finish.
+const MAX_LOADING = 8;
+// Of those, how many may be for screens further on: the rest stay free for what is on screen,
+// so a slow picture drawn ahead never keeps the reader waiting.
+const MAX_AHEAD = 3;
+/** Cells whose element is to be drawn: on screen now, and coming up. */
+const urgent: HTMLElement[] = [];
+const upcoming: HTMLElement[] = [];
 const loading = new Set<HTMLIFrameElement>();
 function finished(frame: HTMLIFrameElement): void {
+	frame.classList.remove("drawing");
 	if (loading.delete(frame)) pump();
 }
 function pump(): void {
 	for (const frame of loading) if (!frame.isConnected) loading.delete(frame);
 	while (loading.size < MAX_LOADING) {
-		const el = waiting.shift();
+		const early = urgent.length === 0;
+		if (early && [...loading].filter((f) => f.dataset.ahead).length >= MAX_AHEAD) return;
+		const el = urgent.shift() ?? upcoming.shift();
 		if (!el) return;
 		if (!el.isConnected || el.querySelector("iframe")) continue;
 		const sha = hashOf(el.dataset.side as Which);
 		if (!sha) continue;
 		const frame = h("iframe", {
+			class: "drawing",
 			src: frameUrl(sha, el.dataset.page ?? "", el.dataset.what ?? ""),
 			title: el.dataset.title ?? "",
 			// Captured markup is untrusted. The frame is served from its own address, so "same
@@ -170,6 +180,7 @@ function pump(): void {
 			width: el.dataset.w ?? "1600",
 			height: el.dataset.h ?? "1000",
 		}) as HTMLIFrameElement;
+		if (early) frame.dataset.ahead = "1";
 		loading.add(frame);
 		el.append(frame);
 		// One that never answers must not hold up the rest, and its cell says so.
@@ -180,23 +191,30 @@ function pump(): void {
 		}, 8000);
 	}
 }
-// On screen: its turn to load. Scrolled away while loading: it gives the turn up at once.
-const onScreen = new IntersectionObserver((entries) => {
-	for (const e of entries) {
-		const el = e.target as HTMLElement;
-		const frame = el.querySelector("iframe");
-		const at = waiting.indexOf(el);
-		if (frame) {
-			if (!e.isIntersecting) loading.delete(frame);
-			continue;
+const queue =
+	(list: HTMLElement[], other: HTMLElement[]) => (entries: IntersectionObserverEntry[]) => {
+		for (const e of entries) {
+			const el = e.target as HTMLElement;
+			if (el.querySelector("iframe")) continue;
+			const at = list.indexOf(el);
+			if (e.isIntersecting && at === -1) {
+				list.push(el);
+				// On screen now: no longer only "coming up".
+				if (list === urgent && other.includes(el)) other.splice(other.indexOf(el), 1);
+			}
+			if (!e.isIntersecting && at !== -1) list.splice(at, 1);
 		}
-		if (e.isIntersecting && at === -1) waiting.push(el);
-		if (!e.isIntersecting && at !== -1) waiting.splice(at, 1);
-	}
-	pump();
+		pump();
+	};
+const onScreen = new IntersectionObserver(queue(urgent, upcoming));
+// A few screens around what is on screen: drawn ahead, when nothing on screen is waiting.
+// (The page scrolls inside <main>: a margin only counts when measured against it.)
+const ahead = new IntersectionObserver(queue(upcoming, urgent), {
+	root: main,
+	rootMargin: "3000px 0px",
 });
 // Far off screen: the element is let go, and its cell keeps its size. A page of a thousand rows
-// then holds only the few dozen live elements around what is on screen.
+// then holds only the live elements of the screens around the one being read.
 const nearby = new IntersectionObserver(
 	(entries) => {
 		for (const e of entries) {
@@ -209,7 +227,7 @@ const nearby = new IntersectionObserver(
 			el.classList.remove("ready");
 		}
 	},
-	{ rootMargin: "1500px 0px" },
+	{ root: main, rootMargin: "6000px 0px" },
 );
 
 /** Per cell: the element's box in its window, and how far its shadow reaches beyond it. */
@@ -242,7 +260,7 @@ function layout(el: HTMLElement): void {
 function cell(
 	page: string,
 	what: string,
-	shown: { window: [number, number]; name: string; size?: [number, number] },
+	shown: { window: [number, number]; name: string; size?: [number, number]; fixture?: string },
 	which: Which,
 ): HTMLElement {
 	const el = h("div", {
@@ -254,16 +272,19 @@ function cell(
 		"data-w": String(shown.window[0]),
 		"data-h": String(shown.window[1]),
 	});
-	if (!hashOf(which)) {
-		el.dataset.note = "this side cannot be read";
-		return h("div", { class: "live" }, el);
+	if (!hashOf(which) || !shown.fixture) {
+		// Nothing to draw, and the cell says why: the side cannot be read, or no capture of
+		// Obsidian shows this one yet.
+		el.dataset.note = hashOf(which) ? "no capture yet" : "this side cannot be read";
+		return h("div", { class: `live ${which}` }, el);
 	}
 	const [w, hgt] = shown.size ?? [96, 30];
 	el.style.width = `${w + 2 * REACH}px`;
 	el.style.height = `${hgt + 2 * REACH}px`;
 	onScreen.observe(el);
+	ahead.observe(el);
 	nearby.observe(el);
-	return h("div", { class: "live" }, el);
+	return h("div", { class: `live ${which}` }, el);
 }
 
 // --- States (on the types at the top only) -------------------------------------------------
@@ -290,7 +311,7 @@ function tell(frame: HTMLIFrameElement, type: TypeData): void {
 }
 
 // The redraw after a theme edit that is under way: when it began, and how many elements are
-// still to answer. The time it took is shown in the page's header.
+// still to answer. How long it took is kept on the page's root for measuring, not shown.
 let redraw: { started: number; left: number } | undefined;
 
 addEventListener(
@@ -307,9 +328,9 @@ addEventListener(
 		if (redraw && frame.dataset.redrawing) {
 			delete frame.dataset.redrawing;
 			if (--redraw.left === 0) {
-				const took = Math.round(performance.now() - redraw.started);
-				const note = document.querySelector(".redrawn");
-				if (note) note.textContent = `Redrawn in ${took} ms`;
+				document.documentElement.dataset.redrawMs = String(
+					Math.round(performance.now() - redraw.started),
+				);
 				redraw = undefined;
 			}
 		}
@@ -322,11 +343,10 @@ addEventListener(
 		}
 		rects.set(el, r as Rect);
 		if (typeof e.data.mwReach === "number") reaches.set(el, e.data.mwReach);
-		// The color the element really sits on in Obsidian runs across its whole space in the row,
-		// so it stands on its own ground and not in a box.
+		// Each side has one ground for every element: the page color of that side's theme.
 		const ground = e.data.mwGround;
-		if (typeof ground === "string" && /^rgb\(\d+, \d+, \d+\)$/.test(ground) && el.parentElement) {
-			el.parentElement.style.background = ground;
+		if (typeof ground === "string" && CSS.supports("color", ground)) {
+			main.style.setProperty(`--ground-${el.dataset.side}`, ground);
 		}
 		delete el.dataset.note;
 		layout(el);
@@ -378,15 +398,18 @@ interface Known {
 	name: string;
 	where: Where;
 	also: string[];
+	/** The same, but only when Settings is open inside the main window. */
+	alsoInMainWindow: string[];
 	page?: string;
 }
 const places = new Map<string, Known>();
 for (const page of data.pages) {
 	for (const p of page.places) {
 		places.set(p.id, {
-			name: p.name,
+			name: p.title ?? p.name,
 			where: p.where,
 			also: (p.also ?? []).map((o) => o.place),
+			alsoInMainWindow: (p.alsoInMainWindow ?? []).map((o) => o.place),
 			page: page.id,
 		});
 	}
@@ -394,9 +417,14 @@ for (const page of data.pages) {
 // A place a selector also changes may have no row yet (its page is not built): it is still
 // named and shown, from what the inventory says about it.
 for (const p of data.pages.flatMap((page) => page.places)) {
-	for (const other of p.also ?? []) {
+	for (const other of [...(p.also ?? []), ...(p.alsoInMainWindow ?? [])]) {
 		if (!places.has(other.place)) {
-			places.set(other.place, { name: other.name, where: other.where, also: [] });
+			places.set(other.place, {
+				name: other.name,
+				where: other.where,
+				also: [],
+				alsoInMainWindow: [],
+			});
 		}
 	}
 }
@@ -474,8 +502,8 @@ function pictureOf(place: string, name: string): HTMLElement {
 	}) as HTMLImageElement;
 	const frame: Picture = h("div", { class: "picture" }, img);
 	// The ring is the capture agent's design: the middle of its line and its corner radius, in
-	// the picture's own pixels. Pure red with a thin light edge, drawn over the clean picture, the
-	// same thickness on screen at any size, and never cut where it reaches past the picture.
+	// the picture's own pixels. Pure red with a thin light edge, drawn over the clean picture; it
+	// scales with the picture, and is never cut where it reaches past the picture's edge.
 	const ring = (natural: [number, number]) => {
 		if (!shot.circle || frame.querySelector("svg")) return;
 		const [x, y, w, hgt] = shot.circle;
@@ -547,31 +575,35 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	// Only when the selector cannot be unique, and only in the pinned view: the other places it
 	// changes, each showing its own screenshot when pointed at or focused, and staying on a click.
 	const about = pinnedPlace ?? place;
-	const others = pinned ? (places.get(about)?.also ?? []) : [];
-	const also =
-		others.length > 0 &&
-		h(
-			"div",
-			{ class: "viewer-also" },
-			h("span", {}, `The selector of ${places.get(about)?.name ?? about} also changes:`),
-			...[about, ...others].map((other) => {
-				const link = h(
-					"button",
-					{ type: "button", class: "place-link", "aria-pressed": String(other === place) },
-					places.get(other)?.name ?? other,
-				);
-				const look = () => {
-					preload(other);
-					if (other !== place) showViewer(other, true, from);
-				};
-				link.addEventListener("pointerenter", look);
-				link.addEventListener("focus", () => {
-					if (link.matches(":focus-visible")) look();
-				});
-				link.dataset.place = other;
-				return link;
-			}),
+	const known = places.get(about);
+	const link = (other: string) => {
+		const control = h(
+			"button",
+			{ type: "button", class: "place-link", "aria-pressed": String(other === place) },
+			places.get(other)?.name ?? other,
 		);
+		const look = () => {
+			preload(other);
+			if (other !== place) showViewer(other, true, from);
+		};
+		control.addEventListener("pointerenter", look);
+		control.addEventListener("focus", () => {
+			if (control.matches(":focus-visible")) look();
+		});
+		control.dataset.place = other;
+		return control;
+	};
+	const list = (said: string, others: string[]) =>
+		pinned &&
+		others.length > 0 &&
+		h("div", { class: "viewer-also" }, h("span", {}, said), ...others.map(link));
+	const also = [
+		list(`The selector of ${known?.name ?? about} also changes:`, [
+			...((known?.also ?? []).length > 0 ? [about] : []),
+			...(known?.also ?? []),
+		]),
+		list("When Settings is open inside the main window:", known?.alsoInMainWindow ?? []),
+	].filter((line): line is HTMLElement => Boolean(line));
 	// Looking from one place in the list to the next keeps the keyboard where it was.
 	const focused = (document.activeElement as HTMLElement | null)?.dataset.place;
 	viewer.replaceChildren(
@@ -582,11 +614,11 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 			h("span", {}, where.view),
 			(where.steps ?? []).length > 0 &&
 				h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
-			h("span", {}, where.region),
+			where.region && h("span", {}, where.region),
 			// "Go to" is offered only for a place that has a row of its own to go to.
 			pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
 		),
-		...(also ? [also] : []),
+		...also,
 		stage,
 	);
 	viewer.classList.toggle("pinned", pinned);
@@ -789,8 +821,10 @@ function sidePicker(which: Which): HTMLElement {
 function renderPage(): void {
 	// Elements of the page being left no longer wait their turn, and are no longer watched.
 	onScreen.disconnect();
+	ahead.disconnect();
 	nearby.disconnect();
-	waiting.length = 0;
+	urgent.length = 0;
+	upcoming.length = 0;
 	loading.clear();
 	closeViewer();
 	renderNav();
@@ -833,7 +867,6 @@ function renderPage(): void {
 			{ class: "top" },
 			h("h1", {}, page?.title ?? "Miami Wind workbench"),
 			page && h("span", { class: "count" }, `${page.places.length} in Obsidian`),
-			h("span", { class: "redrawn", "aria-live": "polite" }),
 			page && jump,
 			page && filter,
 		),

@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { readCaptures } from "./captures.ts";
 import { type Page, problem, shown } from "./pages.ts";
-import { type Captured, readPages } from "./plugin.ts";
+import { readPages } from "./plugin.ts";
 
-const index = JSON.parse(readFileSync("capture/fixtures.json", "utf8")) as { fixtures: Captured[] };
-const captures = new Map(index.fixtures.map((f) => [f.id, f]));
+const captures = readCaptures(`${process.cwd()}/`);
 
 it("reads every component page on disk without a problem", () => {
 	const { pages, problems } = readPages(captures);
@@ -13,7 +12,7 @@ it("reads every component page on disk without a problem", () => {
 	for (const page of pages) {
 		// States are named as CSS names them, and nothing else.
 		for (const state of page.types.flatMap((t) => t.states)) {
-			expect(state.term, state.term).toMatch(/^(:[a-z-]+|\.[\w-]+|\[[\w-]+(="[^"]*")?\])$/);
+			expect(state.term, state.term).toMatch(/^(:[a-z-]+|\.[\w-]+|\[[\w-]+(="?[^"\]]*"?)?\])$/);
 		}
 		// Every row is a place of its own.
 		expect(new Set(page.places.map((p) => p.id)).size).toBe(page.places.length);
@@ -74,9 +73,9 @@ it("refuses page data it cannot draw, and says why", () => {
 	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "area"))).toMatch(
 		/part of Obsidian/,
 	);
-	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "where"))).toMatch(
-		/view and a region/,
-	);
+	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "where"))).toMatch(/view it is on/);
+	// A place no capture shows yet is still a row: it has no live element, that is all.
+	expect(edit((p) => Reflect.deleteProperty(p.places[0] ?? {}, "fixture"))).toBeUndefined();
 	expect(
 		edit((p) => p.places.push(structuredClone(p.places[0]) as Page["places"][number])),
 	).toMatch(/listed twice/);

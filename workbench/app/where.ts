@@ -32,8 +32,11 @@ export interface Shot {
 
 /** index.json as the capture agent writes it. */
 export interface Index {
-	/** The inventory the screenshots were made from: the hash of that file's bytes. */
-	inventory?: { sha256?: string; generated?: string };
+	/**
+	 * The inventory the screenshots were made from: the hash of its places (their ids, selectors,
+	 * examples and what else they change), or of the whole file's bytes.
+	 */
+	inventory?: { sha256?: string; placesHash?: string; version?: string; generated?: string };
 	deviceScale?: number;
 	screens?: Record<string, { file: string; size?: [number, number] }>;
 	places?: Record<string, { screen: string; circle?: number[]; round?: number }>;

@@ -60,8 +60,8 @@ const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"
 
 /**
  * Runs after the replay, in a live picture. It finds the element to show and leaves only it on
- * the page: everything else in the window is hidden, and the page takes the color the element
- * really sits on, which the workbench is told so the row can carry it on. Pointing, pressing and the keyboard reach the element, and only it, as in
+ * the page: everything else in the window is hidden, and the page behind is the theme's own
+ * page color, which the workbench is told so each side has one ground. Pointing, pressing and the keyboard reach the element, and only it, as in
  * Obsidian. It tells the workbench where the element is, and takes the workbench's word on
  * states to hold, classes and attributes to set, and a new stylesheet after a theme edit.
  *
@@ -144,51 +144,58 @@ const live = (pick: string | null, page: string, match: number) => `
 
 	// Only the element is left to see. What it sits in is hidden but still there, so every rule
 	// that reaches the element through it still applies, and pointing at the element still points
-	// at what it sits in. The page behind takes the color the element really has behind it: each
-	// background it sits in, from the window's down, one over the other.
-	const behind = () => {
-		const chain = [];
-		for (let a = el.parentElement; a; a = a.parentElement) chain.unshift(a);
-		let [r, g, b] = [0, 0, 0];
-		for (const a of chain) {
-			const c = /rgba?\\(([^)]+)\\)/.exec(getComputedStyle(a).backgroundColor);
-			if (!c) continue;
-			const [cr, cg, cb, ca = 1] = c[1].split(/[,/ ]+/).filter(Boolean).map(Number);
-			r = cr * ca + r * (1 - ca);
-			g = cg * ca + g * (1 - ca);
-			b = cb * ca + b * (1 - ca);
-		}
-		return "rgb(" + Math.round(r) + ", " + Math.round(g) + ", " + Math.round(b) + ")";
-	};
+	// at what it sits in. The page behind is the theme's own page color (--background-primary),
+	// the same for every element of a side; a background the element's own rules paint is part
+	// of the element and shows on it.
 	const alone = document.createElement("style");
 	alone.textContent = "body { visibility: hidden !important; } [data-mw-shown] { visibility: visible !important; }";
 	let ground = "";
 	const isolate = () => {
-		ground = behind();
-		document.documentElement.style.setProperty("background", ground, "important");
+		ground = getComputedStyle(document.body).getPropertyValue("--background-primary").trim();
+		if (ground) document.documentElement.style.setProperty("background", ground, "important");
 		el.setAttribute("data-mw-shown", "");
 		if (!alone.isConnected) document.head.appendChild(alone);
 	};
 	isolate();
 
-	// How far the element's shadow and outline reach beyond its box, so the picture is never cut
-	// through them. The focus ring is a shadow too, so some room is always kept.
-	const reach = () => {
+	// The states held now, to put back after looking at the others.
+	let held = [];
+	// How far the element's shadow and outline reach beyond its box as it is styled right now.
+	const reachNow = () => {
 		const style = getComputedStyle(el);
-		let far = 8;
+		let far = 0;
 		for (const shadow of style.boxShadow.split(/,(?![^(]*\\))/)) {
 			if (/inset|none/.test(shadow)) continue;
 			const n = shadow.replace(/rgba?\\([^)]*\\)|#\\w+/g, "").match(/-?[\\d.]+px/g)?.map(parseFloat) ?? [];
 			const [x = 0, y = 0, blur = 0, spread = 0] = n;
 			far = Math.max(far, Math.max(Math.abs(x), Math.abs(y)) + blur + spread);
 		}
-		if (style.outlineStyle !== "none") far = Math.max(far, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset));
-		return Math.min(40, Math.ceil(far));
+		if (style.outlineStyle !== "none") far = Math.max(far, parseFloat(style.outlineWidth) + Math.max(0, parseFloat(style.outlineOffset)));
+		return far;
+	};
+	// The room the element needs so that it is never cut: its box and the reach of its shadow and
+	// outline, not only at rest but pointed at, pressed and focused too (a focus ring is a shadow
+	// that is not there at rest). Each state is held for a moment to be measured.
+	const room = () => {
+		let [left, top, right, bottom, far] = [Infinity, Infinity, -Infinity, -Infinity, 0];
+		// At rest, pointed at, pressed (which is also pointed at), and focused from the keyboard
+		// (which is :focus and :focus-visible together). Each one restyles the whole window, so
+		// no more are held than these four.
+		for (const states of [[], ["hover"], ["hover", "active"], ["focus", "focus-visible"]]) {
+			hold(el, [...new Set([...held, ...states])]);
+			const r = el.getBoundingClientRect();
+			[left, top, right, bottom] = [Math.min(left, r.left), Math.min(top, r.top), Math.max(right, r.right), Math.max(bottom, r.bottom)];
+			far = Math.max(far, reachNow());
+		}
+		hold(el, held);
+		// A little is always kept, so a hairline at the edge is not lost to rounding.
+		return { rect: [left, top, right - left, bottom - top], reach: Math.min(48, Math.ceil(far) + 2) };
 	};
 	const report = () => {
-		const r = el.getBoundingClientRect();
-		const shown = r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-		tell({ mwRect: shown ? [r.x, r.y, r.width, r.height] : null, mwReach: reach(), mwGround: ground });
+		const { rect, reach } = room();
+		const [x, y, w, h] = rect;
+		const shown = w > 0 && h > 0 && y + h > 0 && x + w > 0 && y < innerHeight && x < innerWidth;
+		tell({ mwRect: shown ? rect : null, mwReach: reach, mwGround: ground });
 	};
 
 	// The keyboard reaches this element only, and only when Obsidian lets it take focus.
@@ -215,17 +222,49 @@ const live = (pick: string | null, page: string, match: number) => `
 		}
 		const set = e.data.mwSet;
 		if (!set || !Array.isArray(set.states) || !Array.isArray(set.toggles)) return;
-		hold(el, set.states.filter((s) => KNOWN.includes(s)));
-		for (const t of set.toggles) {
-			if (typeof t.class === "string") el.classList.toggle(t.class, Boolean(t.on));
-			if (Array.isArray(t.attr) && typeof t.attr[0] === "string") {
-				if (t.on) el.setAttribute(t.attr[0], String(t.attr[1] ?? ""));
-				else el.removeAttribute(t.attr[0]);
+		held = set.states.filter((s) => KNOWN.includes(s));
+		hold(el, held);
+		// Everything switched off first, then everything switched on: two states may set the same
+		// attribute (":disabled" and "[disabled]"), and one being off must not undo the other.
+		for (const on of [false, true]) {
+			for (const t of set.toggles) {
+				if (Boolean(t.on) !== on) continue;
+				if (typeof t.class === "string") el.classList.toggle(t.class, on);
+				if (Array.isArray(t.attr) && typeof t.attr[0] === "string") {
+					if (on) el.setAttribute(t.attr[0], String(t.attr[1] ?? ""));
+					else el.removeAttribute(t.attr[0]);
+				}
 			}
 		}
 		report();
 	});
-	report();`;
+	report();
+	// An element that changes size or moves afterwards (an icon or a font arriving late, in it or
+	// in anything it sits in) says so again, so its room is never left a few pixels short.
+	let size = "";
+	const sized = () => {
+		const r = el.getBoundingClientRect();
+		return Math.round(r.width) + "x" + Math.round(r.height) + "@" + Math.round(r.x) + "," + Math.round(r.y);
+	};
+	size = sized();
+	const again = () => {
+		if (sized() === size) return;
+		report();
+		size = sized();
+	};
+	const watch = new ResizeObserver(again);
+	for (let a = el; a; a = a.parentElement) watch.observe(a);
+	// One that slides or grows into place (a drawer's rows do) is measured again where it lands.
+	for (const done of ["transitionend", "animationend"]) document.addEventListener(done, again, true);
+	for (const moving of document.getAnimations()) moving.finished.then(again, () => {});
+	// So is one pushed along by something beside it that a late font or image resized.
+	document.fonts.addEventListener("loadingdone", again);
+	document.addEventListener("load", again, true);
+	addEventListener("load", again);
+	// And one whose list is scrolled after it was measured. A look a little later costs one
+	// reading of its box, and catches whatever moved it without saying so.
+	document.addEventListener("scroll", again, true);
+	for (const later of [300, 1500, 4000]) setTimeout(again, later);`;
 
 /**
  * The frame's document: an empty page with the stylesheet, and one script that installs

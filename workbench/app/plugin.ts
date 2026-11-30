@@ -21,6 +21,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 import { type Addresses, addresses } from "./address.ts";
+import { type Captured, readCaptures } from "./captures.ts";
 import { frameCsp, frameDocument, replayCall } from "./frame.ts";
 import { liveCss } from "./live-css.ts";
 import { type Page, problem, shown } from "./pages.ts";
@@ -34,7 +35,6 @@ const PAGES = `${import.meta.dirname}/pages`;
 
 const paths = {
 	app: `${APP}/app.css`,
-	fixtures: `${ROOT}capture/fixtures.json`,
 };
 
 // Every side resolved so far, by the hash of its CSS. Pictures are drawn from these bytes,
@@ -68,23 +68,6 @@ function body(req: IncomingMessage): Promise<unknown> {
 	});
 }
 
-/** One capture as capture/fixtures.json lists it: what the replay reads (capture/scripts/types.ts). */
-export interface Captured {
-	id: string;
-	/** File name under capture/fixtures; ".xhtml" for trees HTML text cannot hold. */
-	file: string;
-	viewport?: [number, number];
-	quirks?: boolean;
-	styles?: string[];
-	runtimeStyles?: string[];
-	trimSelector?: string;
-	imageSizes?: { index: number; width: number; height: number; file?: string }[];
-	/** Saved images that inline styles use, by the exact address written in the capture. */
-	styleImages?: Record<string, string>;
-	canvasPixels?: { index: number; frame?: string | null; file: string }[];
-	evidence?: { box?: unknown };
-}
-
 /** The component pages on disk, each checked against the captures; a broken one is left out. */
 export function readPages(captures: Map<string, Captured>): { pages: Page[]; problems: string[] } {
 	const pages: Page[] = [];
@@ -108,9 +91,9 @@ export function readPages(captures: Map<string, Captured>): { pages: Page[]; pro
 function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 	const { pages, problems } = readPages(captures);
 	// The window size each capture was taken at: a picture's document is exactly that big.
-	const windowed = <T extends { fixture: string }>(x: T) => ({
+	const windowed = <T extends { fixture?: string }>(x: T) => ({
 		...x,
-		window: captures.get(x.fixture)?.viewport ?? ([1600, 1000] as [number, number]),
+		window: captures.get(x.fixture ?? "")?.viewport ?? ([1600, 1000] as [number, number]),
 	});
 	return {
 		frameOrigin: at.frames,
@@ -301,7 +284,7 @@ export function frameHandler(
 		const [, area, a, b, c, d, e] = url.pathname.split("/").map(decodeURIComponent);
 		if (area === "frame" && a && sheets.has(a) && b && c && d) {
 			const place = shown(pages(), b, c, e ? `${d}/${e}` : d);
-			const fixture = place && captures.get(place.fixture);
+			const fixture = place && captures.get(place.fixture ?? "");
 			if (!place || !fixture) return void send(res, 404, "text/plain", "Not found");
 			const nonce = randomUUID();
 			const { stylesheet, input } = replayInput(fixture, a, origin);
@@ -361,8 +344,7 @@ export function viewer(): Plugin {
 	return {
 		name: "miami-wind-workbench",
 		configureServer(server) {
-			const index = JSON.parse(readFileSync(paths.fixtures, "utf8")) as { fixtures: Captured[] };
-			const captures = new Map(index.fixtures.map((f) => [f.id, f]));
+			const captures = readCaptures(ROOT);
 			// Everything watched here is let go when this server closes (Vite restarts itself when the
 			// plugin's files change), so no old watcher keeps talking to a closed server.
 			const watching = new Map<string, () => void>();
@@ -461,7 +443,7 @@ export function viewer(): Plugin {
 						q.get("kind") ?? "",
 						q.get("id") ?? "",
 					);
-					const fixture = place && captures.get(place.fixture);
+					const fixture = place && captures.get(place.fixture ?? "");
 					if (!fixture || !sheets.has(side)) return send(res, 404, "text/plain", "Not found");
 					return send(
 						res,
