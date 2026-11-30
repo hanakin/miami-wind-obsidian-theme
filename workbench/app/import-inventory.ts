@@ -25,7 +25,7 @@
 // trying a change while the lists are being fixed; a draft is never deployed.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { readCaptures } from "./captures.ts";
+import { readCaptures, readRebuilt } from "./captures.ts";
 import type { Also, Page, Place, State, Type, Where } from "./pages.ts";
 import { readIndex, shots, WHERE_FOLDER } from "./where.ts";
 
@@ -109,19 +109,26 @@ const everyCapture = readCaptures(ROOT);
 const captures = new Set(everyCapture.keys());
 // The capture agent's extra set says which places each of its captures shows, and marks each
 // place's own element in the capture (data-capture-place), so it is found whatever its selector.
+// The rebuilt pages (captures.ts) are read the same way, after every live capture: they fill in
+// only the places no live capture shows.
+const rebuilt = readRebuilt(ROOT);
 const extra = new Map<string, { fixture: string; pick: string }>();
 const atRest = new Set<string>();
-for (const capture of everyCapture.values()) {
+const fromMarkup = new Set<string>();
+const marked = [...everyCapture.values()].filter((c) => c.places);
+for (const capture of [...marked.filter((c) => !c.rebuilt), ...marked.filter((c) => c.rebuilt)]) {
 	if (!capture.places) continue;
 	const text = readFileSync(`${capture.dir}/${capture.file}`, "utf8");
 	for (const place of capture.places) {
 		// Marked in this very file (a place inside a nested editor frame is not, and is left out).
-		const marked = new RegExp(`data-capture-place="(?:[^"]* )?${place}(?: [^"]*)?"`).test(text);
+		const carries = new RegExp(`data-capture-place="(?:[^"]* )?${place}(?: [^"]*)?"`).test(text);
 		// The first capture that carries the mark, unless a later one says it shows the place at rest.
 		const shows = Boolean(capture.visible?.includes(place));
-		if (marked && (!extra.has(place) || (shows && !atRest.has(place)))) {
+		const better = shows && !atRest.has(place) && (!capture.rebuilt || fromMarkup.has(place));
+		if (carries && (!extra.has(place) || better)) {
 			extra.set(place, { fixture: capture.id, pick: `[data-capture-place~="${place}"]` });
 			if (shows) atRest.add(place);
+			if (capture.rebuilt) fromMarkup.add(place);
 		}
 	}
 }
@@ -170,6 +177,7 @@ const where = (v: Variation): Where => ({
 	view: v.screen ?? v.view ?? "",
 	...((v.steps ?? []).length > 0 ? { steps: v.steps } : {}),
 	...(v.region ? { region: v.region } : {}),
+	...(rebuilt.places[v.id] ? { noPicture: rebuilt.places[v.id]?.reason } : {}),
 });
 /** What draws a place live: its capture and which match of its selector there, when captured. */
 // A capture made for the place itself (the extra set) comes first: it shows the place as it is
@@ -327,11 +335,36 @@ for (const p of pages) {
 		},
 	]);
 }
+// A missing screenshot stops the run, except for the places on the agreed list of those nothing
+// can capture: they say why instead.
 for (const id of pictured) {
 	const shot = pictures[id];
-	if (!shot || !existsSync(`${WHERE}/${shot.file}`)) {
+	const agreed = Boolean(rebuilt.places[id.split("/")[1] ?? ""]);
+	if (!agreed && (!shot || !existsSync(`${WHERE}/${shot.file}`))) {
 		wrong.push(`${id} ("${everyPlace.get(id)?.name}") has no screenshot.`);
 	}
+}
+const agreedIds = Object.keys(rebuilt.places);
+if (agreedIds.length > 0) {
+	if (rebuilt.inventory?.placesHash !== inventory.placesHash) {
+		wrong.push(
+			`The rebuilt pages were made for other places (version ${rebuilt.inventory?.version ?? "not recorded"}); this inventory is version ${inventory.version ?? "not recorded"}.`,
+		);
+	}
+	for (const id of agreedIds) {
+		if (![...everyPlace.keys()].some((known) => known.endsWith(`/${id}`)))
+			wrong.push(`The rebuilt pages list "${id}", which the inventory does not have.`);
+	}
+	const drawnFrom = agreedIds.filter((id) => fromMarkup.has(id));
+	const live = agreedIds.filter((id) => extra.has(id) && !fromMarkup.has(id));
+	const bare = agreedIds.filter((id) => !extra.has(id));
+	notes.unshift(
+		`${agreedIds.length} places are on the list of those nothing can capture. ${drawnFrom.length} drawn from the SME's rebuilt markup: ${drawnFrom.join(", ") || "none"}.`,
+	);
+	if (live.length > 0)
+		notes.unshift(`On that list but shown by a live capture, which is used: ${live.join(", ")}.`);
+	if (bare.length > 0)
+		notes.unshift(`On that list with no markup to draw, so no live button: ${bare.join(", ")}.`);
 }
 
 if (wrong.length > 0) {

@@ -62,6 +62,11 @@ export interface Where {
 	steps?: string[];
 	/** Where it sits on screen, when the inventory says. */
 	region?: string;
+	/**
+	 * For a place nothing can take a screenshot of: why, in a few words ("needs a Sync account").
+	 * Shown in place of the picture.
+	 */
+	noPicture?: string;
 }
 
 /** Another place a selector also matches: enough to name it and show where it is. */

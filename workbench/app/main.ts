@@ -515,7 +515,10 @@ const SVG = "http://www.w3.org/2000/svg";
 /** The picture of one place: the screen it is on, with the ring drawn around the place. */
 function pictureOf(place: string, name: string): HTMLElement {
 	const shot = data.where[place];
-	const none = () => h("p", { class: "aside" }, "No screenshot of this place yet.");
+	// A place nothing can take a screenshot of says why, plainly; it is not an error.
+	const why = places.get(place)?.where.noPicture;
+	const none = () =>
+		h("p", { class: "aside" }, why ? `No screenshot: ${why}` : "No screenshot of this place yet.");
 	if (!shot) return none();
 	const img = h("img", {
 		src: `/where/${shot.file}`,

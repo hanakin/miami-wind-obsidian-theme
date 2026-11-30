@@ -3,6 +3,11 @@
 // exists, an extra one for buttons no official capture shows (capture/fixtures-buttons.json; its
 // ids all start with "buttons."). A capture's files are named from capture/fixtures/ in both.
 //
+// A third set is not a capture at all: for the places nothing can capture (a Sync or Publish
+// account is needed), the Obsidian SME rebuilt the page from the app's own markup. It is in the
+// same layout, under workbench/app/rebuilt/, with the list of those places and why each has no
+// screenshot. A live capture of a place always comes before it.
+//
 // Until the extra set is in the repository it can be read from where the capture agent keeps it:
 // WORKBENCH_EXTRA_CAPTURES names that fixtures-buttons.json (its files are found beside it).
 import { existsSync, readFileSync } from "node:fs";
@@ -19,6 +24,8 @@ export interface Captured {
 	places?: string[];
 	/** Of those, the places that show in it at rest. */
 	visible?: string[];
+	/** True for a page rebuilt from the app's markup, not captured from the running app. */
+	rebuilt?: boolean;
 	/** Where in Obsidian it was taken: "mobile-phone", "mobile-tablet", "right-sidebar". */
 	surface?: string;
 	viewport?: [number, number];
@@ -32,20 +39,38 @@ export interface Captured {
 	canvasPixels?: { index: number; frame?: string | null; file: string }[];
 }
 
-/** The lists of captures to read: the official one, then the extra one. */
+const REBUILT = "workbench/app/rebuilt/fixtures.json";
+
+/** The lists of captures to read: the official one, the extra one, then the rebuilt pages. */
 const sets = (root: string) => [
 	`${root}capture/fixtures.json`,
 	process.env.WORKBENCH_EXTRA_CAPTURES || `${root}capture/fixtures-buttons.json`,
+	`${root}${REBUILT}`,
 ];
 
-/** Every capture of both sets, by id. `root` is the repository root with a trailing slash. */
+/** The places nothing can capture, by inventory id without the component: why, in a few words. */
+export interface Rebuilt {
+	inventory?: { version?: string; placesHash?: string };
+	places: Record<string, { fixture?: string; reason: string }>;
+}
+export function readRebuilt(root: string): Rebuilt {
+	if (!existsSync(`${root}${REBUILT}`)) return { places: {} };
+	const read = JSON.parse(readFileSync(`${root}${REBUILT}`, "utf8")) as Partial<Rebuilt>;
+	return { inventory: read.inventory, places: read.places ?? {} };
+}
+
+/** Every capture of all sets, by id. `root` is the repository root with a trailing slash. */
 export function readCaptures(root: string): Map<string, Captured> {
 	const all = new Map<string, Captured>();
 	for (const list of sets(root)) {
 		if (!existsSync(list)) continue;
 		const index = JSON.parse(readFileSync(list, "utf8")) as { fixtures: Omit<Captured, "dir">[] };
 		for (const capture of index.fixtures) {
-			all.set(capture.id, { ...capture, dir: `${dirname(list)}/fixtures` });
+			all.set(capture.id, {
+				...capture,
+				dir: `${dirname(list)}/fixtures`,
+				...(list.endsWith(REBUILT) ? { rebuilt: true } : {}),
+			});
 		}
 	}
 	return all;
