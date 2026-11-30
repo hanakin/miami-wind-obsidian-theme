@@ -187,7 +187,8 @@ function publish(css: string): string {
 }
 
 // A capture taken on a phone or tablet: the finger's rules apply (live-css.ts).
-const touches = (fixture: Captured) => fixture.id.startsWith("mobile.");
+const touches = (fixture: Captured) =>
+	fixture.id.startsWith("mobile.") || Boolean(fixture.surface?.startsWith("mobile"));
 const tokensOf = (fixture: Captured) =>
 	fixture.runtimeStyles ?? fixture.styles ?? ["app", "runtime", "theme"];
 const HIDE_STANDINS =
@@ -209,7 +210,7 @@ function sheetsFor(fixture: Captured, side: string, origin: string): string[] {
 /** Everything capture's replay needs to draw one fixture with one side's theme. */
 function replayInput(fixture: Captured, side: string, origin: string) {
 	const touch = touches(fixture);
-	const file = (name: string) => readFileSync(`${ROOT}capture/fixtures/${name}`).toString("base64");
+	const file = (name: string) => readFileSync(`${fixture.dir}/${name}`).toString("base64");
 	const imageUrl = (name: string) =>
 		`data:${IMAGE_TYPES[name.split(".").pop() ?? ""] ?? "image/png"};base64,${file(name)}`;
 	// Images that inline styles point at (a Bases card cover) were saved with the capture: each
@@ -217,7 +218,7 @@ function replayInput(fixture: Captured, side: string, origin: string) {
 	const html = Object.entries(fixture.styleImages ?? {})
 		.reduce(
 			(text, [url, name]) => text.split(url).join(imageUrl(name)),
-			readFileSync(`${ROOT}capture/fixtures/${fixture.file}`, "utf8"),
+			readFileSync(`${fixture.dir}/${fixture.file}`, "utf8"),
 		)
 		.replaceAll('url("./public/', `url("${origin}/assets/public/`)
 		.replaceAll('url("/lib/', `url("${origin}/assets/lib/`)

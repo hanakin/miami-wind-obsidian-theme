@@ -105,7 +105,22 @@ const source = readFileSync(SOURCE);
 const inventory = JSON.parse(source.toString("utf8")) as Inventory;
 const index = readIndex(WHERE);
 const pictures = shots(index);
-const captures = new Set(readCaptures(ROOT).keys());
+const everyCapture = readCaptures(ROOT);
+const captures = new Set(everyCapture.keys());
+// The capture agent's extra set says which places each of its captures shows, and marks each
+// place's own element in the capture (data-capture-place), so it is found whatever its selector.
+const extra = new Map<string, { fixture: string; pick: string }>();
+for (const capture of everyCapture.values()) {
+	if (!capture.places) continue;
+	const text = readFileSync(`${capture.dir}/${capture.file}`, "utf8");
+	for (const place of capture.places) {
+		// Marked in this very file (a place inside a nested editor frame is not, and is left out).
+		const marked = new RegExp(`data-capture-place="(?:[^"]* )?${place}(?: [^"]*)?"`).test(text);
+		if (marked && !extra.has(place)) {
+			extra.set(place, { fixture: capture.id, pick: `[data-capture-place~="${place}"]` });
+		}
+	}
+}
 const byId = new Map(inventory.components.map((c) => [c.id, c]));
 /** Every place in the inventory, by its id: "button/dialog-cancel". */
 const everyPlace = new Map(
@@ -143,6 +158,8 @@ if (!same) {
 }
 
 const captured = (v: Variation) => captures.has(v.example?.fixture ?? "");
+/** Drawn live at all: from the capture the inventory names, or from the extra set. */
+const live = (v: Variation) => captured(v) || extra.has(v.id);
 const phone = (v: Variation) =>
 	v.platform === "mobile" || (v.example?.fixture ?? "").startsWith("mobile.");
 const where = (v: Variation): Where => ({
@@ -151,14 +168,18 @@ const where = (v: Variation): Where => ({
 	...(v.region ? { region: v.region } : {}),
 });
 /** What draws a place live: its capture and which match of its selector there, when captured. */
+// A capture made for the place itself (the extra set) comes first: it shows the place as it is
+// seen (the Slides arrows in the middle of a deck), where the inventory's capture may not.
 const drawn = (v: Variation | undefined) =>
-	v && captured(v)
-		? {
-				fixture: v.example?.fixture ?? "",
-				pick: v.selector,
-				...(v.example?.match ? { match: v.example.match } : {}),
-			}
-		: {};
+	v && extra.has(v.id)
+		? extra.get(v.id)
+		: v && captured(v)
+			? {
+					fixture: v.example?.fixture ?? "",
+					pick: v.selector,
+					...(v.example?.match ? { match: v.example.match } : {}),
+				}
+			: {};
 
 /**
  * A state as the inventory names it, in CSS terms, with the way the page holds it on an example:
@@ -248,7 +269,7 @@ function places(c: Component): Place[] {
 		if (!v.area) wrong.push(`${id} ("${v.name}") does not say which part of Obsidian it is in.`);
 		else if (!order.has(v.area))
 			wrong.push(`${id}: its part of Obsidian, "${v.area}", is not in the list of areas.`);
-		if (!captured(v)) notes.push(`${id} ("${v.name}") has no live element: no capture shows it.`);
+		if (!live(v)) notes.push(`${id} ("${v.name}") has no live element: no capture shows it.`);
 		pictured.add(id);
 		const others = (list: string[] | undefined) =>
 			(list ?? []).flatMap((other): Also[] => {
@@ -273,7 +294,7 @@ function places(c: Component): Place[] {
 			area: v.area ?? "",
 			...(v.subArea && v.subArea !== v.area ? { subarea: v.subArea } : {}),
 			...(phone(v) ? { phone: true } : {}),
-			...(captured(v) && Array.isArray(box) && box.length === 4
+			...(captured(v) && !extra.has(v.id) && Array.isArray(box) && box.length === 4
 				? { size: [box[2] ?? 0, box[3] ?? 0] as [number, number] }
 				: {}),
 			...(also.length > 0 ? { also } : {}),

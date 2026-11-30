@@ -89,7 +89,14 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 		if (parent !== window) parent.postMessage(message, PAGE);
 	};
 	// A capture taken while pointed at carries that state's marks: the live picture starts at rest.
+	// A capture made to show one place (the element is marked as that place) is the exception:
+	// what was pointed at around the element is what makes it show (the row its button appears
+	// on), so those marks stay on everything but the element itself.
+	const KEPT = pick && pick.startsWith("[data-capture-place")
+		? [...document.querySelectorAll("[data-capture-state]")].map((e) => [e, e.getAttribute("data-capture-state") ?? ""])
+		: [];
 	for (const e of document.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
+	for (const [e, marks] of KEPT) e.setAttribute("data-capture-state", marks);
 	const found = pick ? [...document.querySelectorAll(pick)] : [document.querySelector("[data-capture-target]")].filter(Boolean);
 	const KNOWN = ["hover", "active", "focus", "focus-visible", "focus-within"];
 	const UP = ["hover", "active", "focus-within"];
@@ -97,10 +104,14 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	// the real states, pointing and pressing also apply to everything the element sits in.
 	const hold = (el, states) => {
 		for (const e of document.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
+		for (const [e, marks] of KEPT) if (e !== el) e.setAttribute("data-capture-state", marks);
 		if (states.length > 0) el.setAttribute("data-capture-state", states.join(" "));
 		const up = [...new Set([...PARENTS, ...states.filter((s) => UP.includes(s))])].filter((s) => KNOWN.includes(s));
 		if (up.length === 0) return;
-		for (let a = el.parentElement; a; a = a.parentElement) a.setAttribute("data-capture-state", up.join(" "));
+		for (let a = el.parentElement; a; a = a.parentElement) {
+			const had = (a.getAttribute("data-capture-state") ?? "").split(" ").filter(Boolean);
+			a.setAttribute("data-capture-state", [...new Set([...had, ...up])].join(" "));
+		}
 	};
 	const choose = () => {
 		const meant = found[MATCH];
