@@ -63957,7 +63957,7 @@
 			"name": "Fold arrow on the Properties heading",
 			"title": "Fold arrow on the Properties heading, Note card on a canvas, editing",
 			"selector": ".mod-inside-iframe .metadata-properties-heading .collapse-indicator",
-			"fixture": "buttons.card.note-edit.base.frame",
+			"fixture": "buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing.frame",
 			"pick": "[data-capture-place~=\"fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing\"]",
 			"area": "Canvas",
 			"subarea": "Note card, editing",

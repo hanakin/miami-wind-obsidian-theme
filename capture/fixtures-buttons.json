@@ -1,6 +1,6 @@
 {
 	"obsidianVersion": "1.15.1",
-	"generated": "2026-11-30T06:53:21.776Z",
+	"generated": "2026-11-30T09:50:23.536Z",
 	"fixtures": [
 		{
 			"id": "buttons.backlinks.link",
@@ -3253,12 +3253,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3300,10 +3300,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "dd96ebfd06b6dbf4ffefad136290944f19b920b5129358767f0186d270045651",
+					"sha256": "5b9f5c2f973af5f45c5e4a1b20510edde7de1239608f4e09be3f50446dc0b829",
 					"width": 476,
 					"height": 436,
-					"colors": 690
+					"colors": 1085
 				}
 			},
 			"places": [
@@ -3313,7 +3313,10 @@
 				"properties-heading-note-card-on-a-canvas-editing",
 				"zoom-in-icon-on-every-embedded-image-note-card-on-a-canvas-editing"
 			],
-			"visible": [],
+			"visible": [
+				"edit-this-block-icon-on-an-embedded-image-audio-or-video-note-card-on-a-canvas-editing",
+				"zoom-in-icon-on-every-embedded-image-note-card-on-a-canvas-editing"
+			],
 			"frameFile": "../fixtures-buttons/buttons.card.note-edit.image.frame.xhtml"
 		},
 		{
@@ -27886,28 +27889,31 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 8,
+				"styleProps": [
+					"button.copy-code-button shown/hidden",
+					"svg.svg-icon.lucide-copy shown/hidden",
+					"rect. shown/hidden",
+					"path. shown/hidden"
+				],
 				"live": [
 					"3:0",
-					"281:0",
-					"505:0"
-				],
-				"domOnly": [
 					"237:0",
 					"250:0",
 					"256:0",
+					"281:0"
+				],
+				"domOnly": [
 					"486:0",
 					"505:1"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
+					"\"CaskaydiaMono Nerd Font\"|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
 				},
-				"seen": 37,
+				"seen": 47,
 				"clip": [
 					336,
 					70,
@@ -27921,10 +27927,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "e09aedfd78092326c8dbdd1f3624b9820cd29a3f1e001102992c5db536e8a37c",
+					"sha256": "a9f747a180a4c2700e51bd5d220c56f5e173997ca0d33747208c01ab87326927",
 					"width": 972,
 					"height": 930,
-					"colors": 756
+					"colors": 704
 				}
 			},
 			"places": [
@@ -28002,28 +28008,31 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 8,
+				"styleProps": [
+					"button.copy-code-button shown/hidden",
+					"svg.svg-icon.lucide-copy shown/hidden",
+					"rect. shown/hidden",
+					"path. shown/hidden"
+				],
 				"live": [
 					"3:0",
-					"281:0",
-					"505:0"
-				],
-				"domOnly": [
 					"237:0",
 					"250:0",
 					"256:0",
+					"281:0"
+				],
+				"domOnly": [
 					"486:0",
 					"505:1"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
+					"\"CaskaydiaMono Nerd Font\"|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
 				},
-				"seen": 36,
+				"seen": 45,
 				"clip": [
 					336,
 					70,
@@ -28037,10 +28046,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "d48f5b5613bded1e7924a3de1113f2ea0fb36cf9bf14a3828f5df26e3b098d84",
+					"sha256": "680df8c6344be18e9e15f32d17f24a891a9f6839966cb2b2fa51176a27aba16a",
 					"width": 972,
 					"height": 930,
-					"colors": 756
+					"colors": 703
 				}
 			},
 			"places": [
@@ -28096,13 +28105,13 @@
 					549,
 					185,
 					452,
-					206
+					244
 				],
 				"inView": [
 					549,
 					185,
 					452,
-					206
+					244
 				],
 				"unobscured": 1,
 				"marks": {
@@ -28121,31 +28130,34 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 8,
+				"styleProps": [
+					"button.copy-code-button shown/hidden",
+					"svg.svg-icon.lucide-copy shown/hidden",
+					"rect. shown/hidden",
+					"path. shown/hidden"
+				],
 				"live": [
 					"3:0",
-					"281:0",
-					"505:0"
-				],
-				"domOnly": [
 					"237:0",
 					"250:0",
 					"256:0",
+					"281:0"
+				],
+				"domOnly": [
 					"486:0",
 					"505:1"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
+					"\"CaskaydiaMono Nerd Font\"|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
 				},
-				"seen": 20,
+				"seen": 29,
 				"clip": [
 					541,
 					177,
 					468,
-					222
+					260
 				],
 				"inputMedia": {
 					"hover": true,
@@ -28154,10 +28166,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "d05a368278667a51001745fc5d2ff24d9b6b48d1d9b06ad22c4d396d38dc8d23",
+					"sha256": "6fcd2124e67d64bb00c40af1d96f2da6001048d4e03368f66081eadf86a6e0aa",
 					"width": 468,
-					"height": 222,
-					"colors": 562
+					"height": 260,
+					"colors": 599
 				}
 			},
 			"places": [
@@ -35755,13 +35767,14 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
+				"clickable-icon",
 				"text-input",
-				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
+				"metadata-property",
 				"embed",
 				"popover",
-				"bases-toolbar",
 				"collapse-icon"
 			],
 			"viewport": [
@@ -35816,28 +35829,27 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 2,
+				"styleProps": [
+					"div.collapse-indicator.collapse-icon opacity"
+				],
 				"live": [
 					"3:0",
 					"281:0",
-					"399:0",
-					"1002:1"
-				],
-				"domOnly": [
 					"426:0",
 					"486:0",
+					"490:0",
 					"505:1",
-					"886:0"
+					"523:0"
 				],
+				"domOnly": [],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 12
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 128,
+				"seen": 86,
 				"clip": [
 					1130,
 					114,
@@ -35851,10 +35863,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "80a591c6686adf33dff7877da2b6f7603d5a5c7495f5baf10c97d27df9495d58",
+					"sha256": "9826eda2569abc2595d5a97188d33d4b49e90c97da64ec98388638e0d67b34ad",
 					"width": 468,
 					"height": 418,
-					"colors": 1199
+					"colors": 1687
 				}
 			},
 			"places": [
@@ -35866,8 +35878,7 @@
 		},
 		{
 			"id": "buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas",
-			"file": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas.xhtml",
-			"format": "xhtml",
+			"file": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas.html",
 			"screenshot": "screenshots/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas.png",
 			"component": "canvas-node",
 			"surface": "canvas",
@@ -35877,13 +35888,17 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
+				"clickable-icon",
+				"button",
 				"text-input",
-				"search-input",
+				"multi-select-pill",
 				"internal-link",
+				"code-block",
+				"inline-code",
 				"metadata-container",
+				"metadata-property",
 				"embed",
 				"canvas-node",
-				"bases-toolbar",
 				"collapse-icon"
 			],
 			"viewport": [
@@ -35935,28 +35950,32 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 2,
+				"styleProps": [
+					"div.collapse-indicator.collapse-icon opacity"
+				],
 				"live": [
 					"3:0",
 					"281:0",
-					"399:0"
-				],
-				"domOnly": [
 					"426:0",
 					"486:0",
+					"490:0",
 					"505:1",
-					"886:0"
+					"523:0"
+				],
+				"domOnly": [
+					"237:0",
+					"250:0",
+					"256:0"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|15px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 119,
+				"seen": 94,
 				"clip": [
 					584,
 					321,
@@ -35970,10 +35989,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "f79ea4e85828c37ed6c5ab63428cb77664abe60f8ee72f8ecc40934db7327f76",
+					"sha256": "bbf1b6d6c40ed9ffa0d52d6b775926de096367d716998c59e2efa6f72edf4e7e",
 					"width": 476,
 					"height": 436,
-					"colors": 1070
+					"colors": 1612
 				}
 			},
 			"places": [
@@ -35982,6 +36001,103 @@
 			"visible": [
 				"fold-arrow-on-the-properties-heading-note-card-on-a-canvas"
 			]
+		},
+		{
+			"id": "buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing",
+			"file": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing.html",
+			"screenshot": "screenshots/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing.png",
+			"component": "canvas-node",
+			"surface": "canvas",
+			"state": "default",
+			"covers": [
+				"buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing"
+			],
+			"obsidianVersion": "1.15.1",
+			"contains": [
+				"button",
+				"code-block",
+				"inline-code",
+				"embed",
+				"canvas-node"
+			],
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"d6b3fa4b76551e354f87",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"context": "document",
+			"evidence": {
+				"box": [
+					592,
+					329,
+					460,
+					420
+				],
+				"inView": [
+					592,
+					329,
+					460,
+					420
+				],
+				"unobscured": 1,
+				"marks": {
+					"hover": 18
+				},
+				"forced": [],
+				"live": [
+					"3:0"
+				],
+				"domOnly": [
+					"237:0",
+					"250:0",
+					"256:0"
+				],
+				"textStyles": {
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|15px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+				},
+				"seen": 19,
+				"clip": [
+					584,
+					321,
+					476,
+					436
+				],
+				"inputMedia": {
+					"hover": true,
+					"finePointer": true,
+					"dark": false,
+					"canvas": "rgb(18, 18, 18)"
+				},
+				"screenshot": {
+					"sha256": "e109b5ecf6e0ef72b1862a2f47fc774ee84c93d0095791032cd81a79e342bbe2",
+					"width": 476,
+					"height": 436,
+					"colors": 1665
+				}
+			},
+			"places": [
+				"fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing"
+			],
+			"visible": [
+				"fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing"
+			],
+			"frameFile": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing.frame.xhtml"
 		},
 		{
 			"id": "buttons.hover.fold-arrow-on-the-properties-heading-note-live-preview-properties",
@@ -35995,12 +36111,12 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
+				"clickable-icon",
 				"text-input",
-				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
-				"embed",
-				"bases-toolbar",
+				"metadata-property",
 				"collapse-icon"
 			],
 			"viewport": [
@@ -36051,29 +36167,27 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 2,
+				"styleProps": [
+					"div.collapse-indicator.collapse-icon opacity"
+				],
 				"live": [
 					"3:0",
 					"281:0",
-					"399:0",
-					"1002:1"
-				],
-				"domOnly": [
 					"426:0",
 					"486:0",
-					"505:0",
+					"490:0",
 					"505:1",
-					"886:0"
+					"523:0"
 				],
+				"domOnly": [],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 7,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 125,
+				"seen": 88,
 				"clip": [
 					336,
 					70,
@@ -36087,10 +36201,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "b09017ab29a11bb089db3ec828a341b8eb91074261443e4048d8fdb1177c98ba",
+					"sha256": "a6a8e64821d61c632963d12c945b99758ccac3ad4d7e2a091e6c62b2a090e787",
 					"width": 972,
 					"height": 930,
-					"colors": 1078
+					"colors": 1566
 				}
 			},
 			"places": [
@@ -36102,8 +36216,7 @@
 		},
 		{
 			"id": "buttons.hover.fold-arrow-on-the-properties-heading-note-reading-view-properties",
-			"file": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-reading-view-properties.xhtml",
-			"format": "xhtml",
+			"file": "../fixtures-buttons/buttons.hover.fold-arrow-on-the-properties-heading-note-reading-view-properties.html",
 			"screenshot": "screenshots/buttons.hover.fold-arrow-on-the-properties-heading-note-reading-view-properties.png",
 			"component": "markdown-view",
 			"surface": "editor-reading-view",
@@ -36113,12 +36226,15 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
+				"clickable-icon",
+				"button",
 				"text-input",
-				"search-input",
+				"multi-select-pill",
 				"internal-link",
+				"code-block",
+				"inline-code",
 				"metadata-container",
-				"embed",
-				"bases-toolbar",
+				"metadata-property",
 				"collapse-icon"
 			],
 			"viewport": [
@@ -36169,29 +36285,31 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 0,
-				"styleProps": [],
+				"styleChanged": 2,
+				"styleProps": [
+					"div.collapse-indicator.collapse-icon opacity"
+				],
 				"live": [
 					"3:0",
 					"281:0",
-					"399:0"
-				],
-				"domOnly": [
 					"426:0",
 					"486:0",
-					"505:0",
+					"490:0",
 					"505:1",
-					"886:0",
-					"1002:1"
+					"523:0"
+				],
+				"domOnly": [
+					"237:0",
+					"250:0",
+					"256:0"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 7,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 113,
+				"seen": 86,
 				"clip": [
 					336,
 					70,
@@ -36205,10 +36323,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "876208ac99337582dd2ba26059fd58010bfbe10068e184aba643ce90af8a42ca",
+					"sha256": "ca7b749612e6de39512dfa20a4f88cea5664c908cbcf931e5880d72c76b51489",
 					"width": 972,
 					"height": 930,
-					"colors": 1045
+					"colors": 1566
 				}
 			},
 			"places": [
@@ -57767,6 +57885,7 @@
 			"buttons.card.note.text"
 		],
 		"fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing": [
+			"buttons.hover.fold-arrow-on-the-properties-heading-note-card-on-a-canvas-editing",
 			"buttons.card.note-edit.base",
 			"buttons.card.note-edit.broken",
 			"buttons.card.note-edit.callout",
