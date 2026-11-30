@@ -356,7 +356,15 @@ addEventListener(
 			}
 		}
 		const r = e.data.mwRect;
-		if (!(Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && n >= 0))) {
+		if (
+			!(
+				Array.isArray(r) &&
+				r.length === 4 &&
+				r.every((n) => Number.isFinite(n)) &&
+				r[2] >= 0 &&
+				r[3] >= 0
+			)
+		) {
 			// Not found or hidden in this capture: the cell says so plainly.
 			el.dataset.note = "hidden in this capture";
 			el.classList.remove("ready");

@@ -24,6 +24,11 @@ export interface Captured {
 	places?: string[];
 	/** Of those, the places that show in it at rest. */
 	visible?: string[];
+	/**
+	 * In the extra set: the document of an editor that sits in a frame of its own (a note card on
+	 * a canvas), saved beside the capture. Places inside it are marked there, not in `file`.
+	 */
+	frameFile?: string;
 	/** True for a page rebuilt from the app's markup, not captured from the running app. */
 	rebuilt?: boolean;
 	/** Where in Obsidian it was taken: "mobile-phone", "mobile-tablet", "right-sidebar". */
@@ -66,11 +71,27 @@ export function readCaptures(root: string): Map<string, Captured> {
 		if (!existsSync(list)) continue;
 		const index = JSON.parse(readFileSync(list, "utf8")) as { fixtures: Omit<Captured, "dir">[] };
 		for (const capture of index.fixtures) {
+			const dir = `${dirname(list)}/fixtures`;
 			all.set(capture.id, {
 				...capture,
-				dir: `${dirname(list)}/fixtures`,
+				dir,
 				...(list.endsWith(REBUILT) ? { rebuilt: true } : {}),
 			});
+			// An editor in a frame of its own is a document of its own: it is drawn as one, under
+			// the capture's id with ".frame" added, with the stylesheets recorded on the frame.
+			if (capture.frameFile && existsSync(`${dir}/${capture.frameFile}`)) {
+				const own = /data-capture-frame-styles="([^"]*)"/.exec(
+					readFileSync(`${dir}/${capture.file}`, "utf8"),
+				)?.[1];
+				all.set(`${capture.id}.frame`, {
+					...capture,
+					id: `${capture.id}.frame`,
+					file: capture.frameFile,
+					frameFile: undefined,
+					dir,
+					...(own ? { runtimeStyles: own.split(" ").filter(Boolean) } : {}),
+				});
+			}
 		}
 	}
 	return all;

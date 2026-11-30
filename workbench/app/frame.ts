@@ -76,6 +76,9 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	// States the element's surroundings hold throughout: "hover" for an element Obsidian shows
 	// only while what it sits in is pointed at (found out below).
 	let PARENTS = [];
+	// And a state the element itself holds throughout: "hover" for one that is invisible until it
+	// is pointed at itself.
+	let SELF = [];
 	const PAGE = ${asData(page)};
 	const visible = (e) => e.getClientRects().length > 0 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 	// Really showing: the point at its middle is the element, not something over it.
@@ -100,18 +103,31 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	const found = pick ? [...document.querySelectorAll(pick)] : [document.querySelector("[data-capture-target]")].filter(Boolean);
 	const KNOWN = ["hover", "active", "focus", "focus-visible", "focus-within"];
 	const UP = ["hover", "active", "focus-within"];
+	// Whatever is still moving is taken to where it lands before it is looked at or measured: a drawer's rows
+	// slide and grow into place for a third of a second, and a state may ease in. Measured on the
+	// way, the element would be shown a few pixels short until it arrived. (One that never ends,
+	// a spinner, cannot be finished and is left turning.)
+	const settle = () => {
+		for (const moving of document.getAnimations()) {
+			try {
+				moving.finish();
+			} catch {}
+		}
+	};
 	// States held from the workbench, as the marks the stylesheet answers to (live-css.ts). Like
 	// the real states, pointing and pressing also apply to everything the element sits in.
-	const hold = (el, states) => {
+	const hold = (el, asked) => {
+		const states = [...new Set([...SELF, ...asked])];
 		for (const e of document.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
 		for (const [e, marks] of KEPT) if (e !== el) e.setAttribute("data-capture-state", marks);
 		if (states.length > 0) el.setAttribute("data-capture-state", states.join(" "));
 		const up = [...new Set([...PARENTS, ...states.filter((s) => UP.includes(s))])].filter((s) => KNOWN.includes(s));
-		if (up.length === 0) return;
-		for (let a = el.parentElement; a; a = a.parentElement) {
+		for (let a = el.parentElement; a && up.length > 0; a = a.parentElement) {
 			const had = (a.getAttribute("data-capture-state") ?? "").split(" ").filter(Boolean);
 			a.setAttribute("data-capture-state", [...new Set([...had, ...up])].join(" "));
 		}
+		// A state that eases in (a button that fades in on its row) is taken to its end.
+		settle();
 	};
 	const choose = () => {
 		const meant = found[MATCH];
@@ -123,6 +139,14 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 		// Not there at rest: some elements show only while what they sit in is pointed at (a
 		// "Link" button on its row). Hold that, and look again.
 		PARENTS = ["hover"];
+		hold(found[MATCH] ?? found[0], []);
+		el = choose();
+	}
+	if (!el && found.length > 0) {
+		// Still not there: an element Obsidian shows only while the element itself is pointed at
+		// (the bar that adds a row to a table). It is invisible at rest in Obsidian too, so here
+		// it is drawn as it is when pointed at, always.
+		SELF = ["hover"];
 		hold(found[MATCH] ?? found[0], []);
 		el = choose();
 	}
@@ -199,17 +223,6 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	// The room the element needs so that it is never cut: its box and the reach of its shadow and
 	// outline, not only at rest but pointed at, pressed and focused too (a focus ring is a shadow
 	// that is not there at rest). Each state is held for a moment to be measured.
-	// Whatever is still moving is taken to where it lands before it is measured: a drawer's rows
-	// slide and grow into place for a third of a second, and a state may ease in. Measured on the
-	// way, the element would be shown a few pixels short until it arrived. (One that never ends,
-	// a spinner, cannot be finished and is left turning.)
-	const settle = () => {
-		for (const moving of document.getAnimations()) {
-			try {
-				moving.finish();
-			} catch {}
-		}
-	};
 	const room = () => {
 		let [left, top, right, bottom, far] = [Infinity, Infinity, -Infinity, -Infinity, 0];
 		// At rest, pointed at, pressed (which is also pointed at), and focused from the keyboard
@@ -217,7 +230,6 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 		// no more are held than these four.
 		for (const states of [[], ["hover"], ["hover", "active"], ["focus", "focus-visible"]]) {
 			hold(el, [...new Set([...held, ...states])]);
-			settle();
 			const r = el.getBoundingClientRect();
 			[left, top, right, bottom] = [Math.min(left, r.left), Math.min(top, r.top), Math.max(right, r.right), Math.max(bottom, r.bottom)];
 			far = Math.max(far, reachNow());

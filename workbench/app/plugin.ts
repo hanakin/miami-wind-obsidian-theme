@@ -215,11 +215,15 @@ function replayInput(fixture: Captured, side: string, origin: string) {
 		`data:${IMAGE_TYPES[name.split(".").pop() ?? ""] ?? "image/png"};base64,${file(name)}`;
 	// Images that inline styles point at (a Bases card cover) were saved with the capture: each
 	// takes the place of its recorded address, as in the compare tool.
+	// A tree saved as XML is read as XML by the replay when it says so on its first line; an
+	// editor's frame file is XML without that line.
+	const text = readFileSync(`${fixture.dir}/${fixture.file}`, "utf8");
+	const source =
+		fixture.file.endsWith(".xhtml") && !text.startsWith("<?xml")
+			? `<?xml version="1.0" encoding="utf-8"?>\n${text}`
+			: text;
 	const html = Object.entries(fixture.styleImages ?? {})
-		.reduce(
-			(text, [url, name]) => text.split(url).join(imageUrl(name)),
-			readFileSync(`${fixture.dir}/${fixture.file}`, "utf8"),
-		)
+		.reduce((text, [url, name]) => text.split(url).join(imageUrl(name)), source)
 		.replaceAll('url("./public/', `url("${origin}/assets/public/`)
 		.replaceAll('url("/lib/', `url("${origin}/assets/lib/`)
 		.replaceAll('src="/lib/', `src="${origin}/assets/lib/`);
