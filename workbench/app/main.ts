@@ -230,6 +230,25 @@ const nearby = new IntersectionObserver(
 	{ root: main, rootMargin: "6000px 0px" },
 );
 
+// Each side is one plain column of its theme's own page color (--background-primary, which the
+// pictures report), and the rest of the page takes the right side's. The colors are remembered,
+// so the page opens in them. The page's own words are dark on a light theme.
+function setGround(which: Which, color: string): void {
+	if (!CSS.supports("color", color) || main.style.getPropertyValue(`--ground-${which}`) === color) {
+		return;
+	}
+	main.style.setProperty(`--ground-${which}`, color);
+	store(`mw-ground-${which}`, color);
+	if (which !== "right") return;
+	const probe = h("i", { style: `color: ${color}` });
+	main.append(probe);
+	const [r = 0, g = 0, b = 0] = (getComputedStyle(probe).color.match(/[\d.]+/g) ?? []).map(Number);
+	probe.remove();
+	main.classList.toggle("light", 0.299 * r + 0.587 * g + 0.114 * b > 140);
+}
+for (const which of ["left", "right"] as const)
+	setGround(which, stored(`mw-ground-${which}`) ?? "");
+
 /** Per cell: the element's box in its window, and how far its shadow reaches beyond it. */
 const rects = new WeakMap<Element, Rect>();
 const reaches = new WeakMap<Element, number>();
@@ -345,8 +364,8 @@ addEventListener(
 		if (typeof e.data.mwReach === "number") reaches.set(el, e.data.mwReach);
 		// Each side has one ground for every element: the page color of that side's theme.
 		const ground = e.data.mwGround;
-		if (typeof ground === "string" && CSS.supports("color", ground)) {
-			main.style.setProperty(`--ground-${el.dataset.side}`, ground);
+		if (typeof ground === "string" && (el.dataset.side === "left" || el.dataset.side === "right")) {
+			setGround(el.dataset.side, ground);
 		}
 		delete el.dataset.note;
 		layout(el);
@@ -593,17 +612,24 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 		control.dataset.place = other;
 		return control;
 	};
-	const list = (said: string, others: string[]) =>
-		pinned &&
-		others.length > 0 &&
-		h("div", { class: "viewer-also" }, h("span", {}, said), ...others.map(link));
-	const also = [
-		list(`The selector of ${known?.name ?? about} also changes:`, [
-			...((known?.also ?? []).length > 0 ? [about] : []),
-			...(known?.also ?? []),
-		]),
-		list("When Settings is open inside the main window:", known?.alsoInMainWindow ?? []),
-	].filter((line): line is HTMLElement => Boolean(line));
+	const list = (said: string, others: string[]): Child[] =>
+		others.length > 0 ? [h("p", {}, said), ...others.map(link)] : [];
+	const lists = pinned
+		? [
+				...list("This selector also changes:", known?.also ?? []),
+				...list("When Settings is open inside the main window:", known?.alsoInMainWindow ?? []),
+			]
+		: [];
+	// A slim column beside the picture, with its own scroll: the picture stays the main thing.
+	// Looking at another place from it keeps the column where it was scrolled to, and leaving the
+	// column goes back to the place the view was opened for.
+	const scrolled = viewer.querySelector(".viewer-also")?.scrollTop ?? 0;
+	const also = lists.length > 0 && h("aside", { class: "viewer-also" }, ...lists);
+	if (also) {
+		also.addEventListener("pointerleave", () => {
+			if (pinnedPlace && pinnedPlace !== place) showViewer(pinnedPlace, true, from);
+		});
+	}
 	// Looking from one place in the list to the next keeps the keyboard where it was.
 	const focused = (document.activeElement as HTMLElement | null)?.dataset.place;
 	viewer.replaceChildren(
@@ -611,16 +637,14 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 			"div",
 			{ class: "viewer-strip" },
 			h("strong", {}, found.name),
-			h("span", {}, where.view),
 			(where.steps ?? []).length > 0 &&
 				h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
-			where.region && h("span", {}, where.region),
 			// "Go to" is offered only for a place that has a row of its own to go to.
 			pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
 		),
-		...also,
-		stage,
+		h("div", { class: "viewer-body" }, stage, also),
 	);
+	if (also) also.scrollTop = scrolled;
 	viewer.classList.toggle("pinned", pinned);
 	viewer.classList.remove("full");
 	viewer.hidden = false;

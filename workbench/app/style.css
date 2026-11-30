@@ -96,8 +96,25 @@ nav#nav {
 }
 
 /* Page */
+/* Each side is one plain column of its theme's own page color, from under the header to the
+   bottom, with no gaps; everything else takes the right side's color. When both sides are the
+   same theme the page is one plain surface. (--side is the width of one side's column: what is
+   left after the page's padding, the label column and the two button columns.) */
 main {
+	--label: 200px;
+	--buttons: 76px;
+	--side: calc((100% - 64px - var(--label) - 2 * var(--buttons)) / 2);
+	--left: calc(32px + var(--label));
 	padding: 0 32px 96px;
+	background:
+		linear-gradient(
+			to right,
+			transparent var(--left),
+			var(--ground-left, transparent) var(--left),
+			var(--ground-left, transparent) calc(var(--left) + var(--side)),
+			transparent calc(var(--left) + var(--side))
+		),
+		var(--ground-right, var(--crust));
 	overflow-y: auto;
 	scrollbar-width: thin;
 	scrollbar-color: var(--interactive) transparent;
@@ -114,8 +131,17 @@ main {
 	align-items: baseline;
 	margin: 0 -32px;
 	padding: 16px 32px 12px;
-	background: var(--crust);
-	border-bottom: 1px solid var(--border);
+	background: var(--ground-right, var(--crust));
+	border-bottom: 1px solid color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+/* On a light theme the page's own words are dark. */
+main.light {
+	--text: #11111b;
+	--subtext: #313244;
+	--grey-300: #45475a;
+	--grey-400: #585b70;
+	color: var(--text);
 }
 
 h1 {
@@ -168,22 +194,26 @@ h1 {
 	border-color: var(--grey-500);
 }
 
-/* The two sides. */
+/* The two sides: each picker stands at the top of its own column. */
 .sides {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 32px;
-	align-items: flex-start;
-	margin: 20px 0 0;
+	display: grid;
+	grid-template-columns: var(--label) minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	margin: 20px calc(2 * var(--buttons)) 0 0;
 }
 
 .side {
 	display: flex;
-	flex: 1 1 360px;
+	grid-column: 2;
 	flex-wrap: wrap;
 	gap: 8px;
 	align-items: center;
 	min-width: 0;
+	padding: 0 16px;
+}
+
+.side.right {
+	grid-column: 3;
 }
 
 .side-name,
@@ -237,8 +267,7 @@ main h3 {
 /* One row: label, the live element under each side, Copy, Where. Nothing else. */
 .row {
 	display: grid;
-	grid-template-columns: minmax(140px, 240px) minmax(0, 1fr) minmax(0, 1fr) 64px 64px;
-	gap: 0 12px;
+	grid-template-columns: var(--label) minmax(0, 1fr) minmax(0, 1fr) var(--buttons) var(--buttons);
 	align-items: center;
 	min-height: 46px;
 	scroll-margin-top: 120px;
@@ -256,9 +285,13 @@ main h3 {
 	min-height: 0;
 }
 
+.heads span {
+	padding: 0 16px;
+}
+
 /* Never cut short: a long label wraps. */
 .label {
-	padding: 4px 0;
+	padding: 4px 12px 4px 0;
 	color: var(--subtext);
 	font-size: 13px;
 	overflow-wrap: anywhere;
@@ -269,22 +302,12 @@ main h3 {
 	color: var(--pink);
 }
 
-/* The element's own space in the row. Each side has one ground, the page color of its theme
-   (main.ts is told it by the pictures), the same for every row and type: no tint per button. */
+/* The element's own space in the row: nothing of its own to see, only the side's column behind. */
 .live {
 	display: flex;
 	align-items: center;
-	align-self: stretch;
 	min-width: 0;
-	padding: 0 8px;
-}
-
-.live.left {
-	background: var(--ground-left, transparent);
-}
-
-.live.right {
-	background: var(--ground-right, transparent);
+	padding: 0 16px;
 }
 
 /* A live element: the element itself and the reach of its shadow, straight on its side's page
@@ -342,6 +365,11 @@ main h3 {
 	cursor: pointer;
 }
 
+.row > .copy,
+.row > .where-button {
+	margin-left: 12px;
+}
+
 .copy:hover,
 .copy:focus-visible,
 .where-button:hover,
@@ -377,8 +405,6 @@ main h3 {
 
 main h2 {
 	margin: 0 0 6px;
-	padding-bottom: 6px;
-	border-bottom: 1px solid var(--border);
 	scroll-margin-top: 120px;
 }
 
@@ -388,16 +414,13 @@ main h3 {
 }
 
 /* A type's states sit under its row, named as CSS names them. */
-.row.type {
-	grid-template-columns: minmax(140px, 240px) minmax(0, 1fr) minmax(0, 1fr) 64px 64px;
-	padding-bottom: 8px;
-}
-
+/* One row of them under both sides, clear of the element above and inside the two columns. */
 .states {
 	display: flex;
 	flex-wrap: wrap;
-	grid-column: 2 / -1;
-	gap: 4px;
+	grid-column: 2 / 4;
+	gap: 6px;
+	padding: 10px 16px 22px;
 }
 
 .state {
@@ -434,8 +457,7 @@ main h3 {
 }
 
 /* The place's name and the way there, in one thin strip above the picture. */
-.viewer-strip,
-.viewer-also {
+.viewer-strip {
 	display: flex;
 	flex-shrink: 0;
 	flex-wrap: wrap;
@@ -468,14 +490,44 @@ main h3 {
 	color: var(--pink);
 }
 
-/* The other places a selector changes: each shows its own screenshot when pointed at. */
-.viewer-also {
-	gap: 4px 6px;
-	padding-block: 6px;
+.viewer-body {
+	display: flex;
+	flex: 1;
+	min-height: 0;
 }
 
-.viewer-also span {
-	margin-right: 8px;
+/* The other places a selector changes, in a slim column with its own scroll, never more than a
+   fifth of the window: each shows its own screenshot when pointed at. */
+.viewer-also {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	gap: 4px;
+	/* On the left: "Where" is at the right of its row, so the pointer that opened the view is
+	   never resting on this list. */
+	order: -1;
+	width: min(20vw, 300px);
+	padding: 12px;
+	overflow-y: auto;
+	background: var(--mantle);
+	border-right: 1px solid var(--border);
+	color: var(--grey-300);
+	font-size: 13px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--interactive) transparent;
+}
+
+.viewer-also p {
+	margin: 0 0 4px;
+}
+
+.viewer-also p + button ~ p {
+	margin-top: 16px;
+}
+
+.viewer-also button {
+	text-align: left;
+	overflow-wrap: anywhere;
 }
 
 .viewer-stage {
@@ -538,4 +590,15 @@ main h3 {
 
 .viewer.full .picture {
 	cursor: zoom-out;
+}
+
+/* The page's own controls sit on whatever color the theme's page is, so their surface is a
+   shade of the words' color laid over it, not a color of their own. */
+main :is(.jump, .filter, .side select, .side input, .copy, .where-button, .state) {
+	background: color-mix(in srgb, currentcolor 9%, transparent);
+}
+
+main :is(.jump, .filter, .side select, .side input, .copy, .where-button, .state):is(:hover, :focus-visible),
+main .state[aria-pressed="true"] {
+	background: color-mix(in srgb, currentcolor 18%, transparent);
 }

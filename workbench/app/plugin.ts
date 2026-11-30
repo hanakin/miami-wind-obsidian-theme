@@ -302,6 +302,7 @@ export function frameHandler(
 							pick: place.pick ?? null,
 							page: at.page,
 							match: place.match,
+							markup: place.markup,
 							nonce,
 							quirks: Boolean(fixture.quirks),
 						}),

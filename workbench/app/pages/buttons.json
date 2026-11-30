@@ -15,6 +15,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -26,33 +30,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -68,6 +47,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -79,33 +62,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -121,6 +79,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -132,33 +94,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -174,6 +111,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -185,33 +126,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -227,6 +143,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -238,33 +158,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -280,6 +175,10 @@
 					"hold": "hover"
 				},
 				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
 				},
@@ -291,33 +190,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -325,10 +199,17 @@
 			"id": "button.warning",
 			"name": "Warning button",
 			"selector": "button.mod-warning",
+			"fixture": "qc.migration.results",
+			"pick": ".mod-warning + button",
+			"markup": "<button class=\"mod-warning\">Delete</button>",
 			"states": [
 				{
 					"term": ":hover",
 					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
 				},
 				{
 					"term": ":focus-visible",
@@ -342,33 +223,8 @@
 					]
 				},
 				{
-					"term": "[disabled]",
-					"attr": [
-						"disabled",
-						""
-					]
-				},
-				{
-					"term": "[disabled=true]",
-					"attr": [
-						"disabled",
-						"true"
-					]
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".mod-loading",
 					"class": "mod-loading"
-				},
-				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
 				}
 			]
 		},
@@ -392,10 +248,6 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": ".is-disabled",
-					"class": "is-disabled"
-				},
-				{
 					"term": ".is-active",
 					"class": "is-active"
 				},
@@ -404,8 +256,8 @@
 					"class": "has-active-menu"
 				},
 				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
+					"term": ".is-disabled",
+					"class": "is-disabled"
 				}
 			]
 		},
@@ -429,10 +281,6 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": ".is-disabled",
-					"class": "is-disabled"
-				},
-				{
 					"term": ".is-active",
 					"class": "is-active"
 				},
@@ -441,8 +289,8 @@
 					"class": "has-active-menu"
 				},
 				{
-					"term": ".mobile-tap",
-					"class": "mobile-tap"
+					"term": ".is-disabled",
+					"class": "is-disabled"
 				}
 			]
 		},
@@ -464,13 +312,6 @@
 				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
 				},
 				{
 					"term": ".is-active",
@@ -502,13 +343,6 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".is-active",
 					"class": "is-active"
 				},
@@ -538,10 +372,10 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": "[aria-disabled=true]",
+					"term": ":disabled",
 					"attr": [
-						"aria-disabled",
-						"true"
+						"disabled",
+						""
 					]
 				},
 				{
@@ -574,13 +408,6 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".is-active",
 					"class": "is-active"
 				},
@@ -608,13 +435,6 @@
 				{
 					"term": ":focus-visible",
 					"hold": "focus-visible"
-				},
-				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
 				},
 				{
 					"term": ".is-active",
@@ -646,13 +466,6 @@
 					"hold": "focus-visible"
 				},
 				{
-					"term": "[aria-disabled=true]",
-					"attr": [
-						"aria-disabled",
-						"true"
-					]
-				},
-				{
 					"term": ".is-active",
 					"class": "is-active"
 				},
@@ -672,6 +485,14 @@
 				{
 					"term": ":hover",
 					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
 				},
 				{
 					"term": ".is-active",
@@ -694,6 +515,14 @@
 				{
 					"term": ":hover",
 					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
 				},
 				{
 					"term": ".is-active",
@@ -719,6 +548,10 @@
 				{
 					"term": ":active",
 					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
 				}
 			]
 		},
@@ -728,7 +561,20 @@
 			"selector": ".collapse-icon",
 			"fixture": "chrome.file-explorer",
 			"pick": ".workspace-tab-container .nav-folder-title .tree-item-icon",
-			"states": []
+			"states": [
+				{
+					"term": ":hover",
+					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
+				}
+			]
 		},
 		{
 			"id": "button.entry-remove",
@@ -740,6 +586,14 @@
 				{
 					"term": ":hover",
 					"hold": "hover"
+				},
+				{
+					"term": ":active",
+					"hold": "active"
+				},
+				{
+					"term": ":focus-visible",
+					"hold": "focus-visible"
 				}
 			]
 		}

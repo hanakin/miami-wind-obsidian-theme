@@ -23,6 +23,11 @@ export interface Shown {
 	pick?: string;
 	/** Which match of `pick` in the capture, counted from 0, when it is not the first. */
 	match?: number;
+	/**
+	 * The inventory's own markup for a type no capture shows, drawn in place of the picked
+	 * element: where a button of another type sits in a capture, this one is put instead.
+	 */
+	markup?: string;
 }
 
 /**
@@ -129,6 +134,7 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		if (x.match !== undefined && !(Number.isInteger(x.match) && x.match >= 0)) {
 			return `${at}: match must be a whole number`;
 		}
+		if (x.markup !== undefined && !text(x.markup)) return `${at}: markup must be HTML text`;
 		return undefined;
 	};
 	for (const t of p.types as Partial<Type>[]) {

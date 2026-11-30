@@ -84,6 +84,8 @@ interface Component {
 		id: string;
 		name: string;
 		selector: string;
+		/** The type's own markup, as Obsidian writes it. */
+		markup?: string;
 		states?: { state: string; selector?: string }[];
 	}[];
 	variations: Variation[];
@@ -174,29 +176,57 @@ function state(term: string): State | undefined {
 	return undefined;
 }
 
+// The states every type shows, in plain CSS: ":disabled" only on an element that can be disabled.
+const PLAIN = [":hover", ":active", ":focus-visible"];
+const CAN_BE_DISABLED = ["button", "input", "select", "textarea"];
+// Obsidian's own state classes, shown on the types the inventory lists them for. The inventory's
+// other spellings of disabled ("[disabled]", "[aria-disabled=true]") and ".mobile-tap" are not
+// shown: on the page they would only repeat ":disabled" and ":active".
+const CLASSES = [".is-active", ".has-active-menu", ".mod-loading", ".is-disabled"];
+const tag = (markup: string | undefined) =>
+	/^\s*<([a-z0-9-]+)/i.exec(markup ?? "")?.[1]?.toLowerCase();
+
 function types(c: Component): Type[] {
 	if (!c.types) {
 		wrong.push(`${c.id} does not list its types.`);
 		return [];
 	}
+	// Shown by the first place of the type a desktop capture has, or failing that a phone one.
+	const exampleOf = (id: string) => {
+		const of = c.variations.filter((v) => v.type === id && captured(v));
+		return of.find((v) => !phone(v)) ?? of[0];
+	};
 	return c.types.map((t): Type => {
-		// Shown by the first place of this type a desktop capture has, or failing that a phone one.
-		const of = c.variations.filter((v) => v.type === t.id && captured(v));
-		const example = of.find((v) => !phone(v)) ?? of[0];
-		if (!example)
+		const example = exampleOf(t.id);
+		// A type no capture shows is drawn from the inventory's own markup for it, put where an
+		// element of the same kind sits in a capture (a button where a button is).
+		const host = example
+			? undefined
+			: c.types
+					?.filter((o) => tag(o.markup) === tag(t.markup))
+					.map((o) => exampleOf(o.id))
+					.find(Boolean);
+		if (!example && !(host && t.markup)) {
+			wrong.push(`${c.id}, type "${t.name}": no capture shows it and it has no markup to draw.`);
+		} else if (!example) {
 			notes.push(
-				`${c.id}, type "${t.name}": no capture shows a place of it, so it is listed without a live example.`,
+				`${c.id}, type "${t.name}": no capture shows a place of it, so it is drawn from the inventory's markup (${t.markup}) where "${host?.name}" sits.`,
 			);
-		const states: State[] = [];
-		for (const s of t.states ?? []) {
-			const read = state(s.state);
-			if (!read)
-				wrong.push(
-					`${c.id}, type "${t.name}": the state "${s.state}" is not a CSS name the page can hold.`,
-				);
-			else states.push(read);
 		}
-		return { id: `${c.id}.${t.id}`, name: t.name, selector: t.selector, ...drawn(example), states };
+		const listed = new Set((t.states ?? []).map((s) => s.state));
+		const terms = [
+			...PLAIN,
+			...(CAN_BE_DISABLED.includes(tag(t.markup) ?? "") ? [":disabled"] : []),
+			...CLASSES.filter((cls) => listed.has(cls)),
+		];
+		return {
+			id: `${c.id}.${t.id}`,
+			name: t.name,
+			selector: t.selector,
+			...drawn(example ?? host),
+			...(!example && host && t.markup ? { markup: t.markup } : {}),
+			states: terms.flatMap((term) => state(term) ?? []),
+		};
 	});
 }
 

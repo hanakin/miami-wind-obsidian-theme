@@ -69,9 +69,10 @@ const asData = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"
  * says which match of it is meant. `page` is the workbench's origin, the only one listened to
  * and reported to.
  */
-const live = (pick: string | null, page: string, match: number) => `
+const live = (pick: string | null, page: string, match: number, markup: string | null) => `
 	const pick = ${asData(pick)};
 	const MATCH = ${asData(match)};
+	const MARKUP = ${asData(markup)};
 	// States the element's surroundings hold throughout: "hover" for an element Obsidian shows
 	// only while what it sits in is pointed at (found out below).
 	let PARENTS = [];
@@ -115,6 +116,17 @@ const live = (pick: string | null, page: string, match: number) => `
 		el = choose();
 	}
 	if (!el) return tell({ mwRect: null });
+	// A type no capture shows is drawn from the inventory's markup, put where the picked element
+	// sits, so everything around it is Obsidian's own. (Text set as markup here cannot run: the
+	// page's policy lets only this one script run.)
+	if (MARKUP) {
+		const made = document.createElement("template");
+		made.innerHTML = MARKUP;
+		const first = made.content.firstElementChild;
+		if (!first) return tell({ mwRect: null });
+		el.replaceWith(first);
+		el = first;
+	}
 	hold(el, []);
 	// Never cut. An element scrolled partly out of what holds it (the end of a toolbar, a row far
 	// down a list) is scrolled back in. One that still does not fit inside something that cuts
@@ -176,6 +188,17 @@ const live = (pick: string | null, page: string, match: number) => `
 	// The room the element needs so that it is never cut: its box and the reach of its shadow and
 	// outline, not only at rest but pointed at, pressed and focused too (a focus ring is a shadow
 	// that is not there at rest). Each state is held for a moment to be measured.
+	// Whatever is still moving is taken to where it lands before it is measured: a drawer's rows
+	// slide and grow into place for a third of a second, and a state may ease in. Measured on the
+	// way, the element would be shown a few pixels short until it arrived. (One that never ends,
+	// a spinner, cannot be finished and is left turning.)
+	const settle = () => {
+		for (const moving of document.getAnimations()) {
+			try {
+				moving.finish();
+			} catch {}
+		}
+	};
 	const room = () => {
 		let [left, top, right, bottom, far] = [Infinity, Infinity, -Infinity, -Infinity, 0];
 		// At rest, pointed at, pressed (which is also pointed at), and focused from the keyboard
@@ -183,6 +206,7 @@ const live = (pick: string | null, page: string, match: number) => `
 		// no more are held than these four.
 		for (const states of [[], ["hover"], ["hover", "active"], ["focus", "focus-visible"]]) {
 			hold(el, [...new Set([...held, ...states])]);
+			settle();
 			const r = el.getBoundingClientRect();
 			[left, top, right, bottom] = [Math.min(left, r.left), Math.min(top, r.top), Math.max(right, r.right), Math.max(bottom, r.bottom)];
 			far = Math.max(far, reachNow());
@@ -260,11 +284,7 @@ const live = (pick: string | null, page: string, match: number) => `
 	// So is one pushed along by something beside it that a late font or image resized.
 	document.fonts.addEventListener("loadingdone", again);
 	document.addEventListener("load", again, true);
-	addEventListener("load", again);
-	// And one whose list is scrolled after it was measured. A look a little later costs one
-	// reading of its box, and catches whatever moved it without saying so.
-	document.addEventListener("scroll", again, true);
-	for (const later of [300, 1500, 4000]) setTimeout(again, later);`;
+	addEventListener("load", again);`;
 
 /**
  * The frame's document: an empty page with the stylesheet, and one script that installs
@@ -280,6 +300,8 @@ export function frameDocument(o: {
 	page: string;
 	/** Which match of `pick` is meant, counted from 0. */
 	match?: number;
+	/** Markup to draw in place of the picked element (pages.ts, Shown.markup). */
+	markup?: string;
 	nonce: string;
 	quirks: boolean;
 }): string {
@@ -303,7 +325,7 @@ addEventListener("load", async () => {
 	}
 	delete document.elementsFromPoint;
 	await document.fonts.ready;
-	${live(o.pick, o.page, o.match ?? 0)}
+	${live(o.pick, o.page, o.match ?? 0, o.markup ? sanitize(o.markup) : null)}
 });`;
 	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8"><link id="replay" rel="stylesheet" href="${o.stylesheet}"><script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }
