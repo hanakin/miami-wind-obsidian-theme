@@ -69,6 +69,11 @@ export interface ItemDef {
 	trim?: { sel: string; keep: number; keepAlso: string };
 	/** CDP media emulation for this item (print, forced-colors, hover: none). */
 	media?: { media?: string; features?: { name: string; value: string }[] };
+	/**
+	 * Extra button set: the workbench places (variation ids) this item shows inside its target, and
+	 * which element each is ("" means the only shown match of the place's own selector).
+	 */
+	places?: Record<string, Target>;
 }
 
 export interface Scene {

@@ -2,7 +2,7 @@
 // scale 2), and for each placement of a component the red ring to draw around exactly that element.
 // Always the whole window (the whole screen on phone and tablet); Settings open in their own window.
 // Places on the same screen share one image.
-// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--input <workbench-components.json>] [--out <dir>] [--preview <dir>]
+// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--input <workbench-components.json>] [--out <dir>] [--preview <dir>] [--plan]
 // Runs the scenes the fixtures come from in its own isolated Obsidian (CAPTURE_INSTANCE=where-app) and
 // touches no fixture. Output: <out>/<Obsidian version>/ (default <work dir>/where): <screen>.png and
 // index.json. Not committed. --preview also writes each place with its ring drawn, to check by eye.
@@ -18,13 +18,13 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import optimise, { init as initOxipng } from "@jsquash/oxipng/optimise.js";
-import type { CDPSession, Page } from "playwright";
+import { type CDPSession, chromium, type Page } from "playwright";
 import type { AppInventory, CommandResult } from "./discover.ts";
 import { closeExtraPages, pageFor, restoreLayout, snapshotLayout } from "./discover.ts";
 import { install, makeCtx, resetUi } from "./engine.ts";
 import { close, launch, leaveMobile, verifyIsolation, WORK } from "./obsidian.ts";
 import { allScenes, CAPTURE } from "./plan.ts";
-import type { Ctx, ItemDef, Scene } from "./types.ts";
+import type { ItemDef, Scene } from "./types.ts";
 
 const SCALE = 2;
 const RED = "#ff0000";
@@ -34,50 +34,9 @@ const POPUPS = ".modal:not(.mod-settings), .menu, .popover, .prompt, .suggestion
 /** The ring, in CSS px: red, with a thin white edge on both sides. */
 const RING = { red: 2.5, edge: 0.5 };
 const px = (v: number) => Math.round(v * SCALE);
-/** A better scene than the first that shows it. */
-const PREFER: Record<string, string> = {
-	// On a callout, as its steps say.
-	"icon-button/edit-block": "md.callouts.live.view",
-	// Zoomed to fit: in the other canvas scenes the card lies half under the sidebar.
-	"text-icon-button/canvas-missing-actions": "canvas.view",
-	"text-icon-button/canvas-missing-remove": "canvas.view",
-};
-/** The slides scene's note has one slide, which hides these: the same place with a note that shows them. */
-const slides = async (ctx: Ctx, note: string) => {
-	await ctx.js(
-		"document.querySelector('.slides-container .slides-close-btn')?.click(); await sleep(500);",
-	);
-	await ctx.open(note, "live");
-	await ctx.command("slides:start");
-	await ctx.sleep(2500);
-};
-/** Steps that replace a capture's own, and what the picture then shows instead. */
-const STEPS: Record<string, { run: (ctx: Ctx) => Promise<void>; note: string }> = {
-	"button/slides-nav": {
-		run: async (ctx) => {
-			await slides(ctx, "Markdown/Blocks.md");
-			// On the second slide, so both arrows are there.
-			await ctx.js("document.activeElement?.blur?.(); await sleep(200);");
-			await ctx.press("ArrowRight");
-			await ctx.sleep(1200);
-		},
-		note: "a note with several slides, on its second (the capture's one slide shows no arrows)",
-	},
-	"button/slides-copy": {
-		run: (ctx) => slides(ctx, "Markdown/Code.md"),
-		note: "a note of code blocks: one of their copy buttons (the capture's is below the window)",
-	},
-	"button/slides-resume": {
-		run: async (ctx) => {
-			await slides(ctx, "Markdown/Blocks.md");
-			// The slides take no keys while the editor behind them has the focus.
-			await ctx.js("document.activeElement?.blur?.(); await sleep(200);");
-			await ctx.press("b");
-			await ctx.sleep(1500);
-		},
-		note: "the presentation paused with B (the capture's is running, which hides the button)",
-	},
-};
+/** In a page: an element's name and classes, states aside. */
+const SIGNATURE =
+	'const sig = (e) => e.localName + "." + [...e.classList].filter((c) => !/^(is|has)-|^mod-(hover|focus)|^(tappable|mobile-tap)$/.test(c)).sort().join(".");';
 const INPUT = join(
 	homedir(),
 	"Holocron/Other/Obsidian/LLM/wiki/Obsidian SME Knowledge/workbench-components.json",
@@ -86,9 +45,7 @@ const INPUT = join(
 const args = (name: string) =>
 	process.argv.flatMap((a, i) => (process.argv[i - 1] === name ? [a] : []));
 const input = args("--input")[0] ?? INPUT;
-const components = args("--component").length
-	? args("--component")
-	: ["button", "text-icon-button", "icon-button"];
+const components = args("--component").length ? args("--component") : ["button"];
 const only = args("--only");
 const outRoot = args("--out")[0] ?? join(WORK, "where");
 const previewDir = args("--preview")[0];
@@ -96,7 +53,10 @@ const previewDir = args("--preview")[0];
 interface Variation {
 	id: string;
 	selector: string;
-	fixtures?: { primary?: string; target?: string[]; alsoIn?: string[] };
+	ownSelector?: boolean;
+	alsoChanges?: string[];
+	stableAlsoChanges?: string[];
+	needsCapture?: string;
 	example?: {
 		fixture?: string | null;
 		match?: number | null;
@@ -105,6 +65,7 @@ interface Variation {
 		label?: string;
 		html?: string;
 	};
+	label?: string;
 }
 interface Placement {
 	id: string;
@@ -117,8 +78,13 @@ interface Placement {
 	tag: string;
 	box: number[] | null;
 	viewport: number[] | null;
-	/** Fixtures that show it, best first. */
+	/** The selector matches no other place: its one match is the element, whatever its text says now. */
+	own: boolean;
+	/** Why the list says a picture has to come from the live app. */
+	needs: string;
+	/** Fixtures that show it, the list's own example first. */
 	fixtures: string[];
+	tried: Set<string>;
 }
 interface Screen {
 	file: string;
@@ -148,8 +114,6 @@ interface Picture {
 	takenIn?: string;
 	/** Set when the element only shows on hover and the picture holds that state. */
 	revealedBy?: "hover";
-	/** How the picture differs from the example, when it needed other steps. */
-	note?: string;
 }
 
 await initOxipng(
@@ -162,6 +126,9 @@ await initOxipng(
 const inputText = readFileSync(input, "utf8");
 const file = JSON.parse(inputText) as {
 	generated?: string;
+	version?: string;
+	hash?: string;
+	placesHash?: string;
 	components: { id: string; variations: Variation[] }[];
 };
 const unknown = components.filter((c) => !file.components.some((x) => x.id === c));
@@ -169,33 +136,127 @@ if (unknown.length) throw new Error(`not in ${input}: ${unknown.join(", ")}`);
 
 const skipped: { id: string; reason: string }[] = [];
 const todo: Placement[] = [];
-for (const c of file.components) {
-	if (!components.includes(c.id)) continue;
-	for (const v of c.variations) {
-		const id = `${c.id}/${v.id}`;
-		if (only.length && !only.some((p) => id.startsWith(p))) continue;
-		if (!v.example?.fixture) {
-			skipped.push({ id, reason: "no capture covers this placement" });
-			continue;
+const all = new Map<string, Variation>(
+	file.components.flatMap((c) => c.variations.map((v) => [`${c.id}/${v.id}`, v] as const)),
+);
+// The wanted components' places, and every place their selectors also change.
+const ids = new Set(
+	file.components
+		.filter((c) => components.includes(c.id))
+		.flatMap((c) =>
+			c.variations.flatMap((v) => [
+				`${c.id}/${v.id}`,
+				...[...(v.alsoChanges ?? []), ...(v.stableAlsoChanges ?? [])].map((a) =>
+					a.includes("/") ? a : `${c.id}/${a}`,
+				),
+			]),
+		),
+);
+for (const id of [...ids].sort()) {
+	if (only.length && !only.some((p) => id.startsWith(p))) continue;
+	const v = all.get(id);
+	if (!v) throw new Error(`not in the list: ${id}`);
+	todo.push({
+		id,
+		capture: v.example?.fixture ?? "",
+		match: v.example?.match ?? 0,
+		selector: v.selector,
+		label: v.example?.label ?? "",
+		tag: v.example?.html?.match(/^<[^>]+>/)?.[0] ?? "",
+		box: v.example?.box ?? null,
+		viewport: v.example?.viewport ?? null,
+		own: v.ownSelector === true,
+		needs: v.needsCapture ?? "",
+		fixtures: v.example?.fixture ? [v.example.fixture] : [],
+		tried: new Set(),
+	});
+}
+await addFixtures();
+
+/** Every fixture that shows the place: its selector, tag and label on an element seen live. */
+async function addFixtures(): Promise<void> {
+	const entries = (
+		JSON.parse(readFileSync(`${CAPTURE}fixtures.json`, "utf8")) as {
+			fixtures: { id: string; file: string; variantOf?: string }[];
 		}
-		const names = [
-			PREFER[id],
-			v.example.fixture,
-			v.fixtures?.primary,
-			...(v.fixtures?.target ?? []),
-			...(v.fixtures?.alsoIn ?? []),
-		].filter((x): x is string => !!x);
-		todo.push({
-			id,
-			capture: v.example.fixture,
-			match: v.example.match ?? 0,
-			selector: v.selector,
-			label: v.example.label ?? "",
-			tag: v.example.html?.match(/^<[^>]+>/)?.[0] ?? "",
-			box: v.example.box ?? null,
-			viewport: v.example.viewport ?? null,
-			fixtures: [...new Set(names)],
-		});
+	).fixtures.filter((f) => !f.variantOf);
+	// Kept between runs: the answer only depends on the fixtures and on what is asked.
+	const asks = todo.map((p) => [p.selector, p.label, p.tag, p.own] as const);
+	const key = new Bun.CryptoHasher("sha256")
+		.update(readFileSync(`${CAPTURE}fixtures.json`))
+		.update(JSON.stringify(asks))
+		.digest("hex")
+		.slice(0, 20);
+	const cache = join(WORK, "where-app-cache", `${key}.json`);
+	let shows: number[][];
+	if (existsSync(cache)) shows = JSON.parse(readFileSync(cache, "utf8")) as number[][];
+	else {
+		shows = await scan(
+			entries.map((e) => e.file),
+			asks,
+		);
+		mkdirSync(join(WORK, "where-app-cache"), { recursive: true });
+		writeFileSync(cache, JSON.stringify(shows));
+	}
+	shows.forEach((hits, k) => {
+		const id = entries[k]?.id ?? "";
+		for (const i of hits) {
+			const p = todo[i];
+			// With neither an example nor a selector of its own, a match may be another button.
+			if (p && (p.tag || p.own) && !p.fixtures.includes(id)) p.fixtures.push(id);
+		}
+	});
+}
+
+/** Per fixture file, which of the asked places it shows. */
+async function scan(
+	files: string[],
+	asks: (readonly [string, string, string, boolean])[],
+): Promise<number[][]> {
+	// The classes a selector needs outside :not(), :is() and :has(): a page without one cannot match.
+	const bare = (sel: string) => {
+		let s = sel;
+		for (let before = ""; before !== s; ) {
+			before = s;
+			s = s.replace(/:[a-z-]+\([^()]*\)/g, "");
+		}
+		return [...s.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1] ?? "");
+	};
+	const needs = asks.map(([sel]) => bare(sel));
+	const browser = await chromium.launch();
+	try {
+		const page = await browser.newPage();
+		await page.evaluate(`window.asks = ${JSON.stringify(asks)};`);
+		const out: number[][] = [];
+		for (const f of files) {
+			const html = readFileSync(`${CAPTURE}fixtures/${f}`, "utf8");
+			const words = new Set(html.match(/[_a-zA-Z][\w-]*/g) ?? []);
+			const maybe = needs.flatMap((n, i) => (n.every((c) => words.has(c)) ? [i] : []));
+			out.push(
+				maybe.length
+					? ((await page.evaluate(
+							`((html, maybe) => {
+								const d = new DOMParser().parseFromString(html, html.startsWith("<?xml") ? "application/xhtml+xml" : "text/html");
+								const name = (e) => (e.getAttribute("aria-label") || e.textContent || "").trim();
+								${SIGNATURE}
+								const t = document.createElement("template");
+								return maybe.filter((i) => {
+									const [sel, label, tag, own] = window.asks[i];
+									let list;
+									try { list = d.querySelectorAll(sel); } catch { return false; }
+									if (!list.length) return false;
+									t.innerHTML = tag;
+									const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
+									return [...list].some((e) => e.hasAttribute("data-capture-seen") && !e.closest("[data-capture-placeholder]") && (!want || sig(e) === want) && (own || !label || name(e) === label));
+								});
+							})(${JSON.stringify(html)}, ${JSON.stringify(maybe)})`,
+						)) as number[])
+					: [],
+			);
+		}
+		return out;
+	} finally {
+		await browser.close();
 	}
 }
 
@@ -227,6 +288,19 @@ for (const p of todo) {
 	});
 }
 
+if (process.argv.includes("--plan")) {
+	for (const mode of ["desktop", "phone", "tablet"] as const) {
+		const mine = todo.filter((p) => kind(sceneOf.get(p.fixtures[0] ?? "")) === mode);
+		const c = cover(mine);
+		const shown = new Set([...c.values()].flat());
+		console.log(`${mode}: ${shown.size} of ${mine.length} places, in ${c.size} captures`);
+	}
+	const none = todo.filter((p) => !p.fixtures.length);
+	console.log(`no capture: ${none.length}`);
+	for (const p of none) console.log(`  ${p.id}: ${p.needs}`);
+	process.exit(0);
+}
+
 for (const mode of ["desktop", "phone", "tablet"] as const) {
 	const mine = todo.filter((p) => kind(sceneOf.get(p.fixtures[0] ?? "")) === mode);
 	if (mine.length) await runPass(mode, mine);
@@ -235,7 +309,9 @@ for (const p of todo)
 	if (!pictures[p.id])
 		skipped.push({
 			id: p.id,
-			reason: errors.get(p.id)?.join("; ") ?? "only captured in a desktop window",
+			reason: [p.needs, ...(errors.get(p.id) ?? (p.fixtures.length ? [] : ["no capture shows it"]))]
+				.filter(Boolean)
+				.join("; "),
 		});
 
 if (!outDir) throw new Error("nothing was captured");
@@ -272,6 +348,10 @@ const index = {
 	/** The component list the pictures were taken from. */
 	inventory: {
 		file: input,
+		version: file.version ?? null,
+		hash: file.hash ?? null,
+		/** What the pictures depend on: match them on this. */
+		placesHash: file.placesHash ?? null,
 		generated: file.generated ?? null,
 		sha256: new Bun.CryptoHasher("sha256").update(inputText).digest("hex"),
 	},
@@ -302,6 +382,29 @@ for (const [id, p] of Object.entries(places))
 	if (p.touches) console.log(`  ring touches something: ${id} (${p.touches})`);
 for (const s of index.skipped) console.log(`  skipped ${s.id}: ${s.reason}`);
 
+/** The fewest fixtures that show all of these places (each in one it was not tried in yet). */
+function cover(places: Placement[]): Map<string, Placement[]> {
+	const out = new Map<string, Placement[]>();
+	let left = places;
+	while (left.length) {
+		const shows = new Map<string, Placement[]>();
+		for (const p of left)
+			for (const f of p.fixtures) if (!p.tried.has(f)) shows.set(f, [...(shows.get(f) ?? []), p]);
+		// The list's own example breaks ties.
+		const best = [...shows].sort(
+			(a, b) =>
+				b[1].length +
+				b[1].filter((p) => p.capture === b[0]).length / 1e4 -
+				(a[1].length + a[1].filter((p) => p.capture === a[0]).length / 1e4),
+		)[0];
+		if (!best) break;
+		out.set(best[0], best[1]);
+		const done = new Set(best[1]);
+		left = left.filter((p) => !done.has(p));
+	}
+	return out;
+}
+
 async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]): Promise<void> {
 	const session = await launch({
 		scale: SCALE,
@@ -324,20 +427,18 @@ async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]):
 		);
 		const layout = await snapshotLayout(main);
 		const scenes = allScenes(checklist.inventory, checklist.commands, () => layout);
-		// The example fixture first; a placement it does not show is tried in the next ones.
-		for (let round = 0; round < 4; round++) {
-			const wanted = new Map<string, Placement[]>();
-			for (const p of mine) {
-				const next = p.fixtures[round];
-				if (!pictures[p.id] && next) wanted.set(next, [...(wanted.get(next) ?? []), p]);
-			}
+		// Scenes that show many places first, so they share screens; what one does not show is tried
+		// in its others.
+		for (let round = 0; round < 6; round++) {
+			const wanted = cover(mine.filter((p) => !pictures[p.id]));
 			if (!wanted.size) break;
+			for (const [id, list] of wanted) for (const p of list) p.tried.add(id);
 			for (const scene of scenes) {
 				if (scene.windowed || scene.noPointer || kind(scene) !== mode) continue;
 				if (!scene.items.some((i) => wanted.has(i.id))) continue;
 				await restoreLayout(main, layout).catch(() => undefined);
 				try {
-					await runScene(scene, await pageFor(session, scene), main, wanted);
+					await runScene(scene, await pageFor(session, scene), main, wanted, round < 3);
 				} catch (e) {
 					const why = (e as Error).message.split("\n")[0] ?? "";
 					for (const i of scene.items)
@@ -365,6 +466,7 @@ async function runScene(
 	page: Page,
 	main: Page,
 	wanted: Map<string, Placement[]>,
+	strict: boolean,
 ): Promise<void> {
 	await install(page);
 	const cdp = await page.context().newCDPSession(page);
@@ -381,7 +483,7 @@ async function runScene(
 			try {
 				taken.item = undefined;
 				await prepare(page, item);
-				for (const p of here) await shoot(page, main, cdp, p, item.id);
+				for (const p of here) await shoot(page, main, cdp, p, item.id, strict);
 			} catch (e) {
 				const why = (e as Error).message.split("\n")[0] ?? "";
 				for (const p of here) if (!pictures[p.id]) fail(p, item.id, why);
@@ -426,15 +528,15 @@ interface Found {
  * classes aside) and label, then the one nearest to where the fixture had it, or the same match
  * number when that was off screen. Kept in window.__where for the steps that follow.
  */
-async function pick(page: Page, p: Placement): Promise<Found | null> {
+async function pick(page: Page, p: Placement, strict: boolean): Promise<Found | null> {
 	return (await page.evaluate(
-		`((sel, label, tag, at, vp, nth) => {
+		`((sel, label, tag, at, vp, nth, own, strict) => {
 			const name = (e) => (e.getAttribute("aria-label") || e.textContent || "").trim();
-			const sig = (e) => e.localName + "." + [...e.classList].filter((c) => !/^(is|has)-|^mod-(hover|focus)/.test(c)).sort().join(".");
+			${SIGNATURE}
 			const t = document.createElement("template");
 			t.innerHTML = tag;
 			const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
-			const list = [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (!label || name(e) === label));
+			const list = [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label));
 			const inView = at && at[0] + at[2] > 0 && at[1] + at[3] > 0 && at[0] < vp[0] && at[1] < vp[1];
 			const far = (e) => { const r = e.getBoundingClientRect(); return Math.hypot((r.x + r.width / 2) / innerWidth - (at[0] + at[2] / 2) / vp[0], (r.y + r.height / 2) / innerHeight - (at[1] + at[3] / 2) / vp[1]); };
 			const shown = list.filter((e) => e.getClientRects().length);
@@ -476,8 +578,11 @@ async function pick(page: Page, p: Placement): Promise<Found | null> {
 				return tiles;
 			};
 			const inner = fill(e) ? [] : paints(e, null);
+			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
+			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
+			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
 			return { own: inner.length ? inner : [[r.x, r.y, r.width, r.height]], near: paints(document.body, e), visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: [r.x, r.y, r.width, r.height], popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
-		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match].map((x) => JSON.stringify(x)).join(", ")})`,
+		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
 
@@ -487,14 +592,13 @@ async function shoot(
 	cdp: CDPSession,
 	p: Placement,
 	fixture: string,
+	strict: boolean,
 ): Promise<void> {
 	if (pictures[p.id]) return;
-	const steps = STEPS[p.id];
-	if (steps) await steps.run(makeCtx(page));
 	await page.evaluate(
 		"window.__where = null; document.querySelector('.vertical-tab-nav-item.is-active')?.scrollIntoView({ block: 'nearest' })",
 	);
-	let found = await pick(page, p);
+	let found = await pick(page, p, strict);
 	if (!found) return fail(p, fixture, "the named element is not in this window");
 	let hover = false;
 	let moved = false;
@@ -504,7 +608,7 @@ async function shoot(
 			moved = true;
 			await page.evaluate('window.__where.scrollIntoView({ block: "center", inline: "nearest" })');
 			await Bun.sleep(400);
-			found = (await pick(page, p)) ?? found;
+			found = (await pick(page, p, strict)) ?? found;
 		}
 		if (!found.visible) {
 			// Shown only while something around it is hovered (a code block's edit button).
@@ -522,7 +626,7 @@ async function shoot(
 				forced.push(nodeId);
 			}
 			await Bun.sleep(500);
-			found = (await pick(page, p)) ?? found;
+			found = (await pick(page, p, strict)) ?? found;
 			hover = found.visible;
 		}
 		if (!found.visible) return fail(p, fixture, found.why);
@@ -539,7 +643,7 @@ async function shoot(
 		const dpr = (await page.evaluate("devicePixelRatio")) as number;
 		if (dpr !== SCALE) throw new Error(`device scale ${dpr}`);
 		// Places of one item on an untouched screen share the shot itself.
-		if (steps || moved || hover) taken.item = undefined;
+		if (moved || hover) taken.item = undefined;
 		const same = taken.item === fixture && taken.page === page;
 		const shot = same && taken.shot ? taken.shot : await page.screenshot();
 		// (What a forced hover showed is gone for the next place.)
@@ -684,7 +788,6 @@ async function record(
 		label: f.label,
 		...(fixture === p.capture ? {} : { takenIn: fixture }),
 		...(hover ? { revealedBy: "hover" as const } : {}),
-		...(STEPS[p.id] ? { note: STEPS[p.id]?.note ?? "" } : {}),
 	};
 	if (previewDir) preview(p.id, picture);
 	return picture;
