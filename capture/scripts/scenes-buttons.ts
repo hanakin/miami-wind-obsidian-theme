@@ -1,6 +1,7 @@
 // The extra button set: buttons no fixture of the main set shows (only hidden copies, or a state or
 // dialog no scene there reaches). Own list, own fixtures (see capture-buttons.ts); the main set and
 // its checklist know nothing of it. Each item names the workbench places it shows (ItemDef.places).
+import { WORK } from "./obsidian.ts";
 import { baseLayout, click, settingsWindow } from "./scenes.ts";
 import type { Ctx, ItemDef, Scene, Target } from "./types.ts";
 
@@ -136,7 +137,9 @@ const panes: Scene = {
 					);
 					await showPane(ctx, type, "Markdown/Gaps.md");
 				},
-				places: { [place]: `.mod-right-split .workspace-tab-header[data-type='${type}']` },
+				places: {
+					[place]: `.mod-right-split .workspace-tab-header[data-type='${type}']`,
+				},
 			}),
 		),
 		{
@@ -146,13 +149,18 @@ const panes: Scene = {
 			target: pane("file-properties"),
 			expect: ":has(.metadata-property-warning-icon)",
 			before: (ctx) => showPane(ctx, "file-properties", "Markdown/Gaps.md"),
-			places: { "wrong-type-warning-icon-on-a-property-file-properties-pane": "" },
+			places: {
+				"wrong-type-warning-icon-on-a-property-file-properties-pane": "",
+			},
 		},
 		{
 			id: "buttons.unknown-view",
 			component: "empty-state",
 			surface: "workspace",
-			target: { sel: ".workspace-leaf-content.mod-unknown, .mod-unknown", in: "leaf" },
+			target: {
+				sel: ".workspace-leaf-content.mod-unknown, .mod-unknown",
+				in: "leaf",
+			},
 			expect: ":has(.empty-state-action)",
 			before: async (ctx) => {
 				await ctx.js(
@@ -337,6 +345,17 @@ const footerBacklinks: Scene = {
 const makeNote = (path: string, text: string) =>
 	`{ const v = app.vault; const [path, text] = ${JSON.stringify([path, text])}; if (!v.getAbstractFileByPath('Buttons')) await v.createFolder('Buttons'); const f = v.getAbstractFileByPath(path); if (f) await v.modify(f, text); else await v.create(path, text); }`;
 
+function pdfFile(objects: string[]): string {
+	let pdf = "%PDF-1.4\n";
+	const at = objects.map((o, i) => {
+		const start = pdf.length;
+		pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
+		return `${String(start).padStart(10, "0")} 00000 n \n`;
+	});
+	const start = pdf.length;
+	return `${pdf}xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${at.join("")}trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
+}
+
 /** A one-page PDF with a link that opens the viewer's find bar (a standard PDF named action). */
 function findPdf(): string {
 	const objects = [
@@ -347,14 +366,22 @@ function findPdf(): string {
 		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
 		"<< /Type /Annot /Subtype /Link /Rect [30 150 160 185] /Border [0 0 1] /A << /S /Named /N /Find >> >>",
 	];
-	let pdf = "%PDF-1.4\n";
-	const at = objects.map((o, i) => {
-		const start = pdf.length;
-		pdf += `${i + 1} 0 obj\n${o}\nendobj\n`;
-		return `${String(start).padStart(10, "0")} 00000 n \n`;
-	});
-	const start = pdf.length;
-	return `${pdf}xref\n0 7\n0000000000 65535 f \n${at.join("")}trailer << /Size 7 /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
+	return pdfFile(objects);
+}
+
+/** A one-page PDF whose outline has an entry with another under it. */
+function outlinePdf(): string {
+	return pdfFile([
+		"<< /Type /Catalog /Pages 2 0 R /Outlines 6 0 R >>",
+		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+		"<< /Length 55 >>\nstream\nBT /F1 18 Tf 40 220 Td (A PDF with an outline.) Tj ET  \nendstream",
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+		"<< /Type /Outlines /First 7 0 R /Last 9 0 R /Count 3 >>",
+		"<< /Title (Chapter one) /Parent 6 0 R /Next 9 0 R /First 8 0 R /Last 8 0 R /Count 1 /Dest [3 0 R /Fit] >>",
+		"<< /Title (Section in it) /Parent 7 0 R /Dest [3 0 R /Fit] >>",
+		"<< /Title (Chapter two) /Parent 6 0 R /Prev 7 0 R /Dest [3 0 R /Fit] >>",
+	]);
 }
 
 const FIND_PLACES = {
@@ -455,7 +482,9 @@ const embeds: Scene = {
 					);
 					await typeIn(ctx, ".workspace-leaf.mod-active .bases-search-row input");
 				},
-				places: { [place]: leaf(".bases-search-row .search-input-clear-button") },
+				places: {
+					[place]: leaf(".bases-search-row .search-input-clear-button"),
+				},
 			}),
 		),
 		{
@@ -510,7 +539,9 @@ const embeds: Scene = {
 					`${pane("backlink")} .search-result-file-match:has(.search-result-file-match-replace-button)`,
 				);
 			},
-			places: { "link-button-on-a-result-backlinks-pane-unlinked-mentions": "" },
+			places: {
+				"link-button-on-a-result-backlinks-pane-unlinked-mentions": "",
+			},
 		},
 	],
 };
@@ -638,7 +669,10 @@ function dialogPlaces(dialog: string, buttons: Record<string, string>): Record<s
 				{ sel: ".modal button", text, in: "modal" } as Target,
 			]),
 		),
-		[`close-x-${dialog}`]: { sel: ".modal-header-button, .modal-close-button", in: "modal" },
+		[`close-x-${dialog}`]: {
+			sel: ".modal-header-button, .modal-close-button",
+			in: "modal",
+		},
 	};
 }
 
@@ -667,7 +701,9 @@ function dialog(
 /** Right-clicks the first shown match and picks a menu item. */
 async function pickMenu(ctx: Ctx, sel: string, item: string, text = ""): Promise<void> {
 	const [x, y, w, h] = await boxOf(ctx, sel, text);
-	await ctx.page.mouse.click(x + Math.min(w / 2, 60), y + h / 2, { button: "right" });
+	await ctx.page.mouse.click(x + Math.min(w / 2, 60), y + h / 2, {
+		button: "right",
+	});
 	await ctx.sleep(500);
 	await pressItem(ctx, item);
 }
@@ -743,7 +779,10 @@ const dialogs: Scene = {
 					"app.fileManager.promptForDeletion(app.vault.getAbstractFileByPath('Markdown/Gaps.md')); await sleep(400);",
 				);
 			},
-			dialogPlaces("delete-file-dialog", { "delete-button": "Delete", "cancel-button": "Cancel" }),
+			dialogPlaces("delete-file-dialog", {
+				"delete-button": "Delete",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"delete-folder",
@@ -768,7 +807,10 @@ const dialogs: Scene = {
 				await ctx.page.keyboard.press("Enter");
 				await ctx.sleep(600);
 			},
-			dialogPlaces("merge-file-dialog", { "merge-button": "Merge", "cancel-button": "Cancel" }),
+			dialogPlaces("merge-file-dialog", {
+				"merge-button": "Merge",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"download-attachments",
@@ -795,7 +837,10 @@ const dialogs: Scene = {
 				await ctx.page.keyboard.press("Enter");
 				await ctx.sleep(800);
 			},
-			dialogPlaces("merge-property-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("merge-property-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"rename-heading",
@@ -803,7 +848,10 @@ const dialogs: Scene = {
 				await ctx.open("Buttons/Linker.md", "live");
 				await editorMenu(ctx, "# Linker", "Rename this heading");
 			},
-			dialogPlaces("rename-heading-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("rename-heading-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"rename-block-id",
@@ -813,7 +861,10 @@ const dialogs: Scene = {
 				await ctx.sleep(600);
 				await editorMenu(ctx, "^my-block", "Rename this block");
 			},
-			dialogPlaces("rename-block-id-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("rename-block-id-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"note-title",
@@ -825,7 +876,10 @@ const dialogs: Scene = {
 				);
 				await pressItem(ctx, "Rename");
 			},
-			dialogPlaces("note-title-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("note-title-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 	],
 	teardown: async (ctx) => {
@@ -838,11 +892,51 @@ const dialogs: Scene = {
 const CANVAS = "Buttons/Board.canvas";
 const boardJson = JSON.stringify({
 	nodes: [
-		{ id: "t1", type: "text", text: "A text card", x: 0, y: 0, width: 240, height: 120 },
-		{ id: "f1", type: "file", file: "Markdown/Headings.md", x: 280, y: 0, width: 300, height: 300 },
-		{ id: "f2", type: "file", file: "Markdown/Code.md", x: 620, y: 0, width: 340, height: 400 },
-		{ id: "f3", type: "file", file: "Markdown/Gaps.md", x: -380, y: 0, width: 340, height: 400 },
-		{ id: "b1", type: "file", file: "Base.base", x: -380, y: 440, width: 500, height: 260 },
+		{
+			id: "t1",
+			type: "text",
+			text: "A text card",
+			x: 0,
+			y: 0,
+			width: 240,
+			height: 120,
+		},
+		{
+			id: "f1",
+			type: "file",
+			file: "Markdown/Headings.md",
+			x: 280,
+			y: 0,
+			width: 300,
+			height: 300,
+		},
+		{
+			id: "f2",
+			type: "file",
+			file: "Markdown/Code.md",
+			x: 620,
+			y: 0,
+			width: 340,
+			height: 400,
+		},
+		{
+			id: "f3",
+			type: "file",
+			file: "Markdown/Gaps.md",
+			x: -380,
+			y: 0,
+			width: 340,
+			height: 400,
+		},
+		{
+			id: "b1",
+			type: "file",
+			file: "Base.base",
+			x: -380,
+			y: 440,
+			width: 500,
+			height: 260,
+		},
 		{
 			id: "p1",
 			type: "file",
@@ -852,7 +946,15 @@ const boardJson = JSON.stringify({
 			width: 420,
 			height: 300,
 		},
-		{ id: "g1", type: "group", label: "Group", x: 620, y: 440, width: 300, height: 220 },
+		{
+			id: "g1",
+			type: "group",
+			label: "Group",
+			x: 620,
+			y: 440,
+			width: 300,
+			height: 220,
+		},
 	],
 	edges: [],
 });
@@ -936,16 +1038,24 @@ const canvas: Scene = {
 			async (ctx) => {
 				await board(ctx);
 				const [x, y, w, h] = await boxOf(ctx, ".workspace-leaf.mod-active .canvas-wrapper");
-				await ctx.page.mouse.click(x + w - 60, y + h / 2 + 60, { button: "right" });
+				await ctx.page.mouse.click(x + w - 60, y + h / 2 + 60, {
+					button: "right",
+				});
 				await ctx.sleep(500);
 				await pressItem(ctx, "Add web page");
 			},
-			dialogPlaces("enter-url-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("enter-url-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"convert-to-file",
 			(ctx) => cardMenu(ctx, "t1", "Convert to file"),
-			dialogPlaces("convert-to-file-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+			dialogPlaces("convert-to-file-dialog", {
+				"save-button": "Save",
+				"cancel-button": "Cancel",
+			}),
 		),
 		{
 			id: "buttons.canvas.copy-code",
@@ -1075,7 +1185,9 @@ const typeFilter = (id: string, page: string, place: string): ItemDef =>
 		id,
 		page,
 		(ctx) => typeIn(ctx, ".vertical-tab-content .setting-group-search input"),
-		{ [place]: ".vertical-tab-content .setting-group-search .search-input-clear-button" },
+		{
+			[place]: ".vertical-tab-content .setting-group-search .search-input-clear-button",
+		},
 	);
 /** Picks the first suggestion in a row's file field. */
 const fileField = (id: string, page: string, name: string, place: string): ItemDef =>
@@ -1083,6 +1195,10 @@ const fileField = (id: string, page: string, name: string, place: string): ItemD
 		id,
 		page,
 		async (ctx) => {
+			if (page === "file")
+				await ctx.js(
+					"const e = [...document.querySelectorAll('.vertical-tab-content select')].find((x) => [...x.options].some((o) => o.value === 'file')); e.value = 'file'; e.dispatchEvent(new Event('change', { bubbles: true })); await sleep(700);",
+				);
 			const r = await markRow(ctx, name);
 			await press(ctx, `${r} .combobox-button`);
 			await waitFor(ctx, ".suggestion-container .suggestion-item");
@@ -1107,7 +1223,9 @@ const settings: Scene = {
 			"language",
 			"about",
 			async (ctx) => choose(ctx, `${await markRow(ctx, "Language")} select`, 1),
-			{ "relaunch-button-language-row-settings-general": row("Language", "button") },
+			{
+				"relaunch-button-language-row-settings-general": row("Language", "button"),
+			},
 		),
 		settingsItem(
 			"hardware",
@@ -1162,24 +1280,35 @@ const settings: Scene = {
 			"app-icon",
 			"appearance",
 			async (ctx) => {
-				const r = await markRow(ctx, "Custom app icon");
 				await ctx.js(
-					"const d = require('electron').remote.dialog; window.__capDialog ??= d.showOpenDialog; window.__capDialogSync ??= d.showOpenDialogSync; const p = require('path').join(app.vault.adapter.basePath, 'Attachments/sample-image.png'); d.showOpenDialogSync = () => [p]; d.showOpenDialog = async () => ({ canceled: false, filePaths: [p] }); const b = document.querySelector(arg + ' button'); b.click(); await sleep(1200); d.showOpenDialog = window.__capDialog; d.showOpenDialogSync = window.__capDialogSync;",
-					r,
+					"const data = require('fs').readFileSync(require('path').join(app.vault.adapter.basePath, 'Attachments/sample-image.png')); electron.ipcRenderer.sendSync('set-icon', 'icon.png', data); app.setting.activeTab.update?.(); await sleep(700);",
 				);
 				await markRow(ctx, "Custom app icon");
 			},
 			{
-				"relaunch-button-custom-app-icon-row-settings-appearance": {
-					sel: '.setting-item[data-cap-row="Custom app icon"] button',
-					text: "Relaunch",
-				},
 				"restore-default-icon-custom-app-icon-row-settings-appearance": row(
 					"Custom app icon",
-					".clickable-icon",
+					".extra-setting-button",
 				),
 			},
-			{ note: "The file dialog is answered with a picture of the capture vault." },
+			{
+				note: "The icon is set through the app's own call behind the Choose button (no file dialog).",
+			},
+		),
+		settingsItem(
+			"app-icon-relaunch",
+			"appearance",
+			async (ctx) => {
+				const r = await markRow(ctx, "Custom app icon");
+				await press(ctx, `${r} .extra-setting-button`);
+				await markRow(ctx, "Custom app icon");
+			},
+			{
+				"relaunch-button-custom-app-icon-row-settings-appearance": row(
+					"Custom app icon",
+					"button.mod-cta",
+				),
+			},
 		),
 		fileField(
 			"file-to-open",
@@ -1227,9 +1356,12 @@ const settings: Scene = {
 			"pinned-command",
 			"command-palette",
 			async (ctx) => {
-				await ctx.js(
-					"app.internalPlugins.getPluginById('command-palette').instance.options.pinned = ['app:open-settings', 'editor:toggle-bold']; app.setting.openTabById('hotkeys'); app.setting.openTabById('command-palette'); await sleep(700);",
-				);
+				await press(ctx, ".vertical-tab-content .clickable-icon[aria-label^='Add a command']");
+				await waitFor(ctx, ".prompt");
+				await ctx.page.keyboard.type("toggle bold", { delay: 30 });
+				await ctx.sleep(500);
+				await ctx.page.keyboard.press("Enter");
+				await ctx.sleep(900);
 			},
 			{ "remove-x-icon-on-a-list-row-settings-command-palette": "" },
 		),
@@ -1267,11 +1399,15 @@ const settings: Scene = {
 			"excluded",
 			"file",
 			async (ctx) => {
-				await ctx.js("app.vault.setConfig('userIgnoreFilters', ['Migration/']); await sleep(300);");
+				await ctx.js(
+					"app.vault.setConfig('userIgnoreFilters', ['Migration/']); app.setting.activeTab.update?.(); await sleep(500);",
+				);
 				await press(ctx, await markRow(ctx, "Excluded files"));
 				await ctx.sleep(900);
 			},
-			{ "remove-x-icon-on-an-excluded-folder-or-file-settings-files-and-links-excluded-files": "" },
+			{
+				"remove-x-icon-on-an-excluded-folder-or-file-settings-files-and-links-excluded-files": "",
+			},
 		),
 		settingsItem(
 			"ribbon",
@@ -1280,14 +1416,16 @@ const settings: Scene = {
 				await press(ctx, await markRow(ctx, "Ribbon menu configuration"));
 				await ctx.sleep(900);
 			},
-			{ "remove-x-icon-on-a-ribbon-row-settings-interface-ribbon-menu-configuration": "" },
+			{
+				"remove-x-icon-on-a-ribbon-row-settings-interface-ribbon-menu-configuration": "",
+			},
 		),
 		settingsItem(
 			"spellcheck",
 			"editor",
 			async (ctx) => {
 				await ctx.js(
-					"app.vault.setConfig('spellcheck', true); app.vault.setConfig('spellcheckLanguages', ['en-US', 'de']); app.setting.openTabById('hotkeys'); app.setting.openTabById('editor'); await sleep(700);",
+					"app.vault.setConfig('spellcheck', true); app.setSpellcheckLanguages(['en-US', 'de']); app.setting.activeTab.update?.(); await sleep(700);",
 				);
 				await markRow(ctx, "Spellcheck languages");
 			},
@@ -1319,7 +1457,10 @@ const settings: Scene = {
 				await tab(ctx, "file-recovery");
 				await press(ctx, `${await markRow(ctx, "Clear history")} button`);
 			},
-			dialogPlaces("clear-history-dialog", { "clear-button": "Clear", "cancel-button": "Cancel" }),
+			dialogPlaces("clear-history-dialog", {
+				"clear-button": "Clear",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"log-in",
@@ -1327,7 +1468,10 @@ const settings: Scene = {
 				await tab(ctx, "about");
 				await press(ctx, `${await markRow(ctx, "Your account")} button`);
 			},
-			dialogPlaces("log-in-dialog", { "log-in-button": "Log in", "cancel-button": "Cancel" }),
+			dialogPlaces("log-in-dialog", {
+				"log-in-button": "Log in",
+				"cancel-button": "Cancel",
+			}),
 		),
 		dialog(
 			"commercial-license",
@@ -1344,7 +1488,15 @@ const settings: Scene = {
 			"command-line",
 			async (ctx) => {
 				await tab(ctx, "about");
-				await press(ctx, `${await markRow(ctx, "Command line interface")} .checkbox-container`);
+				const r = await markRow(ctx, "Command line interface");
+				if (
+					await ctx.js<boolean>(
+						"return document.querySelector(arg).classList.contains('is-enabled');",
+						`${r} .checkbox-container`,
+					)
+				)
+					await press(ctx, `${r} .checkbox-container`);
+				await press(ctx, `${r} .checkbox-container`);
 			},
 			dialogPlaces("command-line-interface-dialog", {
 				"register-button": "Register",
@@ -1359,8 +1511,14 @@ const settings: Scene = {
 				await ctx.page.keyboard.type("sample-secret", { delay: 20 });
 			},
 			{
-				...dialogPlaces("add-secret-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
-				"show-or-hide-secret-icon-add-secret-dialog": { sel: ".extra-setting-button", in: "modal" },
+				...dialogPlaces("add-secret-dialog", {
+					"save-button": "Save",
+					"cancel-button": "Cancel",
+				}),
+				"show-or-hide-secret-icon-add-secret-dialog": {
+					sel: ".extra-setting-button",
+					in: "modal",
+				},
 			},
 		),
 		settingsItem(
@@ -1383,7 +1541,10 @@ const settings: Scene = {
 				await press(ctx, ".vertical-tab-content .clickable-icon[aria-label='Edit secret']");
 			},
 			{
-				...dialogPlaces("edit-secret-dialog", { "save-button": "Save", "cancel-button": "Cancel" }),
+				...dialogPlaces("edit-secret-dialog", {
+					"save-button": "Save",
+					"cancel-button": "Cancel",
+				}),
 				"show-or-hide-secret-icon-edit-secret-dialog": {
 					sel: ".extra-setting-button",
 					in: "modal",
@@ -1393,11 +1554,1453 @@ const settings: Scene = {
 	],
 	teardown: async (ctx) => {
 		await ctx.js(
-			"for (const k of ['interfaceFontFamily', 'textFontFamily']) app.vault.setConfig(k, ''); app.vault.setConfig('userIgnoreFilters', null); app.vault.setConfig('spellcheckLanguages', null); app.internalPlugins.getPluginById('command-palette').instance.options.pinned = []; localStorage.removeItem(app.appId + '-config'); localStorage.removeItem('language'); await sleep(200);",
+			"for (const k of ['interfaceFontFamily', 'textFontFamily']) app.vault.setConfig(k, ''); app.vault.setConfig('userIgnoreFilters', null); app.setSpellcheckLanguages(null); app.internalPlugins.getPluginById('command-palette').instance.options.pinned = []; localStorage.removeItem(app.appId + '-config'); localStorage.removeItem('language'); await sleep(200);",
+		);
+	},
+};
+
+/** Settings inside the main window, at a page (the community browsers then open in it too). */
+async function inWindowSettings(ctx: Ctx, page: string): Promise<void> {
+	await closeOverlays(ctx);
+	await ctx.js(
+		"app.vault.setConfig('settingsPopoutWindow', false); await sleep(200); app.setting.open(); cap.clearSettingsSearch(); app.setting.openTabById('hotkeys'); app.setting.openTabById(arg); await sleep(800);",
+		page,
+	);
+}
+async function browser(ctx: Ctx, kind: "plugin" | "theme"): Promise<void> {
+	await inWindowSettings(ctx, kind === "plugin" ? "community-plugins" : "appearance");
+	await press(ctx, ".vertical-tab-content button", kind === "plugin" ? "Browse" : "Manage");
+	await ctx.sleep(1500);
+}
+async function browse(ctx: Ctx, kind: "plugin" | "theme", name = ""): Promise<void> {
+	await browser(ctx, kind);
+	await waitFor(ctx, ".community-item", 20000);
+	if (name) await pickListed(ctx, name);
+}
+async function pickListed(ctx: Ctx, name: string): Promise<void> {
+	await ctx.js(
+		"const i = document.querySelector('.mod-community-modal input[type=search], .mod-community-modal .search-input-container input'); i.value = arg === 'Default' ? '' : arg; i.dispatchEvent(new Event('input', { bubbles: true })); await sleep(1500); [...document.querySelectorAll('.community-item')].find((e) => e.querySelector('.community-item-name')?.textContent.trim().startsWith(arg))?.click(); for (let t = 0; t < 80 && !document.querySelector('.community-modal-button-container button'); t++) await sleep(150); await sleep(2500);",
+		name,
+	);
+}
+const BUTTONS: Target = { sel: ".community-modal-button-container", in: "modal" };
+const button = (text: string): Target => ({
+	sel: ".community-modal-button-container button",
+	text,
+	in: "modal",
+});
+const OFFLINE =
+	"const ses = window.require('@electron/remote').session.defaultSession; await ses.setProxy({ proxyRules: 'http://127.0.0.1:9' }); await ses.closeAllConnections();";
+const ONLINE =
+	"const ses = window.require('@electron/remote').session.defaultSession; await ses.setProxy({ mode: 'system' }); await ses.closeAllConnections();";
+const FAKE_ID = "obsidian-style-settings";
+const LIST = { sel: ".community-item", keep: 6, keepAlso: ".is-selected, [data-capture-state]" };
+const pluginPage = (
+	id: string,
+	before: (ctx: Ctx) => Promise<void>,
+	places: Record<string, Target>,
+	extra: Partial<ItemDef> = {},
+): ItemDef => ({
+	id: `buttons.community.${id}`,
+	component: "community-browser",
+	surface: "community-browser",
+	target: BUTTONS,
+	before,
+	places,
+	trim: LIST,
+	...extra,
+});
+
+/** Runs first: the lists are kept in memory for five minutes once they have loaded. */
+const communityOffline: Scene = {
+	id: "buttons.community-offline",
+	surface: "community-browser",
+	source: "buttons:community-browsers",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+	},
+	items: [
+		...(["plugin", "theme"] as const).map(
+			(kind): ItemDef => ({
+				id: `buttons.community.${kind}s-offline`,
+				component: "community-browser",
+				surface: "community-browser",
+				target: { sel: ".mod-community-modal", in: "modal" },
+				before: async (ctx) => {
+					await ctx.js(OFFLINE);
+					await browser(ctx, kind);
+					await waitFor(ctx, ".mod-community-modal .button-container button", 15000);
+				},
+				places: { [`retry-button-community-${kind}s-browser`]: "" },
+				note: "The list download fails (the app's network goes through a dead proxy for this).",
+			}),
+		),
+	],
+	teardown: async (ctx) => {
+		await ctx.js(ONLINE);
+		await ctx.js(
+			"app.setting.close(); app.vault.setConfig('settingsPopoutWindow', true); await sleep(300);",
+		);
+	},
+};
+
+const community: Scene = {
+	id: "buttons.community",
+	surface: "community-browser",
+	source: "buttons:community-browsers",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+	},
+	items: [
+		...(["plugin", "theme"] as const).map(
+			(kind): ItemDef => ({
+				id: `buttons.community.${kind}s-search`,
+				component: "community-browser",
+				surface: "community-browser",
+				target: { sel: ".mod-community-modal", in: "modal" },
+				trim: LIST,
+				before: async (ctx) => {
+					await browse(ctx, kind);
+					await typeIn(ctx, ".mod-community-modal .search-input-container input", "wind");
+				},
+				places: {
+					[`close-x-community-${kind}s-browser`]: {
+						sel: ".modal-header-button",
+						in: "modal",
+					},
+					[`clear-x-search-field-community-${kind}s-browser`]: {
+						sel: ".search-input-clear-button",
+						in: "modal",
+					},
+				},
+				note: "Settings inside the main window (not their own): the browser is a dialog there, with a close button.",
+			}),
+		),
+		pluginPage("plugin-enabled", (ctx) => browse(ctx, "plugin", "Style Settings"), {
+			"uninstall-button-community-plugins-browser-plugin-page": button("Uninstall"),
+			"copy-share-link-button-community-plugins-browser-plugin-page": button("Copy share link"),
+		}),
+		pluginPage(
+			"plugin-update",
+			async (ctx) => {
+				// The installed copy claims to be an older version, so the real update check finds one.
+				await ctx.js(
+					"window.__capVersion ??= app.plugins.manifests[arg].version; app.plugins.manifests[arg].version = '1.0.0'; await app.plugins.checkForUpdates(); await sleep(500);",
+					FAKE_ID,
+				);
+				await browse(ctx, "plugin", "Style Settings");
+			},
+			{
+				"update-button-community-plugins-browser-plugin-page": button("Update"),
+				"options-button-community-plugins-browser-plugin-page": button("Options"),
+				"hotkeys-button-community-plugins-browser-plugin-page": button("Hotkeys"),
+				"disable-button-community-plugins-browser-plugin-page": button("Disable"),
+			},
+			{
+				note: "The installed plugin claims version 1.0.0, so Obsidian's own update check offers the newer one.",
+			},
+		),
+		pluginPage("plugin-donate", (ctx) => browse(ctx, "plugin", "Advanced Tables"), {
+			"donate-button-community-plugins-browser-plugin-page": button("Donate"),
+		}),
+		dialog(
+			"donate",
+			async (ctx) => {
+				await browse(ctx, "plugin", "Advanced Tables");
+				await press(ctx, ".community-modal-button-container button", "Donate");
+			},
+			dialogPlaces("donate-dialog", { "done-button": "Done" }),
+			{ trim: LIST },
+		),
+		{
+			id: "buttons.settings.plugin-updates",
+			component: "settings-page",
+			surface: "settings",
+			target: PAGE,
+			before: (ctx) => inWindowSettings(ctx, "community-plugins"),
+			places: {
+				"update-all-button-settings-community-plugins": {
+					sel: ".vertical-tab-content button",
+					text: "Update all",
+				},
+				"update-button-on-a-plugin-row-settings-community-plugins":
+					".vertical-tab-content .mod-list button",
+			},
+		},
+		pluginPage(
+			"plugin-disabled",
+			async (ctx) => {
+				await ctx.js(
+					"app.plugins.manifests[arg].version = window.__capVersion; app.plugins.updates = {}; await app.plugins.disablePluginAndSave(arg); await sleep(500);",
+					FAKE_ID,
+				);
+				await browse(ctx, "plugin", "Style Settings");
+			},
+			{ "enable-button-community-plugins-browser-plugin-page": button("Enable") },
+		),
+		dialog(
+			"uninstall-plugin",
+			async (ctx) => {
+				await ctx.js("await app.plugins.enablePluginAndSave(arg); await sleep(800);", FAKE_ID);
+				await inWindowSettings(ctx, "community-plugins");
+				await press(
+					ctx,
+					".vertical-tab-content .setting-item .clickable-icon[aria-label='More options']",
+				);
+				await pressItem(ctx, "Uninstall");
+			},
+			dialogPlaces("uninstall-plugin-dialog", {
+				"uninstall-button": "Uninstall",
+				"cancel-button": "Cancel",
+			}),
+		),
+		// A theme that is installed and in use: only the app's record says so, its styles are not loaded.
+		pluginPage(
+			"theme-use",
+			async (ctx) => {
+				await ctx.js(
+					"const c = app.customCss; window.__capTheme ??= [c.theme, { ...c.themes }, c.updates]; c.themes['Minimal'] = { name: 'Minimal', version: '99.0.0', dir: '.obsidian/themes/Minimal', author: 'kepano' }; await sleep(200);",
+				);
+				await browse(ctx, "theme", "Minimal");
+			},
+			{
+				"use-button-community-themes-browser-theme-page": button("Use"),
+				"uninstall-button-community-themes-browser-theme-page": button("Uninstall"),
+			},
+			{
+				synthetic:
+					"the app's record of installed themes holds Minimal; its files are not installed",
+			},
+		),
+		pluginPage(
+			"theme-active",
+			async (ctx) => {
+				await ctx.js("app.customCss.theme = 'Minimal'; await sleep(200);");
+				await browse(ctx, "theme", "Minimal");
+			},
+			{
+				"stop-using-button-community-themes-browser-theme-page": button("Stop using"),
+				"back-icon-community-themes-browser-theme-page": {
+					sel: ".setting-page-back-button",
+					in: "modal",
+				},
+			},
+			{
+				target: { sel: ".modal-content", in: "modal" },
+				synthetic: "the app's record says Minimal is in use; its styles are not loaded",
+			},
+		),
+		pluginPage(
+			"theme-default",
+			async (ctx) => {
+				await ctx.js("app.customCss.theme = ''; await sleep(200);");
+				await browse(ctx, "theme", "Default");
+			},
+			{
+				"currently-active-button-community-themes-browser-theme-page": {
+					sel: ".community-modal-button-container button",
+					in: "modal",
+				},
+			},
+			{ synthetic: "the app's record says no theme is in use" },
+		),
+		pluginPage(
+			"theme-check",
+			async (ctx) => {
+				await ctx.js(
+					"const c = app.customCss; c.theme = window.__capTheme[0]; c.themes['Blue Topaz'] = { name: 'Blue Topaz', version: '99.0.0', dir: '.obsidian/themes/Blue Topaz', author: 'pkm-er' }; await sleep(200);",
+				);
+				await browse(ctx, "theme");
+				await ctx.js(OFFLINE);
+				await pickListed(ctx, "Blue Topaz");
+				await ctx.js(ONLINE);
+			},
+			{
+				"check-for-updates-button-community-themes-browser-theme-page": button("Check for updates"),
+			},
+			{
+				synthetic:
+					"the app's record of installed themes holds Blue Topaz; its files are not installed",
+				note: "Shown while the theme's own page cannot be loaded (the network goes through a dead proxy for this).",
+			},
+		),
+		pluginPage(
+			"theme-update",
+			async (ctx) => {
+				await ctx.js(
+					"const c = app.customCss; c.theme = window.__capTheme[0]; c.themes['Minimal'].version = '1.0.0'; await c.checkForUpdates?.(); await sleep(500);",
+				);
+				await browse(ctx, "theme", "Minimal");
+			},
+			{ "update-button-community-themes-browser-theme-page": button("Update") },
+			{
+				synthetic:
+					"the app's record of installed themes holds an old Minimal; its files are not installed",
+			},
+		),
+		{
+			id: "buttons.settings.theme-updates",
+			component: "settings-page",
+			surface: "settings",
+			target: PAGE,
+			synthetic:
+				"the app's record of installed themes holds an old Minimal; its files are not installed",
+			before: (ctx) => inWindowSettings(ctx, "appearance"),
+			places: {
+				"view-updates-button-settings-appearance": {
+					sel: ".vertical-tab-content button",
+					text: "View updates",
+				},
+				"update-all-button-settings-appearance": {
+					sel: ".vertical-tab-content button",
+					text: "Update all",
+				},
+			},
+		},
+		pluginPage(
+			"theme-install",
+			async (ctx) => {
+				await ctx.js(
+					"const c = app.customCss; [c.theme, c.updates] = [window.__capTheme[0], window.__capTheme[2]]; c.themes = { ...window.__capTheme[1] }; await sleep(200);",
+				);
+				await browse(ctx, "theme", "Things");
+			},
+			{ "install-and-use-button-community-themes-browser-theme-page": button("Install and use") },
+		),
+	],
+	teardown: async (ctx) => {
+		await ctx.js(ONLINE);
+		await ctx.js(
+			"app.setting.close(); app.vault.setConfig('settingsPopoutWindow', true); const c = app.customCss; if (window.__capTheme) { c.theme = window.__capTheme[0]; c.themes = { ...window.__capTheme[1] }; c.updates = window.__capTheme[2]; } if (window.__capVersion) app.plugins.manifests[arg].version = window.__capVersion; if (!app.plugins.enabledPlugins.has(arg)) await app.plugins.enablePluginAndSave(arg); await sleep(300);",
+			FAKE_ID,
+		);
+	},
+};
+
+const NOTICE = ".notice:has(.notice-cta)";
+const notice = (
+	id: string,
+	before: (ctx: Ctx) => Promise<void>,
+	places: Record<string, string>,
+	extra: Partial<ItemDef> = {},
+): ItemDef => ({
+	id: `buttons.notice.${id}`,
+	component: "notice",
+	surface: "notice",
+	target: NOTICE,
+	before: async (ctx) => {
+		await closeOverlays(ctx);
+		await ctx.js(
+			"for (const n of document.querySelectorAll('.notice')) n.click(); await sleep(600);",
+		);
+		await before(ctx);
+		await waitFor(ctx, NOTICE, 15000);
+	},
+	places: Object.fromEntries(
+		Object.entries(places).map(([id, text]) => [id, { sel: ".notice-cta", text }]),
+	),
+	...extra,
+});
+
+const notices: Scene = {
+	id: "buttons.notices",
+	surface: "notice",
+	source: "buttons:notices",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await ctx.js(
+			`app.vault.setConfig('alwaysUpdateLinks', true); ${makeNote("Buttons/Named.md", "# Named\n")} ${makeNote("Buttons/Names it.md", "Links to [[Named]].\n")} ${makeNote("Buttons/Trash me.md", "Text.\n")} await sleep(1200);`,
+		);
+	},
+	items: [
+		notice(
+			"trash",
+			async (ctx) => {
+				// The system trash refuses the file: the app's own call to it answers no (nothing is moved).
+				await ctx.js(
+					"const a = app.vault.adapter; window.__capTrash ??= a.trashSystem; a.trashSystem = async () => false; app.vault.setConfig('trashOption', 'system'); try { await app.fileManager.trashFile(app.vault.getAbstractFileByPath('Buttons/Trash me.md')); } catch {} a.trashSystem = window.__capTrash; app.vault.setConfig('trashOption', 'local'); await sleep(400);",
+				);
+			},
+			{ "settings-button-on-the-trash-notice-notice": "Settings" },
+			{ synthetic: "the system trash call answers that it failed" },
+		),
+		notice(
+			"files-updated",
+			async (ctx) => {
+				await ctx.js(
+					"const t = '---\\ntag: one\\nalias: two\\n---\\n'; const f = app.vault.getAbstractFileByPath('Buttons/Legacy.md'); if (f) await app.vault.modify(f, t); else await app.vault.create('Buttons/Legacy.md', t); await sleep(600); app.commands.executeCommandById('app:migrate-frontmatter'); await sleep(700); cap.last('.modal-container .modal button.mod-cta')?.click(); for (let i = 0; i < 60 && !document.querySelector('.notice-cta'); i++) await sleep(100); [...document.querySelectorAll('.modal button')].find((b) => b.textContent === 'Done')?.click(); await sleep(500);",
+				);
+			},
+			{ "undo-button-on-the-files-updated-notice-notice": "Undo" },
+		),
+		notice(
+			"missing-template",
+			async (ctx) => {
+				await ctx.js(
+					"const p = app.internalPlugins.getPluginById('zk-prefixer').instance; const was = p.options.template; p.options.template = 'Templates/Missing template'; app.commands.executeCommandById('zk-prefixer'); await sleep(1200); p.options.template = was;",
+				);
+			},
+			{ "settings-button-on-the-missing-template-notice-notice": "Settings" },
+		),
+		notice(
+			"plugin-updates",
+			async (ctx) => {
+				await ctx.js(
+					"window.__capVersion ??= app.plugins.manifests[arg].version; app.plugins.manifests[arg].version = '1.0.0'; await app.plugins.checkForUpdates(true); app.plugins.manifests[arg].version = window.__capVersion; app.plugins.updates = {};",
+					FAKE_ID,
+				);
+			},
+			{ "view-button-on-the-plugin-updates-notice-notice": "View" },
+			{
+				note: "The installed plugin claims version 1.0.0, so Obsidian's own update check offers the newer one.",
+			},
+		),
+		notice(
+			"secrets",
+			async (ctx) => {
+				await ctx.js(
+					"app.secretStorage.setSecret('sample-secret', 'not a real secret'); await sleep(200); await app.secretStorage.load(); await sleep(400);",
+				);
+			},
+			{
+				"learn-more-button-on-the-secrets-notice-notice": "Learn more",
+				"don-t-show-again-button-on-the-secrets-notice-notice": "Don't show again",
+			},
+			{
+				note: "Shown at startup when secrets are saved without the system's secret store (the isolated session has none).",
+			},
+		),
+		{
+			...notice(
+				"image-saved",
+				async (ctx) => {
+					await board(ctx);
+					await ctx.js(
+						`const path = ${JSON.stringify(`${WORK}/export-test.png`)}; const d = electron.remote.dialog; window.__capSave ??= d.showSaveDialog; d.showSaveDialog = async () => ({ canceled: false, filePath: path }); app.commands.executeCommandById('canvas:export-as-image'); await sleep(900); [...document.querySelectorAll('.modal button')].find((b) => /^Save/.test(b.textContent))?.click(); await sleep(4000); d.showSaveDialog = window.__capSave;`,
+					);
+				},
+				{
+					"show-in-system-explorer-button-on-the-image-saved-notice-notice":
+						"Show in system explorer",
+				},
+			),
+		},
+	],
+	teardown: async (ctx) => {
+		await ctx.js(
+			"for (const n of document.querySelectorAll('.notice')) n.click(); await sleep(300);",
+		);
+	},
+};
+
+/** Places one at a time that need their own steps in the main window. */
+const single: Scene = {
+	id: "buttons.single",
+	surface: "workspace",
+	source: "buttons:single",
+	setup: baseLayout,
+	items: [
+		{
+			id: "buttons.migration.stop",
+			component: "modal",
+			surface: "modal",
+			target: { sel: ".modal", in: "modal" },
+			before: async (ctx) => {
+				await ctx.command("app:migrate-frontmatter");
+				await ctx.sleep(700);
+				// The conversion waits at its first pause until the shot is taken.
+				await ctx.js(
+					"const sl = window.sleep; window.__capHold = new Promise((r) => { window.__capRelease = r; }); window.sleep = async (ms) => { window.sleep = sl; await window.__capHold; return sl(ms); }; cap.last('.modal-container .modal button.mod-cta')?.click(); await new Promise((r) => setTimeout(r, 800));",
+				);
+			},
+			places: { "stop-button-frontmatter-migration-dialog": "" },
+			note: "Held at its first internal pause, so the running state stays up; released by the next item.",
+		},
+		{
+			id: "buttons.graph.filter-search",
+			component: "graph-controls",
+			surface: "graph",
+			target: ".graph-controls",
+			before: async (ctx) => {
+				await ctx.js(
+					"window.__capRelease?.(); await sleep(1500); for (const n of document.querySelectorAll('.notice')) n.click();",
+				);
+				await closeOverlays(ctx);
+				await ctx.command("graph:open");
+				await ctx.sleep(2000);
+				await ctx.js(
+					"const c = document.querySelector('.graph-controls'); if (c.classList.contains('is-close')) c.querySelector('.graph-controls-button.mod-open')?.click(); await sleep(400); const s = c.querySelector('.mod-filter'); if (s?.classList.contains('is-collapsed')) s.querySelector('.tree-item-self').click(); await sleep(500);",
+				);
+				await typeIn(ctx, ".graph-controls .mod-search-setting input", "a");
+			},
+			places: {
+				"clear-x-filters-search-field-graph-view-settings-panel":
+					".graph-controls .mod-search-setting .search-input-clear-button",
+			},
+		},
+		{
+			id: "buttons.graph.local-open",
+			component: "graph-controls",
+			surface: "graph",
+			target: ".workspace-leaf-content[data-type='localgraph'] .graph-controls",
+			before: async (ctx) => {
+				await ctx.open("Markdown/Links.md", "live");
+				await ctx.command("graph:open-local");
+				await ctx.sleep(2000);
+				await ctx.js(
+					"const c = document.querySelector(`[data-type='localgraph'] .graph-controls`); if (!c.classList.contains('is-close')) c.querySelector('.graph-controls-button.mod-close')?.click(); await sleep(600);",
+				);
+			},
+			places: { "open-graph-settings-icon-local-graph-settings-panel": "" },
+		},
+		{
+			id: "buttons.pdf.outline",
+			component: "pdf-sidebar",
+			surface: "pdf",
+			target: leaf(".pdf-sidebar-container, .pdf-outline-view"),
+			before: async (ctx) => {
+				await ctx.js(
+					"for (const l of app.workspace.getLeavesOfType('localgraph')) l.detach(); for (const l of app.workspace.getLeavesOfType('graph')) l.detach();",
+				);
+				await ctx.js(
+					"const v = app.vault; if (!v.getAbstractFileByPath('Buttons')) await v.createFolder('Buttons'); let f = v.getAbstractFileByPath('Buttons/outline.pdf'); if (!f) f = await v.createBinary('Buttons/outline.pdf', new TextEncoder().encode(arg).buffer); await app.workspace.getLeaf(false).openFile(f); await sleep(2500);",
+					outlinePdf(),
+				);
+				await press(ctx, ".workspace-leaf.mod-active [aria-label='Toggle sidebar']");
+				await press(ctx, ".workspace-leaf.mod-active [aria-label='Sidebar options']");
+				await pressItem(ctx, "Table of contents");
+				await waitFor(ctx, ".pdf-outline-view .tree-item-icon");
+			},
+			places: { "fold-arrow-on-every-outline-entry-pdf-outline-sidebar": "" },
+		},
+		...(
+			[
+				["middle", "", {}],
+				["paused", "b", {}],
+			] as const
+		).map(
+			([name, key]): ItemDef => ({
+				id: `buttons.slides.${name}`,
+				component: "slides",
+				surface: "slides",
+				target: ".slides-container",
+				full: true,
+				before: async (ctx) => {
+					await ctx.js(
+						makeNote(
+							"Buttons/Slides.md",
+							"# First\n\nText\n\n---\n\n# Second\n\nText\n\n---\n\n# Third\n\nText\n",
+						),
+					);
+					if (!(await ctx.js<boolean>("return !!document.querySelector('.slides-container');"))) {
+						await ctx.open("Buttons/Slides.md", "live");
+						await ctx.command("slides:start");
+						await ctx.sleep(1500);
+						await ctx.js("document.activeElement?.blur?.();");
+						await press(ctx, ".slides-container .navigate-right");
+						await ctx.sleep(1200);
+					}
+					if (key) {
+						await ctx.page.keyboard.press(key);
+						await ctx.sleep(1200);
+					}
+				},
+				places:
+					name === "paused"
+						? { "resume-presentation-button-slides-presentation": "" }
+						: {
+								"left-arrow-slides-presentation": "",
+								"right-arrow-slides-presentation": "",
+							},
+			}),
+		),
+		{
+			id: "buttons.bases.summary-search",
+			component: "menu",
+			surface: "bases",
+			target: ".menu",
+			before: async (ctx) => {
+				await ctx.js("document.querySelector('.slides-close-btn')?.click(); await sleep(600);");
+				await openBase("Table view")(ctx);
+				await ctx.js(
+					"const e = [...document.querySelectorAll('.bases-table-footer .bases-table-summary-value, .bases-table-footer .bases-td, .bases-table-footer > *')].find((x) => x.getClientRects().length); e?.scrollIntoView({ block: 'nearest' }); await sleep(200);",
+				);
+				await press(
+					ctx,
+					".bases-table-footer .bases-table-footer-cell, .bases-tfoot .bases-td, .bases-table-footer .bases-td",
+				);
+				await typeIn(ctx, ".menu .search-input-container input", "a");
+			},
+			places: { "clear-x-search-field-summary-popup-of-a-base-column": "" },
+		},
+		{
+			id: "buttons.kanban.new",
+			component: "bases-view",
+			surface: "bases",
+			target: leaf(".bases-kanban-column:not([style*='opacity: 0'])"),
+			before: async (ctx) => {
+				await openBase("Board")(ctx);
+				await ctx.sleep(600);
+			},
+			places: {
+				"new-button-under-a-column-base-kanban-view": leaf(
+					".bases-kanban-column:not([style*='opacity: 0']) .bases-kanban-column-footer .text-icon-button",
+				),
+			},
+		},
+		...(
+			[
+				["image", "![[sample-image.png]]", ".internal-embed.image-embed"],
+				["fold-live", "", ""],
+			] as const
+		)
+			.slice(0, 1)
+			.map(
+				([name, text, sel]): ItemDef => ({
+					id: `buttons.embed-actions.${name}`,
+					component: "embed",
+					surface: "editor-live-preview",
+					pointer: true,
+					pseudo: ["hover"],
+					state: "hover",
+					target: leaf(sel),
+					before: async (ctx) => {
+						await closeOverlays(ctx);
+						await ctx.js(makeNote("Buttons/Embed.md", `# Embed\n\n${text}\n`));
+						await ctx.open("Buttons/Embed.md", "live");
+						await ctx.sleep(900);
+						await hover(ctx, `.workspace-leaf.mod-active ${sel}`);
+					},
+					places: {
+						"edit-this-block-icon-on-an-embedded-image-audio-or-video-note-live-preview": "",
+						"zoom-in-icon-on-every-embedded-image-note-live-preview": "",
+					},
+				}),
+			),
+		...(["live", "reading"] as const).map(
+			(mode): ItemDef => ({
+				id: `buttons.list-fold.${mode}`,
+				component: "list",
+				surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
+				pointer: true,
+				pseudo: ["hover"],
+				state: "hover",
+				target: leaf(
+					mode === "live"
+						? ".internal-embed .markdown-rendered ul > li"
+						: ".markdown-reading-view ul > li",
+				),
+				before: async (ctx) => {
+					await ctx.js(
+						`${makeNote("Buttons/List.md", "- Parent item\n  - Child item\n  - Second child\n- Next item\n")} ${makeNote("Buttons/List embed.md", "# Embed\n\n![[List]]\n")}`,
+					);
+					await ctx.open(mode === "live" ? "Buttons/List embed.md" : "Buttons/List.md", mode);
+					await ctx.sleep(1000);
+					const at = await ctx.js<[number, number]>(
+						"const e = [...document.querySelectorAll('.workspace-leaf.mod-active ' + arg)].find((x) => x.getClientRects().length); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];",
+						`${mode === "live" ? ".internal-embed" : ".markdown-reading-view"} ul > li .list-collapse-indicator svg`,
+					);
+					await ctx.page.mouse.move(at[0] + 5, at[1]);
+					await ctx.page.mouse.move(at[0], at[1], { steps: 4 });
+					await ctx.sleep(600);
+				},
+				places: {
+					[mode === "live"
+						? "fold-arrow-on-every-list-item-note-embedded-in-a-note-live-preview"
+						: "fold-arrow-on-every-list-item-note-reading-view"]: "",
+				},
+			}),
+		),
+		dialog(
+			"publish-logged-out",
+			async (ctx) => {
+				await ctx.command("publish:view-changes");
+				await ctx.sleep(1500);
+			},
+			{
+				"close-x-publish-dialog-not-logged-in": { sel: ".modal-header-button", in: "modal" },
+			},
+		),
+		...(
+			[
+				[
+					"install",
+					"9.9.9",
+					"install-obsidian-dialog",
+					{ "install-button": "Install", "cancel-button": "Cancel" },
+				],
+				["too-old", "0.1.0", "unable-to-install-obsidian-dialog", { "okay-button": "Okay" }],
+			] as const
+		).map(([name, version, where, buttons]) =>
+			dialog(
+				`asar-${name}`,
+				async (ctx) => {
+					const path = `${WORK}/asar-drop/obsidian-${version}.asar`;
+					await board(ctx);
+					await ctx.js(
+						"const fs = require('fs'); fs.mkdirSync(require('path').dirname(arg), { recursive: true }); fs.writeFileSync(arg, 'not a real app file');",
+						path,
+					);
+					const cdp = await ctx.page.context().newCDPSession(ctx.page);
+					const data = { items: [], files: [path], dragOperationsMask: 1 };
+					for (const type of ["dragEnter", "dragOver", "dragOver", "drop"] as const) {
+						await cdp.send("Input.dispatchDragEvent", { type, x: 700, y: 500, data });
+						await ctx.sleep(200);
+					}
+					await cdp.detach();
+					await ctx.sleep(800);
+					await ctx.js("require('fs').unlinkSync(arg);", path);
+				},
+				dialogPlaces(where, buttons as Record<string, string>),
+				{ note: "An empty file with that name is dropped on the window; nothing is installed." },
+			),
+		),
+		dialog(
+			"trust",
+			async (ctx) => {
+				// What Obsidian does for a vault with plugins it has not been asked about yet.
+				await ctx.js(
+					"const p = app.plugins; window.__capEnable ??= p.isEnabled; const key = 'enable-plugin-' + app.appId; const was = localStorage.getItem(key); localStorage.removeItem(key); p.isEnabled = () => false; const g = app.customCss.globallyDisable; app.customCss.globallyDisable = async () => {}; try { await p.initialize(); } finally { p.isEnabled = window.__capEnable; app.customCss.globallyDisable = g; if (was !== null) localStorage.setItem(key, was); } await sleep(400);",
+				);
+			},
+			{
+				...dialogPlaces("do-you-trust-the-author-dialog", {
+					"browse-vault-in-restricted-mode-button": "Browse vault in Restricted Mode",
+					"trust-author-and-enable-plugins-button": "Trust author and enable plugins",
+				}),
+			},
+			{ synthetic: "the app's own startup check runs again as in a vault it has not asked about" },
+		),
+	],
+	teardown: async (ctx) => {
+		await ctx.js(
+			"window.__capRelease?.(); document.querySelector('.slides-close-btn')?.click(); for (const t of ['graph', 'localgraph']) for (const l of app.workspace.getLeavesOfType(t)) l.detach(); await sleep(300);",
+		);
+	},
+};
+
+/** The canvas export's progress, in the small window Obsidian opens for it. */
+const exportProgress: Scene = {
+	id: "buttons.canvas-export",
+	surface: "window",
+	source: "buttons:canvas-export",
+	window: "popout",
+	opener: async (main) => {
+		await board(main);
+		await main.js(
+			`const path = ${JSON.stringify(`${WORK}/export-test.png`)}; const d = electron.remote.dialog; window.__capSave ??= d.showSaveDialog; d.showSaveDialog = async () => ({ canceled: false, filePath: path }); app.commands.executeCommandById('canvas:export-as-image'); await sleep(900); const sl = window.sleep; window.__capHold = new Promise((r) => { window.__capRelease = r; }); window.sleep = async (ms) => { window.sleep = sl; await window.__capHold; return sl(ms); }; [...document.querySelectorAll('.modal button')].find((b) => /^Save/.test(b.textContent))?.click(); await new Promise((r) => setTimeout(r, 1200));`,
+		);
+	},
+	setup: async (ctx) => {
+		await ctx.sleep(500);
+	},
+	items: [
+		{
+			id: "buttons.canvas.export-stop",
+			component: "progress-bar",
+			surface: "window",
+			target: ".progress-bar-container",
+			places: { "stop-button-export-as-image-progress": "" },
+			note: "The export is held at its first internal pause, so its progress window stays up.",
+		},
+	],
+	teardown: async (ctx) => {
+		await ctx.js(
+			"[...document.querySelectorAll('.progress-bar button')].forEach((b) => b.click()); window.__capRelease?.(); await sleep(5000); if (window.__capSave) electron.remote.dialog.showSaveDialog = window.__capSave; for (const n of document.querySelectorAll('.notice')) n.click();",
+		);
+	},
+};
+
+// Notes whose blocks show each of the editor's and the reading view's own buttons, a few per note so
+// that they fit a small popup.
+const PARTS: Record<string, string> = {
+	text: "## A heading\n\nText under it.\n\n- Parent item\n  - Child item\n- Next item\n",
+	callout: "Text before.\n\n> [!note]+ A callout\n> Text in it.\n\nText after.\n",
+	code: "Text before.\n\n```js\nfunction wind() {\n\treturn 1;\n}\n```\n\nText after.\n",
+	html: "Text before.\n\n<div>An HTML block</div>\n\nText after.\n",
+	highlight: "A ==\ud83d\udd34red== word.\n",
+	table: "Text before.\n\n| A | B |\n| - | - |\n| 1 | 2 |\n\nText after.\n",
+	math: "Text before.\n\n$$x^2$$\n\nText after.\n",
+	mermaid: "Text before.\n\n```query\npalmtree\n```\n\nText after.\n",
+	image: "Text before.\n\n![[sample-image.png|120]]\n\nText after.\n",
+	base: "Text before.\n\n![[V list.base]]\n\nText after.\n",
+	pdf: "Text before.\n\n![[find.pdf]]\n\nText after.\n",
+	props:
+		'---\ntags:\n  - one\n  - two\nday: 2026-11-22\nlink: "[[Headings]]"\nmismatch: some text\n---\nText.\n',
+	broken: "---\nkey: [unclosed\n---\nText.\n",
+	calloutcode:
+		"Text before.\n\n> [!note]+ A callout\n> ```js\n> const wind = 1;\n> ```\n\nText after.\n",
+};
+const DATA_NOTES = [1, 2, 3]
+	.map((n) =>
+		makeNote(
+			`Buttons/Data/Item ${n}.md`,
+			`---\nday: 2026-11-2${n}\nlink: "[[Headings]]"\nwords:\n  - one\n  - two\nkind: ${n === 3 ? "B" : "A"}\n---\n`,
+		),
+	)
+	.join(" ");
+const VIEWS: Record<string, string> = {
+	table:
+		"type: table\n    name: Table\n    order: [file.name, day, link, words, formula.broken]\n    summaries:\n      file.name: Filled",
+	grouped:
+		"type: table\n    name: Grouped\n    groupBy:\n      property: kind\n      direction: ASC\n    order: [file.name, day]\n    summaries:\n      file.name: Filled",
+	cards: "type: cards\n    name: Cards\n    order: [file.name, formula.broken]",
+	list: "type: list\n    name: List\n    order: [file.name, formula.broken]",
+	kanban:
+		"type: kanban\n    name: Board\n    groupBy:\n      property: kind\n      direction: ASC\n    order: [file.name, formula.broken]",
+	empty: "type: kanban\n    name: Empty\n    order: [file.name]",
+};
+const VIEW_SLUGS: Record<string, string> = {
+	table: "(table|toolbar)",
+	grouped: "(grouped-view|table)",
+	cards: "cards-view",
+	list: "list-view",
+	kanban: "kanban-view",
+	empty: "empty-kanban-view",
+};
+const baseText = (view: string): string =>
+	`filters:\n  and:\n    - file.inFolder("Buttons/Data")\nformulas:\n  broken: file.name.notAFunction()\nviews:\n  - ${VIEWS[view]}\n`;
+/** All the notes, bases and canvases the context scenes use. */
+async function contextNotes(ctx: Ctx): Promise<void> {
+	await ctx.js(
+		"const v = app.vault; for (const f of ['Buttons', 'Buttons/Data']) if (!v.getAbstractFileByPath(f)) await v.createFolder(f);",
+	);
+	await ctx.js(
+		"if (!app.vault.getAbstractFileByPath('Buttons/find.pdf')) await app.vault.createBinary('Buttons/find.pdf', new TextEncoder().encode(arg).buffer);",
+		findPdf(),
+	);
+	await ctx.js(
+		[
+			DATA_NOTES,
+			...Object.keys(VIEWS).map((v) => makeNote(`Buttons/V ${v}.base`, baseText(v))),
+			...Object.entries(PARTS).map(([k, text]) => makeNote(`Buttons/P ${k}.md`, text)),
+			...Object.keys(PARTS).map((k) =>
+				makeNote(`Buttons/L ${k}.md`, `Hover over [[P ${k}]] here.\n`),
+			),
+			...Object.keys(PARTS).map((k) => makeNote(`Buttons/E ${k}.md`, `![[P ${k}]]\n`)),
+			...Object.keys(VIEWS).flatMap((v) => [
+				makeNote(`Buttons/EV ${v}.md`, `![[V ${v}.base]]\n`),
+				makeNote(
+					`Buttons/CV ${v}.md`,
+					`Text before.\n\n\`\`\`base\n${baseText(v)}\`\`\`\n\nText after.\n`,
+				),
+				makeNote(`Buttons/LV ${v}.md`, `Hover over [[V ${v}.base]] here.\n`),
+			]),
+			makeNote("Buttons/L pdf file.md", "Hover over [[find.pdf]] here.\n"),
+			"await sleep(1500);",
+		].join(" "),
+	);
+}
+/** The page preview of the note's link, opened with Ctrl and the pointer, the pointer then in it. */
+async function pagePreview(ctx: Ctx, note: string): Promise<void> {
+	await closeOverlays(ctx);
+	await ctx.page.mouse.move(700, 1);
+	await ctx.open(note, "reading");
+	await ctx.sleep(500);
+	await ctx.page.keyboard.down("Control");
+	try {
+		await hover(ctx, ".workspace-leaf.mod-active .markdown-reading-view a.internal-link");
+		await waitFor(ctx, ".popover.hover-popover", 5000);
+		await ctx.sleep(1200);
+	} finally {
+		await ctx.page.keyboard.up("Control");
+	}
+	const [x, y, w, h] = await boxOf(ctx, ".popover.hover-popover");
+	await ctx.page.mouse.move(x + w - 24, y + h - 12, { steps: 6 });
+	await ctx.sleep(400);
+}
+const POPOVER: Target = ".popover.hover-popover";
+
+const contexts: Scene = {
+	id: "buttons.contexts",
+	surface: "workspace",
+	source: "buttons:contexts",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await contextNotes(ctx);
+	},
+	items: [
+		// Bases: in their own tab, embedded, as a code block, in a page preview.
+		...Object.entries(VIEW_SLUGS).flatMap(([view, slug]): ItemDef[] => [
+			{
+				id: `buttons.ctx.base-tab.${view}`,
+				component: "bases-view",
+				surface: "bases",
+				target: leaf(".view-content"),
+				before: async (ctx) => {
+					await closeOverlays(ctx);
+					await ctx.js(
+						"await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath(arg)); await sleep(1500);",
+						`Buttons/V ${view}.base`,
+					);
+				},
+				auto: `-base-${slug}$`,
+			},
+			...(
+				[
+					["embed-live", "EV", "live", "base-embedded-in-a-note-live-preview"],
+					["embed-reading", "EV", "reading", "base-embedded-in-a-note-reading-view"],
+					["block-live", "CV", "live", "base-code-block-in-a-note-live-preview"],
+					["block-reading", "CV", "reading", "base-code-block-in-a-note-reading-view"],
+				] as const
+			).map(
+				([name, prefix, mode, where]): ItemDef => ({
+					id: `buttons.ctx.base-${name}.${view}`,
+					component: "bases-view",
+					surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
+					target: leaf(".view-content"),
+					before: async (ctx) => {
+						await closeOverlays(ctx);
+						await ctx.open(`Buttons/${prefix} ${view}.md`, mode);
+						await waitFor(ctx, ".workspace-leaf.mod-active .bases-toolbar", 8000);
+						await ctx.js("document.activeElement?.blur?.(); await sleep(900);");
+					},
+					auto: `-${where}-${slug}$`,
+				}),
+			),
+			{
+				id: `buttons.ctx.base-preview.${view}`,
+				component: "popover",
+				surface: "popover",
+				target: POPOVER,
+				before: (ctx) => pagePreview(ctx, `Buttons/LV ${view}.md`),
+				auto: `-base-in-a-page-preview-${slug}$`,
+			},
+		]),
+		{
+			id: "buttons.ctx.base-preview.search",
+			component: "popover",
+			surface: "popover",
+			target: POPOVER,
+			before: async (ctx) => {
+				await pagePreview(ctx, "Buttons/LV table.md");
+				await press(ctx, ".popover .bases-toolbar-search");
+				await typeIn(ctx, ".popover .bases-search-row input");
+			},
+			auto: "-base-in-a-page-preview-search-row$",
+		},
+		// Notes in a page preview, read and edited.
+		...Object.keys(PARTS).flatMap((part): ItemDef[] => [
+			{
+				id: `buttons.ctx.preview.${part}`,
+				component: "popover",
+				surface: "popover",
+				target: POPOVER,
+				before: (ctx) => pagePreview(ctx, `Buttons/L ${part}.md`),
+				auto: "(?<!settings)-page-preview$",
+			},
+			{
+				id: `buttons.ctx.preview-edit.${part}`,
+				component: "popover",
+				surface: "popover",
+				target: POPOVER,
+				before: async (ctx) => {
+					await pagePreview(ctx, `Buttons/L ${part}.md`);
+					await ctx.js(
+						"const p = [...document.querySelectorAll('.popover.hover-popover')].find((e) => e.getClientRects().length); const v = p.querySelector('.markdown-preview-view'); const b = v.getBoundingClientRect(); window.__capAt = [b.x + b.width / 2, b.bottom - 14];",
+					);
+					const at = await ctx.js<[number, number]>("return window.__capAt;");
+					await ctx.page.mouse.click(at[0], at[1]);
+					await ctx.sleep(900);
+					if (part === "highlight")
+						await ctx.js(
+							"const e = app.workspace.activeEditor?.editor; e?.focus(); e?.setCursor({ line: 0, ch: 7 }); await sleep(600);",
+						);
+					await ctx.page.mouse.move(at[0], at[1] + 4);
+				},
+				auto: "-page-preview-editing$",
+			},
+			...(["live", "reading"] as const).map(
+				(mode): ItemDef => ({
+					id: `buttons.ctx.embed-${mode}.${part}`,
+					component: "embed",
+					surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
+					target: leaf(".view-content"),
+					before: async (ctx) => {
+						await closeOverlays(ctx);
+						await ctx.open(`Buttons/E ${part}.md`, mode);
+						await ctx.js("document.activeElement?.blur?.(); await sleep(1200);");
+					},
+					auto: `-note-embedded-in-a-note-${mode === "live" ? "live-preview" : "reading-view"}$`,
+				}),
+			),
+		]),
+		{
+			id: "buttons.ctx.callout-code",
+			component: "callout",
+			surface: "editor-live-preview",
+			target: leaf(".view-content"),
+			before: async (ctx) => {
+				await closeOverlays(ctx);
+				await ctx.open("Buttons/P calloutcode.md", "live");
+				await ctx.js("document.activeElement?.blur?.(); await sleep(900);");
+			},
+			auto: "^copy-code-button-in-a-callout-note-live-preview$",
+		},
+	],
+	teardown: async (ctx) => {
+		await ctx.page.mouse.move(700, 1);
+	},
+};
+
+/** Puts the caret inside the text's highlight in whichever editor has the focus. */
+const inHighlight = (ctx: Ctx) =>
+	ctx.js(
+		"const e = app.workspace.activeEditor?.editor; e?.focus(); const n = e.getValue().split('\\n').findIndex((l) => l.includes('==')); e?.setCursor({ line: n, ch: e.getLine(n).indexOf('==') + 5 }); await sleep(600);",
+	);
+
+/** A canvas with one card, fitted to the window and zoomed in. */
+async function card(ctx: Ctx, file: string, width = 460, height = 420): Promise<void> {
+	await closeOverlays(ctx);
+	const json = JSON.stringify({
+		nodes: [{ id: "c", type: "file", file, x: 0, y: 0, width, height }],
+		edges: [],
+	});
+	await ctx.js(
+		`${makeNote("Buttons/Card.canvas", json)} const f = app.vault.getAbstractFileByPath('Buttons/Card.canvas'); await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Markdown/Links.md')); await sleep(300); await app.workspace.getLeaf(false).openFile(f); await sleep(1200); const c = app.workspace.activeLeaf.view.canvas; c.selectOnly(c.nodes.get('c')); c.zoomToSelection(); await sleep(1800); document.activeElement?.blur?.(); c.deselectAll(); await sleep(400);`,
+	);
+}
+const CARD: Target = ".canvas-node";
+
+const cards: Scene = {
+	id: "buttons.cards",
+	surface: "canvas",
+	source: "buttons:canvas-cards",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await contextNotes(ctx);
+	},
+	items: [
+		...Object.entries(VIEW_SLUGS).map(
+			([view, slug]): ItemDef => ({
+				id: `buttons.card.base.${view}`,
+				component: "canvas-node",
+				target: CARD,
+				before: async (ctx) => {
+					await card(ctx, `Buttons/V ${view}.base`, 760, 460);
+					await waitFor(ctx, ".canvas-node .bases-toolbar", 8000);
+				},
+				auto: `-base-card-on-a-canvas-${slug}$`,
+			}),
+		),
+		{
+			id: "buttons.card.base.search",
+			component: "canvas-node",
+			target: CARD,
+			before: async (ctx) => {
+				await card(ctx, "Buttons/V table.base", 760, 460);
+				await ctx.js(
+					"const c = app.workspace.activeLeaf.view.canvas; const n = c.nodes.get('c'); c.selectOnly(n); n.startEditing?.(); await sleep(700);",
+				);
+				await press(ctx, ".canvas-node .bases-toolbar-search");
+				await typeIn(ctx, ".canvas-node .bases-search-row input");
+			},
+			auto: "-base-card-on-a-canvas-search-row$",
+		},
+		{
+			id: "buttons.card.pdf",
+			component: "canvas-node",
+			target: CARD,
+			before: async (ctx) => {
+				await card(ctx, "Buttons/find.pdf", 600, 480);
+				await waitFor(ctx, ".canvas-node .pdf-toolbar", 10000);
+			},
+			auto: "-pdf-in-a-canvas-card-toolbar$",
+		},
+		{
+			id: "buttons.card.pdf-find",
+			component: "canvas-node",
+			target: CARD,
+			before: async (ctx) => {
+				await card(ctx, "Buttons/find.pdf", 600, 480);
+				await ctx.js(
+					"const c = app.workspace.activeLeaf.view.canvas; const n = c.nodes.get('c'); c.selectOnly(n); n.startEditing?.(); await sleep(900);",
+				);
+				await waitFor(ctx, ".canvas-node .annotationLayer a", 10000);
+				await press(ctx, ".canvas-node .annotationLayer a");
+				await typeIn(
+					ctx,
+					".canvas-node .pdf-findbar input[type='search'], .canvas-node .pdf-findbar .search-input-container input",
+					"find",
+				);
+			},
+			auto: "-pdf-in-a-canvas-card-find-bar$",
+			note: "Ctrl+F does not reach the card's find bar; it opens from a link in the PDF with the standard Find action.",
+		},
+		...Object.keys(PARTS).flatMap((part): ItemDef[] => [
+			{
+				id: `buttons.card.note.${part}`,
+				component: "canvas-node",
+				target: CARD,
+				before: (ctx) => card(ctx, `Buttons/P ${part}.md`),
+				auto: "-note-card-on-a-canvas$",
+			},
+			{
+				id: `buttons.card.note-edit.${part}`,
+				component: "canvas-node",
+				target: CARD,
+				before: async (ctx) => {
+					await card(ctx, `Buttons/P ${part}.md`);
+					const [x, y, w, h] = await boxOf(ctx, ".canvas-node");
+					await ctx.page.mouse.click(x + w / 2, y + h - 40);
+					await ctx.sleep(400);
+					await press(ctx, ".canvas-menu .clickable-icon[aria-label^='Edit']");
+					await ctx.sleep(1200);
+					if (part === "highlight") await inHighlight(ctx);
+					await ctx.page.mouse.move(x + w / 2, y + h - 30);
+				},
+				auto: "-note-card-on-a-canvas-editing$",
+			},
+		]),
+	],
+};
+
+/** The note popover of a base's New button, holding each part's text. */
+const newNote: Scene = {
+	id: "buttons.new-note",
+	surface: "bases",
+	source: "buttons:bases-new-note",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await contextNotes(ctx);
+	},
+	items: Object.entries(PARTS).map(
+		([part, text]): ItemDef => ({
+			id: `buttons.new-note.${part}`,
+			component: "popover",
+			surface: "popover",
+			target: ".bases-new-item-popover",
+			before: async (ctx) => {
+				await closeOverlays(ctx);
+				// The popover of the item before closes on a click outside it.
+				await ctx.page.mouse.click(500, 700);
+				await ctx.sleep(600);
+				await ctx.js(
+					"for (const f of app.vault.getFiles()) if (/Untitled[^/]*\\.md$/.test(f.path)) await app.vault.delete(f); await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Buttons/V cards.base')); await sleep(1500);",
+				);
+				if (!(await ctx.js<boolean>("return !!document.querySelector('.bases-new-item-popover');")))
+					await click(ctx, leaf(".bases-toolbar-new-item-menu"));
+				if (!(await ctx.js<boolean>("return !!document.querySelector('.bases-new-item-popover');")))
+					await click(ctx, leaf(".bases-toolbar-new-item-menu"));
+				await waitFor(ctx, ".bases-new-item-popover");
+				await ctx.js(
+					"const f = app.vault.getFiles().find((x) => /Untitled[^/]*\\.md$/.test(x.path)); await app.vault.modify(f, arg); await sleep(1800);",
+					text,
+				);
+				if (part === "highlight") await inHighlight(ctx);
+				if (part === "props") {
+					const open = await ctx.js<boolean>(
+						`${SHOWN} return !!shown('.bases-new-item-popover .metadata-property');`,
+					);
+					if (!open) await press(ctx, ".bases-new-item-popover .metadata-properties-heading");
+				}
+				await ctx.sleep(500);
+			},
+			auto: "-new-note-popover-of-a-base$",
+		}),
+	),
+	teardown: async (ctx) => {
+		await ctx.js(
+			"for (const f of app.vault.getFiles()) if (/Untitled[^/]*\\.md$/.test(f.path)) await app.vault.delete(f); await sleep(300);",
+		);
+	},
+};
+
+const FOOT_PARTS = [
+	"text",
+	"callout",
+	"code",
+	"html",
+	"highlight",
+	"math",
+	"mermaid",
+	"image",
+	"base",
+	"pdf",
+	"calloutcode",
+];
+const footNote = (part: string): string =>
+	`A note with a footnote.[^1]\n\n[^1]: Footnote text.\n\n${(PARTS[part] ?? "")
+		.split("\n")
+		.map((l) => (l ? `    ${l}` : l))
+		.join("\n")}`;
+const footnotes: Scene = {
+	id: "buttons.footnotes",
+	surface: "right-sidebar",
+	source: "buttons:footnotes",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await contextNotes(ctx);
+		await ctx.js(
+			`${FOOT_PARTS.map((k) => makeNote(`Buttons/F ${k}.md`, footNote(k))).join(" ")} app.workspace.rightSplit.setSize?.(460); await sleep(800);`,
+		);
+	},
+	items: FOOT_PARTS.flatMap((part): ItemDef[] => [
+		{
+			id: `buttons.footnotes.${part}`,
+			component: "footnotes",
+			surface: "right-sidebar",
+			target: pane("footnotes"),
+			before: async (ctx) => {
+				await ctx.js("for (const l of app.workspace.getLeavesOfType('footnotes')) l.detach();");
+				await showPane(ctx, "footnotes", `Buttons/F ${part}.md`);
+				await ctx.sleep(900);
+			},
+			auto: "-footnotes-pane$",
+		},
+		{
+			id: `buttons.footnotes.edit-${part}`,
+			component: "footnotes",
+			surface: "right-sidebar",
+			target: pane("footnotes"),
+			before: async (ctx) => {
+				await ctx.js("for (const l of app.workspace.getLeavesOfType('footnotes')) l.detach();");
+				await showPane(ctx, "footnotes", `Buttons/F ${part}.md`);
+				await ctx.sleep(600);
+				await press(
+					ctx,
+					`${pane("footnotes")} .footnote-content p, ${pane("footnotes")} .footnote-content`,
+				);
+				await ctx.sleep(900);
+				if (part === "highlight") await inHighlight(ctx);
+			},
+			auto: "-footnotes-pane-editing$",
+		},
+	]),
+	teardown: async (ctx) => {
+		await ctx.js(
+			"app.workspace.rightSplit.setSize?.(300); for (const l of app.workspace.getLeavesOfType('footnotes')) l.detach();",
+		);
+	},
+};
+
+/** A throwaway plugin with a page that uses Obsidian's own secret setting. */
+const SECRET_PLUGIN = {
+	"manifest.json": JSON.stringify({
+		id: "capture-secret",
+		name: "Sample plugin",
+		version: "1.0.0",
+		minAppVersion: "1.0.0",
+		description: "A sample page with a secret setting.",
+		author: "Sample",
+	}),
+	"main.js":
+		"const o = require('obsidian'); module.exports = class extends o.Plugin { async onload() { this.secrets = { key: 'sample-secret', other: 'missing-secret', none: '' }; const p = this; this.addSettingTab(new (class extends o.PluginSettingTab { display() { this.containerEl.empty(); for (const [k, v] of Object.entries(p.secrets)) new o.Setting(this.containerEl).setName('API key ' + k).addComponent((el) => new o.SecretComponent(this.app, el).setValue(v)); } })(this.app, this)); } };",
+};
+const secrets: Scene = {
+	id: "buttons.secrets",
+	surface: "settings",
+	source: "buttons:secret-settings",
+	window: "popout",
+	opener: async (main) => {
+		await main.js(
+			"const a = app.vault.adapter; const dir = '.obsidian/plugins/capture-secret'; if (!(await a.exists(dir))) await a.mkdir(dir); for (const [n, t] of Object.entries(arg)) await a.write(dir + '/' + n, t); app.secretStorage.setSecret('sample-secret', 'not a real secret'); app.secretStorage.setSecret('second-secret', 'not a real secret'); await app.plugins.loadManifests(); await app.plugins.enablePlugin('capture-secret'); await sleep(500);",
+			SECRET_PLUGIN,
+		);
+		await settingsWindow("capture-secret")(main);
+	},
+	setup: async (ctx) => {
+		await ctx.sleep(500);
+	},
+	items: [
+		{
+			id: "buttons.settings.secret-setting",
+			component: "settings-page",
+			surface: "settings",
+			target: PAGE,
+			before: (ctx) => tab(ctx, "capture-secret"),
+			auto: "-settings-page-of-a-community-plugin$",
+		},
+		dialog(
+			"select-secret",
+			async (ctx) => {
+				await tab(ctx, "capture-secret");
+				await press(ctx, ".vertical-tab-content button", "Link...");
+			},
+			{},
+			{ auto: "(?<!clear-x-search-field)-select-secret-dialog$" },
+		),
+		dialog(
+			"select-secret-search",
+			async (ctx) => {
+				await tab(ctx, "capture-secret");
+				await press(ctx, ".vertical-tab-content button", "Link...");
+				await typeIn(ctx, ".mod-secret .search-input-container input", "s");
+			},
+			{},
+			{ auto: "^clear-x-search-field-select-secret-dialog$" },
+		),
+	],
+	teardown: async (ctx) => {
+		await ctx.js(
+			"app.setting.close(); await app.plugins.disablePlugin('capture-secret'); delete app.plugins.manifests['capture-secret']; const a = app.vault.adapter; if (await a.exists('.obsidian/plugins/capture-secret')) await a.rmdir('.obsidian/plugins/capture-secret', true); await sleep(300);",
+		);
+	},
+};
+
+/** The rest of the desktop places, each with its own steps. */
+const rest: Scene = {
+	id: "buttons.rest",
+	surface: "workspace",
+	source: "buttons:rest",
+	setup: async (ctx) => {
+		await baseLayout(ctx);
+		await contextNotes(ctx);
+	},
+	items: [
+		{
+			id: "buttons.slides.callout",
+			component: "slides",
+			surface: "slides",
+			target: ".slides-container",
+			full: true,
+			before: async (ctx) => {
+				await ctx.open("Buttons/P callout.md", "live");
+				await ctx.command("slides:start");
+				await ctx.sleep(1800);
+			},
+			auto: "-slides-presentation$",
+		},
+		{
+			id: "buttons.lightbox",
+			component: "image",
+			surface: "lightbox",
+			target: ".lightbox",
+			before: async (ctx) => {
+				await ctx.js("document.querySelector('.slides-close-btn')?.click(); await sleep(600);");
+				await ctx.open("Buttons/P image.md", "reading");
+				await ctx.sleep(800);
+				await press(ctx, ".workspace-leaf.mod-active .markdown-reading-view .image-embed img");
+				await waitFor(ctx, ".lightbox");
+			},
+			auto: "-image-viewer-zoomed-image$",
+		},
+		{
+			id: "buttons.graph.local-settings",
+			component: "graph-controls",
+			surface: "graph",
+			target: ".workspace-leaf-content[data-type='localgraph'] .graph-controls",
+			before: async (ctx) => {
+				await ctx.js(
+					"document.querySelector('.lightbox .modal-close-button')?.click(); await sleep(400);",
+				);
+				await ctx.open("Markdown/Links.md", "live");
+				await ctx.command("graph:open-local");
+				await ctx.sleep(1800);
+				await ctx.js(
+					"const c = document.querySelector(`[data-type='localgraph'] .graph-controls`); if (c.classList.contains('is-close')) c.querySelector('.graph-controls-button.mod-open')?.click(); await sleep(500); for (const s of c.querySelectorAll('.tree-item.is-collapsed > .tree-item-self')) s.click(); await sleep(500); const add = c.querySelector('.graph-color-button-container button'); if (!c.querySelector('.graph-color-group')) add?.click(); await sleep(500);",
+				);
+			},
+			auto: "(?<!clear-x-filters-search-field)-local-graph-settings-panel$",
+		},
+		{
+			id: "buttons.graph.local-search",
+			component: "graph-controls",
+			surface: "graph",
+			target: ".workspace-leaf-content[data-type='localgraph'] .graph-controls",
+			before: async (ctx) => {
+				await typeIn(ctx, "[data-type='localgraph'] .mod-search-setting input", "a");
+			},
+			auto: "^clear-x-filters-search-field-local-graph-settings-panel$",
+		},
+		{
+			id: "buttons.outgoing.results",
+			component: "search-result",
+			surface: "right-sidebar",
+			target: pane("outgoing-link"),
+			before: async (ctx) => {
+				await ctx.js("for (const l of app.workspace.getLeavesOfType('localgraph')) l.detach();");
+				await results.setup(ctx);
+				await showPane(ctx, "outgoing-link", "Buttons/Long note.md");
+				await ctx.js(
+					"const p = app.workspace.getLeavesOfType('outgoing-link')[0].view.outgoingLink; if (p.unlinkedCollapsed) p.toggleUnlinkedCollapsed(); await sleep(1800);",
+				);
+				await hover(ctx, ".outgoing-link-pane .search-result-file-match");
+			},
+			auto: "-outgoing-links-pane(-unlinked-mentions)?$",
+		},
+		{
+			id: "buttons.file-properties.all",
+			component: "metadata-container",
+			surface: "right-sidebar",
+			target: pane("file-properties"),
+			before: (ctx) => showPane(ctx, "file-properties", "Buttons/P props.md"),
+			auto: "-file-properties-pane$",
+		},
+		{
+			id: "buttons.file-properties.broken",
+			component: "metadata-container",
+			surface: "right-sidebar",
+			target: pane("file-properties"),
+			before: (ctx) => showPane(ctx, "file-properties", "Buttons/P broken.md"),
+			auto: "^show-source-button-file-properties-pane$",
+		},
+		...(["live", "reading"] as const).map(
+			(mode): ItemDef => ({
+				id: `buttons.footer-backlinks.link-${mode}`,
+				component: "search-result",
+				surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
+				target: ".embedded-backlinks",
+				before: async (ctx) => {
+					await ctx.js(
+						"const p = app.internalPlugins.getPluginById('backlink').instance; if (!p.options.backlinkInDocument) app.commands.executeCommandById('backlink:toggle-backlinks-in-document'); await sleep(300);",
+					);
+					await ctx.open("Markdown/Kitchen sink.md", mode);
+					await ctx.sleep(900);
+					await ctx.js(
+						"const v = [...document.querySelectorAll('.workspace-leaf.mod-active .markdown-preview-view, .workspace-leaf.mod-active .cm-scroller')].find((x) => x.getClientRects().length); v.scrollTop = v.scrollHeight; await sleep(900); v.scrollTop = v.scrollHeight; await sleep(600); const e = [...document.querySelectorAll('.workspace-leaf.mod-active .embedded-backlinks')].find((x) => x.getClientRects().length); e.scrollIntoView({ block: 'end' }); await sleep(600); const un = [...e.querySelectorAll('.tree-item-self')].find((x) => /unlinked/i.test(x.textContent)); if (un?.classList.contains('is-collapsed') || !e.querySelector('.search-result-file-match-replace-button')) un?.click(); await sleep(1800);",
+					);
+				},
+				auto: `^link-button-on-a-result-backlinks-in-a-note-${mode === "live" ? "editing" : "reading-view"}$`,
+			}),
+		),
+		dialog(
+			"add-exclusion",
+			async (ctx) => {
+				await ctx.js(
+					"const p = app.internalPlugins.getPluginById('backlink').instance; if (p.options.backlinkInDocument) app.commands.executeCommandById('backlink:toggle-backlinks-in-document'); await sleep(300);",
+				);
+				await inWindowSettings(ctx, "file");
+				await press(ctx, await markRow(ctx, "Excluded files"));
+				await ctx.sleep(900);
+				await press(
+					ctx,
+					".setting-page-content .clickable-icon[aria-label^='Add exclusion'], .setting-page .clickable-icon[aria-label^='Add exclusion'], .setting-page button",
+				);
+				await waitFor(ctx, ".mod-form-sheet");
+			},
+			{},
+			{ auto: "-add-exclusion-dialog$" },
+		),
+	],
+	teardown: async (ctx) => {
+		await ctx.js(
+			"document.querySelector('.slides-close-btn')?.click(); app.setting.close(); app.vault.setConfig('settingsPopoutWindow', true); const p = app.internalPlugins.getPluginById('backlink').instance; if (p.options.backlinkInDocument) app.commands.executeCommandById('backlink:toggle-backlinks-in-document'); for (const l of app.workspace.getLeavesOfType('localgraph')) l.detach(); await sleep(300);",
 		);
 	},
 };
 
 export function buttonScenes(): Scene[] {
-	return [panes, results, footerBacklinks, embeds, bases, dialogs, canvas, prompts, settings];
+	return [
+		communityOffline,
+		panes,
+		results,
+		footerBacklinks,
+		embeds,
+		bases,
+		dialogs,
+		canvas,
+		prompts,
+		settings,
+		secrets,
+		community,
+		notices,
+		single,
+		exportProgress,
+		contexts,
+		cards,
+		newNote,
+		footnotes,
+		rest,
+	];
 }

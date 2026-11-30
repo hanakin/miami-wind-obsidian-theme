@@ -74,6 +74,8 @@ export interface ItemDef {
 	 * which element each is ("" means the only shown match of the place's own selector).
 	 */
 	places?: Record<string, Target>;
+	/** The same for places whose id matches: each is the shown match of its selector inside the target. */
+	auto?: string;
 }
 
 export interface Scene {
