@@ -21,6 +21,12 @@ export interface ViewerData {
 	pages: PageData[];
 	/** The screenshot on hand for each place, by place id. */
 	where: Record<string, Shot>;
+	/**
+	 * The height each row was measured to need, by page and then by what the row shows
+	 * ("place/button/x", "type/button.cta"): rows keep it from the start, so nothing moves while
+	 * elements are drawn.
+	 */
+	heights?: Record<string, Record<string, number>>;
 	/** Page files that could not be used, each with the reason. */
 	problems: string[];
 }

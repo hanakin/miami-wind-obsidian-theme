@@ -32,6 +32,8 @@ import { available, picture } from "./where.ts";
 const ROOT = new URL("../../", import.meta.url).pathname;
 const APP = `${ROOT}capture/.app`;
 const PAGES = `${import.meta.dirname}/pages`;
+// The height each row was measured to need, per page (measure-heights.ts writes them).
+const HEIGHTS = `${import.meta.dirname}/heights`;
 
 const paths = {
 	app: `${APP}/app.css`,
@@ -113,6 +115,14 @@ function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 		cmCss: existsSync(`${APP}/runtime`),
 		problems,
 		where: available(),
+		heights: Object.fromEntries(
+			pages.flatMap((page) => {
+				const file = `${HEIGHTS}/${page.id}.json`;
+				return existsSync(file)
+					? [[page.id, JSON.parse(readFileSync(file, "utf8")) as Record<string, number>]]
+					: [];
+			}),
+		),
 		pages: pages.map((page) => ({
 			...page,
 			types: page.types.map(windowed),

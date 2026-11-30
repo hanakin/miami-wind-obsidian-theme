@@ -728,28 +728,6 @@
 			}
 		},
 		{
-			"id": "button/unlink-icon-on-every-linked-tab-tab-bar",
-			"name": "Unlink on every linked tab",
-			"title": "Unlink icon on every linked tab, Tab bar",
-			"selector": ".workspace-tab-header-status-icon.mod-linked",
-			"fixture": "qc.tab.linked",
-			"pick": ".workspace-tab-header-status-icon.mod-linked",
-			"area": "Top bar",
-			"subarea": "Tab bar",
-			"size": [
-				18,
-				18
-			],
-			"where": {
-				"view": "Main window",
-				"steps": [
-					"Open a note",
-					"More options (three dots), Open linked view"
-				],
-				"region": "right"
-			}
-		},
-		{
 			"id": "button/unpin-icon-on-every-pinned-tab-tab-bar",
 			"name": "Unpin on every pinned tab",
 			"title": "Unpin icon on every pinned tab, Tab bar",
@@ -769,6 +747,28 @@
 					"Right-click the tab, Pin"
 				],
 				"region": "center"
+			}
+		},
+		{
+			"id": "button/unlink-icon-on-every-linked-tab-tab-bar",
+			"name": "Unlink on every linked tab",
+			"title": "Unlink icon on every linked tab, Tab bar",
+			"selector": ".workspace-tab-header-status-icon.mod-linked",
+			"fixture": "qc.tab.linked",
+			"pick": ".workspace-tab-header-status-icon.mod-linked",
+			"area": "Top bar",
+			"subarea": "Tab bar",
+			"size": [
+				18,
+				18
+			],
+			"where": {
+				"view": "Main window",
+				"steps": [
+					"Open a note",
+					"More options (three dots), Open linked view"
+				],
+				"region": "right"
 			}
 		},
 		{
@@ -3008,6 +3008,325 @@
 			}
 		},
 		{
+			"id": "button/view-name-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "View name",
+			"title": "View name button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-content .cm-preview-code-block .bases-toolbar-views-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"view-name-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/result-count-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Result count",
+			"title": "Result count button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-results-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"result-count-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/sort-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Sort",
+			"title": "Sort button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-sort-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"sort-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/group-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Group",
+			"title": "Group button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-group-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"group-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/filter-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Filter",
+			"title": "Filter button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-filter-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"filter-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/properties-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Properties",
+			"title": "Properties button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-properties-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"properties-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/search-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "Search",
+			"title": "Search button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-search .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"search-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/new-button-base-code-block-in-a-note-live-preview-toolbar",
+			"name": "New",
+			"title": "New button, Base code block in a note, Live Preview, toolbar",
+			"selector": ".cm-preview-code-block .bases-toolbar-new-item-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"new-button-base-code-block-in-a-note-live-preview-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/clear-x-search-field-base-code-block-in-a-note-live-preview-search-row",
+			"name": "Clear ×, search field",
+			"title": "Clear ×, search field, Base code block in a note, Live Preview, search row",
+			"selector": ".cm-preview-code-block .search-input-clear-button",
+			"fixture": "buttons.base-search.block-live",
+			"pick": "[data-capture-place~=\"clear-x-search-field-base-code-block-in-a-note-live-preview-search-row\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Search row",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview",
+					"The Search icon in the toolbar",
+					"Type in the search field"
+				]
+			}
+		},
+		{
+			"id": "button/column-heading-on-every-column-base-code-block-in-a-note-live-preview-table",
+			"name": "Column heading, on every column",
+			"title": "Column heading, on every column, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .bases-table-header",
+			"fixture": "buttons.ctx.base-block-live.grouped",
+			"pick": "[data-capture-place~=\"column-heading-on-every-column-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table",
+			"name": "Edit link in a cell",
+			"title": "Edit link icon in a cell, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .metadata-link-flair",
+			"fixture": "buttons.hover.edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table",
+			"pick": "[data-capture-place~=\"edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table",
+			"name": "Open daily note in a date cell",
+			"title": "Open daily note icon in a date cell, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .bases-table-cell .clickable-icon",
+			"fixture": "buttons.hover.open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table",
+			"pick": "[data-capture-place~=\"open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
+			"name": "Group summary cell, under every column",
+			"title": "Group summary cell, under every column, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .bases-table-group-summary-row .bases-table-summary-cell",
+			"fixture": "buttons.ctx.base-block-live.grouped",
+			"pick": "[data-capture-place~=\"group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
+			"name": "Summary cell, under every column",
+			"title": "Summary cell, under every column, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .bases-table-footer .bases-table-summary-cell",
+			"fixture": "buttons.ctx.base-block-live.grouped",
+			"pick": "[data-capture-place~=\"summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/formula-error-warning-in-a-cell-base-code-block-in-a-note-live-preview-table",
+			"name": "Formula error warning in a cell",
+			"title": "Formula error warning in a cell, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .bases-table-cell .bases-formula-error",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"formula-error-warning-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Give the base a formula property with an error (in the .base file, for example broken: foo( under formulas) and show it in the view",
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table",
+			"name": "Remove × on every list entry in a cell",
+			"title": "Remove × on every list entry in a cell, Base code block in a note, Live Preview, table",
+			"selector": ".cm-preview-code-block .multi-select-pill-remove-button",
+			"fixture": "buttons.ctx.base-block-live.table",
+			"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
+			"area": "Note",
+			"subarea": "Base code block, Live Preview > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a base code block in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/fold-arrow-on-every-result-search-results-query-block-in-a-note-live-preview",
+			"name": "Fold arrow on every result",
+			"title": "Fold arrow on every result, Search results (query) block in a note, Live Preview",
+			"selector": ".cm-preview-code-block .tree-item-icon",
+			"fixture": "buttons.ctx.note-live.mermaid",
+			"pick": "[data-capture-place~=\"fold-arrow-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
+			"area": "Note",
+			"subarea": "Query block, Live Preview",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a query code block in Live Preview"
+				],
+				"region": "middle left"
+			}
+		},
+		{
+			"id": "button/show-more-context-above-on-every-result-search-results-query-block-in-a-note-live-preview",
+			"name": "Show more context, above on every result",
+			"title": "Show more context, above on every result, Search results (query) block in a note, Live Preview",
+			"selector": ".cm-preview-code-block .search-result-hover-button:not(.mod-bottom)",
+			"fixture": "buttons.more-context.query-live",
+			"pick": "[data-capture-place~=\"show-more-context-above-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
+			"area": "Note",
+			"subarea": "Query block, Live Preview",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a query code block in Live Preview",
+					"Hover over a result"
+				]
+			}
+		},
+		{
+			"id": "button/show-more-context-below-on-every-result-search-results-query-block-in-a-note-live-preview",
+			"name": "Show more context, below on every result",
+			"title": "Show more context, below on every result, Search results (query) block in a note, Live Preview",
+			"selector": ".cm-preview-code-block .search-result-hover-button.mod-bottom",
+			"fixture": "buttons.more-context.query-live",
+			"pick": "[data-capture-place~=\"show-more-context-below-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
+			"area": "Note",
+			"subarea": "Query block, Live Preview",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with a query code block in Live Preview",
+					"Hover over a result"
+				]
+			}
+		},
+		{
 			"id": "button/view-name-button-base-code-block-in-a-note-reading-view-toolbar",
 			"name": "View name",
 			"title": "View name button, Base code block in a note, Reading view, toolbar",
@@ -3272,594 +3591,6 @@
 				"view": "Note",
 				"steps": [
 					"Open a note with a base code block in Reading view"
-				]
-			}
-		},
-		{
-			"id": "button/view-name-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "View name",
-			"title": "View name button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-content .cm-preview-code-block .bases-toolbar-views-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"view-name-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/result-count-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Result count",
-			"title": "Result count button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-results-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"result-count-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/sort-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Sort",
-			"title": "Sort button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-sort-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"sort-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/group-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Group",
-			"title": "Group button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-group-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"group-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/filter-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Filter",
-			"title": "Filter button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-filter-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"filter-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/properties-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Properties",
-			"title": "Properties button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-properties-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"properties-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/search-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "Search",
-			"title": "Search button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-search .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"search-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/new-button-base-code-block-in-a-note-live-preview-toolbar",
-			"name": "New",
-			"title": "New button, Base code block in a note, Live Preview, toolbar",
-			"selector": ".cm-preview-code-block .bases-toolbar-new-item-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"new-button-base-code-block-in-a-note-live-preview-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/fold-arrow-on-every-result-search-results-query-block-in-a-note-live-preview",
-			"name": "Fold arrow on every result",
-			"title": "Fold arrow on every result, Search results (query) block in a note, Live Preview",
-			"selector": ".cm-preview-code-block .tree-item-icon",
-			"fixture": "buttons.ctx.note-live.mermaid",
-			"pick": "[data-capture-place~=\"fold-arrow-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
-			"area": "Note",
-			"subarea": "Query block, Live Preview",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a query code block in Live Preview"
-				],
-				"region": "middle left"
-			}
-		},
-		{
-			"id": "button/show-more-context-above-on-every-result-search-results-query-block-in-a-note-live-preview",
-			"name": "Show more context, above on every result",
-			"title": "Show more context, above on every result, Search results (query) block in a note, Live Preview",
-			"selector": ".cm-preview-code-block .search-result-hover-button:not(.mod-bottom)",
-			"fixture": "buttons.more-context.query-live",
-			"pick": "[data-capture-place~=\"show-more-context-above-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
-			"area": "Note",
-			"subarea": "Query block, Live Preview",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a query code block in Live Preview",
-					"Hover over a result"
-				]
-			}
-		},
-		{
-			"id": "button/show-more-context-below-on-every-result-search-results-query-block-in-a-note-live-preview",
-			"name": "Show more context, below on every result",
-			"title": "Show more context, below on every result, Search results (query) block in a note, Live Preview",
-			"selector": ".cm-preview-code-block .search-result-hover-button.mod-bottom",
-			"fixture": "buttons.more-context.query-live",
-			"pick": "[data-capture-place~=\"show-more-context-below-on-every-result-search-results-query-block-in-a-note-live-preview\"]",
-			"area": "Note",
-			"subarea": "Query block, Live Preview",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a query code block in Live Preview",
-					"Hover over a result"
-				]
-			}
-		},
-		{
-			"id": "button/clear-x-search-field-base-code-block-in-a-note-live-preview-search-row",
-			"name": "Clear ×, search field",
-			"title": "Clear ×, search field, Base code block in a note, Live Preview, search row",
-			"selector": ".cm-preview-code-block .search-input-clear-button",
-			"fixture": "buttons.base-search.block-live",
-			"pick": "[data-capture-place~=\"clear-x-search-field-base-code-block-in-a-note-live-preview-search-row\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Search row",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview",
-					"The Search icon in the toolbar",
-					"Type in the search field"
-				]
-			}
-		},
-		{
-			"id": "button/column-heading-on-every-column-base-code-block-in-a-note-live-preview-table",
-			"name": "Column heading, on every column",
-			"title": "Column heading, on every column, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .bases-table-header",
-			"fixture": "buttons.ctx.base-block-live.grouped",
-			"pick": "[data-capture-place~=\"column-heading-on-every-column-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table",
-			"name": "Edit link in a cell",
-			"title": "Edit link icon in a cell, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .metadata-link-flair",
-			"fixture": "buttons.hover.edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table",
-			"pick": "[data-capture-place~=\"edit-link-icon-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table",
-			"name": "Open daily note in a date cell",
-			"title": "Open daily note icon in a date cell, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .bases-table-cell .clickable-icon",
-			"fixture": "buttons.hover.open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table",
-			"pick": "[data-capture-place~=\"open-daily-note-icon-in-a-date-cell-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
-			"name": "Group summary cell, under every column",
-			"title": "Group summary cell, under every column, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .bases-table-group-summary-row .bases-table-summary-cell",
-			"fixture": "buttons.ctx.base-block-live.grouped",
-			"pick": "[data-capture-place~=\"group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
-			"name": "Summary cell, under every column",
-			"title": "Summary cell, under every column, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .bases-table-footer .bases-table-summary-cell",
-			"fixture": "buttons.ctx.base-block-live.grouped",
-			"pick": "[data-capture-place~=\"summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/formula-error-warning-in-a-cell-base-code-block-in-a-note-live-preview-table",
-			"name": "Formula error warning in a cell",
-			"title": "Formula error warning in a cell, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .bases-table-cell .bases-formula-error",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"formula-error-warning-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Give the base a formula property with an error (in the .base file, for example broken: foo( under formulas) and show it in the view",
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table",
-			"name": "Remove × on every list entry in a cell",
-			"title": "Remove × on every list entry in a cell, Base code block in a note, Live Preview, table",
-			"selector": ".cm-preview-code-block .multi-select-pill-remove-button",
-			"fixture": "buttons.ctx.base-block-live.table",
-			"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table\"]",
-			"area": "Note",
-			"subarea": "Base code block, Live Preview > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with a base code block in Live Preview"
-				]
-			}
-		},
-		{
-			"id": "button/view-name-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "View name",
-			"title": "View name button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".markdown-preview-sizer .el-p .bases-toolbar-views-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"view-name-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/result-count-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Result count",
-			"title": "Result count button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-results-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"result-count-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/sort-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Sort",
-			"title": "Sort button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-sort-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"sort-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/group-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Group",
-			"title": "Group button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-group-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"group-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/filter-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Filter",
-			"title": "Filter button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-filter-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"filter-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/properties-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Properties",
-			"title": "Properties button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-properties-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"properties-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top center"
-			}
-		},
-		{
-			"id": "button/search-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "Search",
-			"title": "Search button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-search .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"search-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/new-button-base-embedded-in-a-note-reading-view-toolbar",
-			"name": "New",
-			"title": "New button, Base embedded in a note, Reading view, toolbar",
-			"selector": ".el-p .bases-toolbar-new-item-menu .text-icon-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"new-button-base-embedded-in-a-note-reading-view-toolbar\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Toolbar",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/clear-x-search-field-base-embedded-in-a-note-reading-view-search-row",
-			"name": "Clear ×, search field",
-			"title": "Clear ×, search field, Base embedded in a note, Reading view, search row",
-			"selector": ".el-p .document-search-input .search-input-clear-button",
-			"fixture": "buttons.base-search.embed-reading",
-			"pick": "[data-capture-place~=\"clear-x-search-field-base-embedded-in-a-note-reading-view-search-row\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Search row",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view",
-					"The Search icon in the toolbar",
-					"Type in the search field"
-				]
-			}
-		},
-		{
-			"id": "button/column-heading-on-every-column-base-embedded-in-a-note-reading-view-table",
-			"name": "Column heading, on every column",
-			"title": "Column heading, on every column, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .bases-table-header",
-			"fixture": "buttons.ctx.base-embed-reading.grouped",
-			"pick": "[data-capture-place~=\"column-heading-on-every-column-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/formula-error-warning-in-a-cell-base-embedded-in-a-note-reading-view-table",
-			"name": "Formula error warning in a cell",
-			"title": "Formula error warning in a cell, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .bases-table-cell .bases-formula-error",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"formula-error-warning-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Give the base a formula property with an error (in the .base file, for example broken: foo( under formulas) and show it in the view",
-					"Open a note with an embedded base in Reading view"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-reading-view-table",
-			"name": "Remove × on every list entry in a cell",
-			"title": "Remove × on every list entry in a cell, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .multi-select-pill-remove-button",
-			"fixture": "buttons.ctx.base-embed-reading.table",
-			"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				]
-			}
-		},
-		{
-			"id": "button/summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
-			"name": "Summary cell, under every column",
-			"title": "Summary cell, under every column, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .bases-table-footer .bases-table-summary-cell",
-			"fixture": "buttons.ctx.base-embed-reading.grouped",
-			"pick": "[data-capture-place~=\"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				]
-			}
-		},
-		{
-			"id": "button/edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table",
-			"name": "Edit link in a cell",
-			"title": "Edit link icon in a cell, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .metadata-link-flair",
-			"fixture": "buttons.hover.edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table",
-			"pick": "[data-capture-place~=\"edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				]
-			}
-		},
-		{
-			"id": "button/open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table",
-			"name": "Open daily note in a date cell",
-			"title": "Open daily note icon in a date cell, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .bases-table-cell .clickable-icon",
-			"fixture": "buttons.hover.open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table",
-			"pick": "[data-capture-place~=\"open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
-				]
-			}
-		},
-		{
-			"id": "button/group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
-			"name": "Group summary cell, under every column",
-			"title": "Group summary cell, under every column, Base embedded in a note, Reading view, table",
-			"selector": ".el-p .bases-table-group-summary-row .bases-table-summary-cell",
-			"fixture": "buttons.ctx.base-embed-reading.grouped",
-			"pick": "[data-capture-place~=\"group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table\"]",
-			"area": "Note",
-			"subarea": "Base embedded, Reading view > Table",
-			"where": {
-				"view": "Note",
-				"steps": [
-					"Open a note with an embedded base in Reading view"
 				]
 			}
 		},
@@ -4129,6 +3860,275 @@
 				"view": "Note",
 				"steps": [
 					"Open a note with an embedded base in Live Preview"
+				]
+			}
+		},
+		{
+			"id": "button/view-name-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "View name",
+			"title": "View name button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".markdown-preview-sizer .el-p .bases-toolbar-views-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"view-name-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/result-count-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Result count",
+			"title": "Result count button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-results-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"result-count-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/sort-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Sort",
+			"title": "Sort button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-sort-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"sort-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/group-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Group",
+			"title": "Group button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-group-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"group-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/filter-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Filter",
+			"title": "Filter button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-filter-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"filter-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/properties-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Properties",
+			"title": "Properties button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-properties-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"properties-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top center"
+			}
+		},
+		{
+			"id": "button/search-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "Search",
+			"title": "Search button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-search .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"search-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/new-button-base-embedded-in-a-note-reading-view-toolbar",
+			"name": "New",
+			"title": "New button, Base embedded in a note, Reading view, toolbar",
+			"selector": ".el-p .bases-toolbar-new-item-menu .text-icon-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"new-button-base-embedded-in-a-note-reading-view-toolbar\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Toolbar",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/clear-x-search-field-base-embedded-in-a-note-reading-view-search-row",
+			"name": "Clear ×, search field",
+			"title": "Clear ×, search field, Base embedded in a note, Reading view, search row",
+			"selector": ".el-p .document-search-input .search-input-clear-button",
+			"fixture": "buttons.base-search.embed-reading",
+			"pick": "[data-capture-place~=\"clear-x-search-field-base-embedded-in-a-note-reading-view-search-row\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Search row",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view",
+					"The Search icon in the toolbar",
+					"Type in the search field"
+				]
+			}
+		},
+		{
+			"id": "button/column-heading-on-every-column-base-embedded-in-a-note-reading-view-table",
+			"name": "Column heading, on every column",
+			"title": "Column heading, on every column, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .bases-table-header",
+			"fixture": "buttons.ctx.base-embed-reading.grouped",
+			"pick": "[data-capture-place~=\"column-heading-on-every-column-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/formula-error-warning-in-a-cell-base-embedded-in-a-note-reading-view-table",
+			"name": "Formula error warning in a cell",
+			"title": "Formula error warning in a cell, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .bases-table-cell .bases-formula-error",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"formula-error-warning-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Give the base a formula property with an error (in the .base file, for example broken: foo( under formulas) and show it in the view",
+					"Open a note with an embedded base in Reading view"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-reading-view-table",
+			"name": "Remove × on every list entry in a cell",
+			"title": "Remove × on every list entry in a cell, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .multi-select-pill-remove-button",
+			"fixture": "buttons.ctx.base-embed-reading.table",
+			"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				]
+			}
+		},
+		{
+			"id": "button/summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
+			"name": "Summary cell, under every column",
+			"title": "Summary cell, under every column, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .bases-table-footer .bases-table-summary-cell",
+			"fixture": "buttons.ctx.base-embed-reading.grouped",
+			"pick": "[data-capture-place~=\"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				]
+			}
+		},
+		{
+			"id": "button/edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table",
+			"name": "Edit link in a cell",
+			"title": "Edit link icon in a cell, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .metadata-link-flair",
+			"fixture": "buttons.hover.edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table",
+			"pick": "[data-capture-place~=\"edit-link-icon-in-a-cell-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				]
+			}
+		},
+		{
+			"id": "button/open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table",
+			"name": "Open daily note in a date cell",
+			"title": "Open daily note icon in a date cell, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .bases-table-cell .clickable-icon",
+			"fixture": "buttons.hover.open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table",
+			"pick": "[data-capture-place~=\"open-daily-note-icon-in-a-date-cell-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
+				]
+			}
+		},
+		{
+			"id": "button/group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
+			"name": "Group summary cell, under every column",
+			"title": "Group summary cell, under every column, Base embedded in a note, Reading view, table",
+			"selector": ".el-p .bases-table-group-summary-row .bases-table-summary-cell",
+			"fixture": "buttons.ctx.base-embed-reading.grouped",
+			"pick": "[data-capture-place~=\"group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table\"]",
+			"area": "Note",
+			"subarea": "Base embedded, Reading view > Table",
+			"where": {
+				"view": "Note",
+				"steps": [
+					"Open a note with an embedded base in Reading view"
 				]
 			}
 		},
@@ -4499,23 +4499,6 @@
 			}
 		},
 		{
-			"id": "button/open-link-icon-page-preview",
-			"name": "Open link",
-			"title": "Open link icon, Page preview",
-			"selector": ".popover .markdown-embed-link",
-			"fixture": "buttons.ctx.preview.base",
-			"pick": "[data-capture-place~=\"open-link-icon-page-preview\"]",
-			"area": "Note",
-			"subarea": "Page preview",
-			"where": {
-				"view": "Page preview",
-				"steps": [
-					"Hold Ctrl and hover over a link"
-				],
-				"region": "right"
-			}
-		},
-		{
 			"id": "button/fold-arrow-on-every-heading-page-preview",
 			"name": "Fold arrow on every heading",
 			"title": "Fold arrow on every heading, Page preview",
@@ -4531,6 +4514,23 @@
 					"Hover over a heading"
 				],
 				"region": "top left"
+			}
+		},
+		{
+			"id": "button/open-link-icon-page-preview",
+			"name": "Open link",
+			"title": "Open link icon, Page preview",
+			"selector": ".popover .markdown-embed-link",
+			"fixture": "buttons.ctx.preview.base",
+			"pick": "[data-capture-place~=\"open-link-icon-page-preview\"]",
+			"area": "Note",
+			"subarea": "Page preview",
+			"where": {
+				"view": "Page preview",
+				"steps": [
+					"Hold Ctrl and hover over a link"
+				],
+				"region": "right"
 			}
 		},
 		{
@@ -5369,7 +5369,7 @@
 			"name": "Edit this block on a rendered code block (Mermaid, query, base)",
 			"title": "Edit this block icon on a rendered code block (Mermaid, query, base), Page preview, editing",
 			"selector": ".markdown-embed-content .cm-preview-code-block .embed-action",
-			"fixture": "buttons.ctx.preview-edit.mermaid",
+			"fixture": "buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing",
 			"pick": "[data-capture-place~=\"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing\"]",
 			"area": "Note",
 			"subarea": "Page preview, editing",
@@ -6866,8 +6866,8 @@
 		},
 		{
 			"id": "button/sync-history-tab-icon-right-sidebar-tab-icons",
-			"name": "Sync history",
-			"title": "Sync history tab icon, Right sidebar, tab icons",
+			"name": "Sync changes",
+			"title": "Sync changes tab icon, Right sidebar, tab icons",
 			"selector": ".mod-right-split .workspace-tab-header[data-type='sync']",
 			"fixture": "buttons.right-tab.sync",
 			"pick": "[data-capture-place~=\"sync-history-tab-icon-right-sidebar-tab-icons\"]",
@@ -6876,7 +6876,8 @@
 			"where": {
 				"view": "Main window",
 				"steps": [
-					"Open Sync history in the right sidebar"
+					"Settings > Sync, connect a remote vault",
+					"Ctrl+P, run Sync: Show Sync history"
 				]
 			}
 		},
@@ -7587,16 +7588,17 @@
 		{
 			"id": "button/hide-my-changes-icon-sync-history-pane",
 			"name": "Hide my changes",
-			"title": "Hide my changes icon, Sync history pane",
+			"title": "Hide my changes icon, Sync changes pane",
 			"selector": ".nav-buttons-container .clickable-icon[aria-label='Hide my changes']",
 			"fixture": "rebuilt.hidden-view-type-sync",
 			"pick": "[data-capture-place~=\"hide-my-changes-icon-sync-history-pane\"]",
 			"area": "Right sidebar",
-			"subarea": "Sync history",
+			"subarea": "Sync changes",
 			"where": {
-				"view": "Sync history",
+				"view": "Sync changes",
 				"steps": [
-					"Open Sync history"
+					"Settings > Sync, connect a remote vault that is shared with other people",
+					"Ctrl+P, run Sync: Show Sync history"
 				],
 				"noPicture": "needs a Sync account"
 			}
@@ -7604,16 +7606,17 @@
 		{
 			"id": "button/show-search-filter-icon-sync-history-pane",
 			"name": "Show search filter",
-			"title": "Show search filter icon, Sync history pane",
+			"title": "Show search filter icon, Sync changes pane",
 			"selector": "[data-type='sync'] .clickable-icon[aria-label='Show search filter']",
 			"fixture": "rebuilt.hidden-view-type-sync",
 			"pick": "[data-capture-place~=\"show-search-filter-icon-sync-history-pane\"]",
 			"area": "Right sidebar",
-			"subarea": "Sync history",
+			"subarea": "Sync changes",
 			"where": {
-				"view": "Sync history",
+				"view": "Sync changes",
 				"steps": [
-					"Open Sync history"
+					"Settings > Sync, connect a remote vault that is shared with other people",
+					"Ctrl+P, run Sync: Show Sync history"
 				],
 				"noPicture": "needs a Sync account"
 			}
@@ -7621,16 +7624,17 @@
 		{
 			"id": "button/clear-x-search-field-sync-history-pane",
 			"name": "Clear ×, search field",
-			"title": "Clear ×, search field, Sync history pane",
+			"title": "Clear ×, search field, Sync changes pane",
 			"selector": "[data-type='sync'] .search-input-clear-button",
 			"fixture": "rebuilt.hidden-view-type-sync",
 			"pick": "[data-capture-place~=\"clear-x-search-field-sync-history-pane\"]",
 			"area": "Right sidebar",
-			"subarea": "Sync history",
+			"subarea": "Sync changes",
 			"where": {
-				"view": "Sync history",
+				"view": "Sync changes",
 				"steps": [
-					"Open Sync history",
+					"Settings > Sync, connect a remote vault that is shared with other people",
+					"Ctrl+P, run Sync: Show Sync history",
 					"Show search filter",
 					"Type in the search field"
 				],
@@ -8285,73 +8289,6 @@
 			}
 		},
 		{
-			"id": "button/back-arrow-outline-header",
-			"name": "Back arrow",
-			"title": "Back arrow, Outline header",
-			"selector": "[data-type='outline'] .clickable-icon[aria-label='Navigate back']",
-			"fixture": "view.type.outline",
-			"pick": "[data-type='outline'] .clickable-icon[aria-label='Navigate back']",
-			"area": "Panes opened as a tab",
-			"subarea": "Outline header",
-			"size": [
-				28,
-				24
-			],
-			"where": {
-				"view": "Outline",
-				"steps": [
-					"Open Outline",
-					"Drag its tab icon into the note area"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/forward-arrow-outline-header",
-			"name": "Forward arrow",
-			"title": "Forward arrow, Outline header",
-			"selector": "[data-type='outline'] .clickable-icon[aria-label='Navigate forward']",
-			"fixture": "view.type.outline",
-			"pick": "[data-type='outline'] .clickable-icon[aria-label='Navigate forward']",
-			"area": "Panes opened as a tab",
-			"subarea": "Outline header",
-			"size": [
-				28,
-				24
-			],
-			"where": {
-				"view": "Outline",
-				"steps": [
-					"Open Outline",
-					"Drag its tab icon into the note area"
-				],
-				"region": "top left"
-			}
-		},
-		{
-			"id": "button/more-options-three-dots-icon-outline-header",
-			"name": "More options",
-			"title": "More options (three dots) icon, Outline header",
-			"selector": "[data-type='outline'] .view-action",
-			"fixture": "view.type.outline",
-			"pick": "[data-type='outline'] .view-action",
-			"match": 1,
-			"area": "Panes opened as a tab",
-			"subarea": "Outline header",
-			"size": [
-				28,
-				24
-			],
-			"where": {
-				"view": "Outline",
-				"steps": [
-					"Open Outline",
-					"Drag its tab icon into the note area"
-				],
-				"region": "top right"
-			}
-		},
-		{
 			"id": "button/back-arrow-outgoing-links-header",
 			"name": "Back arrow",
 			"title": "Back arrow, Outgoing links header",
@@ -8419,22 +8356,90 @@
 			}
 		},
 		{
-			"id": "button/back-arrow-sync-history-header",
+			"id": "button/back-arrow-outline-header",
 			"name": "Back arrow",
-			"title": "Back arrow, Sync history header",
-			"selector": "[data-type='sync'] .clickable-icon[aria-label='Navigate back']",
-			"fixture": "view.type.sync",
-			"pick": "[data-type='sync'] .clickable-icon[aria-label='Navigate back']",
+			"title": "Back arrow, Outline header",
+			"selector": "[data-type='outline'] .clickable-icon[aria-label='Navigate back']",
+			"fixture": "view.type.outline",
+			"pick": "[data-type='outline'] .clickable-icon[aria-label='Navigate back']",
 			"area": "Panes opened as a tab",
-			"subarea": "Sync history header",
+			"subarea": "Outline header",
 			"size": [
 				28,
 				24
 			],
 			"where": {
-				"view": "Sync history",
+				"view": "Outline",
 				"steps": [
-					"Open Sync history",
+					"Open Outline",
+					"Drag its tab icon into the note area"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/forward-arrow-outline-header",
+			"name": "Forward arrow",
+			"title": "Forward arrow, Outline header",
+			"selector": "[data-type='outline'] .clickable-icon[aria-label='Navigate forward']",
+			"fixture": "view.type.outline",
+			"pick": "[data-type='outline'] .clickable-icon[aria-label='Navigate forward']",
+			"area": "Panes opened as a tab",
+			"subarea": "Outline header",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Outline",
+				"steps": [
+					"Open Outline",
+					"Drag its tab icon into the note area"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/more-options-three-dots-icon-outline-header",
+			"name": "More options",
+			"title": "More options (three dots) icon, Outline header",
+			"selector": "[data-type='outline'] .view-action",
+			"fixture": "view.type.outline",
+			"pick": "[data-type='outline'] .view-action",
+			"match": 1,
+			"area": "Panes opened as a tab",
+			"subarea": "Outline header",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Outline",
+				"steps": [
+					"Open Outline",
+					"Drag its tab icon into the note area"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/back-arrow-sync-history-header",
+			"name": "Back arrow",
+			"title": "Back arrow, Sync changes header",
+			"selector": "[data-type='sync'] .clickable-icon[aria-label='Navigate back']",
+			"fixture": "view.type.sync",
+			"pick": "[data-type='sync'] .clickable-icon[aria-label='Navigate back']",
+			"area": "Panes opened as a tab",
+			"subarea": "Sync changes header",
+			"size": [
+				28,
+				24
+			],
+			"where": {
+				"view": "Sync changes",
+				"steps": [
+					"Settings > Sync, connect a remote vault",
+					"Ctrl+P, run Sync: Show Sync history",
 					"Drag its tab icon into the note area"
 				],
 				"region": "top left"
@@ -8443,20 +8448,21 @@
 		{
 			"id": "button/forward-arrow-sync-history-header",
 			"name": "Forward arrow",
-			"title": "Forward arrow, Sync history header",
+			"title": "Forward arrow, Sync changes header",
 			"selector": "[data-type='sync'] .clickable-icon[aria-label='Navigate forward']",
 			"fixture": "view.type.sync",
 			"pick": "[data-type='sync'] .clickable-icon[aria-label='Navigate forward']",
 			"area": "Panes opened as a tab",
-			"subarea": "Sync history header",
+			"subarea": "Sync changes header",
 			"size": [
 				28,
 				24
 			],
 			"where": {
-				"view": "Sync history",
+				"view": "Sync changes",
 				"steps": [
-					"Open Sync history",
+					"Settings > Sync, connect a remote vault",
+					"Ctrl+P, run Sync: Show Sync history",
 					"Drag its tab icon into the note area"
 				],
 				"region": "top left"
@@ -8465,21 +8471,22 @@
 		{
 			"id": "button/more-options-three-dots-icon-sync-history-header",
 			"name": "More options",
-			"title": "More options (three dots) icon, Sync history header",
+			"title": "More options (three dots) icon, Sync changes header",
 			"selector": "[data-type='sync'] .view-action",
 			"fixture": "view.type.sync",
 			"pick": "[data-type='sync'] .view-action",
 			"match": 1,
 			"area": "Panes opened as a tab",
-			"subarea": "Sync history header",
+			"subarea": "Sync changes header",
 			"size": [
 				28,
 				24
 			],
 			"where": {
-				"view": "Sync history",
+				"view": "Sync changes",
 				"steps": [
-					"Open Sync history",
+					"Settings > Sync, connect a remote vault",
+					"Ctrl+P, run Sync: Show Sync history",
 					"Drag its tab icon into the note area"
 				],
 				"region": "top right"
@@ -9423,296 +9430,6 @@
 			}
 		},
 		{
-			"id": "button/clear-x-command-palette",
-			"name": "Clear ×",
-			"title": "Clear ×, Command palette",
-			"selector": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
-			"fixture": "prompt.clear-button",
-			"pick": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
-			"area": "Prompts",
-			"subarea": "Command palette",
-			"size": [
-				28,
-				30
-			],
-			"also": [
-				{
-					"place": "button/clear-x-add-command-prompt",
-					"name": "Clear ×, Add command prompt",
-					"where": {
-						"view": "Add command",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Command palette",
-							"Add a command..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-add-media-to-canvas-prompt",
-					"name": "Clear ×, Add media to canvas prompt",
-					"where": {
-						"view": "Add media to canvas",
-						"steps": [
-							"Open a canvas",
-							"Click the media icon in the card bar"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-add-note-to-canvas-prompt",
-					"name": "Clear ×, Add note to canvas prompt",
-					"where": {
-						"view": "Add note to canvas",
-						"steps": [
-							"Open a canvas",
-							"Click the note icon in the card bar"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-base-view-on-a-canvas-card-prompt",
-					"name": "Clear ×, Base view on a canvas card prompt",
-					"where": {
-						"view": "Base view on a canvas card",
-						"steps": [
-							"Open a canvas with a base card",
-							"Right-click the card, Change view..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-callout-type-prompt",
-					"name": "Clear ×, Callout type prompt",
-					"where": {
-						"view": "Callout type",
-						"steps": [
-							"Open a note in Live Preview",
-							"Right-click a callout, Callout type, Other..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-canvas-group-background-prompt",
-					"name": "Clear ×, Canvas group background prompt",
-					"where": {
-						"view": "Canvas group background",
-						"steps": [
-							"Open a canvas",
-							"Select a group, Set background"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-change-base-view-prompt",
-					"name": "Clear ×, Change base view prompt",
-					"where": {
-						"view": "Change base view",
-						"steps": [
-							"Open a base, then Ctrl+P, run Bases: Change view...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-change-theme-prompt",
-					"name": "Clear ×, Change theme prompt",
-					"where": {
-						"view": "Change theme",
-						"steps": [
-							"Ctrl+P, run Change theme...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-extract-selection-prompt",
-					"name": "Clear ×, Extract selection prompt",
-					"where": {
-						"view": "Extract selection",
-						"steps": [
-							"Open a note and select text",
-							"Ctrl+P, run Note composer: Extract current selection..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-extract-to-note-prompt",
-					"name": "Clear ×, Extract to note prompt",
-					"where": {
-						"view": "Extract to note",
-						"steps": [
-							"Ctrl+P, run Note composer: Extract this heading...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-insert-template-prompt",
-					"name": "Clear ×, Insert template prompt",
-					"where": {
-						"view": "Insert template",
-						"steps": [
-							"Ctrl+P, run Templates: Insert template",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-jump-to-group-prompt",
-					"name": "Clear ×, Jump to group prompt",
-					"where": {
-						"view": "Jump to group",
-						"steps": [
-							"Open a canvas, then Ctrl+P, run Canvas: Jump to group",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-load-workspace-layout-prompt",
-					"name": "Clear ×, Load workspace layout prompt",
-					"where": {
-						"view": "Load workspace layout",
-						"steps": [
-							"Ctrl+P, run Workspaces: Load workspace layout",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-merge-note-prompt",
-					"name": "Clear ×, Merge note prompt",
-					"where": {
-						"view": "Merge note",
-						"steps": [
-							"Ctrl+P, run Note composer: Merge current file with another file...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-move-file-prompt",
-					"name": "Clear ×, Move file prompt",
-					"where": {
-						"view": "Move file",
-						"steps": [
-							"Ctrl+P, run Files: Move current file to another folder",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-narrow-to-block-prompt",
-					"name": "Clear ×, Narrow to block prompt",
-					"where": {
-						"view": "Narrow to block",
-						"steps": [
-							"Open a canvas",
-							"Right-click a note card, Narrow to block..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-narrow-to-heading-prompt",
-					"name": "Clear ×, Narrow to heading prompt",
-					"where": {
-						"view": "Narrow to heading",
-						"steps": [
-							"Open a canvas",
-							"Right-click a note card, Narrow to heading..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-open-vault-prompt",
-					"name": "Clear ×, Open vault prompt",
-					"where": {
-						"view": "Open vault",
-						"steps": [
-							"Ctrl+P, run Open vault...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-quick-switcher",
-					"name": "Clear ×, Quick switcher",
-					"where": {
-						"view": "Quick switcher",
-						"steps": [
-							"Ctrl+O",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-save-and-load-another-layout-prompt",
-					"name": "Clear ×, Save and load another layout prompt",
-					"where": {
-						"view": "Save and load another layout",
-						"steps": [
-							"Ctrl+P, run Workspaces: Save and load another layout",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-swap-embedded-image-prompt",
-					"name": "Clear ×, Swap embedded image prompt",
-					"where": {
-						"view": "Swap embedded image",
-						"steps": [
-							"Open a note in Live Preview",
-							"Right-click an embedded image, Change image"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-swap-file-on-a-canvas-card-prompt",
-					"name": "Clear ×, Swap file on a canvas card prompt",
-					"where": {
-						"view": "Swap file on a canvas card",
-						"steps": [
-							"Open a canvas",
-							"Right-click a file card, Swap file..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-switch-vault-prompt",
-					"name": "Clear ×, Change vault prompt",
-					"where": {
-						"view": "Change vault",
-						"steps": [
-							"Ctrl+P, run Change vault...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				}
-			],
-			"where": {
-				"view": "Command palette",
-				"steps": [
-					"Ctrl+P",
-					"Type something"
-				],
-				"region": "top right"
-			}
-		},
-		{
 			"id": "button/clear-x-jump-to-group-prompt",
 			"name": "Clear ×",
 			"title": "Clear ×, Jump to group prompt",
@@ -9997,6 +9714,296 @@
 				"view": "Jump to group",
 				"steps": [
 					"Open a canvas, then Ctrl+P, run Canvas: Jump to group",
+					"Type something"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/clear-x-command-palette",
+			"name": "Clear ×",
+			"title": "Clear ×, Command palette",
+			"selector": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
+			"fixture": "prompt.clear-button",
+			"pick": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
+			"area": "Prompts",
+			"subarea": "Command palette",
+			"size": [
+				28,
+				30
+			],
+			"also": [
+				{
+					"place": "button/clear-x-add-command-prompt",
+					"name": "Clear ×, Add command prompt",
+					"where": {
+						"view": "Add command",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Command palette",
+							"Add a command..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-add-media-to-canvas-prompt",
+					"name": "Clear ×, Add media to canvas prompt",
+					"where": {
+						"view": "Add media to canvas",
+						"steps": [
+							"Open a canvas",
+							"Click the media icon in the card bar"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-add-note-to-canvas-prompt",
+					"name": "Clear ×, Add note to canvas prompt",
+					"where": {
+						"view": "Add note to canvas",
+						"steps": [
+							"Open a canvas",
+							"Click the note icon in the card bar"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-base-view-on-a-canvas-card-prompt",
+					"name": "Clear ×, Base view on a canvas card prompt",
+					"where": {
+						"view": "Base view on a canvas card",
+						"steps": [
+							"Open a canvas with a base card",
+							"Right-click the card, Change view..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-callout-type-prompt",
+					"name": "Clear ×, Callout type prompt",
+					"where": {
+						"view": "Callout type",
+						"steps": [
+							"Open a note in Live Preview",
+							"Right-click a callout, Callout type, Other..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-canvas-group-background-prompt",
+					"name": "Clear ×, Canvas group background prompt",
+					"where": {
+						"view": "Canvas group background",
+						"steps": [
+							"Open a canvas",
+							"Select a group, Set background"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-change-base-view-prompt",
+					"name": "Clear ×, Change base view prompt",
+					"where": {
+						"view": "Change base view",
+						"steps": [
+							"Open a base, then Ctrl+P, run Bases: Change view...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-change-theme-prompt",
+					"name": "Clear ×, Change theme prompt",
+					"where": {
+						"view": "Change theme",
+						"steps": [
+							"Ctrl+P, run Change theme...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-extract-selection-prompt",
+					"name": "Clear ×, Extract selection prompt",
+					"where": {
+						"view": "Extract selection",
+						"steps": [
+							"Open a note and select text",
+							"Ctrl+P, run Note composer: Extract current selection..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-extract-to-note-prompt",
+					"name": "Clear ×, Extract to note prompt",
+					"where": {
+						"view": "Extract to note",
+						"steps": [
+							"Ctrl+P, run Note composer: Extract this heading...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-insert-template-prompt",
+					"name": "Clear ×, Insert template prompt",
+					"where": {
+						"view": "Insert template",
+						"steps": [
+							"Ctrl+P, run Templates: Insert template",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-jump-to-group-prompt",
+					"name": "Clear ×, Jump to group prompt",
+					"where": {
+						"view": "Jump to group",
+						"steps": [
+							"Open a canvas, then Ctrl+P, run Canvas: Jump to group",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-load-workspace-layout-prompt",
+					"name": "Clear ×, Load workspace layout prompt",
+					"where": {
+						"view": "Load workspace layout",
+						"steps": [
+							"Ctrl+P, run Workspaces: Load workspace layout",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-merge-note-prompt",
+					"name": "Clear ×, Merge note prompt",
+					"where": {
+						"view": "Merge note",
+						"steps": [
+							"Ctrl+P, run Note composer: Merge current file with another file...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-move-file-prompt",
+					"name": "Clear ×, Move file prompt",
+					"where": {
+						"view": "Move file",
+						"steps": [
+							"Ctrl+P, run Files: Move current file to another folder",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-narrow-to-block-prompt",
+					"name": "Clear ×, Narrow to block prompt",
+					"where": {
+						"view": "Narrow to block",
+						"steps": [
+							"Open a canvas",
+							"Right-click a note card, Narrow to block..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-narrow-to-heading-prompt",
+					"name": "Clear ×, Narrow to heading prompt",
+					"where": {
+						"view": "Narrow to heading",
+						"steps": [
+							"Open a canvas",
+							"Right-click a note card, Narrow to heading..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-open-vault-prompt",
+					"name": "Clear ×, Open vault prompt",
+					"where": {
+						"view": "Open vault",
+						"steps": [
+							"Ctrl+P, run Open vault...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-quick-switcher",
+					"name": "Clear ×, Quick switcher",
+					"where": {
+						"view": "Quick switcher",
+						"steps": [
+							"Ctrl+O",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-save-and-load-another-layout-prompt",
+					"name": "Clear ×, Save and load another layout prompt",
+					"where": {
+						"view": "Save and load another layout",
+						"steps": [
+							"Ctrl+P, run Workspaces: Save and load another layout",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-swap-embedded-image-prompt",
+					"name": "Clear ×, Swap embedded image prompt",
+					"where": {
+						"view": "Swap embedded image",
+						"steps": [
+							"Open a note in Live Preview",
+							"Right-click an embedded image, Change image"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-swap-file-on-a-canvas-card-prompt",
+					"name": "Clear ×, Swap file on a canvas card prompt",
+					"where": {
+						"view": "Swap file on a canvas card",
+						"steps": [
+							"Open a canvas",
+							"Right-click a file card, Swap file..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-switch-vault-prompt",
+					"name": "Clear ×, Change vault prompt",
+					"where": {
+						"view": "Change vault",
+						"steps": [
+							"Ctrl+P, run Change vault...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				}
+			],
+			"where": {
+				"view": "Command palette",
+				"steps": [
+					"Ctrl+P",
 					"Type something"
 				],
 				"region": "top right"
@@ -10583,296 +10590,6 @@
 			}
 		},
 		{
-			"id": "button/clear-x-merge-note-prompt",
-			"name": "Clear ×",
-			"title": "Clear ×, Merge note prompt",
-			"selector": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
-			"fixture": "command.note-composer:merge-file",
-			"pick": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
-			"area": "Prompts",
-			"subarea": "Merge note",
-			"size": [
-				28,
-				30
-			],
-			"also": [
-				{
-					"place": "button/clear-x-add-command-prompt",
-					"name": "Clear ×, Add command prompt",
-					"where": {
-						"view": "Add command",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Command palette",
-							"Add a command..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-add-media-to-canvas-prompt",
-					"name": "Clear ×, Add media to canvas prompt",
-					"where": {
-						"view": "Add media to canvas",
-						"steps": [
-							"Open a canvas",
-							"Click the media icon in the card bar"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-add-note-to-canvas-prompt",
-					"name": "Clear ×, Add note to canvas prompt",
-					"where": {
-						"view": "Add note to canvas",
-						"steps": [
-							"Open a canvas",
-							"Click the note icon in the card bar"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-base-view-on-a-canvas-card-prompt",
-					"name": "Clear ×, Base view on a canvas card prompt",
-					"where": {
-						"view": "Base view on a canvas card",
-						"steps": [
-							"Open a canvas with a base card",
-							"Right-click the card, Change view..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-callout-type-prompt",
-					"name": "Clear ×, Callout type prompt",
-					"where": {
-						"view": "Callout type",
-						"steps": [
-							"Open a note in Live Preview",
-							"Right-click a callout, Callout type, Other..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-canvas-group-background-prompt",
-					"name": "Clear ×, Canvas group background prompt",
-					"where": {
-						"view": "Canvas group background",
-						"steps": [
-							"Open a canvas",
-							"Select a group, Set background"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-change-base-view-prompt",
-					"name": "Clear ×, Change base view prompt",
-					"where": {
-						"view": "Change base view",
-						"steps": [
-							"Open a base, then Ctrl+P, run Bases: Change view...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-change-theme-prompt",
-					"name": "Clear ×, Change theme prompt",
-					"where": {
-						"view": "Change theme",
-						"steps": [
-							"Ctrl+P, run Change theme...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-command-palette",
-					"name": "Clear ×, Command palette",
-					"where": {
-						"view": "Command palette",
-						"steps": [
-							"Ctrl+P",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-extract-selection-prompt",
-					"name": "Clear ×, Extract selection prompt",
-					"where": {
-						"view": "Extract selection",
-						"steps": [
-							"Open a note and select text",
-							"Ctrl+P, run Note composer: Extract current selection..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-extract-to-note-prompt",
-					"name": "Clear ×, Extract to note prompt",
-					"where": {
-						"view": "Extract to note",
-						"steps": [
-							"Ctrl+P, run Note composer: Extract this heading...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-insert-template-prompt",
-					"name": "Clear ×, Insert template prompt",
-					"where": {
-						"view": "Insert template",
-						"steps": [
-							"Ctrl+P, run Templates: Insert template",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-jump-to-group-prompt",
-					"name": "Clear ×, Jump to group prompt",
-					"where": {
-						"view": "Jump to group",
-						"steps": [
-							"Open a canvas, then Ctrl+P, run Canvas: Jump to group",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-load-workspace-layout-prompt",
-					"name": "Clear ×, Load workspace layout prompt",
-					"where": {
-						"view": "Load workspace layout",
-						"steps": [
-							"Ctrl+P, run Workspaces: Load workspace layout",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-move-file-prompt",
-					"name": "Clear ×, Move file prompt",
-					"where": {
-						"view": "Move file",
-						"steps": [
-							"Ctrl+P, run Files: Move current file to another folder",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-narrow-to-block-prompt",
-					"name": "Clear ×, Narrow to block prompt",
-					"where": {
-						"view": "Narrow to block",
-						"steps": [
-							"Open a canvas",
-							"Right-click a note card, Narrow to block..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-narrow-to-heading-prompt",
-					"name": "Clear ×, Narrow to heading prompt",
-					"where": {
-						"view": "Narrow to heading",
-						"steps": [
-							"Open a canvas",
-							"Right-click a note card, Narrow to heading..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-open-vault-prompt",
-					"name": "Clear ×, Open vault prompt",
-					"where": {
-						"view": "Open vault",
-						"steps": [
-							"Ctrl+P, run Open vault...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-quick-switcher",
-					"name": "Clear ×, Quick switcher",
-					"where": {
-						"view": "Quick switcher",
-						"steps": [
-							"Ctrl+O",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-save-and-load-another-layout-prompt",
-					"name": "Clear ×, Save and load another layout prompt",
-					"where": {
-						"view": "Save and load another layout",
-						"steps": [
-							"Ctrl+P, run Workspaces: Save and load another layout",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-swap-embedded-image-prompt",
-					"name": "Clear ×, Swap embedded image prompt",
-					"where": {
-						"view": "Swap embedded image",
-						"steps": [
-							"Open a note in Live Preview",
-							"Right-click an embedded image, Change image"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-swap-file-on-a-canvas-card-prompt",
-					"name": "Clear ×, Swap file on a canvas card prompt",
-					"where": {
-						"view": "Swap file on a canvas card",
-						"steps": [
-							"Open a canvas",
-							"Right-click a file card, Swap file..."
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-switch-vault-prompt",
-					"name": "Clear ×, Change vault prompt",
-					"where": {
-						"view": "Change vault",
-						"steps": [
-							"Ctrl+P, run Change vault...",
-							"Type something"
-						],
-						"region": "top right"
-					}
-				}
-			],
-			"where": {
-				"view": "Merge note",
-				"steps": [
-					"Ctrl+P, run Note composer: Merge current file with another file...",
-					"Type something"
-				],
-				"region": "top right"
-			}
-		},
-		{
 			"id": "button/clear-x-extract-to-note-prompt",
 			"name": "Clear ×",
 			"title": "Clear ×, Extract to note prompt",
@@ -11157,6 +10874,296 @@
 				"view": "Extract to note",
 				"steps": [
 					"Ctrl+P, run Note composer: Extract this heading...",
+					"Type something"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/clear-x-merge-note-prompt",
+			"name": "Clear ×",
+			"title": "Clear ×, Merge note prompt",
+			"selector": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
+			"fixture": "command.note-composer:merge-file",
+			"pick": "body:not(.is-mobile) .prompt-input-container .search-input-clear-button",
+			"area": "Prompts",
+			"subarea": "Merge note",
+			"size": [
+				28,
+				30
+			],
+			"also": [
+				{
+					"place": "button/clear-x-add-command-prompt",
+					"name": "Clear ×, Add command prompt",
+					"where": {
+						"view": "Add command",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Command palette",
+							"Add a command..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-add-media-to-canvas-prompt",
+					"name": "Clear ×, Add media to canvas prompt",
+					"where": {
+						"view": "Add media to canvas",
+						"steps": [
+							"Open a canvas",
+							"Click the media icon in the card bar"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-add-note-to-canvas-prompt",
+					"name": "Clear ×, Add note to canvas prompt",
+					"where": {
+						"view": "Add note to canvas",
+						"steps": [
+							"Open a canvas",
+							"Click the note icon in the card bar"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-base-view-on-a-canvas-card-prompt",
+					"name": "Clear ×, Base view on a canvas card prompt",
+					"where": {
+						"view": "Base view on a canvas card",
+						"steps": [
+							"Open a canvas with a base card",
+							"Right-click the card, Change view..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-callout-type-prompt",
+					"name": "Clear ×, Callout type prompt",
+					"where": {
+						"view": "Callout type",
+						"steps": [
+							"Open a note in Live Preview",
+							"Right-click a callout, Callout type, Other..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-canvas-group-background-prompt",
+					"name": "Clear ×, Canvas group background prompt",
+					"where": {
+						"view": "Canvas group background",
+						"steps": [
+							"Open a canvas",
+							"Select a group, Set background"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-change-base-view-prompt",
+					"name": "Clear ×, Change base view prompt",
+					"where": {
+						"view": "Change base view",
+						"steps": [
+							"Open a base, then Ctrl+P, run Bases: Change view...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-change-theme-prompt",
+					"name": "Clear ×, Change theme prompt",
+					"where": {
+						"view": "Change theme",
+						"steps": [
+							"Ctrl+P, run Change theme...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-command-palette",
+					"name": "Clear ×, Command palette",
+					"where": {
+						"view": "Command palette",
+						"steps": [
+							"Ctrl+P",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-extract-selection-prompt",
+					"name": "Clear ×, Extract selection prompt",
+					"where": {
+						"view": "Extract selection",
+						"steps": [
+							"Open a note and select text",
+							"Ctrl+P, run Note composer: Extract current selection..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-extract-to-note-prompt",
+					"name": "Clear ×, Extract to note prompt",
+					"where": {
+						"view": "Extract to note",
+						"steps": [
+							"Ctrl+P, run Note composer: Extract this heading...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-insert-template-prompt",
+					"name": "Clear ×, Insert template prompt",
+					"where": {
+						"view": "Insert template",
+						"steps": [
+							"Ctrl+P, run Templates: Insert template",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-jump-to-group-prompt",
+					"name": "Clear ×, Jump to group prompt",
+					"where": {
+						"view": "Jump to group",
+						"steps": [
+							"Open a canvas, then Ctrl+P, run Canvas: Jump to group",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-load-workspace-layout-prompt",
+					"name": "Clear ×, Load workspace layout prompt",
+					"where": {
+						"view": "Load workspace layout",
+						"steps": [
+							"Ctrl+P, run Workspaces: Load workspace layout",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-move-file-prompt",
+					"name": "Clear ×, Move file prompt",
+					"where": {
+						"view": "Move file",
+						"steps": [
+							"Ctrl+P, run Files: Move current file to another folder",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-narrow-to-block-prompt",
+					"name": "Clear ×, Narrow to block prompt",
+					"where": {
+						"view": "Narrow to block",
+						"steps": [
+							"Open a canvas",
+							"Right-click a note card, Narrow to block..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-narrow-to-heading-prompt",
+					"name": "Clear ×, Narrow to heading prompt",
+					"where": {
+						"view": "Narrow to heading",
+						"steps": [
+							"Open a canvas",
+							"Right-click a note card, Narrow to heading..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-open-vault-prompt",
+					"name": "Clear ×, Open vault prompt",
+					"where": {
+						"view": "Open vault",
+						"steps": [
+							"Ctrl+P, run Open vault...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-quick-switcher",
+					"name": "Clear ×, Quick switcher",
+					"where": {
+						"view": "Quick switcher",
+						"steps": [
+							"Ctrl+O",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-save-and-load-another-layout-prompt",
+					"name": "Clear ×, Save and load another layout prompt",
+					"where": {
+						"view": "Save and load another layout",
+						"steps": [
+							"Ctrl+P, run Workspaces: Save and load another layout",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-swap-embedded-image-prompt",
+					"name": "Clear ×, Swap embedded image prompt",
+					"where": {
+						"view": "Swap embedded image",
+						"steps": [
+							"Open a note in Live Preview",
+							"Right-click an embedded image, Change image"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-swap-file-on-a-canvas-card-prompt",
+					"name": "Clear ×, Swap file on a canvas card prompt",
+					"where": {
+						"view": "Swap file on a canvas card",
+						"steps": [
+							"Open a canvas",
+							"Right-click a file card, Swap file..."
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-switch-vault-prompt",
+					"name": "Clear ×, Change vault prompt",
+					"where": {
+						"view": "Change vault",
+						"steps": [
+							"Ctrl+P, run Change vault...",
+							"Type something"
+						],
+						"region": "top right"
+					}
+				}
+			],
+			"where": {
+				"view": "Merge note",
+				"steps": [
+					"Ctrl+P, run Note composer: Merge current file with another file...",
 					"Type something"
 				],
 				"region": "top right"
@@ -57098,75 +57105,6 @@
 			}
 		},
 		{
-			"id": "button/add-a-command-icon-settings-command-palette",
-			"name": "Add a command...",
-			"title": "Add a command... icon, Settings > Command palette",
-			"selector": ".setting-item-control .clickable-icon[aria-label='Add a command...']",
-			"fixture": "settings.command-palette",
-			"pick": ".setting-item-control .clickable-icon[aria-label='Add a command...']",
-			"area": "Settings",
-			"subarea": "Command palette",
-			"size": [
-				24,
-				24
-			],
-			"where": {
-				"view": "Command palette",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Command palette"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/remove-x-icon-on-a-list-row-settings-command-palette",
-			"name": "Remove × on a list row",
-			"title": "Remove × icon on a list row, Settings > Command palette",
-			"selector": ".vertical-tab-content > .setting-group .clickable-icon[aria-label='Delete']",
-			"fixture": "buttons.settings.pinned-command",
-			"pick": "[data-capture-place~=\"remove-x-icon-on-a-list-row-settings-command-palette\"]",
-			"area": "Settings",
-			"subarea": "Command palette",
-			"also": [
-				{
-					"place": "button/delete-icon-on-a-secret-row-settings-keychain",
-					"name": "Delete icon on a secret row, Settings > Keychain",
-					"where": {
-						"view": "Keychain",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Keychain"
-						]
-					}
-				}
-			],
-			"where": {
-				"view": "Command palette",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Command palette"
-				]
-			}
-		},
-		{
-			"id": "button/restore-default-icon-zoom-threshold-for-hiding-card-content-row-settings-canvas",
-			"name": "Restore default, Zoom threshold for hiding card content",
-			"title": "Restore default icon, Zoom threshold for hiding card content row, Settings > Canvas",
-			"selector": ".setting-item:where(:nth-child(8)) .setting-item-control:where(:nth-child(2)) .extra-setting-button:where(:nth-last-child(3))",
-			"fixture": "settings.canvas",
-			"pick": ".setting-item:where(:nth-child(8)) .setting-item-control:where(:nth-child(2)) .extra-setting-button:where(:nth-last-child(3))",
-			"area": "Settings",
-			"subarea": "Canvas",
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Canvas"
-				]
-			}
-		},
-		{
 			"id": "button/manage-button-settings-appearance",
 			"name": "Manage",
 			"title": "Manage button, Settings > Appearance",
@@ -58724,6 +58662,75 @@
 			}
 		},
 		{
+			"id": "button/add-a-command-icon-settings-command-palette",
+			"name": "Add a command...",
+			"title": "Add a command... icon, Settings > Command palette",
+			"selector": ".setting-item-control .clickable-icon[aria-label='Add a command...']",
+			"fixture": "settings.command-palette",
+			"pick": ".setting-item-control .clickable-icon[aria-label='Add a command...']",
+			"area": "Settings",
+			"subarea": "Command palette",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Command palette",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Command palette"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/remove-x-icon-on-a-list-row-settings-command-palette",
+			"name": "Remove × on a list row",
+			"title": "Remove × icon on a list row, Settings > Command palette",
+			"selector": ".vertical-tab-content > .setting-group .clickable-icon[aria-label='Delete']",
+			"fixture": "buttons.settings.pinned-command",
+			"pick": "[data-capture-place~=\"remove-x-icon-on-a-list-row-settings-command-palette\"]",
+			"area": "Settings",
+			"subarea": "Command palette",
+			"also": [
+				{
+					"place": "button/delete-icon-on-a-secret-row-settings-keychain",
+					"name": "Delete icon on a secret row, Settings > Keychain",
+					"where": {
+						"view": "Keychain",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Keychain"
+						]
+					}
+				}
+			],
+			"where": {
+				"view": "Command palette",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Command palette"
+				]
+			}
+		},
+		{
+			"id": "button/restore-default-icon-zoom-threshold-for-hiding-card-content-row-settings-canvas",
+			"name": "Restore default, Zoom threshold for hiding card content",
+			"title": "Restore default icon, Zoom threshold for hiding card content row, Settings > Canvas",
+			"selector": ".setting-item:where(:nth-child(8)) .setting-item-control:where(:nth-child(2)) .extra-setting-button:where(:nth-last-child(3))",
+			"fixture": "settings.canvas",
+			"pick": ".setting-item:where(:nth-child(8)) .setting-item-control:where(:nth-child(2)) .extra-setting-button:where(:nth-last-child(3))",
+			"area": "Settings",
+			"subarea": "Canvas",
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Canvas"
+				]
+			}
+		},
+		{
 			"id": "button/clear-x-in-the-field-settings-daily-notes",
 			"name": "Clear ×, Template file location",
 			"title": "Clear × in the field, Settings > Daily notes",
@@ -58828,298 +58835,6 @@
 					"Open Settings (Ctrl+,)",
 					"Files and links",
 					"Choose a file in the field"
-				]
-			}
-		},
-		{
-			"id": "button/add-secret-icon-settings-keychain",
-			"name": "Add secret",
-			"title": "Add secret icon, Settings > Keychain",
-			"selector": ".setting-item-control .clickable-icon[aria-label='Add secret']",
-			"fixture": "settings.keychain",
-			"pick": ".setting-item-control .clickable-icon[aria-label='Add secret']",
-			"area": "Settings",
-			"subarea": "Keychain",
-			"size": [
-				24,
-				24
-			],
-			"where": {
-				"view": "Keychain",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Keychain"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/clear-x-search-field-of-the-list-settings-keychain",
-			"name": "Clear ×, search field of the list",
-			"title": "Clear ×, search field of the list, Settings > Keychain",
-			"selector": ".vertical-tab-content > .setting-group .search-input-clear-button",
-			"fixture": "buttons.settings.filter-keychain",
-			"pick": "[data-capture-place~=\"clear-x-search-field-of-the-list-settings-keychain\"]",
-			"area": "Settings",
-			"subarea": "Keychain",
-			"also": [
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-community-plugins",
-					"name": "Clear ×, search field of the list, Settings > Community plugins",
-					"where": {
-						"view": "Community plugins",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Community plugins"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-core-plugins",
-					"name": "Clear ×, search field of the list, Settings > Core plugins",
-					"where": {
-						"view": "Core plugins",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Core plugins"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-hotkeys",
-					"name": "Clear ×, search field of the list, Settings > Hotkeys",
-					"where": {
-						"view": "Hotkeys",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Hotkeys"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-page-preview",
-					"name": "Clear ×, search field of the list, Settings > Page preview",
-					"where": {
-						"view": "Page preview",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Page preview"
-						]
-					}
-				}
-			],
-			"where": {
-				"view": "Keychain",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Keychain"
-				]
-			}
-		},
-		{
-			"id": "button/edit-secret-icon-on-a-secret-row-settings-keychain",
-			"name": "Edit secret on a secret row",
-			"title": "Edit secret icon on a secret row, Settings > Keychain",
-			"selector": ".setting-item-control .clickable-icon[aria-label='Edit secret']",
-			"fixture": "buttons.settings.keychain",
-			"pick": "[data-capture-place~=\"edit-secret-icon-on-a-secret-row-settings-keychain\"]",
-			"area": "Settings",
-			"subarea": "Keychain",
-			"where": {
-				"view": "Keychain",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Keychain"
-				]
-			}
-		},
-		{
-			"id": "button/delete-icon-on-a-secret-row-settings-keychain",
-			"name": "Delete on a secret row",
-			"title": "Delete icon on a secret row, Settings > Keychain",
-			"selector": ".vertical-tab-content > .setting-group .clickable-icon[aria-label='Delete']",
-			"fixture": "buttons.settings.keychain",
-			"pick": "[data-capture-place~=\"delete-icon-on-a-secret-row-settings-keychain\"]",
-			"area": "Settings",
-			"subarea": "Keychain",
-			"also": [
-				{
-					"place": "button/remove-x-icon-on-a-list-row-settings-command-palette",
-					"name": "Remove × icon on a list row, Settings > Command palette",
-					"where": {
-						"view": "Command palette",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Command palette"
-						]
-					}
-				}
-			],
-			"where": {
-				"view": "Keychain",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Keychain"
-				]
-			}
-		},
-		{
-			"id": "button/relaunch-button-window-frame-style-row-settings-interface",
-			"name": "Relaunch, Window frame style",
-			"title": "Relaunch button, Window frame style row, Settings > Interface",
-			"selector": ".setting-item:where(:nth-child(3)) button:where(:nth-last-child(3))",
-			"fixture": "buttons.settings.window-frame",
-			"pick": "[data-capture-place~=\"relaunch-button-window-frame-style-row-settings-interface\"]",
-			"area": "Settings",
-			"subarea": "Interface",
-			"where": {
-				"view": "Interface",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Interface"
-				]
-			}
-		},
-		{
-			"id": "button/restore-default-icon-zoom-level-row-settings-interface",
-			"name": "Restore default, Zoom level",
-			"title": "Restore default icon, Zoom level row, Settings > Interface",
-			"selector": ".setting-items:where(:nth-child(3)) .setting-item:where(:nth-last-child(4)) .extra-setting-button:where(:nth-child(1))",
-			"fixture": "settings.interface",
-			"pick": ".setting-items:where(:nth-child(3)) .setting-item:where(:nth-last-child(4)) .extra-setting-button:where(:nth-child(1))",
-			"area": "Settings",
-			"subarea": "Interface",
-			"size": [
-				24,
-				24
-			],
-			"where": {
-				"view": "Interface",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Interface"
-				],
-				"region": "middle right"
-			}
-		},
-		{
-			"id": "button/clear-x-in-the-field-settings-note-composer",
-			"name": "Clear ×, Template file location",
-			"title": "Clear × in the field, Settings > Note composer",
-			"selector": ".combobox-clear-button",
-			"fixture": "buttons.settings.composer-template",
-			"pick": "[data-capture-place~=\"clear-x-in-the-field-settings-note-composer\"]",
-			"area": "Settings",
-			"subarea": "Note composer",
-			"also": [
-				{
-					"place": "button/clear-x-in-the-field-settings-daily-notes",
-					"name": "Clear × in the field, Settings > Daily notes",
-					"where": {
-						"view": "Daily notes",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Daily notes",
-							"Choose a file in the field"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-in-the-field-settings-files-and-links",
-					"name": "Clear × in the field, Settings > Files and links",
-					"where": {
-						"view": "Files and links",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Files and links",
-							"Choose a file in the field"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-in-the-field-settings-unique-note-creator",
-					"name": "Clear × in the field, Settings > Unique note creator",
-					"where": {
-						"view": "Unique note creator",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Unique note creator",
-							"Choose a file in the field"
-						]
-					}
-				}
-			],
-			"where": {
-				"view": "Note composer",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Note composer",
-					"Choose a file in the field"
-				]
-			}
-		},
-		{
-			"id": "button/clear-x-search-field-of-the-list-settings-page-preview",
-			"name": "Clear ×, search field of the list",
-			"title": "Clear ×, search field of the list, Settings > Page preview",
-			"selector": ".vertical-tab-content > .setting-group .search-input-clear-button",
-			"fixture": "buttons.settings.filter-page-preview",
-			"pick": "[data-capture-place~=\"clear-x-search-field-of-the-list-settings-page-preview\"]",
-			"area": "Settings",
-			"subarea": "Page preview",
-			"also": [
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-community-plugins",
-					"name": "Clear ×, search field of the list, Settings > Community plugins",
-					"where": {
-						"view": "Community plugins",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Community plugins"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-core-plugins",
-					"name": "Clear ×, search field of the list, Settings > Core plugins",
-					"where": {
-						"view": "Core plugins",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Core plugins"
-						]
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-hotkeys",
-					"name": "Clear ×, search field of the list, Settings > Hotkeys",
-					"where": {
-						"view": "Hotkeys",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Hotkeys"
-						],
-						"region": "top right"
-					}
-				},
-				{
-					"place": "button/clear-x-search-field-of-the-list-settings-keychain",
-					"name": "Clear ×, search field of the list, Settings > Keychain",
-					"where": {
-						"view": "Keychain",
-						"steps": [
-							"Open Settings (Ctrl+,)",
-							"Keychain"
-						]
-					}
-				}
-			],
-			"where": {
-				"view": "Page preview",
-				"steps": [
-					"Open Settings (Ctrl+,)",
-					"Page preview"
 				]
 			}
 		},
@@ -59621,6 +59336,298 @@
 					"File recovery"
 				],
 				"region": "middle right"
+			}
+		},
+		{
+			"id": "button/relaunch-button-window-frame-style-row-settings-interface",
+			"name": "Relaunch, Window frame style",
+			"title": "Relaunch button, Window frame style row, Settings > Interface",
+			"selector": ".setting-item:where(:nth-child(3)) button:where(:nth-last-child(3))",
+			"fixture": "buttons.settings.window-frame",
+			"pick": "[data-capture-place~=\"relaunch-button-window-frame-style-row-settings-interface\"]",
+			"area": "Settings",
+			"subarea": "Interface",
+			"where": {
+				"view": "Interface",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Interface"
+				]
+			}
+		},
+		{
+			"id": "button/restore-default-icon-zoom-level-row-settings-interface",
+			"name": "Restore default, Zoom level",
+			"title": "Restore default icon, Zoom level row, Settings > Interface",
+			"selector": ".setting-items:where(:nth-child(3)) .setting-item:where(:nth-last-child(4)) .extra-setting-button:where(:nth-child(1))",
+			"fixture": "settings.interface",
+			"pick": ".setting-items:where(:nth-child(3)) .setting-item:where(:nth-last-child(4)) .extra-setting-button:where(:nth-child(1))",
+			"area": "Settings",
+			"subarea": "Interface",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Interface",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Interface"
+				],
+				"region": "middle right"
+			}
+		},
+		{
+			"id": "button/add-secret-icon-settings-keychain",
+			"name": "Add secret",
+			"title": "Add secret icon, Settings > Keychain",
+			"selector": ".setting-item-control .clickable-icon[aria-label='Add secret']",
+			"fixture": "settings.keychain",
+			"pick": ".setting-item-control .clickable-icon[aria-label='Add secret']",
+			"area": "Settings",
+			"subarea": "Keychain",
+			"size": [
+				24,
+				24
+			],
+			"where": {
+				"view": "Keychain",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Keychain"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/clear-x-search-field-of-the-list-settings-keychain",
+			"name": "Clear ×, search field of the list",
+			"title": "Clear ×, search field of the list, Settings > Keychain",
+			"selector": ".vertical-tab-content > .setting-group .search-input-clear-button",
+			"fixture": "buttons.settings.filter-keychain",
+			"pick": "[data-capture-place~=\"clear-x-search-field-of-the-list-settings-keychain\"]",
+			"area": "Settings",
+			"subarea": "Keychain",
+			"also": [
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-community-plugins",
+					"name": "Clear ×, search field of the list, Settings > Community plugins",
+					"where": {
+						"view": "Community plugins",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Community plugins"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-core-plugins",
+					"name": "Clear ×, search field of the list, Settings > Core plugins",
+					"where": {
+						"view": "Core plugins",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Core plugins"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-hotkeys",
+					"name": "Clear ×, search field of the list, Settings > Hotkeys",
+					"where": {
+						"view": "Hotkeys",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Hotkeys"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-page-preview",
+					"name": "Clear ×, search field of the list, Settings > Page preview",
+					"where": {
+						"view": "Page preview",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Page preview"
+						]
+					}
+				}
+			],
+			"where": {
+				"view": "Keychain",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Keychain"
+				]
+			}
+		},
+		{
+			"id": "button/edit-secret-icon-on-a-secret-row-settings-keychain",
+			"name": "Edit secret on a secret row",
+			"title": "Edit secret icon on a secret row, Settings > Keychain",
+			"selector": ".setting-item-control .clickable-icon[aria-label='Edit secret']",
+			"fixture": "buttons.settings.keychain",
+			"pick": "[data-capture-place~=\"edit-secret-icon-on-a-secret-row-settings-keychain\"]",
+			"area": "Settings",
+			"subarea": "Keychain",
+			"where": {
+				"view": "Keychain",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Keychain"
+				]
+			}
+		},
+		{
+			"id": "button/delete-icon-on-a-secret-row-settings-keychain",
+			"name": "Delete on a secret row",
+			"title": "Delete icon on a secret row, Settings > Keychain",
+			"selector": ".vertical-tab-content > .setting-group .clickable-icon[aria-label='Delete']",
+			"fixture": "buttons.settings.keychain",
+			"pick": "[data-capture-place~=\"delete-icon-on-a-secret-row-settings-keychain\"]",
+			"area": "Settings",
+			"subarea": "Keychain",
+			"also": [
+				{
+					"place": "button/remove-x-icon-on-a-list-row-settings-command-palette",
+					"name": "Remove × icon on a list row, Settings > Command palette",
+					"where": {
+						"view": "Command palette",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Command palette"
+						]
+					}
+				}
+			],
+			"where": {
+				"view": "Keychain",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Keychain"
+				]
+			}
+		},
+		{
+			"id": "button/clear-x-search-field-of-the-list-settings-page-preview",
+			"name": "Clear ×, search field of the list",
+			"title": "Clear ×, search field of the list, Settings > Page preview",
+			"selector": ".vertical-tab-content > .setting-group .search-input-clear-button",
+			"fixture": "buttons.settings.filter-page-preview",
+			"pick": "[data-capture-place~=\"clear-x-search-field-of-the-list-settings-page-preview\"]",
+			"area": "Settings",
+			"subarea": "Page preview",
+			"also": [
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-community-plugins",
+					"name": "Clear ×, search field of the list, Settings > Community plugins",
+					"where": {
+						"view": "Community plugins",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Community plugins"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-core-plugins",
+					"name": "Clear ×, search field of the list, Settings > Core plugins",
+					"where": {
+						"view": "Core plugins",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Core plugins"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-hotkeys",
+					"name": "Clear ×, search field of the list, Settings > Hotkeys",
+					"where": {
+						"view": "Hotkeys",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Hotkeys"
+						],
+						"region": "top right"
+					}
+				},
+				{
+					"place": "button/clear-x-search-field-of-the-list-settings-keychain",
+					"name": "Clear ×, search field of the list, Settings > Keychain",
+					"where": {
+						"view": "Keychain",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Keychain"
+						]
+					}
+				}
+			],
+			"where": {
+				"view": "Page preview",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Page preview"
+				]
+			}
+		},
+		{
+			"id": "button/clear-x-in-the-field-settings-note-composer",
+			"name": "Clear ×, Template file location",
+			"title": "Clear × in the field, Settings > Note composer",
+			"selector": ".combobox-clear-button",
+			"fixture": "buttons.settings.composer-template",
+			"pick": "[data-capture-place~=\"clear-x-in-the-field-settings-note-composer\"]",
+			"area": "Settings",
+			"subarea": "Note composer",
+			"also": [
+				{
+					"place": "button/clear-x-in-the-field-settings-daily-notes",
+					"name": "Clear × in the field, Settings > Daily notes",
+					"where": {
+						"view": "Daily notes",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Daily notes",
+							"Choose a file in the field"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-in-the-field-settings-files-and-links",
+					"name": "Clear × in the field, Settings > Files and links",
+					"where": {
+						"view": "Files and links",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Files and links",
+							"Choose a file in the field"
+						]
+					}
+				},
+				{
+					"place": "button/clear-x-in-the-field-settings-unique-note-creator",
+					"name": "Clear × in the field, Settings > Unique note creator",
+					"where": {
+						"view": "Unique note creator",
+						"steps": [
+							"Open Settings (Ctrl+,)",
+							"Unique note creator",
+							"Choose a file in the field"
+						]
+					}
+				}
+			],
+			"where": {
+				"view": "Note composer",
+				"steps": [
+					"Open Settings (Ctrl+,)",
+					"Note composer",
+					"Choose a file in the field"
+				]
 			}
 		},
 		{
@@ -61345,6 +61352,75 @@
 			}
 		},
 		{
+			"id": "button/more-three-dots-icon-properties-popup-of-a-base-edit-property-page",
+			"name": "More",
+			"title": "More (three dots) icon, Properties popup of a base, Edit property page",
+			"selector": ".bases-toolbar-properties-menu .clickable-icon:not(.bases-toolbar-menu-item-icon):not(.close-icon):not(.help-icon)",
+			"fixture": "bases.properties-menu.back-button",
+			"pick": ".bases-toolbar-properties-menu .clickable-icon:not(.bases-toolbar-menu-item-icon):not(.close-icon):not(.help-icon)",
+			"area": "Bases",
+			"subarea": "Properties popup > Edit property page",
+			"size": [
+				28,
+				24.9
+			],
+			"where": {
+				"view": "Edit property page",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"The arrow on a row"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/close-x-properties-popup-of-a-base-edit-property-page",
+			"name": "Close ×",
+			"title": "Close ×, Properties popup of a base, Edit property page",
+			"selector": ".bases-toolbar-properties-menu .close-icon",
+			"fixture": "bases.properties-menu.back-button",
+			"pick": ".bases-toolbar-properties-menu .close-icon",
+			"area": "Bases",
+			"subarea": "Properties popup > Edit property page",
+			"size": [
+				24,
+				24.9
+			],
+			"where": {
+				"view": "Edit property page",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"The arrow on a row"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/back-button-shows-the-page-name-properties-popup-of-a-base-edit-property-page",
+			"name": "Back button (shows the page name)",
+			"title": "Back button (shows the page name), Properties popup of a base, Edit property page",
+			"selector": ".bases-toolbar-properties-menu .back-button",
+			"fixture": "bases.properties-menu.back-button",
+			"pick": ".bases-toolbar-properties-menu .back-button",
+			"area": "Bases",
+			"subarea": "Properties popup > Edit property page",
+			"size": [
+				158,
+				24.9
+			],
+			"where": {
+				"view": "Edit property page",
+				"steps": [
+					"Open a base",
+					"Properties",
+					"The arrow on a row"
+				],
+				"region": "top center"
+			}
+		},
+		{
 			"id": "button/column-heading-on-every-column-base-table",
 			"name": "Column heading, on every column",
 			"title": "Column heading, on every column, Base, table",
@@ -61517,75 +61593,6 @@
 					"Properties",
 					"Type in the search field"
 				]
-			}
-		},
-		{
-			"id": "button/more-three-dots-icon-properties-popup-of-a-base-edit-property-page",
-			"name": "More",
-			"title": "More (three dots) icon, Properties popup of a base, Edit property page",
-			"selector": ".bases-toolbar-properties-menu .clickable-icon:not(.bases-toolbar-menu-item-icon):not(.close-icon):not(.help-icon)",
-			"fixture": "bases.properties-menu.back-button",
-			"pick": ".bases-toolbar-properties-menu .clickable-icon:not(.bases-toolbar-menu-item-icon):not(.close-icon):not(.help-icon)",
-			"area": "Bases",
-			"subarea": "Properties popup > Edit property page",
-			"size": [
-				28,
-				24.9
-			],
-			"where": {
-				"view": "Edit property page",
-				"steps": [
-					"Open a base",
-					"Properties",
-					"The arrow on a row"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/close-x-properties-popup-of-a-base-edit-property-page",
-			"name": "Close ×",
-			"title": "Close ×, Properties popup of a base, Edit property page",
-			"selector": ".bases-toolbar-properties-menu .close-icon",
-			"fixture": "bases.properties-menu.back-button",
-			"pick": ".bases-toolbar-properties-menu .close-icon",
-			"area": "Bases",
-			"subarea": "Properties popup > Edit property page",
-			"size": [
-				24,
-				24.9
-			],
-			"where": {
-				"view": "Edit property page",
-				"steps": [
-					"Open a base",
-					"Properties",
-					"The arrow on a row"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/back-button-shows-the-page-name-properties-popup-of-a-base-edit-property-page",
-			"name": "Back button (shows the page name)",
-			"title": "Back button (shows the page name), Properties popup of a base, Edit property page",
-			"selector": ".bases-toolbar-properties-menu .back-button",
-			"fixture": "bases.properties-menu.back-button",
-			"pick": ".bases-toolbar-properties-menu .back-button",
-			"area": "Bases",
-			"subarea": "Properties popup > Edit property page",
-			"size": [
-				158,
-				24.9
-			],
-			"where": {
-				"view": "Edit property page",
-				"steps": [
-					"Open a base",
-					"Properties",
-					"The arrow on a row"
-				],
-				"region": "top center"
 			}
 		},
 		{
@@ -61896,72 +61903,6 @@
 					"Group"
 				],
 				"region": "right"
-			}
-		},
-		{
-			"id": "button/show-all-or-hide-all-row-results-popup-of-a-base",
-			"name": "Show all or Hide all row",
-			"title": "Show all or Hide all row, Results popup of a base",
-			"selector": ".mod-actions .bases-toolbar-menu-item:where(:nth-child(1))",
-			"fixture": "qc.bases.results-page",
-			"pick": ".mod-actions .bases-toolbar-menu-item:where(:nth-child(1))",
-			"area": "Bases",
-			"subarea": "Results popup",
-			"size": [
-				210,
-				24.9
-			],
-			"where": {
-				"view": "Results popup of a base",
-				"steps": [
-					"Open a base",
-					"The results count"
-				],
-				"region": "middle center"
-			}
-		},
-		{
-			"id": "button/copy-to-clipboard-row-results-popup-of-a-base",
-			"name": "Copy to clipboard row",
-			"title": "Copy to clipboard row, Results popup of a base",
-			"selector": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(2))",
-			"fixture": "qc.bases.results-page",
-			"pick": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(2))",
-			"area": "Bases",
-			"subarea": "Results popup",
-			"size": [
-				210,
-				24.9
-			],
-			"where": {
-				"view": "Results popup of a base",
-				"steps": [
-					"Open a base",
-					"The results count"
-				],
-				"region": "bottom center"
-			}
-		},
-		{
-			"id": "button/export-csv-row-results-popup-of-a-base",
-			"name": "Export CSV... row",
-			"title": "Export CSV... row, Results popup of a base",
-			"selector": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(3))",
-			"fixture": "qc.bases.results-page",
-			"pick": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(3))",
-			"area": "Bases",
-			"subarea": "Results popup",
-			"size": [
-				210,
-				24.9
-			],
-			"where": {
-				"view": "Results popup of a base",
-				"steps": [
-					"Open a base",
-					"The results count"
-				],
-				"region": "bottom center"
 			}
 		},
 		{
@@ -62548,6 +62489,72 @@
 			}
 		},
 		{
+			"id": "button/show-all-or-hide-all-row-results-popup-of-a-base",
+			"name": "Show all or Hide all row",
+			"title": "Show all or Hide all row, Results popup of a base",
+			"selector": ".mod-actions .bases-toolbar-menu-item:where(:nth-child(1))",
+			"fixture": "qc.bases.results-page",
+			"pick": ".mod-actions .bases-toolbar-menu-item:where(:nth-child(1))",
+			"area": "Bases",
+			"subarea": "Results popup",
+			"size": [
+				210,
+				24.9
+			],
+			"where": {
+				"view": "Results popup of a base",
+				"steps": [
+					"Open a base",
+					"The results count"
+				],
+				"region": "middle center"
+			}
+		},
+		{
+			"id": "button/copy-to-clipboard-row-results-popup-of-a-base",
+			"name": "Copy to clipboard row",
+			"title": "Copy to clipboard row, Results popup of a base",
+			"selector": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(2))",
+			"fixture": "qc.bases.results-page",
+			"pick": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(2))",
+			"area": "Bases",
+			"subarea": "Results popup",
+			"size": [
+				210,
+				24.9
+			],
+			"where": {
+				"view": "Results popup of a base",
+				"steps": [
+					"Open a base",
+					"The results count"
+				],
+				"region": "bottom center"
+			}
+		},
+		{
+			"id": "button/export-csv-row-results-popup-of-a-base",
+			"name": "Export CSV... row",
+			"title": "Export CSV... row, Results popup of a base",
+			"selector": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(3))",
+			"fixture": "qc.bases.results-page",
+			"pick": ".bases-menu-group:where(:first-child) .bases-toolbar-menu-item:where(:nth-child(3))",
+			"area": "Bases",
+			"subarea": "Results popup",
+			"size": [
+				210,
+				24.9
+			],
+			"where": {
+				"view": "Results popup of a base",
+				"steps": [
+					"Open a base",
+					"The results count"
+				],
+				"region": "bottom center"
+			}
+		},
+		{
 			"id": "button/clear-x-search-field-of-a-dropdown-list-with-search-dropdown-list-in-a-base-popup",
 			"name": "Clear ×, search field of a dropdown list with search",
 			"title": "Clear ×, search field of a dropdown list with search, Dropdown list in a base popup",
@@ -62955,6 +62962,195 @@
 			}
 		},
 		{
+			"id": "button/canvas-settings-icon-canvas-controls",
+			"name": "Canvas settings",
+			"title": "Canvas settings icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Canvas settings']",
+			"fixture": "canvas.control-item",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Canvas settings']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/zoom-in-icon-canvas-controls",
+			"name": "Zoom in",
+			"title": "Zoom in icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Zoom in']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Zoom in']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/reset-zoom-icon-canvas-controls",
+			"name": "Reset zoom",
+			"title": "Reset zoom icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Reset zoom']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Reset zoom']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/zoom-to-fit-icon-canvas-controls",
+			"name": "Zoom to fit",
+			"title": "Zoom to fit icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label^='Zoom to fit']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label^='Zoom to fit']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/zoom-out-icon-canvas-controls",
+			"name": "Zoom out",
+			"title": "Zoom out icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Zoom out']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Zoom out']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/undo-icon-canvas-controls",
+			"name": "Undo",
+			"title": "Undo icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Undo']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Undo']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/redo-icon-canvas-controls",
+			"name": "Redo",
+			"title": "Redo icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Redo']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Redo']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/canvas-help-icon-canvas-controls",
+			"name": "Canvas help",
+			"title": "Canvas help icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Canvas help']",
+			"fixture": "command.canvas:new-file",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Canvas help']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/disable-read-only-icon-canvas-controls",
+			"name": "Disable read-only",
+			"title": "Disable read-only icon, Canvas controls",
+			"selector": ".canvas-control-group .canvas-control-item[aria-label='Disable read-only']",
+			"fixture": "view.type.canvas",
+			"pick": ".canvas-control-group .canvas-control-item[aria-label='Disable read-only']",
+			"area": "Canvas",
+			"subarea": "Controls",
+			"size": [
+				32,
+				32
+			],
+			"where": {
+				"view": "Canvas",
+				"steps": [
+					"Open a canvas"
+				],
+				"region": "top right"
+			}
+		},
+		{
 			"id": "button/copy-code-button-note-card-on-a-canvas",
 			"name": "Copy code",
 			"title": "Copy code button, Note card on a canvas",
@@ -63233,195 +63429,6 @@
 					"Open a canvas with a card whose file was deleted"
 				],
 				"region": "middle left"
-			}
-		},
-		{
-			"id": "button/canvas-settings-icon-canvas-controls",
-			"name": "Canvas settings",
-			"title": "Canvas settings icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Canvas settings']",
-			"fixture": "canvas.control-item",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Canvas settings']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/zoom-in-icon-canvas-controls",
-			"name": "Zoom in",
-			"title": "Zoom in icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Zoom in']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Zoom in']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/reset-zoom-icon-canvas-controls",
-			"name": "Reset zoom",
-			"title": "Reset zoom icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Reset zoom']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Reset zoom']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/zoom-to-fit-icon-canvas-controls",
-			"name": "Zoom to fit",
-			"title": "Zoom to fit icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label^='Zoom to fit']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label^='Zoom to fit']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/zoom-out-icon-canvas-controls",
-			"name": "Zoom out",
-			"title": "Zoom out icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Zoom out']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Zoom out']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/undo-icon-canvas-controls",
-			"name": "Undo",
-			"title": "Undo icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Undo']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Undo']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/redo-icon-canvas-controls",
-			"name": "Redo",
-			"title": "Redo icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Redo']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Redo']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/canvas-help-icon-canvas-controls",
-			"name": "Canvas help",
-			"title": "Canvas help icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Canvas help']",
-			"fixture": "command.canvas:new-file",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Canvas help']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/disable-read-only-icon-canvas-controls",
-			"name": "Disable read-only",
-			"title": "Disable read-only icon, Canvas controls",
-			"selector": ".canvas-control-group .canvas-control-item[aria-label='Disable read-only']",
-			"fixture": "view.type.canvas",
-			"pick": ".canvas-control-group .canvas-control-item[aria-label='Disable read-only']",
-			"area": "Canvas",
-			"subarea": "Controls",
-			"size": [
-				32,
-				32
-			],
-			"where": {
-				"view": "Canvas",
-				"steps": [
-					"Open a canvas"
-				],
-				"region": "top right"
 			}
 		},
 		{
@@ -65413,27 +65420,6 @@
 					"Click an annotation"
 				],
 				"region": "middle center"
-			}
-		},
-		{
-			"id": "button/form-button-pdf-form",
-			"name": "Form",
-			"title": "Form button, PDF form",
-			"selector": ".xfaField button",
-			"fixture": "qc.pdf.xfa",
-			"pick": ".xfaField button",
-			"area": "PDF viewer",
-			"subarea": "Form",
-			"size": [
-				283.3,
-				55.8
-			],
-			"where": {
-				"view": "PDF",
-				"steps": [
-					"Open a PDF that has an XFA form"
-				],
-				"region": "top left"
 			}
 		},
 		{
@@ -98176,78 +98162,6 @@
 			}
 		},
 		{
-			"id": "button/add-filter-button-display-sheet-of-a-base-phone",
-			"name": "Add filter",
-			"title": "Add filter button, Display sheet of a base (phone)",
-			"selector": ".mod-sheet .text-icon-button:where(:nth-child(1))",
-			"fixture": "mobile.phone.bases-filter",
-			"pick": ".mod-sheet .text-icon-button:where(:nth-child(1))",
-			"match": 1,
-			"area": "Phone",
-			"subarea": "Display sheet of a base",
-			"phone": true,
-			"size": [
-				96.5,
-				44
-			],
-			"where": {
-				"view": "Display sheet of a base",
-				"steps": [
-					"Open a base on a phone",
-					"The Display icon"
-				],
-				"region": "middle left"
-			}
-		},
-		{
-			"id": "button/add-filter-group-button-display-sheet-of-a-base-phone",
-			"name": "Add filter group",
-			"title": "Add filter group button, Display sheet of a base (phone)",
-			"selector": ".bases-toolbar-display-menu .text-icon-button + .text-icon-button",
-			"fixture": "mobile.phone.bases-filter",
-			"pick": ".bases-toolbar-display-menu .text-icon-button + .text-icon-button",
-			"match": 1,
-			"area": "Phone",
-			"subarea": "Display sheet of a base",
-			"phone": true,
-			"size": [
-				132.8,
-				44
-			],
-			"where": {
-				"view": "Display sheet of a base",
-				"steps": [
-					"Open a base on a phone",
-					"The Display icon"
-				],
-				"region": "middle center"
-			}
-		},
-		{
-			"id": "button/back-arrow-display-sheet-of-a-base-phone",
-			"name": "Back arrow",
-			"title": "Back arrow, Display sheet of a base (phone)",
-			"selector": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back.clickable-icon",
-			"fixture": "mobile.phone.bases-filter",
-			"pick": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back.clickable-icon",
-			"area": "Phone",
-			"subarea": "Display sheet of a base",
-			"phone": true,
-			"size": [
-				44,
-				44
-			],
-			"where": {
-				"view": "Display sheet of a base",
-				"steps": [
-					"Open a base on a phone",
-					"The Display icon",
-					"Any entry"
-				],
-				"region": "top left"
-			}
-		},
-		{
 			"id": "button/done-check-mark-display-sheet-of-a-base-phone",
 			"name": "Done check mark",
 			"title": "Done check mark, Display sheet of a base (phone)",
@@ -98265,56 +98179,10 @@
 				"view": "Display sheet of a base",
 				"steps": [
 					"Open a base on a phone",
-					"The Display icon"
+					"The Display icon",
+					"Any entry"
 				],
 				"region": "top right"
-			}
-		},
-		{
-			"id": "button/remove-filter-x-icon-on-a-filter-row-display-sheet-of-a-base-phone",
-			"name": "Remove filter × on a filter row",
-			"title": "Remove filter × icon on a filter row, Display sheet of a base (phone)",
-			"selector": ".bases-toolbar-display-menu .filter-row-actions .clickable-icon",
-			"fixture": "mobile.phone.bases-filter",
-			"pick": ".bases-toolbar-display-menu .filter-row-actions .clickable-icon",
-			"match": 1,
-			"area": "Phone",
-			"subarea": "Display sheet of a base",
-			"phone": true,
-			"size": [
-				44,
-				44
-			],
-			"where": {
-				"view": "Display sheet of a base",
-				"steps": [
-					"Open a base on a phone",
-					"The Display icon"
-				],
-				"region": "top right"
-			}
-		},
-		{
-			"id": "button/fold-arrow-on-every-section-heading-display-sheet-of-a-base-phone",
-			"name": "Fold arrow on every section heading",
-			"title": "Fold arrow on every section heading, Display sheet of a base (phone)",
-			"selector": ".bases-toolbar-display-menu .tree-item-icon",
-			"fixture": "mobile.phone.bases-filter",
-			"pick": ".bases-toolbar-display-menu .tree-item-icon",
-			"area": "Phone",
-			"subarea": "Display sheet of a base",
-			"phone": true,
-			"size": [
-				10,
-				19.5
-			],
-			"where": {
-				"view": "Display sheet of a base",
-				"steps": [
-					"Open a base on a phone",
-					"The Display icon"
-				],
-				"region": "top left"
 			}
 		},
 		{
@@ -98433,24 +98301,148 @@
 			}
 		},
 		{
+			"id": "button/back-arrow-display-sheet-of-a-base-phone",
+			"name": "Back arrow",
+			"title": "Back arrow, Display sheet of a base (phone)",
+			"selector": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back.clickable-icon",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-menu-header .bases-toolbar-menu-header-back.clickable-icon",
+			"area": "Phone",
+			"subarea": "Display sheet of a base",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Display sheet of a base",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon",
+					"Any entry"
+				],
+				"region": "top left"
+			}
+		},
+		{
+			"id": "button/add-filter-button-display-sheet-of-a-base-phone",
+			"name": "Add filter",
+			"title": "Add filter button, Display sheet of a base, Filter page (phone)",
+			"selector": ".mod-sheet .text-icon-button:where(:nth-child(1))",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".mod-sheet .text-icon-button:where(:nth-child(1))",
+			"match": 1,
+			"area": "Phone",
+			"subarea": "Display sheet of a base, Filter page",
+			"phone": true,
+			"size": [
+				96.5,
+				44
+			],
+			"where": {
+				"view": "Display sheet of a base, Filter page",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon",
+					"Filter"
+				],
+				"region": "middle left"
+			}
+		},
+		{
+			"id": "button/add-filter-group-button-display-sheet-of-a-base-phone",
+			"name": "Add filter group",
+			"title": "Add filter group button, Display sheet of a base, Filter page (phone)",
+			"selector": ".bases-toolbar-display-menu .text-icon-button + .text-icon-button",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-display-menu .text-icon-button + .text-icon-button",
+			"match": 1,
+			"area": "Phone",
+			"subarea": "Display sheet of a base, Filter page",
+			"phone": true,
+			"size": [
+				132.8,
+				44
+			],
+			"where": {
+				"view": "Display sheet of a base, Filter page",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon",
+					"Filter"
+				],
+				"region": "middle center"
+			}
+		},
+		{
+			"id": "button/remove-filter-x-icon-on-a-filter-row-display-sheet-of-a-base-phone",
+			"name": "Remove filter × on a filter row",
+			"title": "Remove filter × icon on a filter row, Display sheet of a base, Filter page (phone)",
+			"selector": ".bases-toolbar-display-menu .filter-row-actions .clickable-icon",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-display-menu .filter-row-actions .clickable-icon",
+			"match": 1,
+			"area": "Phone",
+			"subarea": "Display sheet of a base, Filter page",
+			"phone": true,
+			"size": [
+				44,
+				44
+			],
+			"where": {
+				"view": "Display sheet of a base, Filter page",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon",
+					"Filter"
+				],
+				"region": "top right"
+			}
+		},
+		{
+			"id": "button/fold-arrow-on-every-section-heading-display-sheet-of-a-base-phone",
+			"name": "Fold arrow on every section heading",
+			"title": "Fold arrow on every section heading, Display sheet of a base, Filter page (phone)",
+			"selector": ".bases-toolbar-display-menu .tree-item-icon",
+			"fixture": "mobile.phone.bases-filter",
+			"pick": ".bases-toolbar-display-menu .tree-item-icon",
+			"area": "Phone",
+			"subarea": "Display sheet of a base, Filter page",
+			"phone": true,
+			"size": [
+				10,
+				19.5
+			],
+			"where": {
+				"view": "Display sheet of a base, Filter page",
+				"steps": [
+					"Open a base on a phone",
+					"The Display icon",
+					"Filter"
+				],
+				"region": "top left"
+			}
+		},
+		{
 			"id": "button/arrow-on-a-row-display-sheet-of-a-base-phone",
 			"name": "Arrow on a row",
-			"title": "Arrow on a row, Display sheet of a base (phone)",
+			"title": "Arrow on a row, Display sheet of a base, Properties page (phone)",
 			"selector": ".bases-toolbar-display-menu .suggestion-item .bases-toolbar-menu-item-icon.clickable-icon",
 			"fixture": "mobile.phone.bases-properties",
 			"pick": ".bases-toolbar-display-menu .suggestion-item .bases-toolbar-menu-item-icon.clickable-icon",
 			"area": "Phone",
-			"subarea": "Display sheet of a base",
+			"subarea": "Display sheet of a base, Properties page",
 			"phone": true,
 			"size": [
 				26,
 				26
 			],
 			"where": {
-				"view": "Display sheet of a base",
+				"view": "Display sheet of a base, Properties page",
 				"steps": [
 					"Open a base on a phone",
-					"The Display icon"
+					"The Display icon",
+					"Properties"
 				],
 				"region": "top right"
 			}
@@ -98458,18 +98450,19 @@
 		{
 			"id": "button/clear-x-search-field-display-sheet-of-a-base-phone",
 			"name": "Clear ×, search field",
-			"title": "Clear ×, search field, Display sheet of a base (phone)",
+			"title": "Clear ×, search field, Display sheet of a base, Properties page (phone)",
 			"selector": ".bases-toolbar-display-menu .search-input-clear-button",
 			"fixture": "buttons.phone.display-sheet",
 			"pick": "[data-capture-place~=\"clear-x-search-field-display-sheet-of-a-base-phone\"]",
 			"area": "Phone",
-			"subarea": "Display sheet of a base",
+			"subarea": "Display sheet of a base, Properties page",
 			"phone": true,
 			"where": {
-				"view": "Display sheet of a base",
+				"view": "Display sheet of a base, Properties page",
 				"steps": [
 					"Open a base on a phone",
 					"The Display icon",
+					"Properties",
 					"Type in the search field"
 				]
 			}
@@ -99695,6 +99688,29 @@
 			}
 		},
 		{
+			"id": "button/restore-default-icon-indent-visual-width-row-settings-editor-phone",
+			"name": "Restore default, Indent visual width",
+			"title": "Restore default icon, Indent visual width row, Settings > Editor (phone)",
+			"selector": ".is-phone .setting-item-control .clickable-icon[aria-label='Restore default']",
+			"fixture": "mobile.phone.settings-page",
+			"pick": ".is-phone .setting-item-control .clickable-icon[aria-label='Restore default']",
+			"area": "Phone",
+			"subarea": "Settings > Editor",
+			"phone": true,
+			"size": [
+				28,
+				28
+			],
+			"where": {
+				"view": "Editor",
+				"steps": [
+					"Open Settings on a phone",
+					"Editor"
+				],
+				"region": "bottom left"
+			}
+		},
+		{
 			"id": "button/new-tab-icon-tab-switcher-phone",
 			"name": "New tab",
 			"title": "New tab (+) icon, Tab switcher (phone)",
@@ -99819,29 +99835,6 @@
 					"Tap the Tabs icon on a phone"
 				],
 				"region": "bottom center"
-			}
-		},
-		{
-			"id": "button/restore-default-icon-indent-visual-width-row-settings-editor-phone",
-			"name": "Restore default, Indent visual width",
-			"title": "Restore default icon, Indent visual width row, Settings > Editor (phone)",
-			"selector": ".is-phone .setting-item-control .clickable-icon[aria-label='Restore default']",
-			"fixture": "mobile.phone.settings-page",
-			"pick": ".is-phone .setting-item-control .clickable-icon[aria-label='Restore default']",
-			"area": "Phone",
-			"subarea": "Settings > Editor",
-			"phone": true,
-			"size": [
-				28,
-				28
-			],
-			"where": {
-				"view": "Editor",
-				"steps": [
-					"Open Settings on a phone",
-					"Editor"
-				],
-				"region": "bottom left"
 			}
 		},
 		{
@@ -103405,24 +103398,6 @@
 			}
 		},
 		{
-			"id": "button/restore-default-icon-indent-visual-width-row-settings-editor-tablet",
-			"name": "Restore default, Indent visual width",
-			"title": "Restore default icon, Indent visual width row, Settings > Editor (tablet)",
-			"selector": ".is-tablet .setting-item-control .clickable-icon[aria-label='Restore default']",
-			"fixture": "mobile.tablet.settings-page",
-			"pick": ".is-tablet .setting-item-control .clickable-icon[aria-label='Restore default']",
-			"area": "Tablet",
-			"subarea": "Settings > Editor",
-			"phone": true,
-			"where": {
-				"view": "Editor",
-				"steps": [
-					"Open Settings on a tablet",
-					"Editor"
-				]
-			}
-		},
-		{
 			"id": "button/clear-x-settings-window-search-field-tablet",
 			"name": "Clear ×",
 			"title": "Clear ×, Settings window, search field (tablet)",
@@ -103565,6 +103540,24 @@
 					"Tap the Tabs icon on a tablet"
 				],
 				"region": "bottom center"
+			}
+		},
+		{
+			"id": "button/restore-default-icon-indent-visual-width-row-settings-editor-tablet",
+			"name": "Restore default, Indent visual width",
+			"title": "Restore default icon, Indent visual width row, Settings > Editor (tablet)",
+			"selector": ".is-tablet .setting-item-control .clickable-icon[aria-label='Restore default']",
+			"fixture": "mobile.tablet.settings-page",
+			"pick": ".is-tablet .setting-item-control .clickable-icon[aria-label='Restore default']",
+			"area": "Tablet",
+			"subarea": "Settings > Editor",
+			"phone": true,
+			"where": {
+				"view": "Editor",
+				"steps": [
+					"Open Settings on a tablet",
+					"Editor"
+				]
 			}
 		},
 		{

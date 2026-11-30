@@ -275,6 +275,56 @@ function layout(el: HTMLElement): void {
 	if (frame) frame.style.transform = `scale(${scale}) translate(${-left}px, ${-top}px)`;
 }
 
+// --- Rows that never move ------------------------------------------------------------------
+//
+// A row keeps one height from the moment it is made: the height its tallest element was
+// measured to need (heights/<page>.json, written by measure-heights.ts), and never less than
+// the plain row. So nothing on the page moves while elements are drawn, and "Copy" and "Where"
+// stay under the pointer. Should an element need more after all (a theme edit made it taller),
+// its row grows downward only, and the page is scrolled by as much when that row is above the
+// pointer: what is under the pointer still does not move.
+const ROW = 46;
+const reserved = (page: string, what: string) =>
+	Math.max(ROW, Math.ceil(data.heights?.[page]?.[what] ?? 0));
+/** Where the pointer is over the page, top to bottom, while it is over it. */
+let pointerY: number | undefined;
+main.addEventListener("pointermove", (e) => {
+	pointerY = e.clientY;
+});
+main.addEventListener("pointerleave", () => {
+	pointerY = undefined;
+});
+
+/** A new row of the height kept for it. */
+function rowOf(page: string, what: string, attrs: Record<string, string>): HTMLElement {
+	const height = reserved(page, what);
+	const row = h("div", { ...attrs, "data-what": what, "data-h": String(height) });
+	row.style.setProperty("--row-h", `${height}px`);
+	return row;
+}
+
+/** Gives a row the room its elements turned out to need, when that is more than it has. */
+function reserve(el: HTMLElement): void {
+	const row = el.closest<HTMLElement>(".row");
+	if (!row) return;
+	const need = Math.ceil(
+		Math.max(
+			ROW,
+			...[...row.querySelectorAll<HTMLElement>(".cell")].map(
+				(c) => Number.parseFloat(c.style.height) || 0,
+			),
+		),
+	);
+	// What it has needed at most, for measure-heights.ts to read.
+	row.dataset.need = String(Math.max(Number(row.dataset.need ?? 0), need));
+	const have = Number(row.dataset.h);
+	if (need <= have) return;
+	const bottom = row.getBoundingClientRect().bottom;
+	row.dataset.h = String(need);
+	row.style.setProperty("--row-h", `${need}px`);
+	if (bottom <= (pointerY ?? main.getBoundingClientRect().top)) main.scrollTop += need - have;
+}
+
 /** One live element under one side's theme. `size` is its known size, to hold its room. */
 function cell(
 	page: string,
@@ -297,9 +347,10 @@ function cell(
 		el.dataset.note = hashOf(which) ? "no capture yet" : "this side cannot be read";
 		return h("div", { class: `live ${which}` }, el);
 	}
+	// Until it is drawn it holds a little room, inside the row's own.
 	const [w, hgt] = shown.size ?? [96, 30];
 	el.style.width = `${w + 2 * REACH}px`;
-	el.style.height = `${hgt + 2 * REACH}px`;
+	el.style.height = `${Math.min(hgt + 2 * REACH, reserved(page, what))}px`;
 	onScreen.observe(el);
 	ahead.observe(el);
 	nearby.observe(el);
@@ -379,6 +430,7 @@ addEventListener(
 		}
 		delete el.dataset.note;
 		layout(el);
+		reserve(el);
 		el.classList.add("ready");
 		// A type's picture that has just drawn holds what its switches say.
 		const what = el.dataset.what ?? "";
@@ -731,7 +783,7 @@ function typeRow(page: PageData, type: TypeData): HTMLElement {
 	const what = `type/${type.id}`;
 	const on = held.get(type.id) ?? new Set<string>();
 	held.set(type.id, on);
-	const row = h("div", { class: "row type" });
+	const row = rowOf(page.id, what, { class: "row type" });
 	const states = type.states.map((s) => {
 		// Named exactly as CSS names it: ":hover", ":disabled", ".is-active".
 		const chip = h(
@@ -760,13 +812,12 @@ function typeRow(page: PageData, type: TypeData): HTMLElement {
 
 /** One use of the component: label, the live element under each theme, Copy, Where. */
 function placeRow(page: PageData, place: PlaceData): HTMLElement {
-	const row = h(
-		"div",
-		{
-			class: "row",
-			id: `row-${place.id.replace("/", "--")}`,
-			"data-label": place.name.toLowerCase(),
-		},
+	const row = rowOf(page.id, `place/${place.id}`, {
+		class: "row",
+		id: `row-${place.id.replace("/", "--")}`,
+		"data-label": place.name.toLowerCase(),
+	});
+	row.append(
 		h("span", { class: "label" }, place.name),
 		cell(page.id, `place/${place.id}`, place, "left"),
 		cell(page.id, `place/${place.id}`, place, "right"),

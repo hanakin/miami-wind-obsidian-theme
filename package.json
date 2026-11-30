@@ -15,6 +15,7 @@
 		"build": "bun scripts/build.ts",
 		"workbench": "bun --bun vite --config workbench/app/vite.config.ts",
 		"workbench:pages": "bun workbench/app/import-inventory.ts",
+		"workbench:heights": "bun workbench/app/measure-heights.ts",
 		"check:css": "bun scripts/check-css.ts",
 		"check:organization": "bun workbench/app/check-organization.ts",
 		"compare": "bun workbench/compare/cli.ts",
