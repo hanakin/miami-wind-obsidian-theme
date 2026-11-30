@@ -114,8 +114,21 @@ const hidden = Object.entries(previous?.places ?? {}).filter(
 const hoverItems = (s: Scene): ItemDef[] =>
 	hidden.flatMap(([id, list]) => {
 		const item = s.items.find((i) => i.id === list.find((f) => !f.startsWith("buttons.hover.")));
-		if (!item || item.pointer) return [];
-		const only = marked({ ...item, id: `buttons.hover.${id}` }, id);
+		// (Not in a frame: the place is in its document, not the page.)
+		if (!item || item.pointer || entries.get(item.id)?.frameFile) return [];
+		const only = marked(
+			{
+				...item,
+				id: `buttons.hover.${id}`,
+				before: async (ctx) => {
+					await ctx.js(
+						"document.querySelector('.slides-close-btn')?.click(); document.querySelector('.lightbox .modal-close-button')?.click(); await sleep(400);",
+					);
+					await item.before?.(ctx);
+				},
+			},
+			id,
+		);
 		return [
 			{
 				...only,
@@ -131,7 +144,9 @@ const scenes: Scene[] = all
 	.filter((s) => s.items.length);
 const known = new Set([
 	...all.flatMap((s) => s.items.map((i) => i.id)),
-	...hidden.map(([id]) => `buttons.hover.${id}`),
+	...hidden
+		.filter(([, list]) => !list.some((f) => entries.get(f)?.frameFile))
+		.map(([id]) => `buttons.hover.${id}`),
 ]);
 
 const session = await launch({ noPointer: !!mobile, ...(mobile ? { mobile } : {}) });

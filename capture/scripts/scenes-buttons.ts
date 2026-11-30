@@ -1093,7 +1093,7 @@ const canvas: Scene = {
 			},
 			places: {
 				"save-pdf-location-icon-pdf-in-a-canvas-card":
-					".canvas-node-content.pdf-embed .clickable-icon[aria-label^='Save current position']",
+					".canvas-node-content.pdf-embed .pdf-toolbar-right > .clickable-icon:last-child",
 			},
 		},
 	],
@@ -1389,7 +1389,7 @@ const settings: Scene = {
 			"appearance",
 			async (ctx) => {
 				await ctx.js(
-					"app.vault.setConfig('interfaceFontFamily', 'Inter,Arial'); app.vault.setConfig('textFontFamily', 'Arial'); await sleep(300);",
+					"app.vault.setConfig('interfaceFontFamily', 'Liberation Sans,DejaVu Sans'); await sleep(300);",
 				);
 				const r = await markRow(ctx, "Interface font");
 				await press(ctx, r);
@@ -1405,6 +1405,8 @@ const settings: Scene = {
 				await press(ctx, r);
 				await ctx.sleep(900);
 				await typeIn(ctx, ".setting-page-content .search-input-container input", "a");
+				// (The fonts stay out of the other pages.)
+				await ctx.js("app.vault.setConfig('interfaceFontFamily', ''); await sleep(300);");
 			},
 			{ "clear-x-search-field-settings-appearance-font": "" },
 		),
