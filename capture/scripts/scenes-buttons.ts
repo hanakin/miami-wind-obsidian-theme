@@ -1620,7 +1620,6 @@ const pluginPage = (
 	target: BUTTONS,
 	before,
 	places,
-	trim: LIST,
 	...extra,
 });
 
@@ -1642,7 +1641,7 @@ const communityOffline: Scene = {
 				before: async (ctx) => {
 					await ctx.js(OFFLINE);
 					await browser(ctx, kind);
-					await waitFor(ctx, ".mod-community-modal .button-container button", 15000);
+					await waitFor(ctx, ".mod-community-modal .button-container button", 40000);
 				},
 				places: { [`retry-button-community-${kind}s-browser`]: "" },
 				note: "The list download fails (the app's network goes through a dead proxy for this).",
@@ -1723,7 +1722,6 @@ const community: Scene = {
 				await press(ctx, ".community-modal-button-container button", "Donate");
 			},
 			dialogPlaces("donate-dialog", { "done-button": "Done" }),
-			{ trim: LIST },
 		),
 		{
 			id: "buttons.settings.plugin-updates",
@@ -2803,7 +2801,12 @@ const footnotes: Scene = {
 					`${pane("footnotes")} .footnote-content p, ${pane("footnotes")} .footnote-content`,
 				);
 				await ctx.sleep(900);
+				// Editing starts with the caret in the blocks: they only render without it.
 				if (part === "highlight") await inHighlight(ctx);
+				else
+					await ctx.js(
+						"app.workspace.activeEditor?.editor?.setCursor({ line: 0, ch: 0 }); await sleep(900);",
+					);
 			},
 			auto: "-footnotes-pane-editing$",
 		},
@@ -3336,6 +3339,28 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 					"const e = [...document.querySelectorAll('.setting-page-content .setting-item')].find((x) => /^Add a command/.test(x.textContent.trim())); e.scrollIntoView({ block: 'center' }); await sleep(300); e.click(); await sleep(800);",
 				);
 			}),
+			prompt("choose-file", "clear-x-choose-file-to-insert-prompt", async (ctx) => {
+				await note(ctx, "Markdown/Links.md", "live");
+				await ctx.js("app.shareReceiver.handleShareText('Shared text'); await sleep(900);");
+				await pressItem(ctx, "Choose");
+			}),
+			item(
+				"open-link-notice",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await asMobileApp(ctx);
+					await ctx.js(
+						"app.internalPlugins.getPluginById('webviewer').instance.openUrl('sample:not-a-web-page', false); await sleep(900);",
+					);
+				},
+				{
+					[`settings-button-on-the-open-link-notice-notice-${size}`]: {
+						sel: ".notice-cta",
+						text: "Settings",
+					},
+				},
+				{ target: ".notice:has(.notice-cta)" },
+			),
 			prompt("quick-action", "clear-x-mobile-quick-action-prompt", async (ctx) => {
 				await mobileClear(ctx);
 				await ctx.command("mobile:quick-action");
@@ -3618,9 +3643,9 @@ const startup: Scene = {
 			),
 			before: async (ctx) => {
 				await startNormally(ctx);
-				// Obsidian asks itself whether updates are off (they are, here): the answer is no once.
+				// The update check's answer, once: this installer needs a manual update.
 				await ctx.page.addInitScript(
-					"try { if (localStorage.getItem('capManual')) { localStorage.removeItem('capManual'); const ipc = require('electron').ipcRenderer; const o = ipc.sendSync; ipc.sendSync = function (c, ...a) { return c === 'disable-update' && !a.length ? false : o.call(ipc, c, ...a); }; } } catch {}",
+					"try { if (localStorage.getItem('capManual')) { localStorage.removeItem('capManual'); const ipc = require('electron').ipcRenderer; const o = ipc.sendSync; ipc.sendSync = function (c, ...a) { return c === 'update' ? 'update-manual-required' : o.call(ipc, c, ...a); }; } } catch {}",
 				);
 				await ctx.page.evaluate(
 					"localStorage.setItem('capManual', '1'); setTimeout(() => location.reload(), 50)",
@@ -3634,8 +3659,7 @@ const startup: Scene = {
 				await ctx.page.evaluate(INPAGE);
 				await ctx.sleep(600);
 			},
-			synthetic: "the app is told that updates are not off",
-			note: "Shown at every start of an installer this old with updates on.",
+			synthetic: "the update check answers that a manual update is needed",
 		},
 		startItem(
 			"slow-notice",
@@ -3757,7 +3781,7 @@ const chooser: Scene = {
 };
 
 export function buttonScenes(): Scene[] {
-	return [
+	const scenes = [
 		communityOffline,
 		panes,
 		results,
@@ -3785,4 +3809,19 @@ export function buttonScenes(): Scene[] {
 		mobileStartup("phone"),
 		mobileStartup("tablet"),
 	];
+	// The pointer does not stay on what a step clicked (it would show hovered), except where it is the
+	// point: hovered items, and page previews, which close when it leaves them.
+	const park = (item: ItemDef): ItemDef => {
+		const before = item.before;
+		if (!before || item.pointer || item.target === POPOVER) return item;
+		return {
+			...item,
+			before: async (ctx) => {
+				await before(ctx);
+				await ctx.page.mouse.move(await ctx.js<number>("return Math.round(innerWidth / 2);"), 1);
+				await ctx.sleep(250);
+			},
+		};
+	};
+	return scenes.map((s) => ({ ...s, items: s.items.map(park) }));
 }

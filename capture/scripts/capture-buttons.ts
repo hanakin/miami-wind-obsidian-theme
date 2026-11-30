@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { liveSelector, normSelector } from "./css.ts";
 import { closeExtraPages, pageFor, restoreLayout, snapshotLayout } from "./discover.ts";
 import { type CaptureOut, ensureDirs, install, makeCtx, runScene } from "./engine.ts";
-import { close, launch, leaveMobile, verifyIsolation, WORK } from "./obsidian.ts";
+import { close, launch, leaveMobile, SCREENSHOTS, verifyIsolation } from "./obsidian.ts";
 import { CAPTURE, themeSelectors } from "./plan.ts";
 import { buttonScenes } from "./scenes-buttons.ts";
 import type { Ctx, FixtureEntry, ItemDef, Scene } from "./types.ts";
@@ -76,7 +76,7 @@ function marked(item: ItemDef): ItemDef {
 
 const out: CaptureOut = {
 	fixturesDir: DIR,
-	screenshotsDir: join(WORK, "screenshots-buttons"),
+	screenshotsDir: SCREENSHOTS,
 	version: checklist.obsidianVersion,
 	live: themeSelectors().map((t) => {
 		const l = liveSelector(t.selector);
