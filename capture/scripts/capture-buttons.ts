@@ -2,7 +2,9 @@
 // (capture/fixtures-buttons.json) and files (capture/fixtures-buttons/). The main set is not touched.
 // Paths in the list are relative to capture/fixtures/, as in fixtures.json, so the replay reads both.
 // In a fixture, every place it shows carries data-capture-place="<workbench place id> ...".
-// Usage: bun run capture:buttons [--mobile phone|tablet] [--only <id prefix>]...
+// --hover (after a full run) adds one fixture per place that only shows while something around it is
+// hovered: that part held in :hover (buttons.hover.<place>).
+// Usage: bun run capture:buttons [--mobile phone|tablet | --hover] [--only <id prefix>]...
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -16,6 +18,8 @@ import type { Ctx, FixtureEntry, ItemDef, Scene } from "./types.ts";
 
 type Entry = FixtureEntry & {
 	places: string[];
+	/** The ones that show at rest in it. */
+	visible: string[];
 	/** The document of the frame the places are in (selectors match in there, not from the page). */
 	frameFile?: string;
 };
@@ -50,21 +54,26 @@ const checklist = JSON.parse(readFileSync(`${CAPTURE}checklist.json`, "utf8")) a
 /** Frame documents of the items that have one, by item. */
 const frames = new Map<string, string>();
 
+/** The places that show at rest, by item. */
+const visible = new Map<string, string[]>();
+
 /** The item with its places marked in the page before the snapshot. */
-function marked(item: ItemDef): ItemDef {
+function marked(item: ItemDef, one?: string): ItemDef {
 	const auto = item.auto ? new RegExp(item.auto) : undefined;
 	const asks = places
 		.filter((p) => item.places?.[p.id] !== undefined || auto?.test(p.id))
+		.filter((p) => !one || p.id === one)
 		.map((p) => [p.id, p.selector, item.places?.[p.id] ?? ""]);
 	if (!asks.length) return item;
 	return {
 		...item,
 		before: async (ctx: Ctx) => {
 			await item.before?.(ctx);
-			await ctx.js(
-				"const [asks, target] = arg; const root = await cap.locate(target, true); const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; for (const d of docs) for (const e of d.querySelectorAll('[data-capture-place]')) e.removeAttribute('data-capture-place'); for (const [id, sel, at] of asks) { let list = []; if (at) { const e = cap.find(at); if (e?.matches(sel)) list = [e]; } else for (const d of docs) for (const e of d.querySelectorAll(d === document ? sel : sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, '.mod-inside-iframe'))) if (d !== document || !root || root.contains(e)) list.push(e); const e = list.find((x) => x.getClientRects().length) ?? list[0]; if (e) e.setAttribute('data-capture-place', ((e.getAttribute('data-capture-place') ?? '') + ' ' + id).trim()); }",
-				[asks, item.target],
+			const seen = await ctx.js<string[]>(
+				"const [asks, target, hover] = arg; const seen = []; const shows = (x) => { if (!x.getClientRects().length || getComputedStyle(x).visibility === 'hidden') return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; }; const root = await cap.locate(target, true); const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; for (const d of docs) for (const e of d.querySelectorAll('[data-capture-place]')) e.removeAttribute('data-capture-place'); for (const [id, sel, at] of asks) { let list = []; if (at) { const e = cap.find(at); if (e?.matches(sel)) list = [e]; } else for (const d of docs) for (const e of d.querySelectorAll(d === document ? sel : sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, '.mod-inside-iframe'))) if (d !== document || !root || root.contains(e)) list.push(e); const e = list.sort((a, b) => shows(b) - shows(a))[0]; if (!e) continue; e.setAttribute('data-capture-place', ((e.getAttribute('data-capture-place') ?? '') + ' ' + id).trim()); if (shows(e) === 2) seen.push(id); if (hover) { let at = null; const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length) walk(r.cssRules); if (at || !r.selectorText?.includes(':hover') || !r.style || !(r.style.opacity || r.style.display || r.style.visibility)) continue; for (const part of r.selectorText.split(/,(?![^(]*\\))/)) { const i = part.indexOf(':hover'); if (i < 0) continue; let hit = null; try { for (let a = e; a && !hit; a = a.parentElement) if (a.matches(part.replaceAll(':hover', '').trim()) && getComputedStyle(a).opacity !== '1' || a === e && a.matches(part.replaceAll(':hover', '').trim())) hit = a; if (hit) { const x = hit.closest(part.slice(0, i).trim()); if (x && x !== e && x !== hit) { at = x; break; } } } catch {} } } }; for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch {} } for (const x of document.querySelectorAll('[data-capture-hover]')) x.removeAttribute('data-capture-hover'); (at ?? e.parentElement).setAttribute('data-capture-hover', ''); e.scrollIntoView({ block: 'nearest' }); } } return seen;",
+				[asks, item.target, !!one],
 			);
+			visible.set(item.id, seen);
 			// An editor in a frame: its own document too, as XML, in <id>.frame.xhtml.
 			const frame = await ctx.js<string | null>(
 				"const f = [...document.querySelectorAll('.canvas-node iframe')].find((x) => x.contentDocument?.querySelector('[data-capture-place]')); if (!f) return null; const c = f.contentDocument.documentElement.cloneNode(true); for (const e of c.querySelectorAll('script, style, link')) e.remove(); return new XMLSerializer().serializeToString(c);",
@@ -95,8 +104,35 @@ const previous = existsSync(listPath)
 	: undefined;
 const entries = new Map((previous?.fixtures ?? []).map((f) => [f.id, f]));
 const failed = new Map((previous?.failed ?? []).map((f) => [f.id, f.error]));
-const scenes: Scene[] = buttonScenes().map((s) => ({ ...s, items: s.items.map(marked) }));
-const known = new Set(scenes.flatMap((s) => s.items.map((i) => i.id)));
+const hover = process.argv.includes("--hover");
+const all = buttonScenes();
+/** A place hidden at rest in every fixture that shows it: the item, with its revealing part hovered. */
+const hidden = Object.entries(previous?.places ?? {}).filter(
+	([id, list]) =>
+		!list.some((f) => f !== `buttons.hover.${id}` && entries.get(f)?.visible?.includes(id)),
+);
+const hoverItems = (s: Scene): ItemDef[] =>
+	hidden.flatMap(([id, list]) => {
+		const item = s.items.find((i) => i.id === list.find((f) => !f.startsWith("buttons.hover.")));
+		if (!item || item.pointer) return [];
+		const only = marked({ ...item, id: `buttons.hover.${id}` }, id);
+		return [
+			{
+				...only,
+				pseudo: ["hover"],
+				state: "hover",
+				pseudoOn: "[data-capture-hover]",
+				auto: undefined,
+			},
+		];
+	});
+const scenes: Scene[] = all
+	.map((s) => ({ ...s, items: hover ? hoverItems(s) : s.items.map((i) => marked(i)) }))
+	.filter((s) => s.items.length);
+const known = new Set([
+	...all.flatMap((s) => s.items.map((i) => i.id)),
+	...hidden.map(([id]) => `buttons.hover.${id}`),
+]);
 
 const session = await launch({ noPointer: !!mobile, ...(mobile ? { mobile } : {}) });
 try {
@@ -127,7 +163,10 @@ try {
 			if (r.error) failed.set(r.id, r.error);
 			if (!r.entry) continue;
 			const file = `${DIR}${r.entry.file}`;
-			const html = readFileSync(file, "utf8").replaceAll(/ data-cap-row="[^"]*"/g, "");
+			const html = readFileSync(file, "utf8").replaceAll(
+				/ data-cap-row="[^"]*"| data-capture-hover=""/g,
+				"",
+			);
 			writeFileSync(file, html);
 			const shown = new Set(
 				[...html.matchAll(/data-capture-place=(?:"|(?:&amp;)*&quot;)([^"&]*)/g)].flatMap((m) =>
@@ -160,6 +199,7 @@ try {
 						}
 					: {}),
 				places: [...shown].sort(),
+				visible: hover ? [...shown] : (visible.get(r.id) ?? []),
 				...(frame ? { frameFile: at(`${r.id}.frame.xhtml`) } : {}),
 			});
 		}
@@ -176,6 +216,13 @@ const fixtures = [...entries.values()]
 	.sort((a, b) => a.id.localeCompare(b.id));
 const byPlace: Record<string, string[]> = {};
 for (const f of fixtures) for (const p of f.places) byPlace[p] = [...(byPlace[p] ?? []), f.id];
+// The one that shows it visibly first (a fixture with its own hovered part before one at rest).
+for (const [p, ids] of Object.entries(byPlace))
+	byPlace[p] = ids.sort(
+		(a, b) =>
+			Number(entries.get(b)?.visible?.includes(p) ?? false) -
+			Number(entries.get(a)?.visible?.includes(p) ?? false),
+	);
 const list: ListFile = {
 	obsidianVersion: checklist.obsidianVersion,
 	generated: new Date().toISOString(),

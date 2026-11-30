@@ -2,7 +2,7 @@
 // scale 2), and for each placement of a component the red ring to draw around exactly that element.
 // Always the whole window (the whole screen on phone and tablet); Settings open in their own window.
 // Places on the same screen share one image.
-// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--ids <JSON list of places>] [--input <workbench-components.json>] [--out <dir>] [--preview <dir>] [--plan]
+// Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--ids <JSON list of places>] [--live] [--input <workbench-components.json>] [--out <dir>] [--preview <dir>] [--plan]
 // Runs the scenes the fixtures come from in its own isolated Obsidian (CAPTURE_INSTANCE=where-app) and
 // touches no fixture. Output: <out>/<Obsidian version>/ (default <work dir>/where): <screen>.png and
 // index.json. Not committed. --preview also writes each place with its ring drawn, to check by eye.
@@ -41,6 +41,9 @@ const SIGNATURE =
 /** In a page: a note card's editor on a canvas is a frame, whose document has no .canvas-node-content. */
 const IN_FRAME =
 	'const inFrame = (sel) => sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, ".mod-inside-iframe");';
+/** In a page: every scroll position and the amount of text, to tell whether a shot still holds. */
+const LAYOUT =
+	"JSON.stringify([document.body.innerText.length, [...document.querySelectorAll('*')].filter((e) => e.scrollTop || e.scrollLeft).map((e) => [Math.round(e.scrollTop), Math.round(e.scrollLeft)])])";
 const INPUT = join(
 	homedir(),
 	"Holocron/Other/Obsidian/LLM/wiki/Obsidian SME Knowledge/workbench-components.json",
@@ -53,6 +56,8 @@ const components = args("--component").length ? args("--component") : ["button"]
 const only = args("--only");
 const outRoot = args("--out")[0] ?? join(WORK, "where");
 const previewDir = args("--preview")[0];
+/** Take places from the extra button scenes alone, where they have one. */
+const liveOnly = process.argv.includes("--live");
 const idsFile = args("--ids")[0];
 const wantedIds = idsFile
 	? new Set(JSON.parse(readFileSync(idsFile, "utf8")) as string[])
@@ -184,17 +189,29 @@ for (const id of [...ids].sort()) {
 	});
 }
 await addFixtures();
+// Where the extra set was captured, its list says which of the items show a place.
+const buttonList = existsSync(`${CAPTURE}fixtures-buttons.json`)
+	? (
+			JSON.parse(readFileSync(`${CAPTURE}fixtures-buttons.json`, "utf8")) as {
+				places: Record<string, string[]>;
+			}
+		).places
+	: {};
 for (const item of buttonScenes().flatMap((scene) => scene.items)) {
 	const matching = item.auto ? new RegExp(item.auto) : undefined;
 	for (const p of todo) {
 		const id = p.id.replace("button/", "");
 		const target = item.places?.[id];
 		if (target === undefined && !matching?.test(id)) continue;
+		if (target === undefined && buttonList[id] && !buttonList[id].includes(item.id)) continue;
 		// Automatic ones look inside the item's target only.
 		p.live.set(item.id, target ?? { within: item.target });
 		p.fixtures.push(item.id);
 	}
 }
+
+if (liveOnly)
+	for (const p of todo) if (p.live.size) p.fixtures = p.fixtures.filter((f) => p.live.has(f));
 
 /** Every fixture that shows the place: its selector, tag and label on an element seen live. */
 async function addFixtures(): Promise<void> {
@@ -270,7 +287,7 @@ async function scan(
 									if (!list.length) return false;
 									t.innerHTML = tag;
 									const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
-									return [...list].some((e) => e.hasAttribute("data-capture-seen") && !e.closest("[data-capture-placeholder]") && (!want || sig(e) === want) && (own || !label || name(e) === label));
+									return [...list].some((e) => e.hasAttribute("data-capture-seen") && !e.closest("[data-capture-placeholder]") && (!want || sig(e) === want) && (own || !label || name(e) === label || (label.length >= 40 && name(e).startsWith(label))));
 								});
 							})(${JSON.stringify(html)}, ${JSON.stringify(maybe)})`,
 						)) as number[])
@@ -288,7 +305,7 @@ const checklist = JSON.parse(readFileSync(`${CAPTURE}checklist.json`, "utf8")) a
 	commands: CommandResult[];
 };
 /** The last shot of the screen as it now is; a scroll, steps or a forced hover since drop it. */
-const taken: { item?: string; page?: Page; shot?: Buffer } = {};
+const taken: { item?: string; page?: Page; shot?: Buffer; state?: string } = {};
 const pictures: Record<string, Picture> = {};
 const screens: Record<string, Screen> = {};
 const errors = new Map<string, string[]>();
@@ -463,7 +480,7 @@ async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]):
 		const scenes = scenesFor(layout);
 		// Scenes that show many places first, so they share screens; what one does not show is tried
 		// in its others.
-		for (let round = 0; round < 6; round++) {
+		for (let round = 0; round < 14; round++) {
 			const wanted = cover(mine.filter((p) => !pictures[p.id]));
 			if (!wanted.size) break;
 			for (const [id, list] of wanted) for (const p of list) p.tried.add(id);
@@ -552,12 +569,16 @@ async function prepare(page: Page, item: ItemDef): Promise<void> {
 
 interface Found {
 	visible: boolean;
+	/** Not partly under something (a scrolled pane's edge). */
+	whole: boolean;
 	why: string;
 	box: [number, number, number, number];
 	/** The open dialog, menu or popover it is in, if any. */
 	popups: [number, number, number, number][];
 	/** What it paints itself: its box when that shows, else its icon and text. */
 	own: [number, number, number, number][];
+	/** Its icon or text alone, for when its box reaches over its neighbors. */
+	tight: [number, number, number, number][];
 	/** What is drawn around it: icons, text, fields and filled buttons of others. */
 	near: [number, number, number, number][];
 	label: string;
@@ -584,7 +605,8 @@ async function pick(
 			const t = document.createElement("template");
 			t.innerHTML = tag;
 			const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
-			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label)) : live?.within ? [...document.querySelectorAll(sel), ...[...(cap.find(live.within)?.querySelectorAll('iframe') ?? [])].flatMap((f) => { try { return [...f.contentDocument.querySelectorAll(inFrame(sel))]; } catch { return []; } })].filter((e) => e.ownerDocument !== document || cap.find(live.within)?.contains(e)).sort((a, b) => Math.min(1, b.getClientRects().length) - Math.min(1, a.getClientRects().length)) : live ? [cap.find(live)].filter((e) => e?.matches(sel)) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+			const shows = (x) => { if (!x.getClientRects().length) return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; };
+			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label || (label.length >= 40 && name(e).startsWith(label)))) : live?.within ? [...document.querySelectorAll(sel), ...[...(cap.find(live.within)?.querySelectorAll('iframe') ?? [])].flatMap((f) => { try { return [...f.contentDocument.querySelectorAll(inFrame(sel))]; } catch { return []; } })].filter((e) => e.ownerDocument !== document || cap.find(live.within)?.contains(e)).sort((a, b) => shows(b) - shows(a)) : live ? [cap.find(live)].filter((e) => e?.matches(sel)) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
 			const inView = at && at[0] + at[2] > 0 && at[1] + at[3] > 0 && at[0] < vp[0] && at[1] < vp[1];
 			const far = (e) => { const r = e.getBoundingClientRect(); return Math.hypot((r.x + r.width / 2) / innerWidth - (at[0] + at[2] / 2) / vp[0], (r.y + r.height / 2) / innerHeight - (at[1] + at[3] / 2) / vp[1]); };
 			const shown = list.filter((e) => e.getClientRects().length);
@@ -595,7 +617,8 @@ async function pick(
 			// An editor in a frame (a note card's on a canvas): worked out in the frame, then moved to the window.
 			const D = e.ownerDocument, W = D.defaultView;
 			const r = e.getBoundingClientRect();
-			const hit = D.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+			const top = (x, y) => D.elementsFromPoint(x, y).find((z) => !z.matches(".canvas-node-content-blocker, .canvas-node-interaction-layer, .canvas-node-interaction-layer *"));
+			const hit = top(r.x + r.width / 2, r.y + r.height / 2);
 			let clear = 1;
 			for (let a = e; a; a = a.parentElement) clear *= Number(getComputedStyle(a).opacity);
 			const v = D === document ? cap.visibility(e) : { visible: !!e.getClientRects().length && clear > 0.05, reason: "hidden in its frame", unobscured: hit && (e === hit || e.contains(hit) || hit.contains(e)) ? 1 : 0, blockers: [hit?.className ?? "?"] };
@@ -624,7 +647,7 @@ async function pick(
 					}
 					if (skip && (skip === n || skip.contains(n) || n.contains(skip))) continue;
 					if (n.parentElement?.closest("svg")) continue;
-					if (n.matches("svg, img, input, select, textarea, video, audio") || (n.matches("button, .clickable-icon, .checkbox-container, .dropdown, [role=button], .tag, .multi-select-pill") && fill(n))) { const b = n.getBoundingClientRect(); if (seen(b, n) && !under(b)) out.push([n, b]); }
+					if (n.matches("svg, img, input, select, textarea, video, audio") || (n.matches("button, .clickable-icon, .checkbox-container, .dropdown, [role=button], .tag, .multi-select-pill, .canvas-color-picker-item") && fill(n))) { const b = n.getBoundingClientRect(); if (seen(b, n) && !under(b)) out.push([n, b]); }
 				}
 				// Only the parts on top, in 8 px tiles: not the page under a dialog or menu.
 				const tiles = [];
@@ -632,16 +655,23 @@ async function pick(
 					for (let ty = Math.max(b.top, r.top - 60); ty < Math.min(b.bottom, r.bottom + 60); ty += 8)
 						for (let tx = Math.max(b.left, r.left - 60); tx < Math.min(b.right, r.right + 60); tx += 8) {
 							const w = Math.min(8, b.right - tx), h = Math.min(8, b.bottom - ty);
-							const hit = D.elementFromPoint(tx + w / 2, ty + h / 2);
+							const hit = top(tx + w / 2, ty + h / 2);
 							if (!hit || hit === x || x.contains(hit) || hit.contains(x)) tiles.push([tx, ty, w, h]);
 						}
 				return tiles;
 			};
 			const inner = fill(e) ? [] : paints(e, null);
+			// When its box reaches over its neighbors: only its icon, also one drawn by a pseudo-element.
+			let tight = paints(e, null);
+			if (!tight.length) for (const pe of ["::after", "::before"]) {
+				const c = getComputedStyle(e, pe);
+				const w = parseFloat(c.width), h = parseFloat(c.height);
+				if (c.content !== "none" && c.content !== "normal" && w > 4 && h > 4 && w <= r.width && h <= r.height && !tight.length) tight = [[r.x + (r.width - w) / 2, r.y + (r.height - h) / 2, w, h]];
+			}
 			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
-			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), near: paints(D.body, e).map(move), visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
+			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
@@ -656,7 +686,7 @@ async function shoot(
 ): Promise<void> {
 	if (pictures[p.id]) return;
 	await page.evaluate(
-		"window.__where = null; document.querySelector('.vertical-tab-nav-item.is-active')?.scrollIntoView({ block: 'nearest' })",
+		"for (const n of document.querySelectorAll('.tooltip')) n.remove(); window.__where = null; document.querySelector('.vertical-tab-nav-item.is-active')?.scrollIntoView({ block: 'nearest' })",
 	);
 	let found = await pick(page, p, strict, fixture);
 	if (!found) return fail(p, fixture, "the named element is not in this window");
@@ -664,7 +694,7 @@ async function shoot(
 	let moved = false;
 	const forced: number[] = [];
 	try {
-		if (!found.visible) {
+		if (!found.visible || !found.whole) {
 			moved = true;
 			await page.evaluate('window.__where.scrollIntoView({ block: "center", inline: "nearest" })');
 			await Bun.sleep(400);
@@ -706,10 +736,15 @@ async function shoot(
 		if (dpr !== SCALE) throw new Error(`device scale ${dpr}`);
 		// Places of one item on an untouched screen share the shot itself.
 		if (moved || hover) taken.item = undefined;
-		const same = taken.item === fixture && taken.page === page;
+		const state = (await page.evaluate(LAYOUT)) as string;
+		const same = taken.item === fixture && taken.page === page && taken.state === state;
 		const shot = same && taken.shot ? taken.shot : await page.screenshot();
+		// The picture shows it where the ring goes: it did not move meanwhile.
+		const after = await pick(page, p, strict, fixture);
+		if (!after || after.box.some((v, i) => Math.abs(v - (found?.box[i] ?? 0)) > 1))
+			return fail(p, fixture, "it moved while the picture was taken");
 		// (What a forced hover showed is gone for the next place.)
-		if (!hover) Object.assign(taken, { item: fixture, page, shot });
+		if (!hover) Object.assign(taken, { item: fixture, page, shot, state });
 		pictures[p.id] = await record(shot, p, fixture, found, hover);
 	} finally {
 		for (const nodeId of forced)
@@ -733,11 +768,18 @@ interface Ring {
  * as fits without its line touching the element or anything drawn beside it.
  */
 function ringAround(f: Found): Ring {
+	const wide = ringOn(f.own, f);
+	if (!wide.touches || !f.tight.length) return wide;
+	const close = ringOn(f.tight, f);
+	return close.touches < wide.touches ? close : wide;
+}
+
+function ringOn(own: Box[], f: Found): Ring {
 	const [x0 = 0, y0 = 0, x1 = 0, y1 = 0] = [
-		Math.min(...f.own.map((b) => b[0])),
-		Math.min(...f.own.map((b) => b[1])),
-		Math.max(...f.own.map((b) => b[0] + b[2])),
-		Math.max(...f.own.map((b) => b[1] + b[3])),
+		Math.min(...own.map((b) => b[0])),
+		Math.min(...own.map((b) => b[1])),
+		Math.max(...own.map((b) => b[0] + b[2])),
+		Math.max(...own.map((b) => b[1] + b[3])),
 	];
 	const [w, h] = [x1 - x0, y1 - y0];
 	const half = RING.red / 2 + RING.edge;
@@ -756,10 +798,10 @@ function ringAround(f: Found): Ring {
 			touches: 0,
 		});
 	};
-	if (w <= h * 1.6) for (const gap of [7, 6, 5, 4, 3, 2]) circle(gap);
+	if (w <= h * 1.6 && Math.max(w, h) <= 60) for (const gap of [7, 6, 5, 4, 3, 2]) circle(gap);
 	for (const gap of [8, 7, 6, 5, 4, 3, 2, 1])
 		for (const round of [22, 14, 9, 6]) rounded(gap, round);
-	const others = [...f.near, ...f.own];
+	const others = [...f.near, ...own];
 	let best = shapes[0] as Ring;
 	let least = Number.POSITIVE_INFINITY;
 	for (const s of shapes) {

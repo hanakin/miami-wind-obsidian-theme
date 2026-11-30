@@ -2319,6 +2319,32 @@ const single: Scene = {
 };
 
 /** The canvas export's progress, in the small window Obsidian opens for it. */
+const popoutTab: Scene = {
+	id: "buttons.popout-tab",
+	surface: "window",
+	source: "buttons:popout",
+	window: "popout",
+	opener: async (main) => {
+		await main.open("Markdown/Links.md", "live");
+		await main.js(
+			"const l = app.workspace.openPopoutLeaf({ size: { width: 1000, height: 700 } }); await l.openFile(app.vault.getAbstractFileByPath('Markdown/Headings.md')); await sleep(1200);",
+		);
+	},
+	setup: async (ctx) => {
+		await ctx.sleep(800);
+	},
+	items: [
+		{
+			id: "buttons.popout-tab.window",
+			component: "workspace",
+			surface: "window",
+			target: "body",
+			full: true,
+			auto: "-pop-out-window-tab-bar$",
+		},
+	],
+};
+
 const exportProgress: Scene = {
 	id: "buttons.canvas-export",
 	surface: "window",
@@ -2399,6 +2425,16 @@ const VIEW_SLUGS: Record<string, string> = {
 };
 const baseText = (view: string): string =>
 	`filters:\n  and:\n    - file.inFolder("Buttons/Data")\nformulas:\n  broken: file.name.notAFunction()\nviews:\n  - ${VIEWS[view]}\n`;
+/**
+ * The places one part can show: an embedded PDF has its own toolbar buttons that looser selectors
+ * also match, and the fold arrow on the properties block is only in the note with broken properties.
+ */
+const partAuto = (part: string, where: string): string =>
+	part === "pdf"
+		? `^(edit-this-block-icon-on-an-embedded-pdf|open-link-icon).*${where}`
+		: part === "broken"
+			? where
+			: `^(?!fold-arrow-on-the-properties-block).*${where}`;
 /** All the notes, bases and canvases the context scenes use. */
 async function contextNotes(ctx: Ctx): Promise<void> {
 	await ctx.js(
@@ -2526,7 +2562,7 @@ const contexts: Scene = {
 				surface: "popover",
 				target: POPOVER,
 				before: (ctx) => pagePreview(ctx, `Buttons/L ${part}.md`),
-				auto: "(?<!settings)-page-preview$",
+				auto: partAuto(part, "(?<!settings)-page-preview$"),
 			},
 			{
 				id: `buttons.ctx.preview-edit.${part}`,
@@ -2547,8 +2583,26 @@ const contexts: Scene = {
 						);
 					await ctx.page.mouse.move(at[0], at[1] + 4);
 				},
-				auto: "-page-preview-editing$",
+				auto: partAuto(part, "-page-preview-editing$"),
 			},
+			...(["live", "reading"] as const).map(
+				(mode): ItemDef => ({
+					id: `buttons.ctx.note-${mode}.${part}`,
+					component: "markdown-view",
+					surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
+					target: leaf(".view-content"),
+					before: async (ctx) => {
+						await closeOverlays(ctx);
+						await ctx.open(`Buttons/P ${part}.md`, mode);
+						if (part === "highlight" && mode === "live") await inHighlight(ctx);
+						else await ctx.js("document.activeElement?.blur?.(); await sleep(1000);");
+					},
+					auto: partAuto(
+						part,
+						`(?<!embedded-in-a)-note-${mode === "live" ? "live-preview" : "reading-view"}(-properties)?$`,
+					),
+				}),
+			),
 			...(["live", "reading"] as const).map(
 				(mode): ItemDef => ({
 					id: `buttons.ctx.embed-${mode}.${part}`,
@@ -2560,7 +2614,10 @@ const contexts: Scene = {
 						await ctx.open(`Buttons/E ${part}.md`, mode);
 						await ctx.js("document.activeElement?.blur?.(); await sleep(1200);");
 					},
-					auto: `-note-embedded-in-a-note-${mode === "live" ? "live-preview" : "reading-view"}$`,
+					auto: partAuto(
+						part,
+						`-note-embedded-in-a-note-${mode === "live" ? "live-preview" : "reading-view"}$`,
+					),
 				}),
 			),
 		]),
@@ -2672,7 +2729,7 @@ const cards: Scene = {
 				component: "canvas-node",
 				target: CARD,
 				before: (ctx) => card(ctx, `Buttons/P ${part}.md`),
-				auto: "-note-card-on-a-canvas$",
+				auto: partAuto(part, "-note-card-on-a-canvas$"),
 			},
 			{
 				id: `buttons.card.note-edit.${part}`,
@@ -2688,7 +2745,7 @@ const cards: Scene = {
 					if (part === "highlight") await inHighlight(ctx);
 					await ctx.page.mouse.move(x + w / 2, y + h - 30);
 				},
-				auto: "-note-card-on-a-canvas-editing$",
+				auto: partAuto(part, "-note-card-on-a-canvas-editing$"),
 			},
 		]),
 	],
@@ -2735,7 +2792,7 @@ const newNote: Scene = {
 				}
 				await ctx.sleep(500);
 			},
-			auto: "-new-note-popover-of-a-base$",
+			auto: partAuto(part, "-new-note-popover-of-a-base$"),
 		}),
 	),
 	teardown: async (ctx) => {
@@ -2785,7 +2842,7 @@ const footnotes: Scene = {
 				await showPane(ctx, "footnotes", `Buttons/F ${part}.md`);
 				await ctx.sleep(900);
 			},
-			auto: "-footnotes-pane$",
+			auto: partAuto(part, "-footnotes-pane$"),
 		},
 		{
 			id: `buttons.footnotes.edit-${part}`,
@@ -2808,7 +2865,7 @@ const footnotes: Scene = {
 						"app.workspace.activeEditor?.editor?.setCursor({ line: 0, ch: 0 }); await sleep(900);",
 					);
 			},
-			auto: "-footnotes-pane-editing$",
+			auto: partAuto(part, "-footnotes-pane-editing$"),
 		},
 	]),
 	teardown: async (ctx) => {
@@ -2964,6 +3021,19 @@ const rest: Scene = {
 			auto: "-outgoing-links-pane(-unlinked-mentions)?$",
 		},
 		{
+			id: "buttons.web-viewer",
+			component: "webviewer",
+			surface: "view",
+			target: leaf(".workspace-leaf-content[data-type='webviewer'] .view-header, .view-header"),
+			before: async (ctx) => {
+				await closeOverlays(ctx);
+				await ctx.js(
+					"app.setting?.close?.(); const l = app.workspace.getLeaf('tab'); await l.setViewState({ type: 'webviewer', state: { url: 'https://example.com/', navigate: true }, active: true }); app.workspace.setActiveLeaf(l, { focus: true }); await sleep(5000);",
+				);
+			},
+			auto: "-web-viewer-header$",
+		},
+		{
 			id: "buttons.file-properties.all",
 			component: "metadata-container",
 			surface: "right-sidebar",
@@ -2984,15 +3054,23 @@ const rest: Scene = {
 				id: `buttons.footer-backlinks.link-${mode}`,
 				component: "search-result",
 				surface: mode === "live" ? "editor-live-preview" : "editor-reading-view",
-				target: ".embedded-backlinks",
+				target:
+					mode === "live" ? ".cm-sizer .embedded-backlinks" : ".mod-footer .embedded-backlinks",
 				before: async (ctx) => {
 					await ctx.js(
 						"const p = app.internalPlugins.getPluginById('backlink').instance; if (!p.options.backlinkInDocument) app.commands.executeCommandById('backlink:toggle-backlinks-in-document'); await sleep(300);",
 					);
-					await ctx.open("Markdown/Kitchen sink.md", mode);
-					await ctx.sleep(900);
 					await ctx.js(
-						"const v = [...document.querySelectorAll('.workspace-leaf.mod-active .markdown-preview-view, .workspace-leaf.mod-active .cm-scroller')].find((x) => x.getClientRects().length); v.scrollTop = v.scrollHeight; await sleep(900); v.scrollTop = v.scrollHeight; await sleep(600); const e = [...document.querySelectorAll('.workspace-leaf.mod-active .embedded-backlinks')].find((x) => x.getClientRects().length); e.scrollIntoView({ block: 'end' }); await sleep(600); const un = [...e.querySelectorAll('.tree-item-self')].find((x) => /unlinked/i.test(x.textContent)); if (un?.classList.contains('is-collapsed') || !e.querySelector('.search-result-file-match-replace-button')) un?.click(); await sleep(1800);",
+						`${makeNote("Buttons/Target.md", "# Target\n\nShort text.\n")} ${makeNote("Buttons/Mention.md", "It names Target here, without a link.\n")} await sleep(1200);`,
+					);
+					await ctx.open("Buttons/Target.md", mode);
+					await ctx.sleep(1500);
+					// The option is also kept per tab: turned on in this one.
+					await ctx.js(
+						"if (![...document.querySelectorAll('.embedded-backlinks')].some((e) => e.getClientRects().length)) { app.commands.executeCommandById('backlink:toggle-backlinks-in-document'); await sleep(1500); }",
+					);
+					await ctx.js(
+						"const root = document; let e; for (let i = 0; i < 20 && !e; i++) { for (const v of root.querySelectorAll('.markdown-preview-view, .cm-scroller')) v.scrollTop = v.scrollHeight; await sleep(300); e = [...root.querySelectorAll('.embedded-backlinks')].find((x) => x.getClientRects().length); } if (!e) throw new Error('no backlinks at the bottom'); e.scrollIntoView({ block: 'end' }); await sleep(600); const un = [...e.querySelectorAll('.tree-item-self')].find((x) => /unlinked/i.test(x.textContent)); if (un?.classList.contains('is-collapsed') || !e.querySelector('.search-result-file-match-replace-button')) un?.click(); await sleep(1800);",
 					);
 				},
 				auto: `^link-button-on-a-result-backlinks-in-a-note-${mode === "live" ? "editing" : "reading-view"}$`,
@@ -3197,6 +3275,16 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 				),
 			),
 			item(
+				"base-table",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await ctx.js(
+						"await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Buttons/V table.base')); await sleep(1800);",
+					);
+				},
+				where("-base-table"),
+			),
+			item(
 				"reading-folds",
 				async (ctx) => {
 					await note(ctx, "Buttons/Phone note.md", "reading");
@@ -3293,10 +3381,33 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 						),
 					]
 				: []),
-			item("settings-general", (ctx) => mobileSettings(ctx, "about"), where("-settings-general"), {
-				...modal,
-				note: "Obsidian's Platform reports the mobile app here, so the page is the mobile one.",
-			}),
+			item(
+				"settings-general",
+				(ctx) => mobileSettings(ctx, "about"),
+				{
+					...Object.fromEntries(
+						(
+							[
+								["log-in-button", "Log in"],
+								["sign-up-button", "Sign up"],
+								["activate-button", "Activate"],
+								["purchase-button", "Purchase"],
+								["open-button", "Open"],
+							] as const
+						).map(([id, text]) => [
+							`${id}-settings-general-${size}`,
+							{ sel: ".setting-item-control button", text },
+						]),
+					),
+					[`check-now-icon-settings-general-${size}`]: {
+						sel: ".setting-item-control .clickable-icon[aria-label^='Check now']",
+					},
+				},
+				{
+					...modal,
+					note: "Obsidian's Platform reports the mobile app here, so the page is the mobile one.",
+				},
+			),
 			item(
 				"settings-language",
 				async (ctx) => {
@@ -3797,6 +3908,7 @@ export function buttonScenes(): Scene[] {
 		notices,
 		single,
 		exportProgress,
+		popoutTab,
 		contexts,
 		cards,
 		newNote,
