@@ -1632,7 +1632,7 @@ const communityOffline: Scene = {
 		await baseLayout(ctx);
 	},
 	items: [
-		...(["plugin", "theme"] as const).map(
+		...(["theme", "plugin"] as const).map(
 			(kind): ItemDef => ({
 				id: `buttons.community.${kind}s-offline`,
 				component: "community-browser",
@@ -2960,7 +2960,11 @@ const rest: Scene = {
 				await ctx.command("slides:start");
 				await ctx.sleep(1800);
 			},
-			auto: "-slides-presentation$",
+			places: {
+				"fold-arrow-on-every-foldable-callout-slides-presentation":
+					".slides-container .callout-fold",
+			},
+			auto: "^(up|down)-arrow-slides-presentation$",
 		},
 		{
 			id: "buttons.lightbox",
@@ -3018,7 +3022,11 @@ const rest: Scene = {
 				);
 				await hover(ctx, ".outgoing-link-pane .search-result-file-match");
 			},
-			auto: "-outgoing-links-pane(-unlinked-mentions)?$",
+			places: {
+				"link-button-on-a-result-outgoing-links-pane-unlinked-mentions":
+					".outgoing-link-pane .search-result-file-match-destination-file",
+			},
+			auto: "-outgoing-links-pane$",
 		},
 		{
 			id: "buttons.web-viewer",
@@ -3655,7 +3663,7 @@ const START: Record<string, Record<string, string>> = {
 	},
 	// The mobile app's own start screen, shown after 20 seconds; then a second plugin hangs.
 	mobile: {
-		"capture-a": `${PLATFORM} await new Promise((r) => setTimeout(r, 21500));`,
+		"capture-a": `${PLATFORM} await new Promise((r) => setTimeout(r, 32000));`,
 		"capture-b": "await new Promise(() => {});",
 	},
 	mobilefail: {
@@ -3812,7 +3820,7 @@ const mobileStartup = (size: "phone" | "tablet"): Scene => ({
 			`${size}-hang`,
 			"",
 			".progress-bar-context-button button",
-			20000,
+			40000,
 			`^disable-button-startup-screen-${size}$`,
 			{ target: ".progress-bar-container", component: "progress-bar" },
 		),

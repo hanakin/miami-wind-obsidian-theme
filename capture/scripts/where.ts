@@ -181,7 +181,7 @@ for (const id of [...ids].sort()) {
 		tag: v.example?.html?.match(/^<[^>]+>/)?.[0] ?? "",
 		box: v.example?.box ?? null,
 		viewport: v.example?.viewport ?? null,
-		own: v.ownSelector === true,
+		own: v.ownSelector === true || !id.startsWith("button/"),
 		needs: v.needsCapture ?? "",
 		fixtures: v.example?.fixture ? [v.example.fixture] : [],
 		tried: new Set(),
@@ -606,11 +606,11 @@ async function pick(
 			t.innerHTML = tag;
 			const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
 			const shows = (x) => { if (!x.getClientRects().length) return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; };
-			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label || (label.length >= 40 && name(e).startsWith(label)))) : live?.within ? [...document.querySelectorAll(sel), ...[...(cap.find(live.within)?.querySelectorAll('iframe') ?? [])].flatMap((f) => { try { return [...f.contentDocument.querySelectorAll(inFrame(sel))]; } catch { return []; } })].filter((e) => e.ownerDocument !== document || cap.find(live.within)?.contains(e)).sort((a, b) => shows(b) - shows(a)) : live ? [cap.find(live)].filter((e) => e?.matches(sel)) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label || (label.length >= 40 && name(e).startsWith(label)))) : live?.within ? [...document.querySelectorAll(sel), ...[...(cap.find(live.within)?.querySelectorAll('iframe') ?? [])].flatMap((f) => { try { return [...f.contentDocument.querySelectorAll(inFrame(sel))]; } catch { return []; } })].filter((e) => e.ownerDocument !== document || cap.find(live.within)?.contains(e)).sort((a, b) => shows(b) - shows(a)) : live ? [cap.find(live)].filter(Boolean) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
 			const inView = at && at[0] + at[2] > 0 && at[1] + at[3] > 0 && at[0] < vp[0] && at[1] < vp[1];
 			const far = (e) => { const r = e.getBoundingClientRect(); return Math.hypot((r.x + r.width / 2) / innerWidth - (at[0] + at[2] / 2) / vp[0], (r.y + r.height / 2) / innerHeight - (at[1] + at[3] / 2) / vp[1]); };
 			const shown = list.filter((e) => e.getClientRects().length);
-			const e = window.__where && list.includes(window.__where) && window.__whereFor === sel ? window.__where : inView ? [...shown].sort((a, b) => far(a) - far(b))[0] : shown.length === 1 ? shown[0] : (shown[nth] ?? shown[0]);
+			const e = window.__where && list.includes(window.__where) && window.__whereFor === sel ? window.__where : inView ? [...shown].sort((a, b) => far(a) - far(b))[0] : shown.length === 1 ? shown[0] : (shown[nth] ?? shown[0] ?? (live === null ? undefined : list[0]));
 			window.__where = e ?? null;
 			window.__whereFor = sel;
 			if (!e) return null;
@@ -647,6 +647,16 @@ async function pick(
 					}
 					if (skip && (skip === n || skip.contains(n) || n.contains(skip))) continue;
 					if (n.parentElement?.closest("svg")) continue;
+					if (n.matches("input, textarea") && !fill(n)) {
+						// A field without a fill paints only its text.
+						const b = n.getBoundingClientRect(), c = getComputedStyle(n);
+						const pen = document.createElement("canvas").getContext("2d");
+						pen.font = c.font;
+						const w = pen.measureText(n.value || n.placeholder).width;
+						const t = { left: b.left + parseFloat(c.paddingLeft), top: b.top, width: w, height: b.height, right: b.left + parseFloat(c.paddingLeft) + w, bottom: b.bottom };
+						if (w > 0 && b.width > 2 && seen(t, n)) out.push([n, t]);
+						continue;
+					}
 					if (n.matches("svg, img, input, select, textarea, video, audio") || (n.matches("button, .clickable-icon, .checkbox-container, .dropdown, [role=button], .tag, .multi-select-pill, .canvas-color-picker-item") && fill(n))) { const b = n.getBoundingClientRect(); if (seen(b, n) && !under(b)) out.push([n, b]); }
 				}
 				// Only the parts on top, in 8 px tiles: not the page under a dialog or menu.
@@ -662,8 +672,8 @@ async function pick(
 			};
 			const inner = fill(e) ? [] : paints(e, null);
 			// When its box reaches over its neighbors: only its icon, also one drawn by a pseudo-element.
-			let tight = paints(e, null);
-			if (!tight.length) for (const pe of ["::after", "::before"]) {
+			let tight = fill(e) ? [] : paints(e, null);
+			if (!tight.length && !fill(e)) for (const pe of ["::after", "::before"]) {
 				const c = getComputedStyle(e, pe);
 				const w = parseFloat(c.width), h = parseFloat(c.height);
 				if (c.content !== "none" && c.content !== "normal" && w > 4 && h > 4 && w <= r.width && h <= r.height && !tight.length) tight = [[r.x + (r.width - w) / 2, r.y + (r.height - h) / 2, w, h]];
@@ -723,6 +733,9 @@ async function shoot(
 		await page.evaluate(
 			'for (const n of document.querySelectorAll(".notice, .tooltip")) if (!n.contains(window.__where)) n.remove()',
 		);
+		// Removing another notice moves this one up.
+		await Bun.sleep(300);
+		found = (await pick(page, p, strict, fixture)) ?? found;
 		const look = (await page.evaluate(
 			`({ dark: document.body.classList.contains("theme-dark"), themed: [...document.querySelectorAll("style")].some((s) => /Miami Wind/.test(s.textContent)) })`,
 		)) as { dark: boolean; themed: boolean };
@@ -741,8 +754,8 @@ async function shoot(
 		const shot = same && taken.shot ? taken.shot : await page.screenshot();
 		// The picture shows it where the ring goes: it did not move meanwhile.
 		const after = await pick(page, p, strict, fixture);
-		if (!after || after.box.some((v, i) => Math.abs(v - (found?.box[i] ?? 0)) > 1))
-			return fail(p, fixture, "it moved while the picture was taken");
+		if (!after?.visible || after.box.some((v, i) => Math.abs(v - (found?.box[i] ?? 0)) > 1))
+			return fail(p, fixture, "it moved or went while the picture was taken");
 		// (What a forced hover showed is gone for the next place.)
 		if (!hover) Object.assign(taken, { item: fixture, page, shot, state });
 		pictures[p.id] = await record(shot, p, fixture, found, hover);
@@ -751,6 +764,8 @@ async function shoot(
 			await cdp
 				.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] })
 				.catch(() => undefined);
+		// What it showed fades out before the next place is looked at.
+		if (forced.length) await Bun.sleep(500);
 	}
 }
 
