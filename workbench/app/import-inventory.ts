@@ -4,6 +4,9 @@
 //   bun run workbench:pages [inventory.json] [--where <folder with index.json>] [--all]
 //   bun run workbench:pages -- --check    nothing is written: says whether a deploy may go ahead
 //   bun run workbench:pages -- --draft    writes although something is still to fix
+//   bun run workbench:pages -- --rebuilt <folder>    first takes the SME's rebuilt pages from
+//       that folder (fixtures.json and fixtures-extra.json, with fixtures/), in place of the
+//       ones under workbench/app/rebuilt/
 //
 // The inventory lists, for a component: the parts of Obsidian it appears in, in the order of the
 // app (`areas`); its generic types with the selector for each and its states in CSS terms
@@ -24,7 +27,7 @@
 // fails when the pages on disk are not the ones this inventory gives. --draft writes anyway, for
 // trying a change while the lists are being fixed; a draft is never deployed.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readCaptures, readRebuilt } from "./captures.ts";
 import type { Also, Page, Place, State, Type, Where } from "./pages.ts";
 import { readIndex, shots, WHERE_FOLDER } from "./where.ts";
@@ -37,8 +40,14 @@ const DRAFT = args.includes("--draft");
 const CHECK = args.includes("--check");
 const whereAt = args.indexOf("--where");
 const WHERE = whereAt >= 0 ? (args[whereAt + 1] ?? "") : WHERE_FOLDER;
+const rebuiltAt = args.indexOf("--rebuilt");
 const SOURCE =
-	args.find((a, i) => !a.startsWith("--") && (whereAt < 0 || i !== whereAt + 1)) ??
+	args.find(
+		(a, i) =>
+			!a.startsWith("--") &&
+			(whereAt < 0 || i !== whereAt + 1) &&
+			(rebuiltAt < 0 || i !== rebuiltAt + 1),
+	) ??
 	`${process.env.HOME}/Holocron/Other/Obsidian/LLM/wiki/Obsidian SME Knowledge/workbench-components.json`;
 const ROOT = new URL("../../", import.meta.url).pathname;
 const APP = import.meta.dirname;
@@ -99,6 +108,43 @@ interface Inventory {
 	 */
 	placesHash?: string;
 	components: Component[];
+}
+
+// The SME's rebuilt pages are handed over as a folder: its two lists are joined into one, and
+// only the files they name are taken. What was under workbench/app/rebuilt/ is replaced whole.
+if (rebuiltAt >= 0 && !CHECK) {
+	const from = args[rebuiltAt + 1] ?? "";
+	type List = {
+		inventory?: unknown;
+		fixtures: { id: string; file: string }[];
+		places: Record<string, unknown>;
+	};
+	const lists = ["fixtures.json", "fixtures-extra.json"]
+		.filter((name) => existsSync(`${from}/${name}`))
+		.map((name) => JSON.parse(readFileSync(`${from}/${name}`, "utf8")) as List);
+	if (lists.length === 0) throw new Error(`${from} has no fixtures.json.`);
+	const joined: List = {
+		inventory: lists[0]?.inventory,
+		fixtures: lists.flatMap((l) => l.fixtures),
+		places: Object.assign({}, ...lists.map((l) => l.places)),
+	};
+	const versions = new Set(lists.map((l) => JSON.stringify(l.inventory)));
+	const names = joined.fixtures.flatMap((f) => [f.id, f.file]);
+	if (versions.size > 1 || new Set(names).size !== names.length) {
+		throw new Error(`${from}: its lists are for different inventories, or name a page twice.`);
+	}
+	const to = `${APP}/rebuilt`;
+	rmSync(to, { recursive: true, force: true });
+	mkdirSync(`${to}/fixtures`, { recursive: true });
+	for (const f of joined.fixtures) {
+		if (!/^[\w.-]+$/.test(f.file))
+			throw new Error(`${from}: "${f.file}" is not a plain file name.`);
+		copyFileSync(`${from}/fixtures/${f.file}`, `${to}/fixtures/${f.file}`);
+	}
+	writeFileSync(`${to}/fixtures.json`, `${JSON.stringify(joined, null, "\t")}\n`);
+	console.log(
+		`Took ${joined.fixtures.length} rebuilt pages for ${Object.keys(joined.places).length} places from ${from}.`,
+	);
 }
 
 const source = readFileSync(SOURCE);
