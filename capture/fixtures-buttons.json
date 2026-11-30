@@ -845,8 +845,8 @@
 			],
 			"visible": [
 				"add-property-button-new-note-popover-of-a-base",
-				"wrong-type-warning-icon-new-note-popover-of-a-base",
-				"property-type-icon-on-every-property-new-note-popover-of-a-base"
+				"property-type-icon-on-every-property-new-note-popover-of-a-base",
+				"wrong-type-warning-icon-new-note-popover-of-a-base"
 			]
 		},
 		{
@@ -2517,18 +2517,18 @@
 				"view-name-button-base-card-on-a-canvas-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-card-on-a-canvas-toolbar",
-				"result-count-button-base-card-on-a-canvas-toolbar",
-				"group-button-base-card-on-a-canvas-toolbar",
-				"sort-button-base-card-on-a-canvas-toolbar",
-				"filter-button-base-card-on-a-canvas-toolbar",
-				"properties-button-base-card-on-a-canvas-toolbar",
-				"new-button-base-card-on-a-canvas-toolbar",
-				"search-button-base-card-on-a-canvas-toolbar",
 				"column-heading-on-every-column-base-card-on-a-canvas-table",
-				"summary-cell-under-every-column-base-card-on-a-canvas-table",
+				"filter-button-base-card-on-a-canvas-toolbar",
 				"formula-error-warning-in-a-cell-base-card-on-a-canvas-table",
-				"remove-x-on-every-list-entry-in-a-cell-base-card-on-a-canvas-table"
+				"group-button-base-card-on-a-canvas-toolbar",
+				"new-button-base-card-on-a-canvas-toolbar",
+				"properties-button-base-card-on-a-canvas-toolbar",
+				"remove-x-on-every-list-entry-in-a-cell-base-card-on-a-canvas-table",
+				"result-count-button-base-card-on-a-canvas-toolbar",
+				"search-button-base-card-on-a-canvas-toolbar",
+				"sort-button-base-card-on-a-canvas-toolbar",
+				"summary-cell-under-every-column-base-card-on-a-canvas-table",
+				"view-name-button-base-card-on-a-canvas-toolbar"
 			]
 		},
 		{
@@ -3709,11 +3709,11 @@
 			],
 			"visible": [
 				"add-property-button-note-card-on-a-canvas-editing",
+				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas-editing",
 				"properties-heading-note-card-on-a-canvas-editing",
-				"wrong-type-warning-icon-on-a-property-note-card-on-a-canvas-editing",
 				"property-type-icon-on-every-property-note-card-on-a-canvas-editing",
 				"remove-x-on-every-list-entry-tags-aliases-note-card-on-a-canvas-editing",
-				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas-editing"
+				"wrong-type-warning-icon-on-a-property-note-card-on-a-canvas-editing"
 			],
 			"frameFile": "../fixtures-buttons/buttons.card.note-edit.props.frame.xhtml"
 		},
@@ -5166,11 +5166,11 @@
 			],
 			"visible": [
 				"add-property-button-note-card-on-a-canvas",
-				"wrong-type-warning-icon-note-card-on-a-canvas",
+				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas",
 				"properties-heading-note-card-on-a-canvas",
 				"property-type-icon-on-every-property-note-card-on-a-canvas",
 				"remove-x-on-every-list-entry-tags-aliases-note-card-on-a-canvas",
-				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas"
+				"wrong-type-warning-icon-note-card-on-a-canvas"
 			]
 		},
 		{
@@ -5481,12 +5481,12 @@
 				"zoom-out-icon-pdf-in-a-canvas-card-toolbar"
 			],
 			"visible": [
+				"display-options-icon-pdf-in-a-canvas-card-toolbar",
+				"open-icon-pdf-in-a-canvas-card-toolbar",
 				"sidebar-options-icon-pdf-in-a-canvas-card-toolbar",
 				"toggle-sidebar-icon-pdf-in-a-canvas-card-toolbar",
-				"zoom-out-icon-pdf-in-a-canvas-card-toolbar",
-				"display-options-icon-pdf-in-a-canvas-card-toolbar",
 				"zoom-in-icon-pdf-in-a-canvas-card-toolbar",
-				"open-icon-pdf-in-a-canvas-card-toolbar"
+				"zoom-out-icon-pdf-in-a-canvas-card-toolbar"
 			]
 		},
 		{
@@ -5602,12 +5602,12 @@
 				"search-settings-icon-pdf-in-a-canvas-card-find-bar"
 			],
 			"visible": [
-				"match-case-icon-pdf-in-a-canvas-card-find-bar",
-				"previous-match-icon-pdf-in-a-canvas-card-find-bar",
-				"next-match-icon-pdf-in-a-canvas-card-find-bar",
-				"search-settings-icon-pdf-in-a-canvas-card-find-bar",
+				"clear-x-find-field-pdf-in-a-canvas-card-find-bar",
 				"close-x-pdf-in-a-canvas-card-find-bar",
-				"clear-x-find-field-pdf-in-a-canvas-card-find-bar"
+				"match-case-icon-pdf-in-a-canvas-card-find-bar",
+				"next-match-icon-pdf-in-a-canvas-card-find-bar",
+				"previous-match-icon-pdf-in-a-canvas-card-find-bar",
+				"search-settings-icon-pdf-in-a-canvas-card-find-bar"
 			]
 		},
 		{
@@ -6148,8 +6148,8 @@
 				"uninstall-button-community-plugins-browser-plugin-page"
 			],
 			"visible": [
-				"uninstall-button-community-plugins-browser-plugin-page",
-				"copy-share-link-button-community-plugins-browser-plugin-page"
+				"copy-share-link-button-community-plugins-browser-plugin-page",
+				"uninstall-button-community-plugins-browser-plugin-page"
 			]
 		},
 		{
@@ -6246,9 +6246,9 @@
 				"update-button-community-plugins-browser-plugin-page"
 			],
 			"visible": [
-				"options-button-community-plugins-browser-plugin-page",
-				"hotkeys-button-community-plugins-browser-plugin-page",
 				"disable-button-community-plugins-browser-plugin-page",
+				"hotkeys-button-community-plugins-browser-plugin-page",
+				"options-button-community-plugins-browser-plugin-page",
 				"update-button-community-plugins-browser-plugin-page"
 			]
 		},
@@ -6471,8 +6471,8 @@
 				"close-x-community-plugins-browser"
 			],
 			"visible": [
-				"close-x-community-plugins-browser",
-				"clear-x-search-field-community-plugins-browser"
+				"clear-x-search-field-community-plugins-browser",
+				"close-x-community-plugins-browser"
 			]
 		},
 		{
@@ -7281,8 +7281,8 @@
 				"close-x-community-themes-browser"
 			],
 			"visible": [
-				"close-x-community-themes-browser",
-				"clear-x-search-field-community-themes-browser"
+				"clear-x-search-field-community-themes-browser",
+				"close-x-community-themes-browser"
 			]
 		},
 		{
@@ -7598,8 +7598,8 @@
 			],
 			"visible": [
 				"column-heading-on-every-column-base-code-block-in-a-note-live-preview-table",
-				"summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
-				"group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table"
+				"group-summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
+				"summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table"
 			]
 		},
 		{
@@ -7929,18 +7929,18 @@
 				"view-name-button-base-code-block-in-a-note-live-preview-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-code-block-in-a-note-live-preview-toolbar",
-				"result-count-button-base-code-block-in-a-note-live-preview-toolbar",
-				"sort-button-base-code-block-in-a-note-live-preview-toolbar",
-				"group-button-base-code-block-in-a-note-live-preview-toolbar",
-				"filter-button-base-code-block-in-a-note-live-preview-toolbar",
-				"properties-button-base-code-block-in-a-note-live-preview-toolbar",
-				"search-button-base-code-block-in-a-note-live-preview-toolbar",
-				"new-button-base-code-block-in-a-note-live-preview-toolbar",
 				"column-heading-on-every-column-base-code-block-in-a-note-live-preview-table",
+				"filter-button-base-code-block-in-a-note-live-preview-toolbar",
 				"formula-error-warning-in-a-cell-base-code-block-in-a-note-live-preview-table",
+				"group-button-base-code-block-in-a-note-live-preview-toolbar",
+				"new-button-base-code-block-in-a-note-live-preview-toolbar",
+				"properties-button-base-code-block-in-a-note-live-preview-toolbar",
+				"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table",
+				"result-count-button-base-code-block-in-a-note-live-preview-toolbar",
+				"search-button-base-code-block-in-a-note-live-preview-toolbar",
+				"sort-button-base-code-block-in-a-note-live-preview-toolbar",
 				"summary-cell-under-every-column-base-code-block-in-a-note-live-preview-table",
-				"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-live-preview-table"
+				"view-name-button-base-code-block-in-a-note-live-preview-toolbar"
 			]
 		},
 		{
@@ -8587,18 +8587,18 @@
 				"view-name-button-base-code-block-in-a-note-reading-view-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-code-block-in-a-note-reading-view-toolbar",
-				"result-count-button-base-code-block-in-a-note-reading-view-toolbar",
-				"sort-button-base-code-block-in-a-note-reading-view-toolbar",
-				"group-button-base-code-block-in-a-note-reading-view-toolbar",
-				"filter-button-base-code-block-in-a-note-reading-view-toolbar",
-				"properties-button-base-code-block-in-a-note-reading-view-toolbar",
-				"search-button-base-code-block-in-a-note-reading-view-toolbar",
-				"new-button-base-code-block-in-a-note-reading-view-toolbar",
 				"column-heading-on-every-column-base-code-block-in-a-note-reading-view-table",
-				"summary-cell-under-every-column-base-code-block-in-a-note-reading-view-table",
+				"filter-button-base-code-block-in-a-note-reading-view-toolbar",
 				"formula-error-warning-in-a-cell-base-code-block-in-a-note-reading-view-table",
-				"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-reading-view-table"
+				"group-button-base-code-block-in-a-note-reading-view-toolbar",
+				"new-button-base-code-block-in-a-note-reading-view-toolbar",
+				"properties-button-base-code-block-in-a-note-reading-view-toolbar",
+				"remove-x-on-every-list-entry-in-a-cell-base-code-block-in-a-note-reading-view-table",
+				"result-count-button-base-code-block-in-a-note-reading-view-toolbar",
+				"search-button-base-code-block-in-a-note-reading-view-toolbar",
+				"sort-button-base-code-block-in-a-note-reading-view-toolbar",
+				"summary-cell-under-every-column-base-code-block-in-a-note-reading-view-table",
+				"view-name-button-base-code-block-in-a-note-reading-view-toolbar"
 			]
 		},
 		{
@@ -8916,8 +8916,8 @@
 			],
 			"visible": [
 				"column-heading-on-every-column-base-embedded-in-a-note-live-preview-table",
-				"summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table",
-				"group-summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table"
+				"group-summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table",
+				"summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table"
 			]
 		},
 		{
@@ -9248,18 +9248,18 @@
 				"view-name-button-base-embedded-in-a-note-live-preview-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-embedded-in-a-note-live-preview-toolbar",
-				"result-count-button-base-embedded-in-a-note-live-preview-toolbar",
-				"sort-button-base-embedded-in-a-note-live-preview-toolbar",
-				"group-button-base-embedded-in-a-note-live-preview-toolbar",
-				"filter-button-base-embedded-in-a-note-live-preview-toolbar",
-				"properties-button-base-embedded-in-a-note-live-preview-toolbar",
-				"search-button-base-embedded-in-a-note-live-preview-toolbar",
-				"new-button-base-embedded-in-a-note-live-preview-toolbar",
 				"column-heading-on-every-column-base-embedded-in-a-note-live-preview-table",
+				"filter-button-base-embedded-in-a-note-live-preview-toolbar",
 				"formula-error-warning-in-a-cell-base-embedded-in-a-note-live-preview-table",
+				"group-button-base-embedded-in-a-note-live-preview-toolbar",
+				"new-button-base-embedded-in-a-note-live-preview-toolbar",
+				"properties-button-base-embedded-in-a-note-live-preview-toolbar",
 				"remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-live-preview-table",
-				"summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table"
+				"result-count-button-base-embedded-in-a-note-live-preview-toolbar",
+				"search-button-base-embedded-in-a-note-live-preview-toolbar",
+				"sort-button-base-embedded-in-a-note-live-preview-toolbar",
+				"summary-cell-under-every-column-base-embedded-in-a-note-live-preview-table",
+				"view-name-button-base-embedded-in-a-note-live-preview-toolbar"
 			]
 		},
 		{
@@ -9580,8 +9580,8 @@
 			],
 			"visible": [
 				"column-heading-on-every-column-base-embedded-in-a-note-reading-view-table",
-				"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
-				"group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table"
+				"group-summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
+				"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table"
 			]
 		},
 		{
@@ -9915,18 +9915,18 @@
 				"view-name-button-base-embedded-in-a-note-reading-view-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-embedded-in-a-note-reading-view-toolbar",
-				"result-count-button-base-embedded-in-a-note-reading-view-toolbar",
-				"sort-button-base-embedded-in-a-note-reading-view-toolbar",
-				"group-button-base-embedded-in-a-note-reading-view-toolbar",
-				"filter-button-base-embedded-in-a-note-reading-view-toolbar",
-				"properties-button-base-embedded-in-a-note-reading-view-toolbar",
-				"search-button-base-embedded-in-a-note-reading-view-toolbar",
-				"new-button-base-embedded-in-a-note-reading-view-toolbar",
 				"column-heading-on-every-column-base-embedded-in-a-note-reading-view-table",
+				"filter-button-base-embedded-in-a-note-reading-view-toolbar",
 				"formula-error-warning-in-a-cell-base-embedded-in-a-note-reading-view-table",
+				"group-button-base-embedded-in-a-note-reading-view-toolbar",
+				"new-button-base-embedded-in-a-note-reading-view-toolbar",
+				"properties-button-base-embedded-in-a-note-reading-view-toolbar",
 				"remove-x-on-every-list-entry-in-a-cell-base-embedded-in-a-note-reading-view-table",
-				"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table"
+				"result-count-button-base-embedded-in-a-note-reading-view-toolbar",
+				"search-button-base-embedded-in-a-note-reading-view-toolbar",
+				"sort-button-base-embedded-in-a-note-reading-view-toolbar",
+				"summary-cell-under-every-column-base-embedded-in-a-note-reading-view-table",
+				"view-name-button-base-embedded-in-a-note-reading-view-toolbar"
 			]
 		},
 		{
@@ -10664,18 +10664,18 @@
 				"view-name-button-base-in-a-page-preview-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-in-a-page-preview-toolbar",
-				"group-button-base-in-a-page-preview-toolbar",
-				"sort-button-base-in-a-page-preview-toolbar",
-				"result-count-button-base-in-a-page-preview-toolbar",
-				"filter-button-base-in-a-page-preview-toolbar",
-				"search-button-base-in-a-page-preview-toolbar",
-				"properties-button-base-in-a-page-preview-toolbar",
-				"new-button-base-in-a-page-preview-toolbar",
 				"column-heading-on-every-column-base-in-a-page-preview-table",
-				"summary-cell-under-every-column-base-in-a-page-preview-table",
+				"filter-button-base-in-a-page-preview-toolbar",
 				"formula-error-warning-in-a-cell-base-in-a-page-preview-table",
-				"remove-x-on-every-list-entry-in-a-cell-base-in-a-page-preview-table"
+				"group-button-base-in-a-page-preview-toolbar",
+				"new-button-base-in-a-page-preview-toolbar",
+				"properties-button-base-in-a-page-preview-toolbar",
+				"remove-x-on-every-list-entry-in-a-cell-base-in-a-page-preview-table",
+				"result-count-button-base-in-a-page-preview-toolbar",
+				"search-button-base-in-a-page-preview-toolbar",
+				"sort-button-base-in-a-page-preview-toolbar",
+				"summary-cell-under-every-column-base-in-a-page-preview-table",
+				"view-name-button-base-in-a-page-preview-toolbar"
 			]
 		},
 		{
@@ -11086,8 +11086,8 @@
 				"new-button-under-a-column-base-kanban-view"
 			],
 			"visible": [
-				"new-button-under-a-column-base-kanban-view",
-				"formula-error-warning-on-an-entry-base-kanban-view"
+				"formula-error-warning-on-an-entry-base-kanban-view",
+				"new-button-under-a-column-base-kanban-view"
 			]
 		},
 		{
@@ -11301,18 +11301,18 @@
 				"view-name-button-base-toolbar"
 			],
 			"visible": [
-				"view-name-button-base-toolbar",
-				"result-count-button-base-toolbar",
-				"sort-button-base-toolbar",
-				"group-button-base-toolbar",
-				"filter-button-base-toolbar",
-				"properties-button-base-toolbar",
-				"search-button-base-toolbar",
-				"new-button-base-toolbar",
 				"column-heading-on-every-column-base-table",
-				"summary-cell-under-every-column-base-table",
+				"filter-button-base-toolbar",
 				"formula-error-warning-in-a-cell-base-table",
-				"remove-x-on-every-list-entry-in-a-cell-base-table"
+				"group-button-base-toolbar",
+				"new-button-base-toolbar",
+				"properties-button-base-toolbar",
+				"remove-x-on-every-list-entry-in-a-cell-base-table",
+				"result-count-button-base-toolbar",
+				"search-button-base-toolbar",
+				"sort-button-base-toolbar",
+				"summary-cell-under-every-column-base-table",
+				"view-name-button-base-toolbar"
 			]
 		},
 		{
@@ -11720,8 +11720,8 @@
 				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview"
 			],
 			"visible": [
-				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview",
-				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-live-preview"
+				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-live-preview",
+				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview"
 			]
 		},
 		{
@@ -11825,8 +11825,8 @@
 				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview"
 			],
 			"visible": [
-				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview",
-				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-live-preview"
+				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-live-preview",
+				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-live-preview"
 			]
 		},
 		{
@@ -13139,8 +13139,8 @@
 				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view"
 			],
 			"visible": [
-				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view",
-				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-reading-view"
+				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-reading-view",
+				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view"
 			]
 		},
 		{
@@ -13246,8 +13246,8 @@
 				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view"
 			],
 			"visible": [
-				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view",
-				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-reading-view"
+				"fold-arrow-on-every-foldable-callout-note-embedded-in-a-note-reading-view",
+				"open-link-icon-on-every-embedded-note-note-embedded-in-a-note-reading-view"
 			]
 		},
 		{
@@ -15498,10 +15498,10 @@
 			],
 			"visible": [
 				"add-property-button-note-live-preview-properties",
-				"wrong-type-warning-icon-on-a-property-note-live-preview-properties",
 				"properties-heading-note-live-preview-properties",
 				"property-type-icon-on-every-property-note-live-preview-properties",
-				"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties"
+				"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties",
+				"wrong-type-warning-icon-on-a-property-note-live-preview-properties"
 			]
 		},
 		{
@@ -16945,11 +16945,11 @@
 			],
 			"visible": [
 				"add-property-button-note-reading-view-properties",
-				"wrong-type-warning-icon-on-a-property-note-reading-view-properties",
+				"open-daily-note-icon-on-a-date-property-note-reading-view-properties",
 				"properties-heading-note-reading-view-properties",
 				"property-type-icon-on-every-property-note-reading-view-properties",
 				"remove-x-on-every-list-entry-tags-aliases-note-reading-view-properties",
-				"open-daily-note-icon-on-a-date-property-note-reading-view-properties"
+				"wrong-type-warning-icon-on-a-property-note-reading-view-properties"
 			]
 		},
 		{
@@ -18914,8 +18914,8 @@
 				"open-link-icon-page-preview"
 			],
 			"visible": [
-				"open-link-icon-page-preview",
-				"fold-arrow-on-every-foldable-callout-page-preview"
+				"fold-arrow-on-every-foldable-callout-page-preview",
+				"open-link-icon-page-preview"
 			]
 		},
 		{
@@ -19022,8 +19022,8 @@
 				"open-link-icon-page-preview"
 			],
 			"visible": [
-				"open-link-icon-page-preview",
-				"fold-arrow-on-every-foldable-callout-page-preview"
+				"fold-arrow-on-every-foldable-callout-page-preview",
+				"open-link-icon-page-preview"
 			]
 		},
 		{
@@ -20156,9 +20156,9 @@
 				"done-button-add-exclusion-dialog"
 			],
 			"visible": [
-				"done-button-add-exclusion-dialog",
 				"cancel-button-add-exclusion-dialog",
-				"close-x-add-exclusion-dialog"
+				"close-x-add-exclusion-dialog",
+				"done-button-add-exclusion-dialog"
 			]
 		},
 		{
@@ -20265,8 +20265,8 @@
 			],
 			"visible": [
 				"cancel-button-add-secret-dialog",
-				"save-button-add-secret-dialog",
 				"close-x-add-secret-dialog",
+				"save-button-add-secret-dialog",
 				"show-or-hide-secret-icon-add-secret-dialog"
 			]
 		},
@@ -20368,9 +20368,9 @@
 				"install-button-install-obsidian-dialog"
 			],
 			"visible": [
-				"install-button-install-obsidian-dialog",
 				"cancel-button-install-obsidian-dialog",
-				"close-x-install-obsidian-dialog"
+				"close-x-install-obsidian-dialog",
+				"install-button-install-obsidian-dialog"
 			]
 		},
 		{
@@ -20468,8 +20468,8 @@
 				"okay-button-unable-to-install-obsidian-dialog"
 			],
 			"visible": [
-				"okay-button-unable-to-install-obsidian-dialog",
-				"close-x-unable-to-install-obsidian-dialog"
+				"close-x-unable-to-install-obsidian-dialog",
+				"okay-button-unable-to-install-obsidian-dialog"
 			]
 		},
 		{
@@ -20568,9 +20568,9 @@
 				"update-button-change-property-type-dialog"
 			],
 			"visible": [
-				"update-button-change-property-type-dialog",
 				"cancel-button-change-property-type-dialog",
-				"close-x-change-property-type-dialog"
+				"close-x-change-property-type-dialog",
+				"update-button-change-property-type-dialog"
 			]
 		},
 		{
@@ -20668,8 +20668,8 @@
 				"close-x-clear-history-dialog"
 			],
 			"visible": [
-				"clear-button-clear-history-dialog",
 				"cancel-button-clear-history-dialog",
+				"clear-button-clear-history-dialog",
 				"close-x-clear-history-dialog"
 			]
 		},
@@ -20774,8 +20774,8 @@
 				"close-x-clear-web-viewer-data-dialog"
 			],
 			"visible": [
-				"clear-data-button-clear-web-viewer-data-dialog",
 				"cancel-button-clear-web-viewer-data-dialog",
+				"clear-data-button-clear-web-viewer-data-dialog",
 				"close-x-clear-web-viewer-data-dialog"
 			]
 		},
@@ -20874,9 +20874,9 @@
 				"skip-button-command-line-interface-dialog"
 			],
 			"visible": [
-				"skip-button-command-line-interface-dialog",
+				"close-x-command-line-interface-dialog",
 				"register-button-command-line-interface-dialog",
-				"close-x-command-line-interface-dialog"
+				"skip-button-command-line-interface-dialog"
 			]
 		},
 		{
@@ -21085,9 +21085,9 @@
 				"save-button-convert-to-file-dialog"
 			],
 			"visible": [
-				"save-button-convert-to-file-dialog",
 				"cancel-button-convert-to-file-dialog",
-				"close-x-convert-to-file-dialog"
+				"close-x-convert-to-file-dialog",
+				"save-button-convert-to-file-dialog"
 			]
 		},
 		{
@@ -21190,8 +21190,8 @@
 			],
 			"visible": [
 				"cancel-button-delete-file-dialog",
-				"delete-button-delete-file-dialog",
-				"close-x-delete-file-dialog"
+				"close-x-delete-file-dialog",
+				"delete-button-delete-file-dialog"
 			]
 		},
 		{
@@ -21294,8 +21294,8 @@
 			],
 			"visible": [
 				"cancel-button-delete-folder-dialog",
-				"delete-button-delete-folder-dialog",
-				"close-x-delete-folder-dialog"
+				"close-x-delete-folder-dialog",
+				"delete-button-delete-folder-dialog"
 			]
 		},
 		{
@@ -21395,8 +21395,8 @@
 				"done-button-donate-dialog"
 			],
 			"visible": [
-				"done-button-donate-dialog",
-				"close-x-donate-dialog"
+				"close-x-donate-dialog",
+				"done-button-donate-dialog"
 			]
 		},
 		{
@@ -21505,8 +21505,8 @@
 			],
 			"visible": [
 				"cancel-button-download-attachments-dialog",
-				"download-button-download-attachments-dialog",
-				"close-x-download-attachments-dialog"
+				"close-x-download-attachments-dialog",
+				"download-button-download-attachments-dialog"
 			]
 		},
 		{
@@ -21613,8 +21613,8 @@
 			],
 			"visible": [
 				"cancel-button-edit-secret-dialog",
-				"save-button-edit-secret-dialog",
 				"close-x-edit-secret-dialog",
+				"save-button-edit-secret-dialog",
 				"show-or-hide-secret-icon-edit-secret-dialog"
 			]
 		},
@@ -21718,9 +21718,9 @@
 				"save-button-enter-url-dialog"
 			],
 			"visible": [
-				"save-button-enter-url-dialog",
 				"cancel-button-enter-url-dialog",
-				"close-x-enter-url-dialog"
+				"close-x-enter-url-dialog",
+				"save-button-enter-url-dialog"
 			]
 		},
 		{
@@ -21825,8 +21825,8 @@
 			],
 			"visible": [
 				"cancel-button-log-in-dialog",
-				"log-in-button-log-in-dialog",
-				"close-x-log-in-dialog"
+				"close-x-log-in-dialog",
+				"log-in-button-log-in-dialog"
 			]
 		},
 		{
@@ -21928,9 +21928,9 @@
 				"merge-button-merge-file-dialog"
 			],
 			"visible": [
-				"merge-button-merge-file-dialog",
 				"cancel-button-merge-file-dialog",
-				"close-x-merge-file-dialog"
+				"close-x-merge-file-dialog",
+				"merge-button-merge-file-dialog"
 			]
 		},
 		{
@@ -22031,8 +22031,8 @@
 			],
 			"visible": [
 				"cancel-button-merge-property-dialog",
-				"save-button-merge-property-dialog",
-				"close-x-merge-property-dialog"
+				"close-x-merge-property-dialog",
+				"save-button-merge-property-dialog"
 			]
 		},
 		{
@@ -22135,9 +22135,9 @@
 				"save-button-note-title-dialog"
 			],
 			"visible": [
-				"save-button-note-title-dialog",
 				"cancel-button-note-title-dialog",
-				"close-x-note-title-dialog"
+				"close-x-note-title-dialog",
+				"save-button-note-title-dialog"
 			]
 		},
 		{
@@ -22235,10 +22235,10 @@
 				}
 			},
 			"places": [
-				"close-x-publish-dialog-not-logged-in"
+				"close-x-publish-dialog"
 			],
 			"visible": [
-				"close-x-publish-dialog-not-logged-in"
+				"close-x-publish-dialog"
 			]
 		},
 		{
@@ -22341,9 +22341,9 @@
 				"save-button-rename-block-id-dialog"
 			],
 			"visible": [
-				"save-button-rename-block-id-dialog",
 				"cancel-button-rename-block-id-dialog",
-				"close-x-rename-block-id-dialog"
+				"close-x-rename-block-id-dialog",
+				"save-button-rename-block-id-dialog"
 			]
 		},
 		{
@@ -22446,9 +22446,9 @@
 				"save-button-rename-heading-dialog"
 			],
 			"visible": [
-				"save-button-rename-heading-dialog",
 				"cancel-button-rename-heading-dialog",
-				"close-x-rename-heading-dialog"
+				"close-x-rename-heading-dialog",
+				"save-button-rename-heading-dialog"
 			]
 		},
 		{
@@ -22561,11 +22561,11 @@
 			],
 			"visible": [
 				"add-secret-button-select-secret-dialog",
-				"save-button-select-secret-dialog",
 				"cancel-button-select-secret-dialog",
 				"close-x-select-secret-dialog",
-				"show-or-hide-icon-on-a-secret-select-secret-dialog",
-				"delete-icon-on-a-secret-select-secret-dialog"
+				"delete-icon-on-a-secret-select-secret-dialog",
+				"save-button-select-secret-dialog",
+				"show-or-hide-icon-on-a-secret-select-secret-dialog"
 			]
 		},
 		{
@@ -22771,8 +22771,8 @@
 			],
 			"visible": [
 				"browse-vault-in-restricted-mode-button-do-you-trust-the-author-dialog",
-				"trust-author-and-enable-plugins-button-do-you-trust-the-author-dialog",
-				"close-x-do-you-trust-the-author-dialog"
+				"close-x-do-you-trust-the-author-dialog",
+				"trust-author-and-enable-plugins-button-do-you-trust-the-author-dialog"
 			]
 		},
 		{
@@ -22871,9 +22871,9 @@
 				"uninstall-button-uninstall-plugin-dialog"
 			],
 			"visible": [
-				"uninstall-button-uninstall-plugin-dialog",
 				"cancel-button-uninstall-plugin-dialog",
-				"close-x-uninstall-plugin-dialog"
+				"close-x-uninstall-plugin-dialog",
+				"uninstall-button-uninstall-plugin-dialog"
 			]
 		},
 		{
@@ -22973,9 +22973,9 @@
 			],
 			"visible": [
 				"always-update-button-update-links-dialog",
-				"just-once-button-update-links-dialog",
+				"close-x-update-links-dialog",
 				"do-not-update-button-update-links-dialog",
-				"close-x-update-links-dialog"
+				"just-once-button-update-links-dialog"
 			]
 		},
 		{
@@ -23195,10 +23195,10 @@
 			],
 			"visible": [
 				"add-property-button-file-properties-pane",
-				"wrong-type-warning-icon-on-a-property-file-properties-pane",
+				"open-daily-note-icon-on-a-date-property-file-properties-pane",
 				"property-type-icon-on-every-property-file-properties-pane",
 				"remove-x-on-every-list-entry-tags-aliases-file-properties-pane",
-				"open-daily-note-icon-on-a-date-property-file-properties-pane"
+				"wrong-type-warning-icon-on-a-property-file-properties-pane"
 			]
 		},
 		{
@@ -24022,8 +24022,8 @@
 				"open-link-icon-on-every-footnote-footnotes-pane"
 			],
 			"visible": [
-				"open-link-icon-on-every-footnote-footnotes-pane",
-				"fold-arrow-on-every-foldable-callout-footnotes-pane"
+				"fold-arrow-on-every-foldable-callout-footnotes-pane",
+				"open-link-icon-on-every-footnote-footnotes-pane"
 			]
 		},
 		{
@@ -24130,8 +24130,8 @@
 				"open-link-icon-on-every-footnote-footnotes-pane"
 			],
 			"visible": [
-				"open-link-icon-on-every-footnote-footnotes-pane",
-				"fold-arrow-on-every-foldable-callout-footnotes-pane"
+				"fold-arrow-on-every-foldable-callout-footnotes-pane",
+				"open-link-icon-on-every-footnote-footnotes-pane"
 			]
 		},
 		{
@@ -26553,10 +26553,10 @@
 			],
 			"visible": [
 				"close-icon-local-graph-settings-panel",
-				"restore-default-settings-icon-local-graph-settings-panel",
+				"delete-group-x-icon-local-graph-settings-panel",
 				"fold-arrow-on-every-section-heading-local-graph-settings-panel",
 				"new-group-button-local-graph-settings-panel",
-				"delete-group-x-icon-local-graph-settings-panel"
+				"restore-default-settings-icon-local-graph-settings-panel"
 			]
 		},
 		{
@@ -40641,11 +40641,11 @@
 			],
 			"visible": [
 				"add-property-button-new-note-popover-of-a-base",
-				"wrong-type-warning-icon-new-note-popover-of-a-base",
+				"open-daily-note-icon-on-a-date-property-new-note-popover-of-a-base",
 				"properties-heading-new-note-popover-of-a-base",
 				"property-type-icon-on-every-property-new-note-popover-of-a-base",
 				"remove-x-on-every-list-entry-tags-aliases-new-note-popover-of-a-base",
-				"open-daily-note-icon-on-a-date-property-new-note-popover-of-a-base"
+				"wrong-type-warning-icon-new-note-popover-of-a-base"
 			]
 		},
 		{
@@ -41326,8 +41326,8 @@
 				"learn-more-button-on-the-secrets-notice-notice"
 			],
 			"visible": [
-				"learn-more-button-on-the-secrets-notice-notice",
-				"don-t-show-again-button-on-the-secrets-notice-notice"
+				"don-t-show-again-button-on-the-secrets-notice-notice",
+				"learn-more-button-on-the-secrets-notice-notice"
 			]
 		},
 		{
@@ -42164,12 +42164,12 @@
 				"search-settings-icon-pdf-embedded-in-a-note-live-preview-find-bar"
 			],
 			"visible": [
-				"match-case-icon-pdf-embedded-in-a-note-live-preview-find-bar",
-				"previous-match-icon-pdf-embedded-in-a-note-live-preview-find-bar",
-				"next-match-icon-pdf-embedded-in-a-note-live-preview-find-bar",
-				"search-settings-icon-pdf-embedded-in-a-note-live-preview-find-bar",
+				"clear-x-find-field-pdf-embedded-in-a-note-live-preview-find-bar",
 				"close-x-pdf-embedded-in-a-note-live-preview-find-bar",
-				"clear-x-find-field-pdf-embedded-in-a-note-live-preview-find-bar"
+				"match-case-icon-pdf-embedded-in-a-note-live-preview-find-bar",
+				"next-match-icon-pdf-embedded-in-a-note-live-preview-find-bar",
+				"previous-match-icon-pdf-embedded-in-a-note-live-preview-find-bar",
+				"search-settings-icon-pdf-embedded-in-a-note-live-preview-find-bar"
 			]
 		},
 		{
@@ -42286,12 +42286,12 @@
 				"search-settings-icon-pdf-embedded-in-a-note-reading-view-find-bar"
 			],
 			"visible": [
-				"match-case-icon-pdf-embedded-in-a-note-reading-view-find-bar",
-				"previous-match-icon-pdf-embedded-in-a-note-reading-view-find-bar",
-				"next-match-icon-pdf-embedded-in-a-note-reading-view-find-bar",
-				"search-settings-icon-pdf-embedded-in-a-note-reading-view-find-bar",
+				"clear-x-find-field-pdf-embedded-in-a-note-reading-view-find-bar",
 				"close-x-pdf-embedded-in-a-note-reading-view-find-bar",
-				"clear-x-find-field-pdf-embedded-in-a-note-reading-view-find-bar"
+				"match-case-icon-pdf-embedded-in-a-note-reading-view-find-bar",
+				"next-match-icon-pdf-embedded-in-a-note-reading-view-find-bar",
+				"previous-match-icon-pdf-embedded-in-a-note-reading-view-find-bar",
+				"search-settings-icon-pdf-embedded-in-a-note-reading-view-find-bar"
 			]
 		},
 		{
@@ -42573,8 +42573,8 @@
 				"done-check-mark-right-corner-form-sheet-add-exclusion-phone"
 			],
 			"visible": [
-				"done-check-mark-right-corner-form-sheet-add-exclusion-phone",
-				"close-x-left-corner-form-sheet-add-exclusion-phone"
+				"close-x-left-corner-form-sheet-add-exclusion-phone",
+				"done-check-mark-right-corner-form-sheet-add-exclusion-phone"
 			]
 		},
 		{
@@ -43073,8 +43073,8 @@
 				"save-button-in-the-title-bar-bookmark-dialog-phone"
 			],
 			"visible": [
-				"save-button-in-the-title-bar-bookmark-dialog-phone",
-				"cancel-button-in-the-title-bar-bookmark-dialog-phone"
+				"cancel-button-in-the-title-bar-bookmark-dialog-phone",
+				"save-button-in-the-title-bar-bookmark-dialog-phone"
 			]
 		},
 		{
@@ -44503,11 +44503,11 @@
 			],
 			"visible": [
 				"add-property-button-note-live-preview-properties-phone",
-				"wrong-type-warning-icon-on-a-property-note-live-preview-properties-phone",
+				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-phone",
 				"properties-heading-note-live-preview-properties-phone",
 				"property-type-icon-on-every-property-note-live-preview-properties-phone",
 				"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties-phone",
-				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-phone"
+				"wrong-type-warning-icon-on-a-property-note-live-preview-properties-phone"
 			]
 		},
 		{
@@ -44753,10 +44753,10 @@
 				"row-handle-on-every-table-row-note-live-preview-phone"
 			],
 			"visible": [
-				"column-handle-on-every-table-column-note-live-preview-phone",
-				"row-handle-on-every-table-row-note-live-preview-phone",
+				"add-column-to-the-right-bar-on-every-table-note-live-preview-phone",
 				"add-row-below-bar-on-every-table-note-live-preview-phone",
-				"add-column-to-the-right-bar-on-every-table-note-live-preview-phone"
+				"column-handle-on-every-table-column-note-live-preview-phone",
+				"row-handle-on-every-table-row-note-live-preview-phone"
 			]
 		},
 		{
@@ -46836,8 +46836,8 @@
 				"tab-on-every-open-tab-pop-out-window-tab-bar"
 			],
 			"visible": [
-				"tab-on-every-open-tab-pop-out-window-tab-bar",
-				"close-x-on-every-tab-pop-out-window-tab-bar"
+				"close-x-on-every-tab-pop-out-window-tab-bar",
+				"tab-on-every-open-tab-pop-out-window-tab-bar"
 			]
 		},
 		{
@@ -50684,8 +50684,8 @@
 				"edit-secret-icon-on-a-secret-row-settings-keychain"
 			],
 			"visible": [
-				"edit-secret-icon-on-a-secret-row-settings-keychain",
-				"delete-icon-on-a-secret-row-settings-keychain"
+				"delete-icon-on-a-secret-row-settings-keychain",
+				"edit-secret-icon-on-a-secret-row-settings-keychain"
 			]
 		},
 		{
@@ -51367,9 +51367,9 @@
 			],
 			"visible": [
 				"link-button-settings-page-of-a-community-plugin",
-				"warning-icon-next-to-link-settings-page-of-a-community-plugin",
 				"show-or-hide-the-linked-secret-settings-page-of-a-community-plugin",
-				"unlink-x-on-the-linked-secret-settings-page-of-a-community-plugin"
+				"unlink-x-on-the-linked-secret-settings-page-of-a-community-plugin",
+				"warning-icon-next-to-link-settings-page-of-a-community-plugin"
 			]
 		},
 		{
@@ -51490,8 +51490,8 @@
 				"restore-default-icon-spellcheck-languages-row-settings-editor"
 			],
 			"visible": [
-				"restore-default-icon-spellcheck-languages-row-settings-editor",
-				"remove-x-on-every-language-settings-editor"
+				"remove-x-on-every-language-settings-editor",
+				"restore-default-icon-spellcheck-languages-row-settings-editor"
 			]
 		},
 		{
@@ -52353,9 +52353,9 @@
 				"reload-app-in-restricted-mode-button-startup-error-dialog"
 			],
 			"visible": [
+				"open-another-vault-button-startup-error-dialog",
 				"reload-app-button-startup-error-dialog",
-				"reload-app-in-restricted-mode-button-startup-error-dialog",
-				"open-another-vault-button-startup-error-dialog"
+				"reload-app-in-restricted-mode-button-startup-error-dialog"
 			]
 		},
 		{
@@ -52619,9 +52619,9 @@
 				"reload-app-in-restricted-mode-button-startup-failure-screen-phone"
 			],
 			"visible": [
+				"open-another-vault-button-startup-failure-screen-phone",
 				"reload-app-button-startup-failure-screen-phone",
-				"reload-app-in-restricted-mode-button-startup-failure-screen-phone",
-				"open-another-vault-button-startup-failure-screen-phone"
+				"reload-app-in-restricted-mode-button-startup-failure-screen-phone"
 			]
 		},
 		{
@@ -52791,9 +52791,9 @@
 				"reload-app-in-restricted-mode-button-startup-screen-phone"
 			],
 			"visible": [
+				"open-another-vault-button-startup-screen-phone",
 				"reload-app-button-startup-screen-phone",
-				"reload-app-in-restricted-mode-button-startup-screen-phone",
-				"open-another-vault-button-startup-screen-phone"
+				"reload-app-in-restricted-mode-button-startup-screen-phone"
 			]
 		},
 		{
@@ -52886,9 +52886,9 @@
 				"reload-app-in-restricted-mode-button-slow-start-dialog"
 			],
 			"visible": [
+				"open-another-vault-button-slow-start-dialog",
 				"reload-app-button-slow-start-dialog",
-				"reload-app-in-restricted-mode-button-slow-start-dialog",
-				"open-another-vault-button-slow-start-dialog"
+				"reload-app-in-restricted-mode-button-slow-start-dialog"
 			]
 		},
 		{
@@ -53067,9 +53067,9 @@
 				"reload-app-in-restricted-mode-button-startup-failure-screen-tablet"
 			],
 			"visible": [
+				"open-another-vault-button-startup-failure-screen-tablet",
 				"reload-app-button-startup-failure-screen-tablet",
-				"reload-app-in-restricted-mode-button-startup-failure-screen-tablet",
-				"open-another-vault-button-startup-failure-screen-tablet"
+				"reload-app-in-restricted-mode-button-startup-failure-screen-tablet"
 			]
 		},
 		{
@@ -53239,9 +53239,9 @@
 				"reload-app-in-restricted-mode-button-startup-screen-tablet"
 			],
 			"visible": [
+				"open-another-vault-button-startup-screen-tablet",
 				"reload-app-button-startup-screen-tablet",
-				"reload-app-in-restricted-mode-button-startup-screen-tablet",
-				"open-another-vault-button-startup-screen-tablet"
+				"reload-app-in-restricted-mode-button-startup-screen-tablet"
 			]
 		},
 		{
@@ -54297,11 +54297,11 @@
 			],
 			"visible": [
 				"add-property-button-note-live-preview-properties-tablet",
-				"wrong-type-warning-icon-on-a-property-note-live-preview-properties-tablet",
+				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-tablet",
 				"properties-heading-note-live-preview-properties-tablet",
 				"property-type-icon-on-every-property-note-live-preview-properties-tablet",
 				"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties-tablet",
-				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-tablet"
+				"wrong-type-warning-icon-on-a-property-note-live-preview-properties-tablet"
 			]
 		},
 		{
@@ -54550,10 +54550,10 @@
 				"row-handle-on-every-table-row-note-live-preview-tablet"
 			],
 			"visible": [
-				"column-handle-on-every-table-column-note-live-preview-tablet",
-				"row-handle-on-every-table-row-note-live-preview-tablet",
+				"add-column-to-the-right-bar-on-every-table-note-live-preview-tablet",
 				"add-row-below-bar-on-every-table-note-live-preview-tablet",
-				"add-column-to-the-right-bar-on-every-table-note-live-preview-tablet"
+				"column-handle-on-every-table-column-note-live-preview-tablet",
+				"row-handle-on-every-table-row-note-live-preview-tablet"
 			]
 		},
 		{
@@ -55847,11 +55847,11 @@
 				"sign-up-button-settings-general-tablet"
 			],
 			"visible": [
-				"open-button-settings-general-tablet",
-				"log-in-button-settings-general-tablet",
-				"sign-up-button-settings-general-tablet",
 				"activate-button-settings-general-tablet",
-				"check-now-icon-settings-general-tablet"
+				"check-now-icon-settings-general-tablet",
+				"log-in-button-settings-general-tablet",
+				"open-button-settings-general-tablet",
+				"sign-up-button-settings-general-tablet"
 			]
 		},
 		{
@@ -56392,8 +56392,8 @@
 				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet"
 			],
 			"visible": [
-				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet",
-				"add-a-command-row-settings-interface-configure-mobile-toolbar-tablet"
+				"add-a-command-row-settings-interface-configure-mobile-toolbar-tablet",
+				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet"
 			]
 		},
 		{
@@ -56715,9 +56715,9 @@
 			"visible": [
 				"back-arrow-web-page-web-viewer-header",
 				"forward-arrow-web-page-web-viewer-header",
-				"reload-icon-web-page-web-viewer-header",
+				"more-options-three-dots-icon-web-page-web-viewer-header",
 				"reader-view-icon-web-page-web-viewer-header",
-				"more-options-three-dots-icon-web-page-web-viewer-header"
+				"reload-icon-web-page-web-viewer-header"
 			]
 		}
 	],
@@ -57304,7 +57304,7 @@
 		"close-x-pdf-in-a-canvas-card-find-bar": [
 			"buttons.card.pdf-find"
 		],
-		"close-x-publish-dialog-not-logged-in": [
+		"close-x-publish-dialog": [
 			"buttons.dialog.publish-logged-out"
 		],
 		"close-x-rename-block-id-dialog": [

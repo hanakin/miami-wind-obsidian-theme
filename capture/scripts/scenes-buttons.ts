@@ -2259,7 +2259,7 @@ const single: Scene = {
 				await ctx.sleep(1500);
 			},
 			{
-				"close-x-publish-dialog-not-logged-in": { sel: ".modal-header-button", in: "modal" },
+				"close-x-publish-dialog": { sel: ".modal-header-button", in: "modal" },
 			},
 		),
 		...(
@@ -2745,6 +2745,14 @@ const cards: Scene = {
 					await press(ctx, ".canvas-menu .clickable-icon[aria-label^='Edit']");
 					await ctx.sleep(1200);
 					if (part === "highlight") await inHighlight(ctx);
+					if (part === "image") {
+						// A selected image keeps its buttons.
+						const at = await ctx.js<[number, number]>(
+							"const f = document.querySelector('.canvas-node iframe'); const r = f.getBoundingClientRect(), k = r.width / f.clientWidth, i = f.contentDocument.querySelector('.image-embed img').getBoundingClientRect(); return [r.x + (i.x + i.width / 2) * k, r.y + (i.y + i.height / 2) * k];",
+						);
+						await ctx.page.mouse.click(at[0], at[1]);
+						await ctx.sleep(700);
+					}
 					await ctx.page.mouse.move(x + w / 2, y + h - 30);
 				},
 				auto: partAuto(part, "-note-card-on-a-canvas-editing$"),
@@ -2804,6 +2812,8 @@ const newNote: Scene = {
 	},
 };
 
+// The pane cuts off the arrow of an outermost list item, so this one has a level more.
+const FOOT_DEEP = "- Parent item\n  - Child item\n    - Item under it\n- Next item\n";
 const FOOT_PARTS = [
 	"text",
 	"callout",
@@ -2816,9 +2826,10 @@ const FOOT_PARTS = [
 	"base",
 	"pdf",
 	"calloutcode",
+	"deep",
 ];
 const footNote = (part: string): string =>
-	`A note with a footnote.[^1]\n\n[^1]: Footnote text.\n\n${(PARTS[part] ?? "")
+	`A note with a footnote.[^1]\n\n[^1]: Footnote text.\n\n${(PARTS[part] ?? FOOT_DEEP)
 		.split("\n")
 		.map((l) => (l ? `    ${l}` : l))
 		.join("\n")}`;
@@ -2845,6 +2856,16 @@ const footnotes: Scene = {
 				await ctx.sleep(900);
 			},
 			auto: partAuto(part, "-footnotes-pane$"),
+			...(part === "deep"
+				? {
+						places: {
+							"fold-arrow-on-every-list-item-footnotes-pane": {
+								sel: ".footnote-content .list-collapse-indicator",
+								nth: 1,
+							},
+						},
+					}
+				: {}),
 		},
 		{
 			id: `buttons.footnotes.edit-${part}`,
@@ -2868,6 +2889,16 @@ const footnotes: Scene = {
 					);
 			},
 			auto: partAuto(part, "-footnotes-pane-editing$"),
+			...(part === "deep"
+				? {
+						places: {
+							"fold-arrow-on-every-list-item-footnotes-pane-editing": {
+								sel: ".footnote-content .HyperMD-list-line .collapse-indicator",
+								nth: 1,
+							},
+						},
+					}
+				: {}),
 		},
 	]),
 	teardown: async (ctx) => {
@@ -3293,6 +3324,11 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 					);
 				},
 				where("-base-table"),
+			),
+			item(
+				"reading-code",
+				(ctx) => note(ctx, "Buttons/P code.md", "reading"),
+				where("^copy-code-button-note-reading-view"),
 			),
 			item(
 				"reading-folds",

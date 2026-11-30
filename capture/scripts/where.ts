@@ -621,7 +621,7 @@ async function pick(
 			const hit = top(r.x + r.width / 2, r.y + r.height / 2);
 			let clear = 1;
 			for (let a = e; a; a = a.parentElement) clear *= Number(getComputedStyle(a).opacity);
-			const v = D === document ? cap.visibility(e) : { visible: !!e.getClientRects().length && clear > 0.05, reason: "hidden in its frame", unobscured: hit && (e === hit || e.contains(hit) || hit.contains(e)) ? 1 : 0, blockers: [hit?.className ?? "?"] };
+			const v = D === document ? cap.visibility(e) : { visible: !!e.getClientRects().length && clear > 0.05, reason: "hidden in its frame", unobscured: 1, blockers: [hit?.className ?? "?"] };
 			// Out of the normal flow (a sheet's back arrow), an ancestor's overflow does not clip it.
 			if (!v.visible && /clipped/.test(v.reason ?? "") && hit && e.contains(hit)) v.visible = true, v.unobscured = 1;
 			const F = W.frameElement?.getBoundingClientRect();
@@ -670,10 +670,13 @@ async function pick(
 						}
 				return tiles;
 			};
-			const inner = fill(e) ? [] : paints(e, null);
+			// (Its box, for something as big as a card.)
+			const big = r.height > 100;
+			const inner = fill(e) || big ? [] : paints(e, null);
+			if (!fill(e) && e.querySelector("svg") && !paints(e, null).length) v.visible = false, v.reason = "its icon is cut off";
 			// When its box reaches over its neighbors: only its icon, also one drawn by a pseudo-element.
-			let tight = fill(e) ? [] : paints(e, null);
-			if (!tight.length && !fill(e)) for (const pe of ["::after", "::before"]) {
+			let tight = fill(e) || big ? [] : paints(e, null);
+			if (!tight.length && !fill(e) && !big) for (const pe of ["::after", "::before"]) {
 				const c = getComputedStyle(e, pe);
 				const w = parseFloat(c.width), h = parseFloat(c.height);
 				if (c.content !== "none" && c.content !== "normal" && w > 4 && h > 4 && w <= r.width && h <= r.height && !tight.length) tight = [[r.x + (r.width - w) / 2, r.y + (r.height - h) / 2, w, h]];
