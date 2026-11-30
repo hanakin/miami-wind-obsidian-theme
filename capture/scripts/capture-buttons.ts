@@ -70,17 +70,24 @@ function marked(item: ItemDef, one?: string): ItemDef {
 		before: async (ctx: Ctx) => {
 			await item.before?.(ctx);
 			const seen = await ctx.js<string[]>(
-				"const [asks, target, hover] = arg; const seen = []; const shows = (x) => { if (!x.getClientRects().length || getComputedStyle(x).visibility === 'hidden') return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; }; const root = await cap.locate(target, true); const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; for (const d of docs) for (const e of d.querySelectorAll('[data-capture-place]')) e.removeAttribute('data-capture-place'); for (const [id, sel, at] of asks) { let list = []; if (at) { const e = cap.find(at); if (e) list = [e]; } else for (const d of docs) for (const e of d.querySelectorAll(d === document ? sel : sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, '.mod-inside-iframe'))) if (d !== document || !root || root.contains(e)) list.push(e); const e = list.sort((a, b) => shows(b) - shows(a))[0]; if (!e) continue; e.setAttribute('data-capture-place', ((e.getAttribute('data-capture-place') ?? '') + ' ' + id).trim()); if (shows(e) === 2) seen.push(id); if (hover) { let at = null; const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length) walk(r.cssRules); if (at || !r.selectorText?.includes(':hover') || !r.style || !(r.style.opacity || r.style.display || r.style.visibility)) continue; for (const part of r.selectorText.split(/,(?![^(]*\\))/)) { const i = part.indexOf(':hover'); if (i < 0) continue; let hit = null; try { for (let a = e; a && !hit; a = a.parentElement) if (a.matches(part.replaceAll(':hover', '').trim()) && getComputedStyle(a).opacity !== '1' || a === e && a.matches(part.replaceAll(':hover', '').trim())) hit = a; if (hit) { const x = hit.closest(part.slice(0, i).trim()); if (x && x !== e && x !== hit) { at = x; break; } } } catch {} } } }; for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch {} } for (const x of document.querySelectorAll('[data-capture-hover]')) x.removeAttribute('data-capture-hover'); (at ?? e.parentElement).setAttribute('data-capture-hover', ''); e.scrollIntoView({ block: 'nearest' }); } } return seen;",
+				"const [asks, target, hover] = arg; const seen = []; const shows = (x) => { if (!x.getClientRects().length || getComputedStyle(x).visibility === 'hidden') return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; }; const root = await cap.locate(target, true); const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; for (const d of docs) for (const e of d.querySelectorAll('[data-capture-place]')) e.removeAttribute('data-capture-place'); for (const [id, sel, at] of asks) { let list = []; if (at) { const e = cap.find(at); if (e) list = [e]; } else for (const d of docs) for (const e of d.querySelectorAll(d === document ? sel : sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, '.mod-inside-iframe'))) if (d !== document || !root || root.contains(e)) list.push(e); const drawn = (x) => shows(x) * 2 + Number(!!x.parentElement?.getClientRects().length); const e = list.sort((a, b) => drawn(b) - drawn(a))[0]; if (!e) continue; e.setAttribute('data-capture-place', ((e.getAttribute('data-capture-place') ?? '') + ' ' + id).trim()); if (shows(e) === 2) seen.push(id); if (hover) { let at = null; const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length) walk(r.cssRules); if (at || !r.selectorText?.includes(':hover') || !r.style || !(r.style.opacity || r.style.display || r.style.visibility)) continue; for (const part of r.selectorText.split(/,(?![^(]*\\))/)) { const i = part.indexOf(':hover'); if (i < 0) continue; let hit = null; try { for (let a = e; a && !hit; a = a.parentElement) if (a.matches(part.replaceAll(':hover', '').trim()) && getComputedStyle(a).opacity !== '1' || a === e && a.matches(part.replaceAll(':hover', '').trim())) hit = a; if (hit) { const x = hit.closest(part.slice(0, i).trim()); if (x && x !== e && x !== hit) { at = x; break; } } } catch {} } } }; for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch {} } for (const d of docs) for (const x of d.querySelectorAll('[data-capture-hover]')) x.removeAttribute('data-capture-hover'); (at ?? e.parentElement).setAttribute('data-capture-hover', ''); e.scrollIntoView({ block: 'nearest' }); } } return seen;",
 				[asks, item.target, !!one],
 			);
 			visible.set(item.id, seen);
-			// An editor in a frame: its own document too, as XML, in <id>.frame.xhtml.
-			const frame = await ctx.js<string | null>(
-				"const f = [...document.querySelectorAll('.canvas-node iframe')].find((x) => x.contentDocument?.querySelector('[data-capture-place]')); if (!f) return null; const c = f.contentDocument.documentElement.cloneNode(true); for (const e of c.querySelectorAll('script, style, link')) e.remove(); return new XMLSerializer().serializeToString(c);",
-			);
-			if (frame) frames.set(item.id, frame);
+			await saveFrame(ctx, item.id);
 		},
 	};
+}
+
+/**
+ * An editor in a frame: its own document too, as XML, in <id>.frame.xhtml (what is hovered, marked;
+ * a bare :hover does not match there, as the frame is in quirks mode).
+ */
+async function saveFrame(ctx: Ctx, id: string): Promise<void> {
+	const frame = await ctx.js<string | null>(
+		"const f = [...document.querySelectorAll('.canvas-node iframe')].find((x) => x.contentDocument?.querySelector('[data-capture-place]')); if (!f) return null; const root = f.contentDocument.documentElement; const hot = [...root.querySelectorAll(':nth-child(n):hover')]; for (const e of hot) e.setAttribute('data-capture-state', 'hover'); const c = root.cloneNode(true); for (const e of hot) e.removeAttribute('data-capture-state'); for (const e of c.querySelectorAll('[data-capture-hover]')) e.removeAttribute('data-capture-hover'); for (const e of c.querySelectorAll('script, style, link')) e.remove(); return new XMLSerializer().serializeToString(c);",
+	);
+	if (frame) frames.set(id, frame);
 }
 
 const out: CaptureOut = {
@@ -113,29 +120,45 @@ const hidden = Object.entries(previous?.places ?? {}).filter(
 );
 const hoverItems = (s: Scene): ItemDef[] =>
 	hidden.flatMap(([id, list]) => {
-		const item = s.items.find((i) => i.id === list.find((f) => !f.startsWith("buttons.hover.")));
-		// (Not in a frame: the place is in its document, not the page.)
-		if (!item || item.pointer || entries.get(item.id)?.frameFile) return [];
-		const only = marked(
-			{
-				...item,
-				id: `buttons.hover.${id}`,
-				before: async (ctx) => {
-					await ctx.js(
-						"document.querySelector('.slides-close-btn')?.click(); document.querySelector('.lightbox .modal-close-button')?.click(); await sleep(400);",
-					);
-					await item.before?.(ctx);
-				},
-			},
-			id,
-		);
+		const items = s.items.filter((i) => list.includes(i.id) && !i.pointer);
+		const item = items[0];
+		if (!item) return [];
+		const own = `buttons.hover.${id}`;
+		const framed = !!entries.get(item.id)?.frameFile;
 		return [
 			{
-				...only,
-				pseudo: ["hover"],
-				state: "hover",
-				pseudoOn: "[data-capture-hover]",
+				...item,
+				id: own,
+				before: async (ctx) => {
+					// The first of its items that draws it: some hold it in a part that is not shown.
+					for (const i of items) {
+						await ctx.js(
+							"document.querySelector('.slides-close-btn')?.click(); document.querySelector('.lightbox .modal-close-button')?.click(); await sleep(400);",
+						);
+						await marked(i, id).before?.(ctx);
+						const at = await ctx.js<number[] | null>(
+							"const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; const e = docs.map((d) => d.querySelector('[data-capture-place]')).find(Boolean); if (!e?.getClientRects().length && !e?.ownerDocument.querySelector('[data-capture-hover]')?.getClientRects().length) return null; e.scrollIntoView({ block: 'nearest' }); await sleep(200); const f = e.ownerDocument.defaultView.frameElement?.getBoundingClientRect(); const k = f ? f.width / e.ownerDocument.defaultView.frameElement.clientWidth : 1; const r = (e.ownerDocument.querySelector('[data-capture-hover]') ?? e).getBoundingClientRect(); return [(f?.x ?? 0) + (r.x + r.width / 2) * k, (f?.y ?? 0) + (r.y + r.height / 2) * k];",
+						);
+						if (!at) continue;
+						// (In a frame, the real pointer: DevTools holds the page's own elements.)
+						if (framed) {
+							await ctx.page.mouse.move(at[0] ?? 0, at[1] ?? 0, { steps: 5 });
+							await ctx.sleep(700);
+							const shown = await ctx.js<boolean>(
+								"const f = [...document.querySelectorAll('.canvas-node iframe')].find((x) => x.contentDocument?.querySelector('[data-capture-place]')); let o = 1; for (let a = f?.contentDocument.querySelector('[data-capture-place]'); a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return !!f && o > 0.05;",
+							);
+							if (!shown) continue;
+							await saveFrame(ctx, own);
+						}
+						return;
+					}
+					throw new Error("hidden in each of its items");
+				},
+				...(framed
+					? { pointer: true }
+					: { pseudo: ["hover"], state: "hover", pseudoOn: "[data-capture-hover]" }),
 				auto: undefined,
+				places: undefined,
 			},
 		];
 	});
@@ -144,9 +167,7 @@ const scenes: Scene[] = all
 	.filter((s) => s.items.length);
 const known = new Set([
 	...all.flatMap((s) => s.items.map((i) => i.id)),
-	...hidden
-		.filter(([, list]) => !list.some((f) => entries.get(f)?.frameFile))
-		.map(([id]) => `buttons.hover.${id}`),
+	...hidden.map(([id]) => `buttons.hover.${id}`),
 ]);
 
 const session = await launch({ noPointer: !!mobile, ...(mobile ? { mobile } : {}) });
