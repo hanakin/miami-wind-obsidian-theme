@@ -110,14 +110,18 @@ const captures = new Set(everyCapture.keys());
 // The capture agent's extra set says which places each of its captures shows, and marks each
 // place's own element in the capture (data-capture-place), so it is found whatever its selector.
 const extra = new Map<string, { fixture: string; pick: string }>();
+const atRest = new Set<string>();
 for (const capture of everyCapture.values()) {
 	if (!capture.places) continue;
 	const text = readFileSync(`${capture.dir}/${capture.file}`, "utf8");
 	for (const place of capture.places) {
 		// Marked in this very file (a place inside a nested editor frame is not, and is left out).
 		const marked = new RegExp(`data-capture-place="(?:[^"]* )?${place}(?: [^"]*)?"`).test(text);
-		if (marked && !extra.has(place)) {
+		// The first capture that carries the mark, unless a later one says it shows the place at rest.
+		const shows = Boolean(capture.visible?.includes(place));
+		if (marked && (!extra.has(place) || (shows && !atRest.has(place)))) {
 			extra.set(place, { fixture: capture.id, pick: `[data-capture-place~="${place}"]` });
+			if (shows) atRest.add(place);
 		}
 	}
 }

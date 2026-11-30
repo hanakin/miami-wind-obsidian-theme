@@ -17,6 +17,8 @@ export interface Captured {
 	dir: string;
 	/** In the extra set: the places (inventory ids, without the component) this capture shows. */
 	places?: string[];
+	/** Of those, the places that show in it at rest. */
+	visible?: string[];
 	/** Where in Obsidian it was taken: "mobile-phone", "mobile-tablet", "right-sidebar". */
 	surface?: string;
 	viewport?: [number, number];
