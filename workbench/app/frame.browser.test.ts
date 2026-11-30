@@ -40,7 +40,7 @@ async function open(
 				headers: { "Content-Security-Policy": frameCsp(origin, "http://127.0.0.1:59998", "N1") },
 				body: frameDocument({
 					call,
-					stylesheet: `${origin}/css/replay/x.css`,
+					stylesheets: [`${origin}/css/replay/x.css`],
 					pick,
 					// In these tests the frame is the page itself, so it listens to its own origin.
 					page: origin,

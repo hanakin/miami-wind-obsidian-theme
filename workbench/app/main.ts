@@ -331,7 +331,7 @@ function tell(frame: HTMLIFrameElement, type: TypeData): void {
 
 // The redraw after a theme edit that is under way: when it began, and how many elements are
 // still to answer. How long it took is kept on the page's root for measuring, not shown.
-let redraw: { started: number; left: number } | undefined;
+let redraw: { started: number; left: number; after: () => void } | undefined;
 
 addEventListener(
 	"message",
@@ -350,7 +350,9 @@ addEventListener(
 				document.documentElement.dataset.redrawMs = String(
 					Math.round(performance.now() - redraw.started),
 				);
+				const { after } = redraw;
 				redraw = undefined;
+				after();
 			}
 		}
 		const r = e.data.mwRect;
@@ -829,7 +831,6 @@ function sidePicker(which: Which): HTMLElement {
 	return h(
 		"div",
 		{ class: `side ${which}` },
-		h("span", { class: "side-name" }, which === "left" ? "Left" : "Right"),
 		kind,
 		typed && detail,
 		choice.kind === "path" &&
@@ -916,15 +917,6 @@ function renderPage(): void {
 		ready &&
 			page &&
 			h(
-				"div",
-				{ class: "heads row", "aria-hidden": "true" },
-				h("span", {}),
-				h("span", {}, labelOf("left")),
-				h("span", {}, labelOf("right")),
-			),
-		ready &&
-			page &&
-			h(
 				"section",
 				{ class: "types", id: "types" },
 				h("h2", {}, "Types"),
@@ -971,7 +963,7 @@ addEventListener("hashchange", () => {
 // A theme file one side points at was saved: that side's elements take the new stylesheet in
 // place, without being drawn again from nothing. Only the elements on the page now are touched;
 // the rest pick the new theme up when they come on screen.
-const sheetFor = new Map<string, Promise<string | undefined>>();
+const sheetFor = new Map<string, Promise<string[] | undefined>>();
 import.meta.hot?.on("mw:side-changed", async () => {
 	const started = performance.now();
 	const before = await load();
@@ -984,24 +976,45 @@ import.meta.hot?.on("mw:side-changed", async () => {
 		const frames = [
 			...document.querySelectorAll<HTMLIFrameElement>(`.cell[data-side="${which}"] iframe`),
 		];
-		redraw = { started, left: frames.length };
-		for (const frame of frames) {
-			const el = frame.parentElement as HTMLElement;
-			const [kind = "", ...id] = (el.dataset.what ?? "").split("/");
-			const key = `${sha} ${el.dataset.page} ${el.dataset.what}`;
-			let href = sheetFor.get(key);
-			if (!href) {
-				href = fetch(
-					`/api/sheet?side=${sha}&page=${encodeURIComponent(el.dataset.page ?? "")}&kind=${kind}&id=${encodeURIComponent(id.join("/"))}`,
-				).then(async (res) => (res.ok ? ((await res.json()) as { href: string }).href : undefined));
-				sheetFor.set(key, href);
+		// What is on screen takes the new stylesheet first; the elements drawn ahead of the scroll
+		// follow once those have answered.
+		const seen = frames.filter((f) => {
+			const r = (f.parentElement as HTMLElement).getBoundingClientRect();
+			return r.bottom > 0 && r.top < innerHeight;
+		});
+		const send = (list: HTMLIFrameElement[], counted: boolean) => {
+			for (const frame of list) {
+				const el = frame.parentElement as HTMLElement;
+				const [kind = "", ...id] = (el.dataset.what ?? "").split("/");
+				const key = `${sha} ${el.dataset.page} ${el.dataset.what}`;
+				let href = sheetFor.get(key);
+				if (!href) {
+					href = fetch(
+						`/api/sheet?side=${sha}&page=${encodeURIComponent(el.dataset.page ?? "")}&kind=${kind}&id=${encodeURIComponent(id.join("/"))}`,
+					).then(async (res) =>
+						res.ok ? ((await res.json()) as { hrefs: string[] }).hrefs : undefined,
+					);
+					sheetFor.set(key, href);
+				}
+				if (counted) frame.dataset.redrawing = "1";
+				void href.then((url) => {
+					if (url) frame.contentWindow?.postMessage({ mwSheet: url }, data.frameOrigin);
+					// The stylesheet could not be had: the element is drawn again from nothing.
+					else frame.src = frameUrl(sha, el.dataset.page ?? "", el.dataset.what ?? "");
+				});
 			}
-			frame.dataset.redrawing = "1";
-			void href.then((url) => {
-				if (url) frame.contentWindow?.postMessage({ mwSheet: url }, data.frameOrigin);
-				// The stylesheet could not be had: the element is drawn again from nothing.
-				else frame.src = frameUrl(sha, el.dataset.page ?? "", el.dataset.what ?? "");
-			});
+		};
+		const rest = () =>
+			send(
+				frames.filter((f) => !seen.includes(f)),
+				false,
+			);
+		if (seen.length === 0) {
+			document.documentElement.dataset.redrawMs = "0";
+			rest();
+		} else {
+			redraw = { started, left: seen.length, after: rest };
+			send(seen, true);
 		}
 	}
 });

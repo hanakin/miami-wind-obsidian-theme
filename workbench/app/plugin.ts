@@ -70,11 +70,19 @@ function body(req: IncomingMessage): Promise<unknown> {
 
 /** The component pages on disk, each checked against the captures; a broken one is left out. */
 export function readPages(captures: Map<string, Captured>): { pages: Page[]; problems: string[] } {
+	// Asked for with every picture and every stylesheet, and a page file is large: it is read
+	// again only when a page file has changed.
+	const files = existsSync(PAGES)
+		? readdirSync(PAGES)
+				.filter((f) => f.endsWith(".json"))
+				.sort()
+		: [];
+	const stamp = files.map((f) => `${f}:${statSync(`${PAGES}/${f}`).mtimeMs}`).join("|");
+	if (read?.stamp === stamp && read.captures === captures) return read;
 	const pages: Page[] = [];
 	const problems: string[] = [];
 	const known = new Set(captures.keys());
-	for (const file of existsSync(PAGES) ? readdirSync(PAGES).sort() : []) {
-		if (!file.endsWith(".json")) continue;
+	for (const file of files) {
 		try {
 			const page = JSON.parse(readFileSync(`${PAGES}/${file}`, "utf8")) as Page;
 			const bad = problem(page, known);
@@ -84,8 +92,12 @@ export function readPages(captures: Map<string, Captured>): { pages: Page[]; pro
 			problems.push(`${file}: ${e instanceof Error ? e.message : String(e)}`);
 		}
 	}
-	return { pages, problems };
+	read = { stamp, captures, pages, problems };
+	return read;
 }
+let read:
+	| { stamp: string; captures: Map<string, Captured>; pages: Page[]; problems: string[] }
+	| undefined;
 
 /** The page data: the component pages, each picture with its capture's window size and place. */
 function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
@@ -168,7 +180,7 @@ const published = new Map<string, string>();
 function publish(css: string): string {
 	const hash = sha256(css);
 	published.set(hash, css);
-	for (const old of [...published.keys()].slice(0, Math.max(0, published.size - 60))) {
+	for (const old of [...published.keys()].slice(0, Math.max(0, published.size - 400))) {
 		published.delete(old);
 	}
 	return hash;
@@ -181,11 +193,17 @@ const tokensOf = (fixture: Captured) =>
 const HIDE_STANDINS =
 	"[data-capture-placeholder], [data-capture-placeholder] * {visibility:hidden!important}";
 
-/** The stylesheet one capture links under one side's theme, published: the hash that names it. */
-function sheetFor(fixture: Captured, side: string, origin: string): string {
-	return publish(
-		`${stylesheets(tokensOf(fixture), side, touches(fixture), origin)}\n${HIDE_STANDINS}`,
-	);
+/**
+ * The stylesheets one capture links under one side's theme, in their recorded order, each
+ * published: the hashes that name them. They are kept apart so that a theme edit changes one
+ * small stylesheet, and Obsidian's own large one is not fetched and read again.
+ */
+function sheetsFor(fixture: Captured, side: string, origin: string): string[] {
+	const touch = touches(fixture);
+	return [
+		...tokensOf(fixture).map((t) => stylesheets([t], side, touch, origin)),
+		HIDE_STANDINS,
+	].map(publish);
 }
 
 /** Everything capture's replay needs to draw one fixture with one side's theme. */
@@ -211,7 +229,7 @@ function replayInput(fixture: Captured, side: string, origin: string) {
 		frames[key] = stylesheets(key.split(" ").filter(Boolean), side, touch, origin);
 	}
 	return {
-		stylesheet: sheetFor(fixture, side, origin),
+		stylesheets: sheetsFor(fixture, side, origin),
 		input: {
 			html,
 			sizes: (fixture.imageSizes ?? []).map((im) => ({
@@ -287,7 +305,7 @@ export function frameHandler(
 			const fixture = place && captures.get(place.fixture ?? "");
 			if (!place || !fixture) return void send(res, 404, "text/plain", "Not found");
 			const nonce = randomUUID();
-			const { stylesheet, input } = replayInput(fixture, a, origin);
+			const { stylesheets, input } = replayInput(fixture, a, origin);
 			replayCall(input)
 				.then((call) => {
 					res.setHeader("Content-Security-Policy", frameCsp(origin, at.page, nonce));
@@ -298,7 +316,7 @@ export function frameHandler(
 						"text/html; charset=utf-8",
 						frameDocument({
 							call,
-							stylesheet: `${origin}/css/replay/${stylesheet}.css`,
+							stylesheets: stylesheets.map((hash) => `${origin}/css/replay/${hash}.css`),
 							pick: place.pick ?? null,
 							page: at.page,
 							match: place.match,
@@ -352,7 +370,7 @@ export function viewer(): Plugin {
 			const watchPath = (path: string, changed: () => void) => {
 				watching.set(path, changed);
 				// Polled, not notified: theme folders on the NAS send no change notices.
-				watchFile(path, { interval: 300 }, changed);
+				watchFile(path, { interval: 100 }, changed);
 			};
 			watchPath(paths.app, () => server.ws.send({ type: "full-reload" }));
 			// The component pages are data files: a change shows at once.
@@ -451,7 +469,9 @@ export function viewer(): Plugin {
 						200,
 						"application/json",
 						JSON.stringify({
-							href: `${at.frames}/css/replay/${sheetFor(fixture, side, at.frames)}.css`,
+							hrefs: sheetsFor(fixture, side, at.frames).map(
+								(hash) => `${at.frames}/css/replay/${hash}.css`,
+							),
 						}),
 					);
 				}

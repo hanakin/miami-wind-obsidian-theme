@@ -216,8 +216,6 @@ h1 {
 	grid-column: 3;
 }
 
-.side-name,
-.heads,
 main h2,
 main h3 {
 	color: var(--grey-400);
@@ -225,10 +223,6 @@ main h3 {
 	font-size: 11px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-}
-
-.side-name {
-	width: 40px;
 }
 
 .side input {
@@ -241,7 +235,7 @@ main h3 {
 .side-hint,
 .side-error {
 	width: 100%;
-	margin: 0 0 0 48px;
+	margin: 0;
 	color: var(--grey-500);
 	font-size: 12px;
 }
@@ -277,16 +271,6 @@ main h3 {
 .area[hidden],
 .subarea[hidden] {
 	display: none;
-}
-
-/* Which side each column is. */
-.heads {
-	margin-top: 28px;
-	min-height: 0;
-}
-
-.heads span {
-	padding: 0 16px;
 }
 
 /* Never cut short: a long label wraps. */

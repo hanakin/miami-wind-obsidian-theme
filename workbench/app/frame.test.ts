@@ -39,7 +39,7 @@ it("puts one script in the frame, behind the nonce, and nothing can close it ear
 	);
 	const doc = frameDocument({
 		call,
-		stylesheet: "/css/replay/abc.css",
+		stylesheets: ["/css/replay/abc.css", "/css/replay/def.css"],
 		pick: "button</script><script>evil()",
 		page: "http://127.0.0.1:5175",
 		nonce: "N1",
@@ -50,12 +50,14 @@ it("puts one script in the frame, behind the nonce, and nothing can close it ear
 	expect(doc.match(/<\/script/g)).toHaveLength(1);
 	expect(doc).toContain('<script nonce="N1">');
 	expect(doc).not.toContain("<!--");
-	expect(doc).toContain('<link id="replay" rel="stylesheet" href="/css/replay/abc.css">');
+	expect(doc).toContain(
+		'<link data-replay rel="stylesheet" href="/css/replay/abc.css"><link data-replay rel="stylesheet" href="/css/replay/def.css">',
+	);
 	// A fixture captured in quirks mode is replayed without a doctype.
 	expect(
 		frameDocument({
 			call,
-			stylesheet: "/s.css",
+			stylesheets: ["/s.css"],
 			pick: null,
 			page: "http://127.0.0.1:5175",
 			nonce: "N1",

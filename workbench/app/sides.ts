@@ -55,21 +55,27 @@ function file(typed: string, label: string): Side {
 	return side(label, readFileSync(real, "utf8"), real);
 }
 
+const commits = new Map<string, string>();
+
 /** A version of Miami Wind's theme.css from the repository's history. */
 function git(root: string, ref: string, label: string): Side {
 	// A plain commit, tag or branch name: nothing git could read as an option or a path.
 	if (!/^[\w][\w./-]*$/.test(ref) || ref.includes(".."))
 		throw new Error("That is not a version name.");
+	// A commit named by its hash never changes, so it is read from git once: sides are read
+	// again on every theme save, and asking git each time is most of that wait.
+	const fixed = /^[0-9a-f]{7,40}$/.test(ref);
+	const kept = fixed ? commits.get(`${root}\n${ref}`) : undefined;
+	if (kept !== undefined) return side(label, kept);
 	try {
-		return side(
-			label,
-			execFileSync("git", ["show", `${ref}:theme.css`], {
-				cwd: root,
-				encoding: "utf8",
-				stdio: ["ignore", "pipe", "ignore"],
-				maxBuffer: MAX_BYTES,
-			}),
-		);
+		const css = execFileSync("git", ["show", `${ref}:theme.css`], {
+			cwd: root,
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+			maxBuffer: MAX_BYTES,
+		});
+		if (fixed) commits.set(`${root}\n${ref}`, css);
+		return side(label, css);
 	} catch {
 		throw new Error(`Miami Wind has no version "${ref}" with a theme.css.`);
 	}

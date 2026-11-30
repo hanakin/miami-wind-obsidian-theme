@@ -215,11 +215,30 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 		// A little is always kept, so a hairline at the edge is not lost to rounding.
 		return { rect: [left, top, right - left, bottom - top], reach: Math.min(48, Math.ceil(far) + 2) };
 	};
-	const report = () => {
-		const { rect, reach } = room();
+	let last;
+	const say = ({ rect, reach }) => {
+		last = { rect, reach };
 		const [x, y, w, h] = rect;
 		const shown = w > 0 && h > 0 && y + h > 0 && x + w > 0 && y < innerHeight && x < innerWidth;
 		tell({ mwRect: shown ? rect : null, mwReach: reach, mwGround: ground });
+	};
+	const report = () => say(room());
+	// After a theme edit the element shows the new styles at once: it is measured as it stands,
+	// and keeps at least the room it had. Measuring its other states again restyles the whole
+	// window four times over, so that follows a moment later, and corrects the room if a state
+	// now needs more.
+	let later;
+	const quick = () => {
+		settle();
+		const r = el.getBoundingClientRect();
+		const [x, y, w, h] = last?.rect ?? [r.left, r.top, r.width, r.height];
+		const [left, top] = [Math.min(x, r.left), Math.min(y, r.top)];
+		say({
+			rect: [left, top, Math.max(x + w, r.right) - left, Math.max(y + h, r.bottom) - top],
+			reach: Math.max(last?.reach ?? 0, Math.min(48, Math.ceil(reachNow()) + 2)),
+		});
+		clearTimeout(later);
+		later = setTimeout(report, 600 + Math.random() * 600);
 	};
 
 	// The keyboard reaches this element only, and only when Obsidian lets it take focus.
@@ -230,18 +249,25 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	addEventListener("message", (e) => {
 		if (e.source !== parent || e.origin !== PAGE || !e.data) return;
 		// After a theme edit: the same picture, with the new stylesheet in place of the old.
-		if (typeof e.data.mwSheet === "string") {
-			const link = document.getElementById("replay");
-			if (!link || link.getAttribute("href") === e.data.mwSheet) return report();
-			const next = link.cloneNode();
-			next.href = e.data.mwSheet;
-			next.addEventListener("load", () => {
-				link.remove();
-				isolate();
-				report();
-			});
-			next.addEventListener("error", () => tell({ mwRect: null }));
-			link.after(next);
+		if (Array.isArray(e.data.mwSheet)) {
+			// Only the stylesheets that changed are taken again (the theme's, not Obsidian's own).
+			const links = [...document.querySelectorAll("link[data-replay]")];
+			const changed = links.filter((link, i) => typeof e.data.mwSheet[i] === "string" && link.getAttribute("href") !== e.data.mwSheet[i]);
+			if (links.length !== e.data.mwSheet.length) return tell({ mwRect: null });
+			if (changed.length === 0) return report();
+			let waiting = changed.length;
+			for (const link of changed) {
+				const next = link.cloneNode();
+				next.href = e.data.mwSheet[links.indexOf(link)];
+				next.addEventListener("load", () => {
+					link.remove();
+					if (--waiting > 0) return;
+					isolate();
+					quick();
+				});
+				next.addEventListener("error", () => tell({ mwRect: null }));
+				link.after(next);
+			}
 			return;
 		}
 		const set = e.data.mwSet;
@@ -289,12 +315,12 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 /**
  * The frame's document: an empty page with the stylesheet, and one script that installs
  * capture's page helpers, runs the shared replay on the fixture, then makes the picture live
- * (see `live`). `stylesheet` is the URL of the fixture's stylesheets in their recorded order;
+ * (see `live`). `stylesheets` are the URLs of the fixture's stylesheets in their recorded order;
  * `quirks` replays a fixture captured in quirks mode without a doctype, as it was.
  */
 export function frameDocument(o: {
 	call: { source: string; args: unknown };
-	stylesheet: string;
+	stylesheets: string[];
 	pick: string | null;
 	/** The workbench page's origin. */
 	page: string;
@@ -327,7 +353,7 @@ addEventListener("load", async () => {
 	await document.fonts.ready;
 	${live(o.pick, o.page, o.match ?? 0, o.markup ? sanitize(o.markup) : null)}
 });`;
-	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8"><link id="replay" rel="stylesheet" href="${o.stylesheet}"><script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
+	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8">${o.stylesheets.map((href) => `<link data-replay rel="stylesheet" href="${href}">`).join("")}<script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }
 
 /**
