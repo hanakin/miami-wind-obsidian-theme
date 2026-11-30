@@ -673,7 +673,11 @@ async function pick(
 			// (Its box, for something as big as a card.)
 			const big = r.height > 100;
 			const inner = fill(e) || big ? [] : paints(e, null);
-			if (!fill(e) && e.querySelector("svg") && !paints(e, null).length) v.visible = false, v.reason = "its icon is cut off";
+			const icon = !fill(e) && r.height <= 60 ? e.querySelector("svg")?.getBoundingClientRect() : null;
+			if (icon && !e.textContent.trim() && v.visible) {
+				const on = top(icon.x + icon.width / 2, icon.y + icon.height / 2);
+				if (!on || !e.contains(on)) v.visible = false, v.reason = "its icon is cut off";
+			}
 			// When its box reaches over its neighbors: only its icon, also one drawn by a pseudo-element.
 			let tight = fill(e) || big ? [] : paints(e, null);
 			if (!tight.length && !fill(e) && !big) for (const pe of ["::after", "::before"]) {
@@ -684,7 +688,7 @@ async function pick(
 			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
-			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
+			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
