@@ -73,6 +73,15 @@ function marked(item: ItemDef, one?: string): ItemDef {
 				"const [asks, target, hover] = arg; const seen = []; const shows = (x) => { if (!x.getClientRects().length || getComputedStyle(x).visibility === 'hidden') return 0; let o = 1; for (let a = x; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); return o > 0.05 ? 2 : 1; }; const root = await cap.locate(target, true); const docs = [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]; for (const d of docs) for (const e of d.querySelectorAll('[data-capture-place]')) e.removeAttribute('data-capture-place'); for (const [id, sel, at] of asks) { let list = []; if (at) { const e = cap.find(at); if (e) list = [e]; } else for (const d of docs) for (const e of d.querySelectorAll(d === document ? sel : sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, '.mod-inside-iframe'))) if (d !== document || !root || root.contains(e)) list.push(e); const drawn = (x) => shows(x) * 2 + Number(!!x.parentElement?.getClientRects().length); const e = list.sort((a, b) => drawn(b) - drawn(a))[0]; if (!e) continue; e.setAttribute('data-capture-place', ((e.getAttribute('data-capture-place') ?? '') + ' ' + id).trim()); if (shows(e) === 2) seen.push(id); if (hover) { let at = null; const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length) walk(r.cssRules); if (at || !r.selectorText?.includes(':hover') || !r.style || !(r.style.opacity || r.style.display || r.style.visibility)) continue; for (const part of r.selectorText.split(/,(?![^(]*\\))/)) { const i = part.indexOf(':hover'); if (i < 0) continue; let hit = null; try { for (let a = e; a && !hit; a = a.parentElement) if (a.matches(part.replaceAll(':hover', '').trim()) && getComputedStyle(a).opacity !== '1' || a === e && a.matches(part.replaceAll(':hover', '').trim())) hit = a; if (hit) { const x = hit.closest(part.slice(0, i).trim()); if (x && x !== e && x !== hit) { at = x; break; } } } catch {} } } }; for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch {} } for (const d of docs) for (const x of d.querySelectorAll('[data-capture-hover]')) x.removeAttribute('data-capture-hover'); (at ?? e.parentElement).setAttribute('data-capture-hover', ''); e.scrollIntoView({ block: 'nearest' }); } } return seen;",
 				[asks, item.target, !!one],
 			);
+			// A popover placed on half pixels is rastered differently by each build: whole ones. And what
+			// a frame's markup does not hold (field values, its pictures, how far it is scrolled).
+			await ctx.js(
+				"for (const p of document.querySelectorAll('.popover.hover-popover')) for (const k of ['left', 'top']) if (p.style[k]) p.style[k] = Math.round(parseFloat(p.style[k])) + 'px'; for (const f of document.querySelectorAll('.canvas-node iframe')) { let d = null; try { d = f.contentDocument; } catch {} if (!d) continue; for (const e of d.querySelectorAll('.cm-scroller')) e.scrollTop = 0; for (const e of d.querySelectorAll('input')) e.setAttribute('value', e.value); for (const e of d.querySelectorAll('img[src^=\"app:\"]')) { const b = await (await fetch(e.src)).blob(); const url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); e.src = url; await e.decode().catch(() => undefined); } } await sleep(300);",
+			);
+			// A blinking text cursor makes the replay leave out the small editor around it: held still.
+			await ctx.js(
+				"for (const d of [document, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).filter(Boolean)]) for (const a of d.getAnimations()) if (/^cm-blink/.test(a.animationName ?? '')) a.cancel();",
+			);
 			visible.set(item.id, seen);
 			await saveFrame(ctx, item.id);
 		},
@@ -125,6 +134,8 @@ const hoverItems = (s: Scene): ItemDef[] =>
 		if (!item) return [];
 		const own = `buttons.hover.${id}`;
 		const framed = !!entries.get(item.id)?.frameFile;
+		// (A hover in a frame is taken only when asked for by name: the replay check cannot show it.)
+		if (framed && !only.some((p) => own.startsWith(p))) return [];
 		return [
 			{
 				...item,

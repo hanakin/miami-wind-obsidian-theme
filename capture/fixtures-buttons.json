@@ -1,6 +1,6 @@
 {
 	"obsidianVersion": "1.15.1",
-	"generated": "2026-11-30T09:50:23.536Z",
+	"generated": "2026-11-30T10:39:13.998Z",
 	"fixtures": [
 		{
 			"id": "buttons.backlinks.link",
@@ -2565,12 +2565,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -2616,7 +2616,7 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "9c704aa94ebb34158047d702fbc29d76cc936aeca28b51616b077dc28e3fe84b",
+					"sha256": "0c21f1df683a27cb313bf150a8ce5359ab354f61f629eec4c4ad88a92c1d9d2f",
 					"width": 476,
 					"height": 436,
 					"colors": 1158
@@ -2665,12 +2665,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -2716,10 +2716,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "1464d3c5b3af766d37c26dd946e815676a30bf95363c2667f03989d790da8409",
+					"sha256": "a95c82d28bd8ed6db38cdbcc5a3a474da3355bac0ef5fd24f48b69efe1c57dc4",
 					"width": 476,
 					"height": 436,
-					"colors": 569
+					"colors": 570
 				}
 			},
 			"places": [
@@ -2761,12 +2761,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -2859,12 +2859,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -2960,12 +2960,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3058,12 +3058,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3154,12 +3154,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3348,12 +3348,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3422,11 +3422,8 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
-				"tree-item",
 				"embed",
-				"search-result",
-				"canvas-node",
-				"collapse-icon"
+				"canvas-node"
 			],
 			"viewport": [
 				1600,
@@ -3442,12 +3439,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3489,10 +3486,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "47c97ae6ff3b28e0d3775ba1e5a3dac4696a7615a00d18e7a8adcb92f5289f7a",
+					"sha256": "a822a4c046d5728ba9fa96057e4d9e10419f102ff341077b435932deffb1d75a",
 					"width": 476,
 					"height": 436,
-					"colors": 1091
+					"colors": 670
 				}
 			},
 			"places": [
@@ -3546,12 +3543,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3597,10 +3594,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "0ec3f56d579bbbf78d4b97e5f8aa0d4cd29286bfb790e6fabfed0804724dfef1",
+					"sha256": "b982dfe183287bc8e2c172203145343706cb5b45b57a2882a23137093d9b9ab7",
 					"width": 476,
 					"height": 436,
-					"colors": 686
+					"colors": 815
 				}
 			},
 			"places": [
@@ -3643,12 +3640,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3694,10 +3691,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "2e85c2251e3be12c05875601cd202ac317a5b6e0888181bb3bd657686028a7f0",
+					"sha256": "e096ee9acef892e080fb4e2f49ef7464b890d09f89c83aa2bec407ca47027317",
 					"width": 476,
 					"height": 436,
-					"colors": 1666
+					"colors": 1662
 				}
 			},
 			"places": [
@@ -3712,11 +3709,11 @@
 			],
 			"visible": [
 				"add-property-button-note-card-on-a-canvas-editing",
-				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas-editing",
+				"wrong-type-warning-icon-on-a-property-note-card-on-a-canvas-editing",
 				"properties-heading-note-card-on-a-canvas-editing",
 				"property-type-icon-on-every-property-note-card-on-a-canvas-editing",
 				"remove-x-on-every-list-entry-tags-aliases-note-card-on-a-canvas-editing",
-				"wrong-type-warning-icon-on-a-property-note-card-on-a-canvas-editing"
+				"open-daily-note-icon-on-a-date-property-note-card-on-a-canvas-editing"
 			],
 			"frameFile": "../fixtures-buttons/buttons.card.note-edit.props.frame.xhtml"
 		},
@@ -3750,12 +3747,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -3850,12 +3847,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"context": "document",
 			"evidence": {
@@ -6596,12 +6593,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"synthetic": "the app's record says Minimal is in use; its styles are not loaded",
 			"evidence": {
@@ -6716,12 +6713,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"note": "Shown while the theme's own page cannot be loaded (the network goes through a dead proxy for this).",
 			"synthetic": "the app's record of installed themes holds Blue Topaz; its files are not installed",
@@ -6810,12 +6807,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"synthetic": "the app's record says no theme is in use",
 			"evidence": {
@@ -6903,12 +6900,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -6996,12 +6993,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"synthetic": "the app's record of installed themes holds an old Minimal; its files are not installed",
 			"evidence": {
@@ -7090,12 +7087,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"synthetic": "the app's record of installed themes holds Minimal; its files are not installed",
 			"evidence": {
@@ -17186,12 +17183,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17292,12 +17289,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17393,12 +17390,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17498,12 +17495,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17606,12 +17603,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17712,12 +17709,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17811,12 +17808,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -17920,12 +17917,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18016,12 +18013,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18094,10 +18091,8 @@
 			],
 			"obsidianVersion": "1.15.1",
 			"contains": [
-				"tree-item",
 				"metadata-container",
 				"embed",
-				"search-result",
 				"popover",
 				"collapse-icon"
 			],
@@ -18115,54 +18110,53 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
 					549,
 					185,
 					452,
-					402
+					285
 				],
 				"inView": [
 					549,
 					185,
 					452,
-					402
+					285
 				],
 				"unobscured": 1,
 				"marks": {
-					"hover": 14,
+					"hover": 12,
 					"focus-within": 11,
 					"focus": 1,
 					"focus-visible": 1
 				},
 				"forced": [],
 				"live": [
-					"3:0",
-					"1002:1"
+					"3:0"
 				],
 				"domOnly": [
 					"486:0",
-					"505:1"
+					"505:1",
+					"1002:1"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 12
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 66,
+				"seen": 29,
 				"clip": [
 					541,
 					177,
 					468,
-					418
+					301
 				],
 				"inputMedia": {
 					"hover": true,
@@ -18171,18 +18165,16 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "ce1224e8ad1396a200362f94368a2d3c9a103acba310d7cde6ebc073bb1dd40d",
+					"sha256": "bd70ea746811cf02652525622ea7cf5ffe995e06044d1f778e9014b03b8fd7ca",
 					"width": 468,
-					"height": 418,
-					"colors": 967
+					"height": 301,
+					"colors": 512
 				}
 			},
 			"places": [
 				"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing"
 			],
-			"visible": [
-				"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing"
-			]
+			"visible": []
 		},
 		{
 			"id": "buttons.ctx.preview-edit.pdf",
@@ -18228,12 +18220,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18285,10 +18277,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "0f3ffa90afac8e1059ba233e720c305c0636d000318cfc26de0427be131a3e0b",
+					"sha256": "b5ea709ecfcacc378cd2d2d1a29497dd8954a87d4a1552fabec93a65457c2073",
 					"width": 468,
 					"height": 418,
-					"colors": 726
+					"colors": 727
 				}
 			},
 			"places": [
@@ -18337,25 +18329,25 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
 					549,
 					185,
 					452,
-					358
+					197
 				],
 				"inView": [
 					549,
 					185,
 					452,
-					358
+					197
 				],
 				"unobscured": 1,
 				"marks": {
@@ -18367,28 +18359,27 @@
 				"forced": [],
 				"live": [
 					"3:0",
-					"426:0",
-					"486:0",
-					"490:0",
-					"505:1",
-					"523:0"
+					"486:0"
 				],
 				"domOnly": [
 					"237:0",
 					"250:0",
-					"256:0"
+					"256:0",
+					"426:0",
+					"490:0",
+					"505:1",
+					"523:0"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 82,
+				"seen": 23,
 				"clip": [
 					541,
 					177,
 					468,
-					374
+					213
 				],
 				"inputMedia": {
 					"hover": true,
@@ -18397,10 +18388,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "a631a5014d505c15a80d534123b1a36cad2461a7d249caddd76db8ce485961c5",
+					"sha256": "c262c636ba7ea3148b16808145fbd7cc172aa4bd27313397b4569a4ff0416b79",
 					"width": 468,
-					"height": 374,
-					"colors": 1497
+					"height": 213,
+					"colors": 406
 				}
 			},
 			"places": [],
@@ -18438,12 +18429,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18540,12 +18531,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18644,12 +18635,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -18702,10 +18693,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "482ffa40956da49ce8d694ee83f0b94f9019912fe7f6775d5e47b1790d45f3e3",
+					"sha256": "4f18750aa3cbc5294fd4b11bfc71e6a7e3806815da6f640ffacbd953931da8b9",
 					"width": 468,
 					"height": 403,
-					"colors": 912
+					"colors": 933
 				}
 			},
 			"places": [
@@ -26855,10 +26846,8 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 1,
-				"styleProps": [
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
-				],
+				"styleChanged": 0,
+				"styleProps": [],
 				"live": [
 					"3:0",
 					"281:0",
@@ -26888,10 +26877,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "c5804fc5c85f6dd96289f2e4060659cbb86a11e81dcdbb008bfa0e213648d9d6",
+					"sha256": "2e41cbf215470b6ffe9700e95967bea43b762293f800c3e66a115005d500fca3",
 					"width": 468,
 					"height": 295,
-					"colors": 407
+					"colors": 408
 				}
 			},
 			"places": [
@@ -27194,10 +27183,8 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 1,
-				"styleProps": [
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
-				],
+				"styleChanged": 0,
+				"styleProps": [],
 				"live": [
 					"3:0",
 					"281:0",
@@ -27227,10 +27214,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "c5804fc5c85f6dd96289f2e4060659cbb86a11e81dcdbb008bfa0e213648d9d6",
+					"sha256": "2e41cbf215470b6ffe9700e95967bea43b762293f800c3e66a115005d500fca3",
 					"width": 468,
 					"height": 295,
-					"colors": 407
+					"colors": 408
 				}
 			},
 			"places": [
@@ -27533,10 +27520,8 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 1,
-				"styleProps": [
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
-				],
+				"styleChanged": 0,
+				"styleProps": [],
 				"live": [
 					"3:0",
 					"281:0",
@@ -27566,10 +27551,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "c5804fc5c85f6dd96289f2e4060659cbb86a11e81dcdbb008bfa0e213648d9d6",
+					"sha256": "2e41cbf215470b6ffe9700e95967bea43b762293f800c3e66a115005d500fca3",
 					"width": 468,
 					"height": 295,
-					"colors": 407
+					"colors": 408
 				}
 			},
 			"places": [
@@ -27594,7 +27579,6 @@
 				"clickable-icon",
 				"button",
 				"view-header",
-				"callout",
 				"code-block",
 				"inline-code",
 				"metadata-container",
@@ -27671,10 +27655,9 @@
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|tabular-nums|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"CaskaydiaMono Nerd Font\"|11.4844px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5
+					"\"CaskaydiaMono Nerd Font\"|11.4844px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9
 				},
-				"seen": 49,
+				"seen": 45,
 				"clip": [
 					1132,
 					32,
@@ -27688,10 +27671,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "d528bd7153dbc74d2d84799b495cd9a594276dc1af8dd9e8c3a3e41065cb6a16",
+					"sha256": "401b3d3c640a7854682e28251ed63ca49ab30b18a1c5338c4fd0b5cb2b812116",
 					"width": 468,
 					"height": 968,
-					"colors": 911
+					"colors": 819
 				}
 			},
 			"places": [
@@ -27705,7 +27688,7 @@
 			"id": "buttons.hover.copy-code-button-in-a-callout-note-live-preview",
 			"file": "../fixtures-buttons/buttons.hover.copy-code-button-in-a-callout-note-live-preview.html",
 			"screenshot": "screenshots/buttons.hover.copy-code-button-in-a-callout-note-live-preview.png",
-			"component": "callout",
+			"component": "markdown-view",
 			"surface": "editor-live-preview",
 			"state": "hover",
 			"covers": [
@@ -27927,10 +27910,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "a9f747a180a4c2700e51bd5d220c56f5e173997ca0d33747208c01ab87326927",
+					"sha256": "46a2328f7eeb5b63bcf5285c947620b6d7a28d949ff459e37835b347ce806528",
 					"width": 972,
 					"height": 930,
-					"colors": 704
+					"colors": 707
 				}
 			},
 			"places": [
@@ -28166,7 +28149,7 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "6fcd2124e67d64bb00c40af1d96f2da6001048d4e03368f66081eadf86a6e0aa",
+					"sha256": "f2a34bac3ce47637b8f56cdf0e02bacf9db244cb55b097ebb93ca741dc7e6b40",
 					"width": 468,
 					"height": 260,
 					"colors": 599
@@ -28871,10 +28854,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "54563507e7714a747c80031db1d17558ae0ecd26ecbd38c4946fd6b0a381b139",
+					"sha256": "4c400cc6d2c82a685da3e2e39c748f137bf5dc61c555101e551c1eba8c3fa7e2",
 					"width": 468,
 					"height": 418,
-					"colors": 1017
+					"colors": 1032
 				}
 			},
 			"places": [
@@ -29692,10 +29675,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "389971a23aa02a4612442fb0140ce852b90e98a0c967e4d688102265ad544cbb",
+					"sha256": "d81d2bff7b33e2396fae421a33fefb40e7db16ecea9d9c0299a779004f173f3c",
 					"width": 468,
 					"height": 220,
-					"colors": 1119
+					"colors": 1099
 				}
 			},
 			"places": [
@@ -30042,10 +30025,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "db4bd98c7bde3ba5f09a325a696f4025be9fc48bb4348b3a1d37170ef0df5b51",
+					"sha256": "40b9359a00a4f11db018bbef1b0855d411cd4dfb7aacbdc12bc9891b060bdda0",
 					"width": 468,
 					"height": 418,
-					"colors": 1712
+					"colors": 1703
 				}
 			},
 			"places": [
@@ -30370,11 +30353,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.cm-embed-block.cm-callout box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -30511,7 +30493,7 @@
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 40,
+				"seen": 39,
 				"clip": [
 					1130,
 					114,
@@ -30719,11 +30701,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.cm-embed-block.cm-callout box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -30740,7 +30721,7 @@
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 39,
+				"seen": 38,
 				"clip": [
 					541,
 					177,
@@ -30754,10 +30735,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "fcbe1b2a40140ee8593d541134853b4fb7328cdb73330fb822ce2a7eef89914c",
+					"sha256": "1834dfafa51ae1d343e0ad99a316156fc2da50fa94cbbfb2356c2f0e2f6e7fe2",
 					"width": 468,
 					"height": 303,
-					"colors": 698
+					"colors": 699
 				}
 			},
 			"places": [
@@ -30837,11 +30818,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.math.math-block.cm-embed-block box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -31180,11 +31160,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.math.math-block.cm-embed-block box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -31214,10 +31193,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "61abb0e8d60f300573cc0530c0fffdcfe1a299b09f62e1690ec521d1ea170934",
+					"sha256": "7287a8879ed016e8a81967c2831ff8cff67b094f5e4edac05b387efe57f93a81",
 					"width": 468,
 					"height": 258,
-					"colors": 414
+					"colors": 413
 				}
 			},
 			"places": [
@@ -31319,7 +31298,7 @@
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2
 				},
-				"seen": 47,
+				"seen": 49,
 				"clip": [
 					1130,
 					114,
@@ -31333,10 +31312,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "62fd443cb7ed8b0fb1f259a328ca30c1963ad99440eea2586886bf1dc2f4dd89",
+					"sha256": "bb22e39d83787533b970e765aee69126519370237b813ea814f7b96362f47f44",
 					"width": 468,
 					"height": 382,
-					"colors": 889
+					"colors": 890
 				}
 			},
 			"places": [
@@ -31457,6 +31436,120 @@
 			]
 		},
 		{
+			"id": "buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing",
+			"file": "../fixtures-buttons/buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing.html",
+			"screenshot": "screenshots/buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing.png",
+			"component": "popover",
+			"surface": "popover",
+			"state": "hover",
+			"covers": [
+				"buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing"
+			],
+			"obsidianVersion": "1.15.1",
+			"contains": [
+				"metadata-container",
+				"embed",
+				"popover",
+				"collapse-icon"
+			],
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"d6b3fa4b76551e354f87",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"evidence": {
+				"box": [
+					549,
+					185,
+					452,
+					285
+				],
+				"inView": [
+					549,
+					185,
+					452,
+					285
+				],
+				"unobscured": 1,
+				"marks": {
+					"hover": 13,
+					"focus-within": 11,
+					"focus": 1,
+					"focus-visible": 1
+				},
+				"forced": [
+					"hover"
+				],
+				"via": "devtools",
+				"painted": {
+					"hover": 1
+				},
+				"verified": [
+					"hover"
+				],
+				"styleChanged": 4,
+				"styleProps": [
+					"div.cm-preview-code-block.cm-embed-block.markdown-rendered.c box-shadow",
+					"div.embed-actions opacity"
+				],
+				"live": [
+					"3:0",
+					"281:0",
+					"1002:1"
+				],
+				"domOnly": [
+					"486:0",
+					"505:1"
+				],
+				"textStyles": {
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+				},
+				"seen": 35,
+				"clip": [
+					541,
+					177,
+					468,
+					301
+				],
+				"inputMedia": {
+					"hover": true,
+					"finePointer": true,
+					"dark": false,
+					"canvas": "rgb(18, 18, 18)"
+				},
+				"screenshot": {
+					"sha256": "079fb446afc4ea99ad669f97ba3477e7e4c25b4508e013b20ac1d028ebc5edad",
+					"width": 468,
+					"height": 301,
+					"colors": 571
+				}
+			},
+			"places": [
+				"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing"
+			],
+			"visible": [
+				"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing"
+			]
+		},
+		{
 			"id": "buttons.hover.edit-this-block-icon-on-an-embedded-image-audio-or-video-footnotes-pane-editing",
 			"file": "../fixtures-buttons/buttons.hover.edit-this-block-icon-on-an-embedded-image-audio-or-video-footnotes-pane-editing.html",
 			"screenshot": "screenshots/buttons.hover.edit-this-block-icon-on-an-embedded-image-audio-or-video-footnotes-pane-editing.png",
@@ -31540,11 +31633,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.image-resize-corner::after opacity",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -31791,11 +31883,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.image-resize-corner::after opacity",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -31823,10 +31914,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "39801ab2d12b1389e138e1ddb5acfe27d55d7480c2e80e72033508fde838bbd5",
+					"sha256": "6292dc88a80639a28dbfca5ce9993ad81ae2a041cc5b5566d1d2f6174c8c6958",
 					"width": 468,
 					"height": 270,
-					"colors": 871
+					"colors": 858
 				}
 			},
 			"places": [
@@ -31906,11 +31997,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.cm-html-embed.cm-embed-block box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -32243,11 +32333,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.cm-html-embed.cm-embed-block box-shadow",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -32275,10 +32364,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "591dee1c6455ba12515d59c5f9fc4b9b55cf1b91f7589a0edcbf93d79eabea27",
+					"sha256": "8dd1a92016486db6f82b8fed5900ff18e3063d00463db492fec7831efd9fe019",
 					"width": 468,
 					"height": 226,
-					"colors": 432
+					"colors": 433
 				}
 			},
 			"places": [
@@ -32360,10 +32449,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -32717,10 +32805,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -32756,10 +32843,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "4ea5ca3a164c9fabbdec0df26a921a2a42447fa43cb755b468402ffda08534e5",
+					"sha256": "e66c35d5e170526bdcc19fb4bb4f6307cfa27fdc3cc45e9a2234b1c728f70fd5",
 					"width": 468,
 					"height": 307,
-					"colors": 692
+					"colors": 688
 				}
 			},
 			"places": [
@@ -33589,10 +33676,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "e5448e077547c42dab1e012263f0db65d686cf269e51783d7cf43e5bfef82b59",
+					"sha256": "49794928b9f0d273f27b12cee9c8ae827ff4722a458aced8cd1e8616a3af425b",
 					"width": 468,
 					"height": 338,
-					"colors": 1052
+					"colors": 1059
 				}
 			},
 			"places": [
@@ -33705,7 +33792,7 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "6a63e19b9762b169da64f8fe42e61693a2282acdf90752105be4f14050b712b2",
+					"sha256": "e783e7fc3ecd3dd2e1f7fa277b3b8ed7309157aa08c689295ca3a5166f07ad19",
 					"width": 468,
 					"height": 345,
 					"colors": 748
@@ -34374,10 +34461,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "ffa2206a74266878c51dd3d6c027bda5aeb51ef02144b0a6f7e0ae0008c181d3",
+					"sha256": "fbbd16a11e32d3d842bf0670ddaf30c78795ae69f0aa6b630cec255e9c1b4d74",
 					"width": 468,
 					"height": 245,
-					"colors": 525
+					"colors": 539
 				}
 			},
 			"places": [
@@ -34456,10 +34543,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -34490,10 +34576,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "027aa2b1673f23d6691e8e2d3afc551e8b3860560d1e391b3041e4c4270e76a9",
+					"sha256": "ddee7822532329f2dacd05bcf14aa8833bda8960d591d4cdf572f1ebcc5c0653",
 					"width": 468,
 					"height": 301,
-					"colors": 561
+					"colors": 580
 				}
 			},
 			"places": [
@@ -34686,10 +34772,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -34838,7 +34923,7 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "dd70b4a7db1d5486bdd1277f7658535d1d0e5cc0556602b0b07b29f7b8c47dfd",
+					"sha256": "d238a889d82a59ec73f57a4a28bab18198a342b2f6b65b117404a742b403eceb",
 					"width": 468,
 					"height": 345,
 					"colors": 748
@@ -35280,10 +35365,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "cfd350d9d4f559a9ab812e3e66623458a8207d0b3c4f02dcf8af7d7f5cd56c89",
+					"sha256": "38f26e409718182712c976668097178a7ddc79ac856ad59abfa9d5e8bd8cf461",
 					"width": 468,
 					"height": 245,
-					"colors": 512
+					"colors": 526
 				}
 			},
 			"places": [
@@ -35362,10 +35447,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -35396,10 +35480,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "f5f5022026e67a598b23bb7730726c1a6f0ca419bd58e564b470df8709c4df74",
+					"sha256": "2819bcce0110a242b893e61318456bab9c7efb59783a8cc079fbc0115fb1e8b1",
 					"width": 468,
 					"height": 301,
-					"colors": 561
+					"colors": 580
 				}
 			},
 			"places": [
@@ -35706,10 +35790,9 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 3,
+				"styleChanged": 2,
 				"styleProps": [
-					"div.collapse-indicator.collapse-icon opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.collapse-indicator.collapse-icon opacity"
 				],
 				"live": [
 					"3:0",
@@ -35742,10 +35825,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "ce25018abb27a22cbd72cf29dfbebaa2dd5da3b3182e7b0371e5434461bda646",
+					"sha256": "fa8d485628c2bc150e2abd5d8555a2f6d00c96d5ff8a9db1b6802eee59e5910f",
 					"width": 468,
 					"height": 202,
-					"colors": 431
+					"colors": 441
 				}
 			},
 			"places": [
@@ -35863,10 +35946,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "9826eda2569abc2595d5a97188d33d4b49e90c97da64ec98388638e0d67b34ad",
+					"sha256": "6e160f0160cf88c56f04c85e2c6e142e669ca78f9da47e7498e30f147ce0eeba",
 					"width": 468,
 					"height": 418,
-					"colors": 1687
+					"colors": 1688
 				}
 			},
 			"places": [
@@ -36085,10 +36168,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "e109b5ecf6e0ef72b1862a2f47fc774ee84c93d0095791032cd81a79e342bbe2",
+					"sha256": "b7111dee4daa1e7e9f930a52cb99786e8d2e7bd8fc15690f475e3991f227f433",
 					"width": 476,
 					"height": 436,
-					"colors": 1665
+					"colors": 1664
 				}
 			},
 			"places": [
@@ -36180,7 +36263,9 @@
 					"505:1",
 					"523:0"
 				],
-				"domOnly": [],
+				"domOnly": [
+					"505:0"
+				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
@@ -36301,7 +36386,8 @@
 				"domOnly": [
 					"237:0",
 					"250:0",
-					"256:0"
+					"256:0",
+					"505:0"
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
@@ -36587,10 +36673,10 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"canvas-node",
-				"bases-toolbar",
-				"collapse-icon"
+				"bases-toolbar"
 			],
 			"viewport": [
 				1600,
@@ -36655,14 +36741,13 @@
 					"886:0"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 17,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|15px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 149,
+				"seen": 238,
 				"clip": [
 					434,
 					301,
@@ -36676,10 +36761,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "aa5741e6705d9e9c1da916b42fd89244cae71861a72d80c20e129200041b8f6a",
+					"sha256": "b4053985d8287978e9efe0b129e60ddf1dfac2aa3421eb1dc475a7cb86a0ae3b",
 					"width": 776,
 					"height": 476,
-					"colors": 1072
+					"colors": 1311
 				}
 			},
 			"places": [
@@ -36704,6 +36789,7 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
 				"bases-toolbar",
@@ -36777,13 +36863,13 @@
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 162,
+				"seen": 249,
 				"clip": [
 					336,
 					70,
@@ -36797,10 +36883,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "d71e94a3fd8cdb992bbefe80dd2ef08d931565069f95de0eb0847e99a67ed3d9",
+					"sha256": "7d8e349a812abf16b1929906770fc9a76b9b1771a8dbdb04fb5958d9789021b3",
 					"width": 972,
 					"height": 930,
-					"colors": 1472
+					"colors": 1635
 				}
 			},
 			"places": [
@@ -36825,6 +36911,7 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
 				"bases-toolbar",
@@ -36898,13 +36985,13 @@
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 151,
+				"seen": 234,
 				"clip": [
 					336,
 					70,
@@ -36918,10 +37005,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "4c2c718ad0a557e14b5c58a09cde932bbf2cd33678e6e594405fb1fbf676adba",
+					"sha256": "4f73148068cd7de01fbbb667fed03f07e7acfc603c51d14d7091029c2477428d",
 					"width": 972,
 					"height": 930,
-					"colors": 1449
+					"colors": 1609
 				}
 			},
 			"places": [
@@ -36946,6 +37033,7 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
 				"embed",
@@ -37019,13 +37107,13 @@
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 157,
+				"seen": 244,
 				"clip": [
 					336,
 					70,
@@ -37039,10 +37127,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "ae9aa196144138b3ea9e752f1d97982fb1081a50bc5ba86753b509d6f2df8e15",
+					"sha256": "912bfd1c6bc3748006e66d8e9a5c8939953ee078612df337ab066fe147eb937c",
 					"width": 972,
 					"height": 930,
-					"colors": 1278
+					"colors": 1521
 				}
 			},
 			"places": [
@@ -37068,6 +37156,7 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"metadata-container",
 				"embed",
@@ -37141,13 +37230,13 @@
 				],
 				"textStyles": {
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 148,
+				"seen": 231,
 				"clip": [
 					336,
 					70,
@@ -37161,10 +37250,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "bfc034e9491e0c2b3ad65968f1e31aef5aed92ffff54a1f7ad6de5cd5df89dbf",
+					"sha256": "44070008f20e898725349e882653119a365ad6072385a2c579dbaa93b306c357",
 					"width": 972,
 					"height": 930,
-					"colors": 1253
+					"colors": 1495
 				}
 			},
 			"places": [
@@ -37189,10 +37278,10 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
 				"popover",
-				"bases-toolbar",
-				"collapse-icon"
+				"bases-toolbar"
 			],
 			"viewport": [
 				1600,
@@ -37220,17 +37309,17 @@
 					549,
 					185,
 					452,
-					322
+					204
 				],
 				"inView": [
 					549,
 					185,
 					452,
-					322
+					204
 				],
 				"unobscured": 1,
 				"marks": {
-					"hover": 11,
+					"hover": 6,
 					"focus-within": 13,
 					"focus": 1,
 					"focus-visible": 1
@@ -37259,18 +37348,17 @@
 					"886:0"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 17,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 132,
+				"seen": 205,
 				"clip": [
 					541,
 					177,
 					468,
-					338
+					220
 				],
 				"inputMedia": {
 					"hover": true,
@@ -37279,10 +37367,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "86fa1ab9fe0c4666ea4d875b11c0096231ae10f39fc0f14f9bcbff3b17356ddc",
+					"sha256": "64dbb042c3c1c81e1738c06ed26f584b7ddbb94a685efa0a2b3c1898546c62fd",
 					"width": 468,
-					"height": 338,
-					"colors": 1092
+					"height": 220,
+					"colors": 1107
 				}
 			},
 			"places": [
@@ -37307,9 +37395,9 @@
 				"clickable-icon",
 				"text-input",
 				"search-input",
+				"multi-select-pill",
 				"internal-link",
-				"bases-toolbar",
-				"collapse-icon"
+				"bases-toolbar"
 			],
 			"viewport": [
 				1600,
@@ -37376,13 +37464,12 @@
 					"886:0"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|13.125px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 17,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|11.375px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
 				},
-				"seen": 140,
+				"seen": 225,
 				"clip": [
 					336,
 					70,
@@ -37396,10 +37483,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "ae1cb705646ac6ae9952ede8d18f45e6de0a5ee86c751bc2df6821175049edd2",
+					"sha256": "d2622eb7c7bf3f566386de5adf946c0ed5498240d545b4964516a2f92d6b5c95",
 					"width": 972,
 					"height": 930,
-					"colors": 1019
+					"colors": 1263
 				}
 			},
 			"places": [
@@ -37702,10 +37789,8 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 1,
-				"styleProps": [
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
-				],
+				"styleChanged": 0,
+				"styleProps": [],
 				"live": [
 					"3:0",
 					"281:0",
@@ -37735,10 +37820,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "c5804fc5c85f6dd96289f2e4060659cbb86a11e81dcdbb008bfa0e213648d9d6",
+					"sha256": "2e41cbf215470b6ffe9700e95967bea43b762293f800c3e66a115005d500fca3",
 					"width": 468,
 					"height": 295,
-					"colors": 407
+					"colors": 408
 				}
 			},
 			"places": [
@@ -37832,11 +37917,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.image-resize-corner::after opacity",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -38083,11 +38167,10 @@
 				"verified": [
 					"hover"
 				],
-				"styleChanged": 5,
+				"styleChanged": 4,
 				"styleProps": [
 					"div.image-resize-corner::after opacity",
-					"div.embed-actions opacity",
-					"div.cm-layer.cm-layer-above.cm-cursorLayer opacity"
+					"div.embed-actions opacity"
 				],
 				"live": [
 					"3:0",
@@ -38115,10 +38198,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "39801ab2d12b1389e138e1ddb5acfe27d55d7480c2e80e72033508fde838bbd5",
+					"sha256": "6292dc88a80639a28dbfca5ce9993ad81ae2a041cc5b5566d1d2f6174c8c6958",
 					"width": 468,
 					"height": 270,
-					"colors": 871
+					"colors": 858
 				}
 			},
 			"places": [
@@ -39830,12 +39913,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -40362,12 +40445,12 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
+				"8fd76dc226b0513a11f8",
 				"37a9e3445bc44d57b671",
 				"4347ae04f06b178136ec",
 				"2c11858cea6dd48ac24b",
 				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394",
-				"8fd76dc226b0513a11f8"
+				"0ac92200de440ef61394"
 			],
 			"evidence": {
 				"box": [
@@ -40421,10 +40504,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "86c6cfd8be3d12d4d863d496bc8f69f8870d7906b664839b8eef1acab8133a7f",
+					"sha256": "4ca4af6fef6993d2bdb0f3b8cfd41be68a5814c68cc09551dcc8361f98eafcc4",
 					"width": 468,
 					"height": 418,
-					"colors": 597
+					"colors": 596
 				}
 			},
 			"places": [
@@ -42407,8 +42490,15 @@
 			"obsidianVersion": "1.15.1",
 			"contains": [
 				"clickable-icon",
+				"button",
+				"dropdown",
 				"text-input",
-				"modal"
+				"setting-item",
+				"modal",
+				"tab-header",
+				"view-header",
+				"status-bar-item",
+				"empty-state"
 			],
 			"viewport": [
 				390,
@@ -42428,15 +42518,15 @@
 			"evidence": {
 				"box": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"inView": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"unobscured": 1,
 				"marks": {
@@ -42448,10 +42538,27 @@
 					"426:0",
 					"774:0"
 				],
-				"domOnly": [],
+				"domOnly": [
+					"3:1",
+					"320:0",
+					"365:0",
+					"369:0",
+					"375:0",
+					"391:0",
+					"573:0",
+					"581:0",
+					"581:1",
+					"831:2",
+					"844:2",
+					"852:2",
+					"858:5",
+					"921:0"
+				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.3px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2
 				},
 				"seen": 16,
 				"clip": [
@@ -43280,10 +43387,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "67c36558d3d4231aeb031fc940a1738c0668657a2af530bea18e33d2a78886c1",
+					"sha256": "70825416f44d826cd8060b89d29b28a04961fead74a0e3bc1515fc11eebccd1b",
 					"width": 390,
 					"height": 844,
-					"colors": 2522
+					"colors": 2521
 				}
 			},
 			"places": [
@@ -43295,7 +43402,8 @@
 		},
 		{
 			"id": "buttons.phone.community-plugin",
-			"file": "../fixtures-buttons/buttons.phone.community-plugin.html",
+			"file": "../fixtures-buttons/buttons.phone.community-plugin.xhtml",
+			"format": "xhtml",
 			"screenshot": "screenshots/buttons.phone.community-plugin.png",
 			"component": "workspace",
 			"surface": "mobile-phone",
@@ -43308,252 +43416,47 @@
 				"clickable-icon",
 				"button",
 				"button-cta",
+				"toggle",
+				"checkbox",
+				"dropdown",
+				"text-input",
+				"search-input",
+				"setting-item",
 				"modal",
-				"internal-link",
+				"tab-header",
+				"view-header",
+				"status-bar-item",
 				"external-link",
 				"inline-code",
-				"heading"
+				"table",
+				"heading",
+				"empty-state"
 			],
 			"imageSizes": [
 				{
 					"index": 0,
-					"width": 1916,
-					"height": 1137
+					"width": 916,
+					"height": 642
 				},
 				{
 					"index": 1,
-					"width": 392,
-					"height": 392
+					"width": 676,
+					"height": 337
 				},
 				{
 					"index": 2,
-					"width": 214,
-					"height": 320
+					"width": 81,
+					"height": 20
 				},
 				{
 					"index": 3,
-					"width": 480,
-					"height": 270
+					"width": 132,
+					"height": 20
 				},
 				{
 					"index": 4,
-					"width": 484,
-					"height": 272
-				},
-				{
-					"index": 5,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 6,
-					"width": 1904,
-					"height": 2784
-				},
-				{
-					"index": 7,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 8,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 9,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 10,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 11,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 12,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 13,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 14,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 15,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 16,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 17,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 18,
-					"width": 367,
-					"height": 211
-				},
-				{
-					"index": 19,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 21,
-					"width": 484,
-					"height": 272
-				},
-				{
-					"index": 22,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 23,
-					"width": 484,
-					"height": 272
-				},
-				{
-					"index": 24,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 25,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 26,
-					"width": 473,
-					"height": 266
-				},
-				{
-					"index": 27,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 28,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 29,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 30,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 31,
-					"width": 484,
-					"height": 272
-				},
-				{
-					"index": 32,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 33,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 34,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 35,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 36,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 37,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 38,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 39,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 40,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 41,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 42,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 43,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 44,
-					"width": 480,
-					"height": 270
-				},
-				{
-					"index": 45,
-					"width": 380,
-					"height": 320
-				},
-				{
-					"index": 46,
-					"width": 3018,
-					"height": 2360
-				},
-				{
-					"index": 47,
-					"width": 606,
+					"width": 545,
 					"height": 153
-				},
-				{
-					"index": 48,
-					"width": 1920,
-					"height": 1080
 				}
 			],
 			"viewport": [
@@ -43561,36 +43464,28 @@
 				844
 			],
 			"styles": [
-				"runtime",
 				"app",
+				"runtime",
 				"theme"
 			],
 			"runtimeStyles": [
-				"d6b3fa4b76551e354f87",
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
-				"8fd76dc226b0513a11f8",
-				"37a9e3445bc44d57b671",
-				"4347ae04f06b178136ec",
-				"2c11858cea6dd48ac24b",
-				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394"
+				"8fd76dc226b0513a11f8"
 			],
-			"trimSelector": ".community-item",
-			"trimmed": "kept 0 of 0 .community-item elements (the first 6 plus one per distinct state matching .is-selected, [data-capture-state]); the screenshot shows the untrimmed window",
 			"evidence": {
 				"box": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"inView": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"unobscured": 1,
 				"marks": {
@@ -43600,35 +43495,54 @@
 				"live": [
 					"3:0",
 					"229:1",
-					"287:0",
 					"774:0",
 					"794:0",
 					"806:0"
 				],
 				"domOnly": [
+					"3:1",
 					"230:1",
 					"231:1",
-					"232:1",
 					"237:0",
+					"287:0",
+					"320:0",
+					"365:0",
+					"369:0",
+					"375:0",
+					"391:0",
+					"426:0",
+					"573:0",
+					"581:0",
+					"581:1",
+					"714:0",
+					"716:0",
+					"721:0",
+					"816:0",
+					"831:2",
+					"844:2",
+					"852:2",
+					"858:5",
+					"886:0",
 					"921:0"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 12,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.3px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 8,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12.8px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 6,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12.8px|400|normal|100%|tabular-nums|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|23.392px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 7,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|25.888px|700|normal|100%|normal|normal|normal|-0.38832px|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 263,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 22,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 30,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|23.392px|680|normal|100%|normal|normal|normal|-0.257312px|0px|none|none|0px|": 7,
-					"\"CaskaydiaMono Nerd Font\"|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 70,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|21.088px|660|normal|100%|normal|normal|normal|-0.168704px|0px|none|none|0px|": 14,
-					"\"CaskaydiaMono Nerd Font\"|14px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 2,
-					"\"??\", \"CaskaydiaMono Nerd Font\", ui-monospace, SFMono-Regular, \"Cascadia Mono\", \"Roboto Mono\", \"DejaVu Sans Mono\", \"Liberation Mono\", Menlo, Monaco, Consolas, \"Source Code Pro\", monospace|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 9,
-					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|19.008px|640|normal|100%|normal|normal|normal|-0.09504px|0px|none|none|0px|": 4
+					"\"CaskaydiaMono Nerd Font\"|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"CaskaydiaMono Nerd Font\", ui-monospace, SFMono-Regular, \"Cascadia Mono\", \"Roboto Mono\", \"DejaVu Sans Mono\", \"Liberation Mono\", Menlo, Monaco, Consolas, \"Source Code Pro\", monospace|14px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 13,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
+					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|21.088px|660|normal|100%|normal|normal|normal|-0.168704px|0px|none|none|0px|": 1
 				},
-				"seen": 41,
+				"seen": 39,
 				"clip": [
 					0,
 					0,
@@ -43642,10 +43556,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "70a1e6425074ff7ca62ab79ad74c77f0f5507115e3cba48decde325ac3cacd6d",
+					"sha256": "0bdd2603136e2c788d7e0e1e71d8a4c62cda2f740fa216c59cb04364ca061dfc",
 					"width": 390,
 					"height": 844,
-					"colors": 1981
+					"colors": 1816
 				}
 			},
 			"places": [
@@ -43657,7 +43571,8 @@
 		},
 		{
 			"id": "buttons.phone.community-theme",
-			"file": "../fixtures-buttons/buttons.phone.community-theme.html",
+			"file": "../fixtures-buttons/buttons.phone.community-theme.xhtml",
+			"format": "xhtml",
 			"screenshot": "screenshots/buttons.phone.community-theme.png",
 			"component": "workspace",
 			"surface": "mobile-phone",
@@ -43670,14 +43585,23 @@
 				"clickable-icon",
 				"button",
 				"button-cta",
+				"toggle",
+				"checkbox",
+				"dropdown",
+				"slider",
+				"setting-item",
 				"modal",
+				"tab-header",
+				"view-header",
+				"status-bar-item",
 				"internal-link",
 				"external-link",
 				"code-block",
 				"inline-code",
 				"table",
 				"heading",
-				"embed"
+				"embed",
+				"empty-state"
 			],
 			"imageSizes": [
 				{
@@ -43721,36 +43645,28 @@
 				844
 			],
 			"styles": [
-				"runtime",
 				"app",
+				"runtime",
 				"theme"
 			],
 			"runtimeStyles": [
-				"d6b3fa4b76551e354f87",
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
-				"8fd76dc226b0513a11f8",
-				"37a9e3445bc44d57b671",
-				"4347ae04f06b178136ec",
-				"2c11858cea6dd48ac24b",
-				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394"
+				"8fd76dc226b0513a11f8"
 			],
-			"trimSelector": ".community-item",
-			"trimmed": "kept 0 of 0 .community-item elements (the first 6 plus one per distinct state matching .is-selected, [data-capture-state]); the screenshot shows the untrimmed window",
 			"evidence": {
 				"box": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"inView": [
 					0,
-					59,
+					0,
 					390,
-					785
+					844
 				],
 				"unobscured": 1,
 				"marks": {
@@ -43765,21 +43681,47 @@
 					"806:0"
 				],
 				"domOnly": [
+					"3:1",
 					"230:1",
 					"231:1",
 					"237:0",
 					"250:0",
 					"256:0",
+					"320:0",
+					"365:0",
+					"369:0",
+					"375:0",
+					"391:0",
+					"426:0",
+					"573:0",
+					"581:0",
+					"581:1",
 					"714:0",
 					"716:0",
-					"721:0"
+					"721:0",
+					"831:0",
+					"831:1",
+					"831:2",
+					"844:0",
+					"844:1",
+					"844:2",
+					"852:0",
+					"852:1",
+					"852:2",
+					"858:1",
+					"858:3",
+					"858:5",
+					"921:0"
 				],
 				"textStyles": {
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 11,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.3px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 11,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|12.8px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 10,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 3,
+					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|500|normal|100%|tabular-nums|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|23.392px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 5,
-					"\"??\", \"Liberation Sans\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|14.992px|500|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 181,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|23.392px|680|normal|100%|normal|normal|normal|-0.257312px|0px|none|none|0px|": 16,
 					"\"??\", \"Liberation Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif|16px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 28,
@@ -43800,10 +43742,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "077081667154d47bf40959d29ab70e7e95e81b1d9961380eeffc13f2844f5c52",
+					"sha256": "06a8a1b679e6c0d85216d47fc8c379e0fac556d4d3c7ee4c603aea021a01b81e",
 					"width": 390,
 					"height": 844,
-					"colors": 3462
+					"colors": 3437
 				}
 			},
 			"places": [
@@ -51190,12 +51132,7 @@
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
-				"8fd76dc226b0513a11f8",
-				"37a9e3445bc44d57b671",
-				"4347ae04f06b178136ec",
-				"2c11858cea6dd48ac24b",
-				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394"
+				"8fd76dc226b0513a11f8"
 			],
 			"quirks": true,
 			"evidence": {
@@ -51267,9 +51204,9 @@
 			],
 			"visible": [
 				"link-button-settings-page-of-a-community-plugin",
+				"warning-icon-next-to-link-settings-page-of-a-community-plugin",
 				"show-or-hide-the-linked-secret-settings-page-of-a-community-plugin",
-				"unlink-x-on-the-linked-secret-settings-page-of-a-community-plugin",
-				"warning-icon-next-to-link-settings-page-of-a-community-plugin"
+				"unlink-x-on-the-linked-secret-settings-page-of-a-community-plugin"
 			]
 		},
 		{
@@ -56091,12 +56028,11 @@
 				768
 			],
 			"styles": [
-				"runtime",
 				"app",
+				"runtime",
 				"theme"
 			],
 			"runtimeStyles": [
-				"d6b3fa4b76551e354f87",
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
@@ -56174,10 +56110,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "17c46b0ab9f9ec007fa8fe89412fc5768a364972d382c66221b119b0094bbf2e",
+					"sha256": "6657dd59eaa3828e7801e8fb2c56eae9010e934f78c2b8a0cc50f621054f986f",
 					"width": 1024,
 					"height": 768,
-					"colors": 2022
+					"colors": 2018
 				}
 			},
 			"places": [
@@ -56211,12 +56147,11 @@
 				768
 			],
 			"styles": [
-				"runtime",
 				"app",
+				"runtime",
 				"theme"
 			],
 			"runtimeStyles": [
-				"d6b3fa4b76551e354f87",
 				"app",
 				"e48b35cbf8991ae214e9",
 				"theme",
@@ -56274,10 +56209,10 @@
 					"canvas": "rgb(18, 18, 18)"
 				},
 				"screenshot": {
-					"sha256": "8e6c96269a8ee0f820c86d73be5663c8288d3c6985d6ea14d578ff56b8fbef80",
+					"sha256": "16028a3942d7c2bb47405e7c21fdf866ef6b6ace5835685899405fa28b0ab0f6",
 					"width": 1024,
 					"height": 768,
-					"colors": 2317
+					"colors": 2312
 				}
 			},
 			"places": [
@@ -56285,8 +56220,8 @@
 				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet"
 			],
 			"visible": [
-				"add-a-command-row-settings-interface-configure-mobile-toolbar-tablet",
-				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet"
+				"remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-tablet",
+				"add-a-command-row-settings-interface-configure-mobile-toolbar-tablet"
 			]
 		},
 		{
@@ -57555,6 +57490,7 @@
 			"buttons.ctx.note-live.mermaid"
 		],
 		"edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing": [
+			"buttons.hover.edit-this-block-icon-on-a-rendered-code-block-mermaid-query-base-page-preview-editing",
 			"buttons.ctx.preview-edit.mermaid"
 		],
 		"edit-this-block-icon-on-an-embedded-image-audio-or-video-footnotes-pane-editing": [

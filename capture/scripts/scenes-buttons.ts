@@ -3002,6 +3002,12 @@ const secrets: Scene = {
 			target: PAGE,
 			before: (ctx) => tab(ctx, "capture-secret"),
 			auto: "-settings-page-of-a-community-plugin$",
+			// (A linked secret's button says Change.)
+			places: {
+				"link-button-settings-page-of-a-community-plugin": ".setting-secret-value:empty + button",
+				"warning-icon-next-to-link-settings-page-of-a-community-plugin":
+					".setting-item-control:has(.setting-secret-value:empty) .clickable-icon",
+			},
 		},
 		dialog(
 			"select-secret",
@@ -3285,6 +3291,8 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 			{ target: ".prompt" },
 		);
 	const modal: Partial<ItemDef> = { target: { sel: ".modal", in: "modal" } };
+	// A sheet over another one: its rounded corners show the one under it.
+	const over: Partial<ItemDef> = { target: "body" };
 	const drawer = async (ctx: Ctx, type: string, file: string) => {
 		await note(ctx, file, "live");
 		await ctx.js(
@@ -3629,7 +3637,7 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 								);
 							},
 							where("-form-sheet-add-exclusion"),
-							modal,
+							over,
 						),
 						item(
 							"bookmark",
@@ -3672,11 +3680,11 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 								await press(ctx, ".modal.mod-settings button", "Browse");
 								await waitFor(ctx, ".community-item", 20000);
 								await ctx.js(
-									"document.querySelector('.community-item').click(); await sleep(3000);",
+									"const i = document.querySelector('.mod-community-modal input[type=search], .mod-community-modal .search-input-container input'); i.value = 'Advanced Tables'; i.dispatchEvent(new Event('input', { bubbles: true })); await sleep(1500); [...document.querySelectorAll('.community-item')].find((e) => e.querySelector('.community-item-name')?.textContent.trim().startsWith('Advanced Tables'))?.click(); await sleep(3000);",
 								);
 							},
 							where("^back-arrow-community-plugins-browser"),
-							{ ...modal, trim: LIST },
+							over,
 						),
 						item(
 							"community-theme",
@@ -3685,11 +3693,11 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 								await press(ctx, ".modal.mod-settings button", "Manage");
 								await waitFor(ctx, ".community-item", 20000);
 								await ctx.js(
-									"document.querySelectorAll('.community-item')[1].click(); await sleep(3000);",
+									"const i = document.querySelector('.mod-community-modal input[type=search], .mod-community-modal .search-input-container input'); i.value = 'Minimal'; i.dispatchEvent(new Event('input', { bubbles: true })); await sleep(1500); [...document.querySelectorAll('.community-item')].find((e) => e.querySelector('.community-item-name')?.textContent.trim().startsWith('Minimal'))?.click(); await sleep(3000);",
 								);
 							},
 							where("^back-arrow-community-themes-browser"),
-							{ ...modal, trim: LIST },
+							over,
 						),
 						item(
 							"pdf-annotation",
