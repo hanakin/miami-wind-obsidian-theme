@@ -587,6 +587,22 @@ const bases: Scene = {
 			places: { "clear-x-search-field-properties-popup-of-a-base": "" },
 		},
 		{
+			id: "buttons.bases.add-formula",
+			component: "menu",
+			target: ".menu:has(.formula-editor-container)",
+			before: async (ctx) => {
+				await openBase("Table view")(ctx);
+				await click(ctx, leaf(".bases-toolbar-properties-menu"));
+				await ctx.js(
+					"[...document.querySelectorAll('.menu .bases-toolbar-menu-item, .menu .suggestion-item, .menu [class*=item], .menu button')].find((e) => /^Add formula/.test(e.textContent.trim())).click(); await sleep(800);",
+				);
+			},
+			places: {
+				"formula-help-icon-properties-popup-of-a-base-formula-editor":
+					".menu .input-row-label .help-icon.clickable-icon",
+			},
+		},
+		{
 			id: "buttons.bases.views-search",
 			component: "menu",
 			target: ".menu:has(.bases-views-page)",
@@ -745,6 +761,15 @@ const dialogs: Scene = {
 		);
 	},
 	items: [
+		dialog(
+			"export-pdf",
+			async (ctx) => {
+				await ctx.open("Markdown/Kitchen sink.md", "live");
+				await ctx.command("workspace:export-pdf");
+				await ctx.sleep(600);
+			},
+			{ "export-to-pdf-button-export-to-pdf-dialog": ".modal button.mod-cta" },
+		),
 		dialog(
 			"change-property-type",
 			async (ctx) => {
@@ -999,6 +1024,39 @@ function promptClear(id: string, place: string, before: (ctx: Ctx) => Promise<vo
 		places: { [place]: ".prompt .search-input-clear-button" },
 	};
 }
+
+/** Prompts a command opens, for their pictures (their pages are in the official set, without typing). */
+const commandPrompts: Scene = {
+	id: "buttons.command-prompts",
+	surface: "prompt",
+	source: "buttons:command-prompts",
+	setup: baseLayout,
+	items: (
+		[
+			["theme:switch", "change-theme-prompt"],
+			["command-palette:open", "command-palette"],
+			["note-composer:extract-heading", "extract-to-note-prompt"],
+			["insert-template", "insert-template-prompt"],
+			["canvas:jump-to-group", "jump-to-group-prompt"],
+			["workspaces:load", "load-workspace-layout-prompt"],
+			["note-composer:merge-file", "merge-note-prompt"],
+			["file-explorer:move-file", "move-file-prompt"],
+			["app:open-another-vault", "open-vault-prompt"],
+			["switcher:open", "quick-switcher"],
+			["workspaces:save-and-load", "save-and-load-another-layout-prompt"],
+		] as const
+	).map(([command, place]) =>
+		promptClear(place, `clear-x-${place}`, async (ctx) => {
+			if (command.startsWith("canvas:")) await board(ctx);
+			else await ctx.open("Markdown/Headings.md", "live");
+			await ctx.js(
+				"const e = app.workspace.activeEditor?.editor; if (e) { e.focus(); e.setCursor({ line: e.getValue().split('\\n').findIndex((l) => l.startsWith('#')), ch: 3 }); } await sleep(200);",
+			);
+			await ctx.command(command);
+			await ctx.sleep(500);
+		}),
+	),
+};
 
 const canvas: Scene = {
 	id: "buttons.canvas",
@@ -3523,6 +3581,11 @@ function mobileButtons(size: "phone" | "tablet"): Scene {
 				await ctx.command("mobile:quick-action");
 				await ctx.sleep(800);
 			}),
+			prompt("quick-switcher", "clear-x-quick-switcher", async (ctx) => {
+				await mobileClear(ctx);
+				await ctx.command("switcher:open");
+				await ctx.sleep(800);
+			}),
 			prompt("change-vault", "clear-x-change-vault-prompt", async (ctx) => {
 				await mobileClear(ctx);
 				await ctx.js(
@@ -3948,6 +4011,7 @@ export function buttonScenes(): Scene[] {
 		dialogs,
 		canvas,
 		prompts,
+		commandPrompts,
 		settings,
 		secrets,
 		community,

@@ -79,6 +79,8 @@ interface Variation {
 		html?: string;
 	};
 	label?: string;
+	area?: string;
+	subArea?: string;
 }
 interface Placement {
 	id: string;
@@ -93,6 +95,8 @@ interface Placement {
 	viewport: number[] | null;
 	/** The selector matches no other place: its one match is the element, whatever its text says now. */
 	own: boolean;
+	/** Where the list says it is: "area > part". */
+	on: string;
 	/** Why the list says a picture has to come from the live app. */
 	needs: string;
 	/** Fixtures that show it, the list's own example first. */
@@ -182,6 +186,7 @@ for (const id of [...ids].sort()) {
 		box: v.example?.box ?? null,
 		viewport: v.example?.viewport ?? null,
 		own: v.ownSelector === true || !id.startsWith("button/"),
+		on: `${v.area ?? ""} > ${v.subArea ?? ""}`,
 		needs: v.needsCapture ?? "",
 		fixtures: v.example?.fixture ? [v.example.fixture] : [],
 		tried: new Set(),
@@ -210,8 +215,30 @@ for (const item of buttonScenes().flatMap((scene) => scene.items)) {
 	}
 }
 
+// Their own examples hold the export dialog loading, an edited formula, another popover and a footnote.
+for (const p of todo)
+	if (
+		[
+			"qc.gap.button-loading",
+			"qc.gap.formula-status",
+			"qc.bases.group-menu",
+			"popover.footnote",
+		].includes(p.capture) &&
+		p.fixtures.length > 1
+	)
+		p.fixtures = p.fixtures.filter((f) => f !== p.capture);
+
 if (liveOnly)
 	for (const p of todo) if (p.live.size) p.fixtures = p.fixtures.filter((f) => p.live.has(f));
+
+/** Captures of the same button that are not the screen the list names (pick checks the rest). */
+function otherScreen(p: Placement, fixture: string): boolean {
+	const any = (re: RegExp) => re.test(fixture);
+	if (any(/^qc\.media\.|^qc\.gap\.formula-status$/)) return true;
+	if (any(/^(inwindow|extra\.community)\./) && /^Settings >/.test(p.on)) return true;
+	if (any(/\.settings-page$/) && /Settings window$/.test(p.on)) return true;
+	return any(/^mobile\.\w+\.bases/) && !/ > .*(Base|base)/.test(p.on);
+}
 
 /** Every fixture that shows the place: its selector, tag and label on an element seen live. */
 async function addFixtures(): Promise<void> {
@@ -242,8 +269,8 @@ async function addFixtures(): Promise<void> {
 		const id = entries[k]?.id ?? "";
 		for (const i of hits) {
 			const p = todo[i];
-			// With neither an example nor a selector of its own, a match may be another button.
-			if (p && (p.tag || p.own) && !p.fixtures.includes(id)) p.fixtures.push(id);
+			// A selector other places share also matches their buttons, on other screens.
+			if (p?.own && !p.fixtures.includes(id) && !otherScreen(p, id)) p.fixtures.push(id);
 		}
 	});
 }
@@ -598,7 +625,7 @@ async function pick(
 ): Promise<Found | null> {
 	const live = p.live.get(fixture) ?? null;
 	return (await page.evaluate(
-		`((sel, label, tag, at, vp, nth, own, strict, live) => {
+		`((sel, label, tag, at, vp, nth, own, strict, live, on) => {
 			const name = (e) => (e.getAttribute("aria-label") || e.textContent || "").trim();
 			${SIGNATURE}
 			${IN_FRAME}
@@ -610,6 +637,19 @@ async function pick(
 			const inView = at && at[0] + at[2] > 0 && at[1] + at[3] > 0 && at[0] < vp[0] && at[1] < vp[1];
 			const far = (e) => { const r = e.getBoundingClientRect(); return Math.hypot((r.x + r.width / 2) / innerWidth - (at[0] + at[2] / 2) / vp[0], (r.y + r.height / 2) / innerHeight - (at[1] + at[3] / 2) / vp[1]); };
 			const shown = list.filter((e) => e.getClientRects().length);
+			const tab = (x) => x.querySelector(".vertical-tab-nav-item.is-active")?.textContent.trim().toLowerCase();
+			const there = (x) => {
+				const [area, part] = on.split(" > ");
+				if (/^(Left|Right) sidebar$/.test(area) && !x.closest(".mod-left-split, .mod-right-split, .popover, .menu, .suggestion-container")) return false;
+				if (area !== "Pop-out window" && area !== "Settings" && x.closest(".workspace-window")) return false;
+				if (/^Page preview/.test(part) && !x.closest(".hover-popover:not(.bases-new-item-popover)")) return false;
+				const mode = part.includes("Live Preview") ? ".is-live-preview" : part.includes("Reading view") ? ".markdown-reading-view, .markdown-preview-view" : part === "Source mode" ? ".markdown-source-view:not(.is-live-preview)" : "";
+				if (mode && !x.closest(mode)) return false;
+				if (part.includes("Reading view") && x.closest(".markdown-source-view")) return false;
+				const s = x.closest(".modal.mod-settings");
+				return !(area === "Settings" && s && tab(s) && !/window|Search|Window|page of/.test(part) && tab(s) !== part.toLowerCase());
+			};
+			if (live === null) list.splice(0, list.length, ...list.filter(there));
 			const e = window.__where && list.includes(window.__where) && window.__whereFor === sel ? window.__where : inView ? [...shown].sort((a, b) => far(a) - far(b))[0] : shown.length === 1 ? shown[0] : (shown[nth] ?? shown[0] ?? (live === null ? undefined : list[0]));
 			window.__where = e ?? null;
 			window.__whereFor = sel;
@@ -689,7 +729,7 @@ async function pick(
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
 			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
-		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live].map((x) => JSON.stringify(x)).join(", ")})`,
+		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live, p.on].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
 
