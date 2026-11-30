@@ -425,8 +425,12 @@ main h3 {
 	position: fixed;
 	inset: 0;
 	z-index: 20;
-	display: flex;
-	flex-direction: column;
+	/* The list of other places, when there is one, is a column of its own down the whole left
+	   side; the strip and the picture share the rest. Nothing above the list can change height
+	   and move it under the pointer. */
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-columns: auto minmax(0, 1fr);
 	background: color-mix(in srgb, var(--crust) 97%, transparent);
 	pointer-events: none;
 }
@@ -442,6 +446,7 @@ main h3 {
 
 /* The place's name and the way there, in one thin strip above the picture. */
 .viewer-strip {
+	grid-column: 2;
 	display: flex;
 	flex-shrink: 0;
 	flex-wrap: wrap;
@@ -474,12 +479,6 @@ main h3 {
 	color: var(--pink);
 }
 
-.viewer-body {
-	display: flex;
-	flex: 1;
-	min-height: 0;
-}
-
 /* The other places a selector changes, in a slim column with its own scroll, never more than a
    fifth of the window: each shows its own screenshot when pointed at. */
 .viewer-also {
@@ -489,7 +488,8 @@ main h3 {
 	gap: 4px;
 	/* On the left: "Where" is at the right of its row, so the pointer that opened the view is
 	   never resting on this list. */
-	order: -1;
+	grid-row: 1 / 3;
+	grid-column: 1;
 	width: min(20vw, 300px);
 	padding: 12px;
 	overflow-y: auto;
@@ -515,8 +515,9 @@ main h3 {
 }
 
 .viewer-stage {
+	grid-row: 2;
+	grid-column: 2;
 	display: flex;
-	flex: 1;
 	align-items: center;
 	justify-content: center;
 	min-height: 0;

@@ -480,6 +480,8 @@ let pinnedFrom: HTMLElement | undefined;
 let returning = false;
 /** The place the pinned viewer was opened for, while another is looked at from its list. */
 let pinnedPlace: string | undefined;
+/** The place the viewer shows right now. */
+let shownPlace: string | undefined;
 
 function closeViewer(): void {
 	clearTimeout(viewerTimer);
@@ -487,6 +489,7 @@ function closeViewer(): void {
 	viewer.classList.remove("pinned", "full");
 	viewer.replaceChildren();
 	pinnedPlace = undefined;
+	shownPlace = undefined;
 	const back = pinnedFrom;
 	pinnedFrom = undefined;
 	if (back) {
@@ -583,6 +586,7 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	clearTimeout(viewerTimer);
 	const { where, page } = found;
 	if (pinned && pinnedPlace === undefined) pinnedPlace = place;
+	shownPlace = place;
 	const stage = h("div", { class: "viewer-stage" }, pictureOf(place, found.name));
 	const go = h("button", { type: "button", class: "viewer-go" }, `Go to ${found.name}`);
 	go.addEventListener("click", () => {
@@ -611,12 +615,12 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	const link = (other: string) => {
 		const control = h(
 			"button",
-			{ type: "button", class: "place-link", "aria-pressed": String(other === place) },
+			{ type: "button", class: "place-link" },
 			places.get(other)?.name ?? other,
 		);
 		const look = () => {
 			preload(other);
-			if (other !== place) showViewer(other, true, from);
+			if (other !== shownPlace) showViewer(other, true);
 		};
 		control.addEventListener("pointerenter", look);
 		control.addEventListener("focus", () => {
@@ -627,46 +631,51 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	};
 	const list = (said: string, others: string[]): Child[] =>
 		others.length > 0 ? [h("p", {}, said), ...others.map(link)] : [];
-	const lists = pinned
-		? [
-				...list("This selector also changes:", known?.also ?? []),
-				...list("When Settings is open inside the main window:", known?.alsoInMainWindow ?? []),
-			]
-		: [];
 	// A slim column beside the picture, with its own scroll: the picture stays the main thing.
-	// Looking at another place from it keeps the column where it was scrolled to, and leaving the
-	// column goes back to the place the view was opened for.
-	const scrolled = viewer.querySelector(".viewer-also")?.scrollTop ?? 0;
-	const also = lists.length > 0 && h("aside", { class: "viewer-also" }, ...lists);
-	if (also) {
-		also.addEventListener("pointerleave", () => {
-			if (pinnedPlace && pinnedPlace !== place) showViewer(pinnedPlace, true, from);
-		});
+	// It is built once for the place the view was opened for and then left alone: looking at
+	// another place from it changes the picture and the strip only, so the list never moves under
+	// the pointer. Leaving the column goes back to the place the view was opened for.
+	const old = viewer.querySelector<HTMLElement>(".viewer-also");
+	let also = pinned && old?.dataset.about === about ? old : undefined;
+	if (pinned && !also) {
+		const lists = [
+			...list("This selector also changes:", known?.also ?? []),
+			...list("When Settings is open inside the main window:", known?.alsoInMainWindow ?? []),
+		];
+		if (lists.length > 0) {
+			also = h("aside", { class: "viewer-also", "data-about": about }, ...lists);
+			also.addEventListener("pointerleave", () => {
+				if (pinnedPlace && pinnedPlace !== shownPlace) showViewer(pinnedPlace, true);
+			});
+		}
 	}
-	// Looking from one place in the list to the next keeps the keyboard where it was.
-	const focused = (document.activeElement as HTMLElement | null)?.dataset.place;
-	viewer.replaceChildren(
-		h(
-			"div",
-			{ class: "viewer-strip" },
-			h("strong", {}, found.name),
-			(where.steps ?? []).length > 0 &&
-				h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
-			// "Go to" is offered only for a place that has a row of its own to go to.
-			pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
-		),
-		h("div", { class: "viewer-body" }, stage, also),
+	for (const control of also?.querySelectorAll<HTMLElement>(".place-link") ?? []) {
+		control.setAttribute("aria-pressed", String(control.dataset.place === place));
+	}
+	const strip = h(
+		"div",
+		{ class: "viewer-strip" },
+		h("strong", {}, found.name),
+		(where.steps ?? []).length > 0 &&
+			h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
+		// "Go to" is offered only for a place that has a row of its own to go to.
+		pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
 	);
-	if (also) also.scrollTop = scrolled;
+	const kept = also !== undefined && also === old;
+	// Looking from the list keeps the keyboard on the link it is on.
+	const inList = kept && also?.contains(document.activeElement);
+	if (kept) {
+		viewer.querySelector(".viewer-strip")?.replaceWith(strip);
+		viewer.querySelector(".viewer-stage")?.replaceWith(stage);
+	} else {
+		viewer.replaceChildren(...[also, strip, stage].filter((c): c is HTMLElement => Boolean(c)));
+	}
 	viewer.classList.toggle("pinned", pinned);
 	viewer.classList.remove("full");
 	viewer.hidden = false;
 	if (!pinned) return;
 	if (from && pinnedFrom === undefined) pinnedFrom = from;
-	const again = focused
-		? viewer.querySelector<HTMLElement>(`.place-link[data-place="${focused}"]`)
-		: undefined;
-	(again ?? (page ? go : size)).focus();
+	if (!inList) (page ? go : size).focus();
 }
 
 // A click beside the picture, or Escape, closes the pinned viewer; Tab stays inside it.
