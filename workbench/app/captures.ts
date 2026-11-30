@@ -56,7 +56,7 @@ const sets = (root: string) => [
 /** The places nothing can capture, by inventory id without the component: why, in a few words. */
 export interface Rebuilt {
 	inventory?: { version?: string; placesHash?: string };
-	places: Record<string, { fixture?: string; reason: string }>;
+	places: Record<string, { fixture?: string }>;
 }
 export function readRebuilt(root: string): Rebuilt {
 	if (!existsSync(`${root}${REBUILT}`)) return { places: {} };

@@ -30,7 +30,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readCaptures, readRebuilt } from "./captures.ts";
 import type { Also, Page, Place, State, Type, Where } from "./pages.ts";
-import { readIndex, shots, WHERE_FOLDER } from "./where.ts";
+import { readIndex, readNoPicture, shots, WHERE_FOLDER } from "./where.ts";
 
 const args = process.argv.slice(2);
 // Only the pages listed below are written. --all also writes a page for every other component
@@ -151,6 +151,8 @@ const source = readFileSync(SOURCE);
 const inventory = JSON.parse(source.toString("utf8")) as Inventory;
 const index = readIndex(WHERE);
 const pictures = shots(index);
+// The places nothing can take a screenshot of: the capture agent's list, beside the pictures.
+const noPicture = readNoPicture(WHERE);
 const everyCapture = readCaptures(ROOT);
 const captures = new Set(everyCapture.keys());
 // The capture agent's extra set says which places each of its captures shows, and marks each
@@ -219,11 +221,13 @@ const captured = (v: Variation) => captures.has(v.example?.fixture ?? "");
 const live = (v: Variation) => captured(v) || extra.has(v.id);
 const phone = (v: Variation) =>
 	v.platform === "mobile" || (v.example?.fixture ?? "").startsWith("mobile.");
-const where = (v: Variation): Where => ({
+// The reason is shown after "No screenshot: ", so it starts in lower case.
+const lower = (reason: string) => reason.charAt(0).toLowerCase() + reason.slice(1);
+const where = (id: string, v: Variation): Where => ({
 	view: v.screen ?? v.view ?? "",
 	...((v.steps ?? []).length > 0 ? { steps: v.steps } : {}),
 	...(v.region ? { region: v.region } : {}),
-	...(rebuilt.places[v.id] ? { noPicture: rebuilt.places[v.id]?.reason } : {}),
+	...(noPicture.reasons[id] ? { noPicture: lower(noPicture.reasons[id] ?? "") } : {}),
 });
 /** What draws a place live: its capture and which match of its selector there, when captured. */
 // A capture made for the place itself (the extra set) comes first: it shows the place as it is
@@ -338,7 +342,7 @@ function places(c: Component): Place[] {
 					return [];
 				}
 				pictured.add(otherId);
-				return [{ place: otherId, name: found.name, where: where(found) }];
+				return [{ place: otherId, name: found.name, where: where(otherId, found) }];
 			});
 		const also = others(v.alsoChanges);
 		const alsoInMainWindow = others(v.alsoChangesInMainWindow);
@@ -357,7 +361,7 @@ function places(c: Component): Place[] {
 				: {}),
 			...(also.length > 0 ? { also } : {}),
 			...(alsoInMainWindow.length > 0 ? { alsoInMainWindow } : {}),
-			where: where(v),
+			where: where(id, v),
 		};
 	});
 	const position = new Map(c.variations.map((v) => [`${c.id}/${v.id}`, at(v)]));
@@ -381,12 +385,18 @@ for (const p of pages) {
 		},
 	]);
 }
-// A missing screenshot stops the run, except for the places on the agreed list of those nothing
-// can capture: they say why instead.
+// A missing screenshot stops the run, except for the places on the capture agent's list of those
+// nothing can take a screenshot of: they say why instead.
+if (Object.keys(noPicture.reasons).length > 0 && noPicture.placesHash !== inventory.placesHash) {
+	wrong.push("The list of places with no screenshot (no-picture.json) was made for other places.");
+}
+for (const id of Object.keys(noPicture.reasons)) {
+	if (!everyPlace.has(id))
+		wrong.push(`no-picture.json lists "${id}", which the inventory does not have.`);
+}
 for (const id of pictured) {
 	const shot = pictures[id];
-	const agreed = Boolean(rebuilt.places[id.split("/")[1] ?? ""]);
-	if (!agreed && (!shot || !existsSync(`${WHERE}/${shot.file}`))) {
+	if (!noPicture.reasons[id] && (!shot || !existsSync(`${WHERE}/${shot.file}`))) {
 		wrong.push(`${id} ("${everyPlace.get(id)?.name}") has no screenshot.`);
 	}
 }
@@ -405,7 +415,7 @@ if (agreedIds.length > 0) {
 	const live = agreedIds.filter((id) => extra.has(id) && !fromMarkup.has(id));
 	const bare = agreedIds.filter((id) => !extra.has(id));
 	notes.unshift(
-		`${agreedIds.length} places are on the list of those nothing can capture. ${drawnFrom.length} drawn from the SME's rebuilt markup: ${drawnFrom.join(", ") || "none"}.`,
+		`${agreedIds.length} places have no live capture and a page rebuilt by the SME. ${drawnFrom.length} are drawn from that rebuilt markup: ${drawnFrom.join(", ") || "none"}.`,
 	);
 	if (live.length > 0)
 		notes.unshift(`On that list but shown by a live capture, which is used: ${live.join(", ")}.`);
@@ -439,7 +449,10 @@ for (const [file, page] of written) {
 	);
 }
 if (wrong.length === 0) {
-	console.log(`All ${pictured.size} places the pages name have their screenshot in ${WHERE}.`);
+	const without = [...pictured].filter((id) => noPicture.reasons[id]).length;
+	console.log(
+		`Of the ${pictured.size} places the pages name, ${pictured.size - without} have their screenshot in ${WHERE} and ${without} are on the list of those with none.`,
+	);
 }
 if (notes.length > 0) {
 	const shown =

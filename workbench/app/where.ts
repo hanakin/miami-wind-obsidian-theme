@@ -64,6 +64,26 @@ export function shots(index: Index): Record<string, Shot> {
 }
 
 /** The folder's index, or an empty one when there is no folder (a fresh clone, CI). */
+/**
+ * The places nothing can take a screenshot of (a Sync account is needed, say), by place id, each
+ * with the reason in a few words: the capture agent's no-picture.json, beside the index.
+ */
+export function readNoPicture(folder = WHERE_FOLDER): {
+	placesHash?: string;
+	reasons: Record<string, string>;
+} {
+	const path = `${folder}/no-picture.json`;
+	if (!existsSync(path)) return { reasons: {} };
+	const read = JSON.parse(readFileSync(path, "utf8")) as {
+		inventory?: { placesHash?: string };
+		places?: { id: string; reason: string }[];
+	};
+	return {
+		placesHash: read.inventory?.placesHash,
+		reasons: Object.fromEntries((read.places ?? []).map((p) => [p.id, p.reason])),
+	};
+}
+
 export function readIndex(folder = WHERE_FOLDER): Index {
 	const path = `${folder}/index.json`;
 	return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as Index) : {};
