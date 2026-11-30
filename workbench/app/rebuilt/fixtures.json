@@ -1,0 +1,2851 @@
+{
+	"inventory": {
+		"version": "2026-11-29.8",
+		"placesHash": "6ccefd478800b705030ff6ae440424bf898fc8831fdefc8d33beb2f8e0cc3583"
+	},
+	"fixtures": [
+		{
+			"id": "rebuilt.settings-sync-6",
+			"file": "settings-sync-6.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"disconnect-button-settings-sync",
+				"manage-button-remote-vault-row-settings-sync",
+				"pause-button-settings-sync",
+				"view-button-deleted-files-row-settings-sync",
+				"bulk-restore-button-settings-sync",
+				"view-button-activity-log-row-settings-sync",
+				"upgrade-storage-button-settings-sync",
+				"view-largest-files-button-settings-sync",
+				"purge-button-settings-sync",
+				"copy-debug-info-button-settings-sync",
+				"email-support-button-settings-sync",
+				"manage-button-excluded-folders-row-settings-sync",
+				"view-button-settings-version-history-row-settings-sync"
+			],
+			"visible": [
+				"disconnect-button-settings-sync",
+				"manage-button-remote-vault-row-settings-sync",
+				"pause-button-settings-sync",
+				"view-button-deleted-files-row-settings-sync",
+				"bulk-restore-button-settings-sync",
+				"view-button-activity-log-row-settings-sync",
+				"upgrade-storage-button-settings-sync",
+				"view-largest-files-button-settings-sync",
+				"purge-button-settings-sync",
+				"copy-debug-info-button-settings-sync",
+				"email-support-button-settings-sync",
+				"manage-button-excluded-folders-row-settings-sync",
+				"view-button-settings-version-history-row-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.settings-sync-7",
+			"file": "settings-sync-7.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"resume-button-settings-sync"
+			],
+			"visible": [
+				"resume-button-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.settings-sync-8",
+			"file": "settings-sync-8.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"upgrade-vault-button-settings-sync"
+			],
+			"visible": [
+				"upgrade-vault-button-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.settings-sync-11",
+			"file": "settings-sync-11.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"retry-button-settings-sync"
+			],
+			"visible": [
+				"retry-button-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.settings-sync-10",
+			"file": "settings-sync-10.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"choose-button-settings-sync"
+			],
+			"visible": [
+				"choose-button-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.settings-sync-12",
+			"file": "settings-sync-12.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"refresh-button-settings-sync"
+			],
+			"visible": [
+				"refresh-button-settings-sync"
+			]
+		},
+		{
+			"id": "rebuilt.sync-version-history-window-phone-51",
+			"file": "sync-version-history-window-phone-51.html",
+			"viewport": [
+				390,
+				844
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"surface": "mobile-phone",
+			"places": [
+				"back-arrow-sync-version-history-window-phone"
+			],
+			"visible": [
+				"back-arrow-sync-version-history-window-phone"
+			]
+		},
+		{
+			"id": "rebuilt.sync-version-history-window-50",
+			"file": "sync-version-history-window-50.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-sync-version-history-window",
+				"folded-lines-bar-shows-the-hidden-lines-sync-version-history-window"
+			],
+			"visible": [
+				"close-x-sync-version-history-window",
+				"folded-lines-bar-shows-the-hidden-lines-sync-version-history-window"
+			]
+		},
+		{
+			"id": "rebuilt.sync-version-history-window-49",
+			"file": "sync-version-history-window-49.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"open-file-recovery-button-sync-version-history-window",
+				"load-more-button-sync-version-history-window",
+				"copy-button-sync-version-history-window",
+				"restore-button-sync-version-history-window"
+			],
+			"visible": [
+				"open-file-recovery-button-sync-version-history-window",
+				"load-more-button-sync-version-history-window",
+				"copy-button-sync-version-history-window",
+				"restore-button-sync-version-history-window"
+			]
+		},
+		{
+			"id": "rebuilt.bulk-restore-dialog-52",
+			"file": "bulk-restore-dialog-52.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"restore-files-button-bulk-restore-dialog",
+				"cancel-button-bulk-restore-dialog",
+				"close-x-bulk-restore-dialog"
+			],
+			"visible": [
+				"restore-files-button-bulk-restore-dialog",
+				"cancel-button-bulk-restore-dialog",
+				"close-x-bulk-restore-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.deleted-files-dialog-53",
+			"file": "deleted-files-dialog-53.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-deleted-files-dialog"
+			],
+			"visible": [
+				"close-x-deleted-files-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.setting-files-dialog-54",
+			"file": "setting-files-dialog-54.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-setting-files-dialog"
+			],
+			"visible": [
+				"close-x-setting-files-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.largest-files-dialog-55",
+			"file": "largest-files-dialog-55.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-largest-files-dialog"
+			],
+			"visible": [
+				"close-x-largest-files-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.upgrade-vault-encryption-dialog-56",
+			"file": "upgrade-vault-encryption-dialog-56.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"continue-button-upgrade-vault-encryption-dialog",
+				"cancel-button-upgrade-vault-encryption-dialog",
+				"close-x-upgrade-vault-encryption-dialog"
+			],
+			"visible": [
+				"continue-button-upgrade-vault-encryption-dialog",
+				"cancel-button-upgrade-vault-encryption-dialog",
+				"close-x-upgrade-vault-encryption-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.remote-vault-configuration-dialog-57",
+			"file": "remote-vault-configuration-dialog-57.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"continue-button-remote-vault-configuration-dialog",
+				"cancel-button-remote-vault-configuration-dialog",
+				"close-x-remote-vault-configuration-dialog"
+			],
+			"visible": [
+				"continue-button-remote-vault-configuration-dialog",
+				"cancel-button-remote-vault-configuration-dialog",
+				"close-x-remote-vault-configuration-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.create-new-vault-dialog-60",
+			"file": "create-new-vault-dialog-60.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"create-button-create-new-vault-dialog",
+				"cancel-button-create-new-vault-dialog",
+				"close-x-create-new-vault-dialog"
+			],
+			"visible": [
+				"create-button-create-new-vault-dialog",
+				"cancel-button-create-new-vault-dialog",
+				"close-x-create-new-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.migrate-remote-vault-dialog-59",
+			"file": "migrate-remote-vault-dialog-59.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"continue-button-migrate-remote-vault-dialog",
+				"cancel-button-migrate-remote-vault-dialog",
+				"close-x-migrate-remote-vault-dialog"
+			],
+			"visible": [
+				"continue-button-migrate-remote-vault-dialog",
+				"cancel-button-migrate-remote-vault-dialog",
+				"close-x-migrate-remote-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.confirm-vault-migration-dialog-58",
+			"file": "confirm-vault-migration-dialog-58.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"migrate-button-confirm-vault-migration-dialog",
+				"cancel-button-confirm-vault-migration-dialog",
+				"close-x-confirm-vault-migration-dialog"
+			],
+			"visible": [
+				"migrate-button-confirm-vault-migration-dialog",
+				"cancel-button-confirm-vault-migration-dialog",
+				"close-x-confirm-vault-migration-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.remote-vaults-dialog-62",
+			"file": "remote-vaults-dialog-62.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"retry-button-remote-vaults-dialog",
+				"close-x-remote-vaults-dialog"
+			],
+			"visible": [
+				"retry-button-remote-vaults-dialog",
+				"close-x-remote-vaults-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.confirm-delete-vault-dialog-63",
+			"file": "confirm-delete-vault-dialog-63.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"delete-button-confirm-delete-vault-dialog",
+				"cancel-button-confirm-delete-vault-dialog",
+				"close-x-confirm-delete-vault-dialog"
+			],
+			"visible": [
+				"delete-button-confirm-delete-vault-dialog",
+				"cancel-button-confirm-delete-vault-dialog",
+				"close-x-confirm-delete-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.remote-vaults-dialog-61",
+			"file": "remote-vaults-dialog-61.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"connect-button-on-a-vault-row-remote-vaults-dialog",
+				"create-new-vault-button-remote-vaults-dialog",
+				"connect-button-on-a-shared-vault-row-remote-vaults-dialog",
+				"disconnect-button-on-a-vault-row-remote-vaults-dialog",
+				"delete-icon-on-a-vault-row-remote-vaults-dialog",
+				"rename-icon-on-a-vault-row-remote-vaults-dialog",
+				"manage-sharing-icon-on-a-vault-row-remote-vaults-dialog",
+				"leave-icon-on-a-vault-row-remote-vaults-dialog"
+			],
+			"visible": [
+				"connect-button-on-a-vault-row-remote-vaults-dialog",
+				"create-new-vault-button-remote-vaults-dialog",
+				"connect-button-on-a-shared-vault-row-remote-vaults-dialog",
+				"disconnect-button-on-a-vault-row-remote-vaults-dialog",
+				"delete-icon-on-a-vault-row-remote-vaults-dialog",
+				"rename-icon-on-a-vault-row-remote-vaults-dialog",
+				"manage-sharing-icon-on-a-vault-row-remote-vaults-dialog",
+				"leave-icon-on-a-vault-row-remote-vaults-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.confirm-stop-vault-collaboration-dialog-64",
+			"file": "confirm-stop-vault-collaboration-dialog-64.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"leave-button-confirm-stop-vault-collaboration-dialog",
+				"cancel-button-confirm-stop-vault-collaboration-dialog",
+				"close-x-confirm-stop-vault-collaboration-dialog"
+			],
+			"visible": [
+				"leave-button-confirm-stop-vault-collaboration-dialog",
+				"cancel-button-confirm-stop-vault-collaboration-dialog",
+				"close-x-confirm-stop-vault-collaboration-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.rename-remote-vault-dialog-65",
+			"file": "rename-remote-vault-dialog-65.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"save-button-rename-remote-vault-dialog",
+				"cancel-button-rename-remote-vault-dialog",
+				"close-x-rename-remote-vault-dialog"
+			],
+			"visible": [
+				"save-button-rename-remote-vault-dialog",
+				"cancel-button-rename-remote-vault-dialog",
+				"close-x-rename-remote-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.manage-sharing-sync-dialog-66",
+			"file": "manage-sharing-sync-dialog-66.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"add-button-manage-sharing-sync-dialog",
+				"done-button-manage-sharing-sync-dialog",
+				"close-x-manage-sharing-sync-dialog",
+				"remove-user-x-icon-on-a-user-row-manage-sharing-sync-dialog"
+			],
+			"visible": [
+				"add-button-manage-sharing-sync-dialog",
+				"done-button-manage-sharing-sync-dialog",
+				"close-x-manage-sharing-sync-dialog",
+				"remove-user-x-icon-on-a-user-row-manage-sharing-sync-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.connection-failed-dialog-68",
+			"file": "connection-failed-dialog-68.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"retry-button-connection-failed-dialog",
+				"cancel-button-connection-failed-dialog",
+				"close-x-connection-failed-dialog"
+			],
+			"visible": [
+				"retry-button-connection-failed-dialog",
+				"cancel-button-connection-failed-dialog",
+				"close-x-connection-failed-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.sync-log-dialog-67",
+			"file": "sync-log-dialog-67.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"copy-sync-log-button-sync-log-dialog",
+				"done-button-sync-log-dialog",
+				"close-x-sync-log-dialog",
+				"clear-x-search-field-sync-log-dialog"
+			],
+			"visible": [
+				"copy-sync-log-button-sync-log-dialog",
+				"done-button-sync-log-dialog",
+				"close-x-sync-log-dialog",
+				"clear-x-search-field-sync-log-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.unlock-vault-dialog-69",
+			"file": "unlock-vault-dialog-69.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"unlock-vault-button-unlock-vault-dialog",
+				"cancel-button-unlock-vault-dialog",
+				"close-x-unlock-vault-dialog"
+			],
+			"visible": [
+				"unlock-vault-button-unlock-vault-dialog",
+				"cancel-button-unlock-vault-dialog",
+				"close-x-unlock-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.connecting-dialog-70",
+			"file": "connecting-dialog-70.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-connecting-dialog"
+			],
+			"visible": [
+				"close-x-connecting-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.now-connected-dialog-72",
+			"file": "now-connected-dialog-72.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"manage-excluded-folders-button-now-connected-dialog",
+				"start-syncing-button-now-connected-dialog",
+				"close-x-now-connected-dialog"
+			],
+			"visible": [
+				"manage-excluded-folders-button-now-connected-dialog",
+				"start-syncing-button-now-connected-dialog",
+				"close-x-now-connected-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.confirm-merge-vault-dialog-71",
+			"file": "confirm-merge-vault-dialog-71.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"continue-button-confirm-merge-vault-dialog",
+				"cancel-button-confirm-merge-vault-dialog",
+				"close-x-confirm-merge-vault-dialog"
+			],
+			"visible": [
+				"continue-button-confirm-merge-vault-dialog",
+				"cancel-button-confirm-merge-vault-dialog",
+				"close-x-confirm-merge-vault-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.excluded-folders-dialog-73",
+			"file": "excluded-folders-dialog-73.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"done-button-excluded-folders-dialog",
+				"close-x-excluded-folders-dialog",
+				"remove-x-icon-on-an-excluded-folder-excluded-folders-dialog"
+			],
+			"visible": [
+				"done-button-excluded-folders-dialog",
+				"close-x-excluded-folders-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.allow-synced-plugins-dialog-74",
+			"file": "allow-synced-plugins-dialog-74.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"cancel-button-allow-synced-plugins-dialog",
+				"yes-turn-on-plugin-sync-button-allow-synced-plugins-dialog",
+				"close-x-allow-synced-plugins-dialog"
+			],
+			"visible": [
+				"cancel-button-allow-synced-plugins-dialog",
+				"yes-turn-on-plugin-sync-button-allow-synced-plugins-dialog",
+				"close-x-allow-synced-plugins-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-upload-76",
+			"file": "publish-dialog-upload-76.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-publish-dialog-upload"
+			],
+			"visible": [
+				"close-x-publish-dialog-upload"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-edit-site-id-77",
+			"file": "publish-dialog-edit-site-id-77.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-publish-dialog-edit-site-id"
+			],
+			"visible": [
+				"close-x-publish-dialog-edit-site-id"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-site-list-79",
+			"file": "publish-dialog-site-list-79.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"choose-button-publish-dialog-site-list",
+				"edit-site-id-icon-on-a-site-row-publish-dialog-site-list",
+				"delete-site-icon-on-a-site-row-publish-dialog-site-list"
+			],
+			"visible": [
+				"choose-button-publish-dialog-site-list",
+				"edit-site-id-icon-on-a-site-row-publish-dialog-site-list",
+				"delete-site-icon-on-a-site-row-publish-dialog-site-list"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-add-password-78",
+			"file": "publish-dialog-add-password-78.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-publish-dialog-add-password"
+			],
+			"visible": [
+				"close-x-publish-dialog-add-password"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-site-list-81",
+			"file": "publish-dialog-site-list-81.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"add-more-sites-button-publish-dialog-site-list"
+			],
+			"visible": [
+				"add-more-sites-button-publish-dialog-site-list"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-site-list-80",
+			"file": "publish-dialog-site-list-80.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"get-a-site-button-publish-dialog-site-list"
+			],
+			"visible": [
+				"get-a-site-button-publish-dialog-site-list"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-sites-shared-with-you-82",
+			"file": "publish-dialog-sites-shared-with-you-82.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"choose-button-publish-dialog-sites-shared-with-you",
+				"leave-site-icon-on-a-site-row-publish-dialog-sites-shared-with-you"
+			],
+			"visible": [
+				"choose-button-publish-dialog-sites-shared-with-you",
+				"leave-site-icon-on-a-site-row-publish-dialog-sites-shared-with-you"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-new-site-83",
+			"file": "publish-dialog-new-site-83.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"create-button-publish-dialog-new-site"
+			],
+			"visible": [
+				"create-button-publish-dialog-new-site"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-site-options-85",
+			"file": "publish-dialog-site-options-85.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"go-back-button-publish-dialog-site-options",
+				"close-x-publish-dialog-site-options"
+			],
+			"visible": [
+				"go-back-button-publish-dialog-site-options",
+				"close-x-publish-dialog-site-options"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-publish-filters-86",
+			"file": "publish-dialog-publish-filters-86.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"manage-button-publish-dialog-publish-filters-included-folders-row",
+				"manage-button-publish-dialog-publish-filters-excluded-folders-row",
+				"done-button-publish-dialog-publish-filters",
+				"close-x-publish-dialog-publish-filters"
+			],
+			"visible": [
+				"manage-button-publish-dialog-publish-filters-included-folders-row",
+				"manage-button-publish-dialog-publish-filters-excluded-folders-row",
+				"done-button-publish-dialog-publish-filters",
+				"close-x-publish-dialog-publish-filters"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-site-options-84",
+			"file": "publish-dialog-site-options-84.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"manage-collaborators-button-publish-dialog-site-options-site-collaboration-row",
+				"configure-button-publish-dialog-site-options-custom-domain-row",
+				"customize-sidebar-button-publish-dialog-site-options-customize-navigation-row",
+				"manage-passwords-button-publish-dialog-site-options-passwords-row",
+				"save-site-settings-button-publish-dialog-site-options"
+			],
+			"visible": [
+				"manage-collaborators-button-publish-dialog-site-options-site-collaboration-row",
+				"configure-button-publish-dialog-site-options-custom-domain-row",
+				"customize-sidebar-button-publish-dialog-site-options-customize-navigation-row",
+				"manage-passwords-button-publish-dialog-site-options-passwords-row",
+				"save-site-settings-button-publish-dialog-site-options"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-custom-domain-87",
+			"file": "publish-dialog-custom-domain-87.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"update-custom-domain-button-publish-dialog-custom-domain",
+				"go-back-button-publish-dialog-custom-domain",
+				"close-x-publish-dialog-custom-domain"
+			],
+			"visible": [
+				"update-custom-domain-button-publish-dialog-custom-domain",
+				"go-back-button-publish-dialog-custom-domain",
+				"close-x-publish-dialog-custom-domain"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-passwords-88",
+			"file": "publish-dialog-passwords-88.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-publish-dialog-passwords",
+				"delete-icon-on-a-password-row-publish-dialog-passwords"
+			],
+			"visible": [
+				"close-x-publish-dialog-passwords",
+				"delete-icon-on-a-password-row-publish-dialog-passwords"
+			]
+		},
+		{
+			"id": "rebuilt.publish-dialog-changes-89",
+			"file": "publish-dialog-changes-89.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"close-x-publish-dialog-changes",
+				"compare-with-live-icon-on-a-changed-file-publish-dialog-changes"
+			],
+			"visible": [
+				"close-x-publish-dialog-changes",
+				"compare-with-live-icon-on-a-changed-file-publish-dialog-changes"
+			]
+		},
+		{
+			"id": "rebuilt.confirm-delete-site-dialog-90",
+			"file": "confirm-delete-site-dialog-90.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"delete-button-confirm-delete-site-dialog",
+				"cancel-button-confirm-delete-site-dialog",
+				"close-x-confirm-delete-site-dialog"
+			],
+			"visible": [
+				"delete-button-confirm-delete-site-dialog",
+				"cancel-button-confirm-delete-site-dialog",
+				"close-x-confirm-delete-site-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.leave-site-dialog-91",
+			"file": "leave-site-dialog-91.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"leave-button-leave-site-dialog",
+				"cancel-button-leave-site-dialog",
+				"close-x-leave-site-dialog"
+			],
+			"visible": [
+				"leave-button-leave-site-dialog",
+				"cancel-button-leave-site-dialog",
+				"close-x-leave-site-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.manage-sharing-publish-dialog-92",
+			"file": "manage-sharing-publish-dialog-92.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"add-button-manage-sharing-publish-dialog",
+				"done-button-manage-sharing-publish-dialog",
+				"close-x-manage-sharing-publish-dialog",
+				"remove-user-x-icon-on-a-user-row-manage-sharing-publish-dialog"
+			],
+			"visible": [
+				"add-button-manage-sharing-publish-dialog",
+				"done-button-manage-sharing-publish-dialog",
+				"close-x-manage-sharing-publish-dialog",
+				"remove-user-x-icon-on-a-user-row-manage-sharing-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.compare-with-live-dialog-93",
+			"file": "compare-with-live-dialog-93.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"use-live-version-button-compare-with-live-dialog",
+				"done-button-compare-with-live-dialog",
+				"close-x-compare-with-live-dialog"
+			],
+			"visible": [
+				"use-live-version-button-compare-with-live-dialog",
+				"done-button-compare-with-live-dialog",
+				"close-x-compare-with-live-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.compare-with-live-dialog-94",
+			"file": "compare-with-live-dialog-94.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"folded-lines-bar-shows-the-hidden-lines-compare-with-live-dialog"
+			],
+			"visible": [
+				"folded-lines-bar-shows-the-hidden-lines-compare-with-live-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.use-live-version-dialog-95",
+			"file": "use-live-version-dialog-95.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"proceed-button-use-live-version-dialog",
+				"cancel-button-use-live-version-dialog",
+				"close-x-use-live-version-dialog"
+			],
+			"visible": [
+				"proceed-button-use-live-version-dialog",
+				"cancel-button-use-live-version-dialog",
+				"close-x-use-live-version-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.publish-included-folders-dialog-97",
+			"file": "publish-included-folders-dialog-97.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"done-button-publish-included-folders-dialog",
+				"close-x-publish-included-folders-dialog",
+				"remove-x-icon-on-an-included-folder-publish-included-folders-dialog"
+			],
+			"visible": [
+				"done-button-publish-included-folders-dialog",
+				"close-x-publish-included-folders-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.customize-navigation-dialog-96",
+			"file": "customize-navigation-dialog-96.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"done-button-customize-navigation-dialog",
+				"close-x-customize-navigation-dialog",
+				"restore-default-icon-navigation-order-customize-navigation-dialog",
+				"restore-default-icon-hidden-items-customize-navigation-dialog"
+			],
+			"visible": [
+				"done-button-customize-navigation-dialog",
+				"close-x-customize-navigation-dialog",
+				"restore-default-icon-navigation-order-customize-navigation-dialog",
+				"restore-default-icon-hidden-items-customize-navigation-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.publish-excluded-folders-dialog-98",
+			"file": "publish-excluded-folders-dialog-98.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"done-button-publish-excluded-folders-dialog",
+				"close-x-publish-excluded-folders-dialog",
+				"remove-x-icon-on-an-excluded-folder-publish-excluded-folders-dialog"
+			],
+			"visible": [
+				"done-button-publish-excluded-folders-dialog",
+				"close-x-publish-excluded-folders-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.right-drawer-phone-152",
+			"file": "right-drawer-phone-152.html",
+			"viewport": [
+				390,
+				844
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"surface": "mobile-phone",
+			"places": [
+				"sync-status-icon-right-drawer-phone"
+			],
+			"visible": [
+				"sync-status-icon-right-drawer-phone"
+			]
+		},
+		{
+			"id": "rebuilt.editing-toolbar-phone-173",
+			"file": "editing-toolbar-phone-173.html",
+			"viewport": [
+				390,
+				844
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"surface": "mobile-phone",
+			"places": [
+				"toggle-keyboard-icon-iphone-only-editing-toolbar-phone"
+			],
+			"visible": [
+				"toggle-keyboard-icon-iphone-only-editing-toolbar-phone"
+			]
+		},
+		{
+			"id": "rebuilt.vault-chooser-389",
+			"file": "vault-chooser-389.html",
+			"viewport": [
+				800,
+				650
+			],
+			"styles": [
+				"app"
+			],
+			"places": [
+				"set-up-button-vault-chooser"
+			],
+			"visible": [
+				"set-up-button-vault-chooser"
+			]
+		},
+		{
+			"id": "rebuilt.vault-chooser-remote-vaults-page-390",
+			"file": "vault-chooser-remote-vaults-page-390.html",
+			"viewport": [
+				800,
+				650
+			],
+			"styles": [
+				"app"
+			],
+			"places": [
+				"connect-button-on-every-remote-vault-vault-chooser-remote-vaults-page",
+				"back-button-vault-chooser-remote-vaults-page"
+			],
+			"visible": [
+				"connect-button-on-every-remote-vault-vault-chooser-remote-vaults-page",
+				"back-button-vault-chooser-remote-vaults-page"
+			]
+		},
+		{
+			"id": "rebuilt.settings-community-plugins-s5",
+			"file": "settings-community-plugins-s5.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"update-all-button-settings-community-plugins",
+				"update-button-on-a-plugin-row-settings-community-plugins"
+			],
+			"visible": [
+				"update-all-button-settings-community-plugins",
+				"update-button-on-a-plugin-row-settings-community-plugins"
+			]
+		},
+		{
+			"id": "rebuilt.settings-general-s1",
+			"file": "settings-general-s1.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"manage-button-settings-general",
+				"log-out-button-settings-general",
+				"upgrade-button-settings-general"
+			],
+			"visible": [
+				"manage-button-settings-general",
+				"log-out-button-settings-general",
+				"upgrade-button-settings-general"
+			]
+		},
+		{
+			"id": "rebuilt.settings-appearance-s4",
+			"file": "settings-appearance-s4.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"view-updates-button-settings-appearance",
+				"update-all-button-settings-appearance"
+			],
+			"visible": [
+				"view-updates-button-settings-appearance",
+				"update-all-button-settings-appearance"
+			]
+		},
+		{
+			"id": "rebuilt.settings-general-s3",
+			"file": "settings-general-s3.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"remove-button-settings-general"
+			],
+			"visible": [
+				"remove-button-settings-general"
+			]
+		},
+		{
+			"id": "rebuilt.settings-general-s2",
+			"file": "settings-general-s2.html",
+			"viewport": [
+				900,
+				700
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"places": [
+				"purchase-button-catalyst-license-row-settings-general"
+			],
+			"visible": [
+				"purchase-button-catalyst-license-row-settings-general"
+			]
+		},
+		{
+			"id": "rebuilt.settings-general-tablet-t0",
+			"file": "settings-general-tablet-t0.html",
+			"viewport": [
+				1024,
+				768
+			],
+			"styles": [
+				"app",
+				"theme"
+			],
+			"surface": "mobile-tablet",
+			"places": [
+				"purchase-button-settings-general-tablet"
+			],
+			"visible": [
+				"purchase-button-settings-general-tablet"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-sign-up-now-button",
+			"file": "hidden-command-publish-view-changes-sign-up-now-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"sign-up-now-button-publish-dialog"
+			],
+			"visible": [
+				"sign-up-now-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-log-in-button",
+			"file": "hidden-command-publish-view-changes-log-in-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"log-in-button-publish-dialog"
+			],
+			"visible": [
+				"log-in-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-add-linked-button",
+			"file": "hidden-command-publish-view-changes-add-linked-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"add-linked-button-publish-dialog"
+			],
+			"visible": [
+				"add-linked-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-publish-button",
+			"file": "hidden-command-publish-view-changes-publish-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"publish-button-publish-dialog"
+			],
+			"visible": [
+				"publish-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-cancel-button-changes",
+			"file": "hidden-command-publish-view-changes-cancel-button-changes.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"cancel-button-publish-dialog-changes"
+			],
+			"visible": [
+				"cancel-button-publish-dialog-changes"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-done-button",
+			"file": "hidden-command-publish-view-changes-done-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"done-button-publish-dialog"
+			],
+			"visible": [
+				"done-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-back-button-upload",
+			"file": "hidden-command-publish-view-changes-back-button-upload.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"back-button-publish-dialog-upload"
+			],
+			"visible": [
+				"back-button-publish-dialog-upload"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-change-button",
+			"file": "hidden-command-publish-view-changes-change-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"change-button-publish-dialog"
+			],
+			"visible": [
+				"change-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-cancel-button-edit-site-id",
+			"file": "hidden-command-publish-view-changes-cancel-button-edit-site-id.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"cancel-button-publish-dialog-edit-site-id"
+			],
+			"visible": [
+				"cancel-button-publish-dialog-edit-site-id"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-new-password-button",
+			"file": "hidden-command-publish-view-changes-new-password-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"new-password-button-publish-dialog"
+			],
+			"visible": [
+				"new-password-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-back-button-passwords",
+			"file": "hidden-command-publish-view-changes-back-button-passwords.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"back-button-publish-dialog-passwords"
+			],
+			"visible": [
+				"back-button-publish-dialog-passwords"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-add-this-password-button",
+			"file": "hidden-command-publish-view-changes-add-this-password-button.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"add-this-password-button-publish-dialog"
+			],
+			"visible": [
+				"add-this-password-button-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-back-button-add-password",
+			"file": "hidden-command-publish-view-changes-back-button-add-password.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"back-button-publish-dialog-add-password"
+			],
+			"visible": [
+				"back-button-publish-dialog-add-password"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-switch-site-icon",
+			"file": "hidden-command-publish-view-changes-switch-site-icon.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"switch-site-icon-publish-dialog"
+			],
+			"visible": [
+				"switch-site-icon-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-change-site-options-icon",
+			"file": "hidden-command-publish-view-changes-change-site-options-icon.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"change-site-options-icon-publish-dialog"
+			],
+			"visible": [
+				"change-site-options-icon-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-manage-publish-filters-icon",
+			"file": "hidden-command-publish-view-changes-manage-publish-filters-icon.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"manage-publish-filters-icon-publish-dialog"
+			],
+			"visible": [
+				"manage-publish-filters-icon-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-contact-support-icon",
+			"file": "hidden-command-publish-view-changes-contact-support-icon.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"contact-support-icon-publish-dialog"
+			],
+			"visible": [
+				"contact-support-icon-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-clear-x-search-field",
+			"file": "hidden-command-publish-view-changes-clear-x-search-field.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"clear-x-search-field-publish-dialog"
+			],
+			"visible": [
+				"clear-x-search-field-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-fold-arrow-on-every-section-heading",
+			"file": "hidden-command-publish-view-changes-fold-arrow-on-every-section-heading.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"fold-arrow-on-every-section-heading-publish-dialog"
+			],
+			"visible": [
+				"fold-arrow-on-every-section-heading-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-select-all-on-every-section-heading",
+			"file": "hidden-command-publish-view-changes-select-all-on-every-section-heading.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"select-all-on-every-section-heading-publish-dialog"
+			],
+			"visible": [
+				"select-all-on-every-section-heading-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-command-publish-view-changes-deselect-all-on-every-section-heading",
+			"file": "hidden-command-publish-view-changes-deselect-all-on-every-section-heading.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"deselect-all-on-every-section-heading-publish-dialog"
+			],
+			"visible": [
+				"deselect-all-on-every-section-heading-publish-dialog"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-mobile-phone-settings",
+			"file": "hidden-mobile-phone-settings.html",
+			"viewport": [
+				390,
+				844
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"d6b3fa4b76551e354f87",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"surface": "mobile-phone",
+			"places": [
+				"rate-the-app-button-settings-window-phone",
+				"dismiss-x-on-the-rate-the-app-banner-settings-window-phone"
+			],
+			"visible": [
+				"rate-the-app-button-settings-window-phone",
+				"dismiss-x-on-the-rate-the-app-banner-settings-window-phone"
+			]
+		},
+		{
+			"id": "rebuilt.hidden-view-type-sync",
+			"file": "hidden-view-type-sync.html",
+			"viewport": [
+				1600,
+				1000
+			],
+			"styles": [
+				"runtime",
+				"app",
+				"theme"
+			],
+			"runtimeStyles": [
+				"3932aecc178042804c34",
+				"app",
+				"e48b35cbf8991ae214e9",
+				"theme",
+				"8fd76dc226b0513a11f8",
+				"37a9e3445bc44d57b671",
+				"4347ae04f06b178136ec",
+				"2c11858cea6dd48ac24b",
+				"aa98560f1d348c2fb999",
+				"0ac92200de440ef61394"
+			],
+			"places": [
+				"hide-my-changes-icon-sync-history-pane",
+				"show-search-filter-icon-sync-history-pane",
+				"clear-x-search-field-sync-history-pane"
+			],
+			"visible": [
+				"hide-my-changes-icon-sync-history-pane",
+				"show-search-filter-icon-sync-history-pane",
+				"clear-x-search-field-sync-history-pane"
+			]
+		}
+	],
+	"places": {
+		"disconnect-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"manage-button-remote-vault-row-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"pause-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"view-button-deleted-files-row-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"bulk-restore-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"view-button-activity-log-row-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"upgrade-storage-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"view-largest-files-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"purge-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"copy-debug-info-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"email-support-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"manage-button-excluded-folders-row-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"view-button-settings-version-history-row-settings-sync": {
+			"fixture": "rebuilt.settings-sync-6",
+			"reason": "needs a Sync subscription"
+		},
+		"resume-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-7",
+			"reason": "needs a Sync subscription"
+		},
+		"upgrade-vault-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-8",
+			"reason": "needs a Sync subscription"
+		},
+		"retry-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-11",
+			"reason": "needs a Sync subscription and no connection"
+		},
+		"choose-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-10",
+			"reason": "needs a Sync subscription"
+		},
+		"refresh-button-settings-sync": {
+			"fixture": "rebuilt.settings-sync-12",
+			"reason": "needs a Sync subscription"
+		},
+		"back-arrow-sync-version-history-window-phone": {
+			"fixture": "rebuilt.sync-version-history-window-phone-51",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-50",
+			"reason": "needs a Sync subscription"
+		},
+		"folded-lines-bar-shows-the-hidden-lines-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-50",
+			"reason": "needs a Sync subscription"
+		},
+		"open-file-recovery-button-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-49",
+			"reason": "needs a Sync subscription"
+		},
+		"load-more-button-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-49",
+			"reason": "needs a Sync subscription"
+		},
+		"copy-button-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-49",
+			"reason": "needs a Sync subscription"
+		},
+		"restore-button-sync-version-history-window": {
+			"fixture": "rebuilt.sync-version-history-window-49",
+			"reason": "needs a Sync subscription"
+		},
+		"restore-files-button-bulk-restore-dialog": {
+			"fixture": "rebuilt.bulk-restore-dialog-52",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-bulk-restore-dialog": {
+			"fixture": "rebuilt.bulk-restore-dialog-52",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-bulk-restore-dialog": {
+			"fixture": "rebuilt.bulk-restore-dialog-52",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-deleted-files-dialog": {
+			"fixture": "rebuilt.deleted-files-dialog-53",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-setting-files-dialog": {
+			"fixture": "rebuilt.setting-files-dialog-54",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-largest-files-dialog": {
+			"fixture": "rebuilt.largest-files-dialog-55",
+			"reason": "needs a Sync subscription"
+		},
+		"continue-button-upgrade-vault-encryption-dialog": {
+			"fixture": "rebuilt.upgrade-vault-encryption-dialog-56",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-upgrade-vault-encryption-dialog": {
+			"fixture": "rebuilt.upgrade-vault-encryption-dialog-56",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-upgrade-vault-encryption-dialog": {
+			"fixture": "rebuilt.upgrade-vault-encryption-dialog-56",
+			"reason": "needs a Sync subscription"
+		},
+		"continue-button-remote-vault-configuration-dialog": {
+			"fixture": "rebuilt.remote-vault-configuration-dialog-57",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-remote-vault-configuration-dialog": {
+			"fixture": "rebuilt.remote-vault-configuration-dialog-57",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-remote-vault-configuration-dialog": {
+			"fixture": "rebuilt.remote-vault-configuration-dialog-57",
+			"reason": "needs a Sync subscription"
+		},
+		"create-button-create-new-vault-dialog": {
+			"fixture": "rebuilt.create-new-vault-dialog-60",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-create-new-vault-dialog": {
+			"fixture": "rebuilt.create-new-vault-dialog-60",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-create-new-vault-dialog": {
+			"fixture": "rebuilt.create-new-vault-dialog-60",
+			"reason": "needs a Sync subscription"
+		},
+		"continue-button-migrate-remote-vault-dialog": {
+			"fixture": "rebuilt.migrate-remote-vault-dialog-59",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-migrate-remote-vault-dialog": {
+			"fixture": "rebuilt.migrate-remote-vault-dialog-59",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-migrate-remote-vault-dialog": {
+			"fixture": "rebuilt.migrate-remote-vault-dialog-59",
+			"reason": "needs a Sync subscription"
+		},
+		"migrate-button-confirm-vault-migration-dialog": {
+			"fixture": "rebuilt.confirm-vault-migration-dialog-58",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-confirm-vault-migration-dialog": {
+			"fixture": "rebuilt.confirm-vault-migration-dialog-58",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-confirm-vault-migration-dialog": {
+			"fixture": "rebuilt.confirm-vault-migration-dialog-58",
+			"reason": "needs a Sync subscription"
+		},
+		"retry-button-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-62",
+			"reason": "needs a Sync subscription and no connection"
+		},
+		"close-x-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-62",
+			"reason": "needs a Sync subscription"
+		},
+		"delete-button-confirm-delete-vault-dialog": {
+			"fixture": "rebuilt.confirm-delete-vault-dialog-63",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-confirm-delete-vault-dialog": {
+			"fixture": "rebuilt.confirm-delete-vault-dialog-63",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-confirm-delete-vault-dialog": {
+			"fixture": "rebuilt.confirm-delete-vault-dialog-63",
+			"reason": "needs a Sync subscription"
+		},
+		"connect-button-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"create-new-vault-button-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"connect-button-on-a-shared-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"disconnect-button-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"delete-icon-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"rename-icon-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"manage-sharing-icon-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"leave-icon-on-a-vault-row-remote-vaults-dialog": {
+			"fixture": "rebuilt.remote-vaults-dialog-61",
+			"reason": "needs a Sync subscription"
+		},
+		"leave-button-confirm-stop-vault-collaboration-dialog": {
+			"fixture": "rebuilt.confirm-stop-vault-collaboration-dialog-64",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-confirm-stop-vault-collaboration-dialog": {
+			"fixture": "rebuilt.confirm-stop-vault-collaboration-dialog-64",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-confirm-stop-vault-collaboration-dialog": {
+			"fixture": "rebuilt.confirm-stop-vault-collaboration-dialog-64",
+			"reason": "needs a Sync subscription"
+		},
+		"save-button-rename-remote-vault-dialog": {
+			"fixture": "rebuilt.rename-remote-vault-dialog-65",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-rename-remote-vault-dialog": {
+			"fixture": "rebuilt.rename-remote-vault-dialog-65",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-rename-remote-vault-dialog": {
+			"fixture": "rebuilt.rename-remote-vault-dialog-65",
+			"reason": "needs a Sync subscription"
+		},
+		"add-button-manage-sharing-sync-dialog": {
+			"fixture": "rebuilt.manage-sharing-sync-dialog-66",
+			"reason": "needs a Sync subscription"
+		},
+		"done-button-manage-sharing-sync-dialog": {
+			"fixture": "rebuilt.manage-sharing-sync-dialog-66",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-manage-sharing-sync-dialog": {
+			"fixture": "rebuilt.manage-sharing-sync-dialog-66",
+			"reason": "needs a Sync subscription"
+		},
+		"remove-user-x-icon-on-a-user-row-manage-sharing-sync-dialog": {
+			"fixture": "rebuilt.manage-sharing-sync-dialog-66",
+			"reason": "needs a Sync subscription"
+		},
+		"retry-button-connection-failed-dialog": {
+			"fixture": "rebuilt.connection-failed-dialog-68",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-connection-failed-dialog": {
+			"fixture": "rebuilt.connection-failed-dialog-68",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-connection-failed-dialog": {
+			"fixture": "rebuilt.connection-failed-dialog-68",
+			"reason": "needs a Sync subscription"
+		},
+		"copy-sync-log-button-sync-log-dialog": {
+			"fixture": "rebuilt.sync-log-dialog-67",
+			"reason": "needs a Sync subscription"
+		},
+		"done-button-sync-log-dialog": {
+			"fixture": "rebuilt.sync-log-dialog-67",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-sync-log-dialog": {
+			"fixture": "rebuilt.sync-log-dialog-67",
+			"reason": "needs a Sync subscription"
+		},
+		"clear-x-search-field-sync-log-dialog": {
+			"fixture": "rebuilt.sync-log-dialog-67",
+			"reason": "needs a Sync subscription"
+		},
+		"unlock-vault-button-unlock-vault-dialog": {
+			"fixture": "rebuilt.unlock-vault-dialog-69",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-unlock-vault-dialog": {
+			"fixture": "rebuilt.unlock-vault-dialog-69",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-unlock-vault-dialog": {
+			"fixture": "rebuilt.unlock-vault-dialog-69",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-connecting-dialog": {
+			"fixture": "rebuilt.connecting-dialog-70",
+			"reason": "needs a Sync subscription"
+		},
+		"manage-excluded-folders-button-now-connected-dialog": {
+			"fixture": "rebuilt.now-connected-dialog-72",
+			"reason": "needs a Sync subscription"
+		},
+		"start-syncing-button-now-connected-dialog": {
+			"fixture": "rebuilt.now-connected-dialog-72",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-now-connected-dialog": {
+			"fixture": "rebuilt.now-connected-dialog-72",
+			"reason": "needs a Sync subscription"
+		},
+		"continue-button-confirm-merge-vault-dialog": {
+			"fixture": "rebuilt.confirm-merge-vault-dialog-71",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-confirm-merge-vault-dialog": {
+			"fixture": "rebuilt.confirm-merge-vault-dialog-71",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-confirm-merge-vault-dialog": {
+			"fixture": "rebuilt.confirm-merge-vault-dialog-71",
+			"reason": "needs a Sync subscription"
+		},
+		"done-button-excluded-folders-dialog": {
+			"fixture": "rebuilt.excluded-folders-dialog-73",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-excluded-folders-dialog": {
+			"fixture": "rebuilt.excluded-folders-dialog-73",
+			"reason": "needs a Sync subscription"
+		},
+		"remove-x-icon-on-an-excluded-folder-excluded-folders-dialog": {
+			"fixture": "rebuilt.excluded-folders-dialog-73",
+			"reason": "needs a Sync subscription"
+		},
+		"cancel-button-allow-synced-plugins-dialog": {
+			"fixture": "rebuilt.allow-synced-plugins-dialog-74",
+			"reason": "needs a Sync subscription"
+		},
+		"yes-turn-on-plugin-sync-button-allow-synced-plugins-dialog": {
+			"fixture": "rebuilt.allow-synced-plugins-dialog-74",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-allow-synced-plugins-dialog": {
+			"fixture": "rebuilt.allow-synced-plugins-dialog-74",
+			"reason": "needs a Sync subscription"
+		},
+		"close-x-publish-dialog-upload": {
+			"fixture": "rebuilt.publish-dialog-upload-76",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-edit-site-id": {
+			"fixture": "rebuilt.publish-dialog-edit-site-id-77",
+			"reason": "needs a Publish subscription"
+		},
+		"choose-button-publish-dialog-site-list": {
+			"fixture": "rebuilt.publish-dialog-site-list-79",
+			"reason": "needs a Publish subscription"
+		},
+		"edit-site-id-icon-on-a-site-row-publish-dialog-site-list": {
+			"fixture": "rebuilt.publish-dialog-site-list-79",
+			"reason": "needs a Publish subscription"
+		},
+		"delete-site-icon-on-a-site-row-publish-dialog-site-list": {
+			"fixture": "rebuilt.publish-dialog-site-list-79",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-add-password": {
+			"fixture": "rebuilt.publish-dialog-add-password-78",
+			"reason": "needs a Publish subscription"
+		},
+		"add-more-sites-button-publish-dialog-site-list": {
+			"fixture": "rebuilt.publish-dialog-site-list-81",
+			"reason": "needs a Publish subscription"
+		},
+		"get-a-site-button-publish-dialog-site-list": {
+			"fixture": "rebuilt.publish-dialog-site-list-80",
+			"reason": "needs a Publish subscription"
+		},
+		"choose-button-publish-dialog-sites-shared-with-you": {
+			"fixture": "rebuilt.publish-dialog-sites-shared-with-you-82",
+			"reason": "needs a Publish subscription"
+		},
+		"leave-site-icon-on-a-site-row-publish-dialog-sites-shared-with-you": {
+			"fixture": "rebuilt.publish-dialog-sites-shared-with-you-82",
+			"reason": "needs a Publish subscription"
+		},
+		"create-button-publish-dialog-new-site": {
+			"fixture": "rebuilt.publish-dialog-new-site-83",
+			"reason": "needs a Publish subscription"
+		},
+		"go-back-button-publish-dialog-site-options": {
+			"fixture": "rebuilt.publish-dialog-site-options-85",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-site-options": {
+			"fixture": "rebuilt.publish-dialog-site-options-85",
+			"reason": "needs a Publish subscription"
+		},
+		"manage-button-publish-dialog-publish-filters-included-folders-row": {
+			"fixture": "rebuilt.publish-dialog-publish-filters-86",
+			"reason": "needs a Publish subscription"
+		},
+		"manage-button-publish-dialog-publish-filters-excluded-folders-row": {
+			"fixture": "rebuilt.publish-dialog-publish-filters-86",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-publish-dialog-publish-filters": {
+			"fixture": "rebuilt.publish-dialog-publish-filters-86",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-publish-filters": {
+			"fixture": "rebuilt.publish-dialog-publish-filters-86",
+			"reason": "needs a Publish subscription"
+		},
+		"manage-collaborators-button-publish-dialog-site-options-site-collaboration-row": {
+			"fixture": "rebuilt.publish-dialog-site-options-84",
+			"reason": "needs a Publish subscription"
+		},
+		"configure-button-publish-dialog-site-options-custom-domain-row": {
+			"fixture": "rebuilt.publish-dialog-site-options-84",
+			"reason": "needs a Publish subscription"
+		},
+		"customize-sidebar-button-publish-dialog-site-options-customize-navigation-row": {
+			"fixture": "rebuilt.publish-dialog-site-options-84",
+			"reason": "needs a Publish subscription"
+		},
+		"manage-passwords-button-publish-dialog-site-options-passwords-row": {
+			"fixture": "rebuilt.publish-dialog-site-options-84",
+			"reason": "needs a Publish subscription"
+		},
+		"save-site-settings-button-publish-dialog-site-options": {
+			"fixture": "rebuilt.publish-dialog-site-options-84",
+			"reason": "needs a Publish subscription"
+		},
+		"update-custom-domain-button-publish-dialog-custom-domain": {
+			"fixture": "rebuilt.publish-dialog-custom-domain-87",
+			"reason": "needs a Publish subscription"
+		},
+		"go-back-button-publish-dialog-custom-domain": {
+			"fixture": "rebuilt.publish-dialog-custom-domain-87",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-custom-domain": {
+			"fixture": "rebuilt.publish-dialog-custom-domain-87",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-passwords": {
+			"fixture": "rebuilt.publish-dialog-passwords-88",
+			"reason": "needs a Publish subscription"
+		},
+		"delete-icon-on-a-password-row-publish-dialog-passwords": {
+			"fixture": "rebuilt.publish-dialog-passwords-88",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-dialog-changes": {
+			"fixture": "rebuilt.publish-dialog-changes-89",
+			"reason": "needs a Publish subscription"
+		},
+		"compare-with-live-icon-on-a-changed-file-publish-dialog-changes": {
+			"fixture": "rebuilt.publish-dialog-changes-89",
+			"reason": "needs a Publish subscription"
+		},
+		"delete-button-confirm-delete-site-dialog": {
+			"fixture": "rebuilt.confirm-delete-site-dialog-90",
+			"reason": "needs a Publish subscription"
+		},
+		"cancel-button-confirm-delete-site-dialog": {
+			"fixture": "rebuilt.confirm-delete-site-dialog-90",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-confirm-delete-site-dialog": {
+			"fixture": "rebuilt.confirm-delete-site-dialog-90",
+			"reason": "needs a Publish subscription"
+		},
+		"leave-button-leave-site-dialog": {
+			"fixture": "rebuilt.leave-site-dialog-91",
+			"reason": "needs a Publish subscription"
+		},
+		"cancel-button-leave-site-dialog": {
+			"fixture": "rebuilt.leave-site-dialog-91",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-leave-site-dialog": {
+			"fixture": "rebuilt.leave-site-dialog-91",
+			"reason": "needs a Publish subscription"
+		},
+		"add-button-manage-sharing-publish-dialog": {
+			"fixture": "rebuilt.manage-sharing-publish-dialog-92",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-manage-sharing-publish-dialog": {
+			"fixture": "rebuilt.manage-sharing-publish-dialog-92",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-manage-sharing-publish-dialog": {
+			"fixture": "rebuilt.manage-sharing-publish-dialog-92",
+			"reason": "needs a Publish subscription"
+		},
+		"remove-user-x-icon-on-a-user-row-manage-sharing-publish-dialog": {
+			"fixture": "rebuilt.manage-sharing-publish-dialog-92",
+			"reason": "needs a Publish subscription"
+		},
+		"use-live-version-button-compare-with-live-dialog": {
+			"fixture": "rebuilt.compare-with-live-dialog-93",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-compare-with-live-dialog": {
+			"fixture": "rebuilt.compare-with-live-dialog-93",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-compare-with-live-dialog": {
+			"fixture": "rebuilt.compare-with-live-dialog-93",
+			"reason": "needs a Publish subscription"
+		},
+		"folded-lines-bar-shows-the-hidden-lines-compare-with-live-dialog": {
+			"fixture": "rebuilt.compare-with-live-dialog-94",
+			"reason": "needs a Publish subscription"
+		},
+		"proceed-button-use-live-version-dialog": {
+			"fixture": "rebuilt.use-live-version-dialog-95",
+			"reason": "needs a Publish subscription"
+		},
+		"cancel-button-use-live-version-dialog": {
+			"fixture": "rebuilt.use-live-version-dialog-95",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-use-live-version-dialog": {
+			"fixture": "rebuilt.use-live-version-dialog-95",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-publish-included-folders-dialog": {
+			"fixture": "rebuilt.publish-included-folders-dialog-97",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-included-folders-dialog": {
+			"fixture": "rebuilt.publish-included-folders-dialog-97",
+			"reason": "needs a Publish subscription"
+		},
+		"remove-x-icon-on-an-included-folder-publish-included-folders-dialog": {
+			"fixture": "rebuilt.publish-included-folders-dialog-97",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-customize-navigation-dialog": {
+			"fixture": "rebuilt.customize-navigation-dialog-96",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-customize-navigation-dialog": {
+			"fixture": "rebuilt.customize-navigation-dialog-96",
+			"reason": "needs a Publish subscription"
+		},
+		"restore-default-icon-navigation-order-customize-navigation-dialog": {
+			"fixture": "rebuilt.customize-navigation-dialog-96",
+			"reason": "needs a Publish subscription"
+		},
+		"restore-default-icon-hidden-items-customize-navigation-dialog": {
+			"fixture": "rebuilt.customize-navigation-dialog-96",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-publish-excluded-folders-dialog": {
+			"fixture": "rebuilt.publish-excluded-folders-dialog-98",
+			"reason": "needs a Publish subscription"
+		},
+		"close-x-publish-excluded-folders-dialog": {
+			"fixture": "rebuilt.publish-excluded-folders-dialog-98",
+			"reason": "needs a Publish subscription"
+		},
+		"remove-x-icon-on-an-excluded-folder-publish-excluded-folders-dialog": {
+			"fixture": "rebuilt.publish-excluded-folders-dialog-98",
+			"reason": "needs a Publish subscription"
+		},
+		"sync-status-icon-right-drawer-phone": {
+			"fixture": "rebuilt.right-drawer-phone-152",
+			"reason": "needs a Sync subscription"
+		},
+		"toggle-keyboard-icon-iphone-only-editing-toolbar-phone": {
+			"fixture": "rebuilt.editing-toolbar-phone-173",
+			"reason": "shown only on an iPhone or iPad"
+		},
+		"set-up-button-vault-chooser": {
+			"fixture": "rebuilt.vault-chooser-389",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"connect-button-on-every-remote-vault-vault-chooser-remote-vaults-page": {
+			"fixture": "rebuilt.vault-chooser-remote-vaults-page-390",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"back-button-vault-chooser-remote-vaults-page": {
+			"fixture": "rebuilt.vault-chooser-remote-vaults-page-390",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"update-all-button-settings-community-plugins": {
+			"fixture": "rebuilt.settings-community-plugins-s5",
+			"reason": "needs a plugin update to be available"
+		},
+		"update-button-on-a-plugin-row-settings-community-plugins": {
+			"fixture": "rebuilt.settings-community-plugins-s5",
+			"reason": "needs a plugin update to be available"
+		},
+		"manage-button-settings-general": {
+			"fixture": "rebuilt.settings-general-s1",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"log-out-button-settings-general": {
+			"fixture": "rebuilt.settings-general-s1",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"upgrade-button-settings-general": {
+			"fixture": "rebuilt.settings-general-s1",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"view-updates-button-settings-appearance": {
+			"fixture": "rebuilt.settings-appearance-s4",
+			"reason": "needs a theme update to be available"
+		},
+		"update-all-button-settings-appearance": {
+			"fixture": "rebuilt.settings-appearance-s4",
+			"reason": "needs a theme update to be available"
+		},
+		"remove-button-settings-general": {
+			"fixture": "rebuilt.settings-general-s3",
+			"reason": "needs a commercial license"
+		},
+		"purchase-button-catalyst-license-row-settings-general": {
+			"fixture": "rebuilt.settings-general-s2",
+			"reason": "needs an Obsidian account, signed in"
+		},
+		"purchase-button-settings-general-tablet": {
+			"fixture": "rebuilt.settings-general-tablet-t0",
+			"reason": "shown only on an iPad"
+		},
+		"sign-up-now-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-sign-up-now-button",
+			"reason": "shown only when you are signed out"
+		},
+		"log-in-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-log-in-button",
+			"reason": "shown only when you are signed out"
+		},
+		"add-linked-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-add-linked-button",
+			"reason": "needs a Publish subscription"
+		},
+		"publish-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-publish-button",
+			"reason": "needs a Publish subscription"
+		},
+		"cancel-button-publish-dialog-changes": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-cancel-button-changes",
+			"reason": "needs a Publish subscription"
+		},
+		"done-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-done-button",
+			"reason": "needs a Publish subscription"
+		},
+		"back-button-publish-dialog-upload": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-back-button-upload",
+			"reason": "needs a Publish subscription"
+		},
+		"change-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-change-button",
+			"reason": "needs a Publish subscription"
+		},
+		"cancel-button-publish-dialog-edit-site-id": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-cancel-button-edit-site-id",
+			"reason": "needs a Publish subscription"
+		},
+		"new-password-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-new-password-button",
+			"reason": "needs a Publish subscription"
+		},
+		"back-button-publish-dialog-passwords": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-back-button-passwords",
+			"reason": "needs a Publish subscription"
+		},
+		"add-this-password-button-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-add-this-password-button",
+			"reason": "needs a Publish subscription"
+		},
+		"back-button-publish-dialog-add-password": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-back-button-add-password",
+			"reason": "needs a Publish subscription"
+		},
+		"switch-site-icon-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-switch-site-icon",
+			"reason": "needs a Publish subscription"
+		},
+		"change-site-options-icon-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-change-site-options-icon",
+			"reason": "needs a Publish subscription"
+		},
+		"manage-publish-filters-icon-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-manage-publish-filters-icon",
+			"reason": "needs a Publish subscription"
+		},
+		"contact-support-icon-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-contact-support-icon",
+			"reason": "needs a Publish subscription"
+		},
+		"clear-x-search-field-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-clear-x-search-field",
+			"reason": "needs a Publish subscription"
+		},
+		"fold-arrow-on-every-section-heading-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-fold-arrow-on-every-section-heading",
+			"reason": "needs a Publish subscription"
+		},
+		"select-all-on-every-section-heading-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-select-all-on-every-section-heading",
+			"reason": "needs a Publish subscription"
+		},
+		"deselect-all-on-every-section-heading-publish-dialog": {
+			"fixture": "rebuilt.hidden-command-publish-view-changes-deselect-all-on-every-section-heading",
+			"reason": "needs a Publish subscription"
+		},
+		"rate-the-app-button-settings-window-phone": {
+			"fixture": "rebuilt.hidden-mobile-phone-settings",
+			"reason": "shown only in the phone app, when Obsidian asks for a rating"
+		},
+		"dismiss-x-on-the-rate-the-app-banner-settings-window-phone": {
+			"fixture": "rebuilt.hidden-mobile-phone-settings",
+			"reason": "shown only in the phone app, when Obsidian asks for a rating"
+		},
+		"hide-my-changes-icon-sync-history-pane": {
+			"fixture": "rebuilt.hidden-view-type-sync",
+			"reason": "needs a Sync subscription"
+		},
+		"show-search-filter-icon-sync-history-pane": {
+			"fixture": "rebuilt.hidden-view-type-sync",
+			"reason": "needs a Sync subscription"
+		},
+		"clear-x-search-field-sync-history-pane": {
+			"fixture": "rebuilt.hidden-view-type-sync",
+			"reason": "needs a Sync subscription"
+		}
+	}
+}
