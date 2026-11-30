@@ -19,6 +19,8 @@
 			"!capture/vault",
 			"!capture/checklist.json",
 			"!capture/fixtures.json",
+			"!capture/fixtures-buttons.json",
+			"!capture/fixtures-buttons",
 			"!capture/coverage.json"
 		]
 	},

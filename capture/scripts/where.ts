@@ -38,6 +38,9 @@ const px = (v: number) => Math.round(v * SCALE);
 /** In a page: an element's name and classes, states aside. */
 const SIGNATURE =
 	'const sig = (e) => e.localName + "." + [...e.classList].filter((c) => !/^(is|has)-|^mod-(hover|focus)|^(tappable|mobile-tap)$/.test(c)).sort().join(".");';
+/** In a page: a note card's editor on a canvas is a frame, whose document has no .canvas-node-content. */
+const IN_FRAME =
+	'const inFrame = (sel) => sel.replace(/^\\.canvas-node-content(\\.markdown-embed)?/, ".mod-inside-iframe");';
 const INPUT = join(
 	homedir(),
 	"Holocron/Other/Obsidian/LLM/wiki/Obsidian SME Knowledge/workbench-components.json",
@@ -410,6 +413,8 @@ console.log(
 for (const [id, p] of Object.entries(places))
 	if (p.touches) console.log(`  ring touches something: ${id} (${p.touches})`);
 for (const s of index.skipped) console.log(`  skipped ${s.id}: ${s.reason}`);
+// (The browser connections can keep the process alive.)
+process.exit(0);
 
 /** The fewest fixtures that show all of these places (each in one it was not tried in yet). */
 function cover(places: Placement[]): Map<string, Placement[]> {
@@ -575,10 +580,11 @@ async function pick(
 		`((sel, label, tag, at, vp, nth, own, strict, live) => {
 			const name = (e) => (e.getAttribute("aria-label") || e.textContent || "").trim();
 			${SIGNATURE}
+			${IN_FRAME}
 			const t = document.createElement("template");
 			t.innerHTML = tag;
 			const want = t.content.firstElementChild ? sig(t.content.firstElementChild) : "";
-			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label)) : live?.within ? [...document.querySelectorAll(sel)].filter((e) => cap.find(live.within)?.contains(e)).sort((a, b) => Math.min(1, b.getClientRects().length) - Math.min(1, a.getClientRects().length)) : live ? [cap.find(live)].filter((e) => e?.matches(sel)) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+			const list = live === null ? [...document.querySelectorAll(sel)].filter((e) => (!want || sig(e) === want) && (own || !label || name(e) === label)) : live?.within ? [...document.querySelectorAll(sel), ...[...(cap.find(live.within)?.querySelectorAll('iframe') ?? [])].flatMap((f) => { try { return [...f.contentDocument.querySelectorAll(inFrame(sel))]; } catch { return []; } })].filter((e) => e.ownerDocument !== document || cap.find(live.within)?.contains(e)).sort((a, b) => Math.min(1, b.getClientRects().length) - Math.min(1, a.getClientRects().length)) : live ? [cap.find(live)].filter((e) => e?.matches(sel)) : [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
 			const inView = at && at[0] + at[2] > 0 && at[1] + at[3] > 0 && at[0] < vp[0] && at[1] < vp[1];
 			const far = (e) => { const r = e.getBoundingClientRect(); return Math.hypot((r.x + r.width / 2) / innerWidth - (at[0] + at[2] / 2) / vp[0], (r.y + r.height / 2) / innerHeight - (at[1] + at[3] / 2) / vp[1]); };
 			const shown = list.filter((e) => e.getClientRects().length);
@@ -586,8 +592,18 @@ async function pick(
 			window.__where = e ?? null;
 			window.__whereFor = sel;
 			if (!e) return null;
-			const v = cap.visibility(e);
+			// An editor in a frame (a note card's on a canvas): worked out in the frame, then moved to the window.
+			const D = e.ownerDocument, W = D.defaultView;
 			const r = e.getBoundingClientRect();
+			const hit = D.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+			let clear = 1;
+			for (let a = e; a; a = a.parentElement) clear *= Number(getComputedStyle(a).opacity);
+			const v = D === document ? cap.visibility(e) : { visible: !!e.getClientRects().length && clear > 0.05, reason: "hidden in its frame", unobscured: hit && (e === hit || e.contains(hit) || hit.contains(e)) ? 1 : 0, blockers: [hit?.className ?? "?"] };
+			// Out of the normal flow (a sheet's back arrow), an ancestor's overflow does not clip it.
+			if (!v.visible && /clipped/.test(v.reason ?? "") && hit && e.contains(hit)) v.visible = true, v.unobscured = 1;
+			const F = W.frameElement?.getBoundingClientRect();
+			const k = F ? F.width / W.frameElement.clientWidth : 1;
+			const move = (b) => F ? [F.x + b[0] * k, F.y + b[1] * k, b[2] * k, b[3] * k] : b;
 			const rect = (x) => { const b = x.getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
 			const popups = e.closest(${JSON.stringify(POPUPS)}) ? [...document.querySelectorAll(${JSON.stringify(POPUPS)})].filter((x) => x.getClientRects().length).map(rect) : [];
 			// What paints: text runs, icons, pictures and fields, and controls with a fill or border.
@@ -597,8 +613,8 @@ async function pick(
 				const seen = (b, x) => b.width > 0.5 && b.height > 0.5 && b.right > r.left - 60 && b.left < r.right + 60 && b.bottom > r.top - 60 && b.top < r.bottom + 60 && getComputedStyle(x).visibility === "visible";
 				// A field or button the element lies in, whole: the ring may cross it.
 				const under = (b) => b.left <= r.left && b.top <= r.top && b.right >= r.right && b.bottom >= r.bottom;
-				const range = document.createRange();
-				const walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+				const range = D.createRange();
+				const walk = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
 				for (let n = walk.currentNode; n; n = walk.nextNode()) {
 					if (n.nodeType === 3) {
 						if (!n.data.trim() || (skip && skip.contains(n))) continue;
@@ -616,7 +632,7 @@ async function pick(
 					for (let ty = Math.max(b.top, r.top - 60); ty < Math.min(b.bottom, r.bottom + 60); ty += 8)
 						for (let tx = Math.max(b.left, r.left - 60); tx < Math.min(b.right, r.right + 60); tx += 8) {
 							const w = Math.min(8, b.right - tx), h = Math.min(8, b.bottom - ty);
-							const hit = document.elementFromPoint(tx + w / 2, ty + h / 2);
+							const hit = D.elementFromPoint(tx + w / 2, ty + h / 2);
 							if (!hit || hit === x || x.contains(hit) || hit.contains(x)) tiles.push([tx, ty, w, h]);
 						}
 				return tiles;
@@ -625,7 +641,7 @@ async function pick(
 			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
-			return { own: inner.length ? inner : [[r.x, r.y, r.width, r.height]], near: paints(document.body, e), visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: [r.x, r.y, r.width, r.height], popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
+			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), near: paints(D.body, e).map(move), visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= 0 && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
@@ -657,7 +673,7 @@ async function shoot(
 		if (!found.visible) {
 			// Shown only while something around it is hovered (a code block's edit button).
 			const depth = (await page.evaluate(
-				"(() => { const c = []; for (let a = window.__where; a && a !== document.body && c.length < 6; a = a.parentElement) c.push(a); window.__whereChain = c; return c.length; })()",
+				"(() => { const c = []; for (let a = window.__where; a && a !== a.ownerDocument.body && c.length < 8; a = a.parentElement) c.push(a); window.__whereChain = c; return c.length; })()",
 			)) as number;
 			await cdp.send("DOM.getDocument", { depth: 0 });
 			for (let i = 0; i < depth; i++) {

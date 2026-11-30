@@ -15,6 +15,7 @@
 		"capture:coverage": "bun capture/scripts/coverage.ts",
 		"capture:selftest": "bun capture/scripts/selftest.ts && bun capture/scripts/css.ts",
 		"capture:replay-selftest": "bun capture/scripts/replay-selftest.ts",
+		"capture:buttons": "CAPTURE_INSTANCE=buttons-capture CAPTURE_PORT=9347 bun capture/scripts/capture-buttons.ts",
 		"capture:where": "CAPTURE_INSTANCE=where-app CAPTURE_PORT=9345 bun capture/scripts/where.ts"
 	},
 	"devDependencies": {

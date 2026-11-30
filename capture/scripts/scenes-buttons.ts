@@ -1,6 +1,7 @@
 // The extra button set: buttons no fixture of the main set shows (only hidden copies, or a state or
 // dialog no scene there reaches). Own list, own fixtures (see capture-buttons.ts); the main set and
 // its checklist know nothing of it. Each item names the workbench places it shows (ItemDef.places).
+import { INPAGE } from "./inpage.ts";
 import { WORK } from "./obsidian.ts";
 import { baseLayout, click, settingsWindow } from "./scenes.ts";
 import type { Ctx, ItemDef, Scene, Target } from "./types.ts";
@@ -1228,6 +1229,18 @@ const settings: Scene = {
 			},
 		),
 		settingsItem(
+			"version-relaunch",
+			"about",
+			async (ctx) => {
+				await ctx.js(
+					"for (const e of new Set([window.opener?.electron, window.electron])) if (e) { const ipc = e.ipcRenderer; ipc.__capSync ??= ipc.sendSync; ipc.sendSync = (c, ...a) => (c === 'update' ? 'update-downloaded' : ipc.__capSync(c, ...a)); } app.setting.activeTab.update?.(); await sleep(900); for (const e of new Set([window.opener?.electron, window.electron])) if (e?.ipcRenderer.__capSync) e.ipcRenderer.sendSync = e.ipcRenderer.__capSync;",
+				);
+				await markRow(ctx, "Version");
+			},
+			{ "relaunch-button-version-row-settings-general": row("Version", "button") },
+			{ synthetic: "the app is told that an update has downloaded" },
+		),
+		settingsItem(
 			"hardware",
 			"about",
 			async (ctx) => {
@@ -2134,6 +2147,34 @@ const single: Scene = {
 			places: { "clear-x-search-field-summary-popup-of-a-base-column": "" },
 		},
 		{
+			id: "buttons.bases.option-group",
+			component: "menu",
+			surface: "bases",
+			target: ".menu",
+			before: async (ctx) => {
+				await closeOverlays(ctx);
+				// A view type with grouped options, from a throwaway plugin through Obsidian's own API.
+				await ctx.js(
+					"const a = app.vault.adapter; const dir = '.obsidian/plugins/capture-view'; if (!(await a.exists(dir))) await a.mkdir(dir); await a.write(dir + '/manifest.json', JSON.stringify({ id: 'capture-view', name: 'Sample view', version: '1.0.0', minAppVersion: '1.0.0', description: '', author: '' })); await a.write(dir + '/main.js', arg); await app.plugins.loadManifests(); await app.plugins.enablePlugin('capture-view'); await sleep(400);",
+					"const o = require('obsidian'); module.exports = class extends o.Plugin { onload() { this.registerBasesView('capture-view', { name: 'Sample view', icon: 'lucide-map', factory: (c) => new (class extends o.BasesView { type = 'capture-view'; onDataUpdated() {} })(c), options: () => [{ type: 'group', displayName: 'Display', items: [{ type: 'text', key: 'a', displayName: 'Title' }] }] }); } };",
+				);
+				await ctx.js(
+					`${makeNote("Buttons/Grouped options.base", "views:\n  - type: capture-view\n    name: Sample\n")} await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Buttons/Grouped options.base')); await sleep(1500);`,
+				);
+				await click(ctx, leaf(".bases-toolbar-views-menu"));
+				await ctx.sleep(600);
+				await press(
+					ctx,
+					".menu .bases-toolbar-menu-item-icon.clickable-icon, .menu .clickable-icon:not(.search-input-clear-button)",
+				);
+				await ctx.sleep(700);
+			},
+			places: {
+				"fold-arrow-on-every-option-group-views-popup-of-a-base-configure-view-page": "",
+			},
+			note: "The view type is a throwaway sample registered through Obsidian's plugin API.",
+		},
+		{
 			id: "buttons.kanban.new",
 			component: "bases-view",
 			surface: "bases",
@@ -2980,6 +3021,741 @@ const rest: Scene = {
 	},
 };
 
+/**
+ * Obsidian's Platform object as a phone or tablet's app reports it (isMobileApp, Android), through a
+ * throwaway plugin. Emulation alone leaves isDesktopApp on, so some pages show desktop-only rows.
+ */
+async function asMobileApp(ctx: Ctx): Promise<void> {
+	await ctx.js(
+		"if (!window.__capPlatform) { const a = app.vault.adapter; const dir = '.obsidian/plugins/capture-platform'; if (!(await a.exists(dir))) await a.mkdir(dir); await a.write(dir + '/manifest.json', JSON.stringify({ id: 'capture-platform', name: 'P', version: '1.0.0', minAppVersion: '1.0.0', description: '', author: '' })); await a.write(dir + '/main.js', \"const o = require('obsidian'); window.__capPlatform = o.Platform; module.exports = class extends o.Plugin {};\"); await app.plugins.loadManifests(); await app.plugins.enablePlugin('capture-platform'); await sleep(300); delete app.plugins.manifests['capture-platform']; } Object.assign(window.__capPlatform, { isDesktopApp: false, isMobileApp: true, isAndroidApp: true }); for (const t of app.setting.settingTabs ?? []) t.update?.();",
+	);
+}
+async function asDesktopApp(ctx: Ctx): Promise<void> {
+	await ctx.js(
+		"if (window.__capPlatform) Object.assign(window.__capPlatform, { isDesktopApp: true, isMobileApp: false, isAndroidApp: false });",
+	);
+}
+async function mobileClear(ctx: Ctx): Promise<void> {
+	await asDesktopApp(ctx);
+	for (let i = 0; i < 6; i++) {
+		const open = await ctx.js<number>(
+			"return cap.overlays() + (app.mobileTabSwitcher?.isVisible ? 1 : 0);",
+		);
+		if (!open) break;
+		await ctx.js(
+			"app.mobileTabSwitcher?.isVisible && app.mobileTabSwitcher.hide(); app.setting?.close?.();",
+		);
+		await ctx.page.keyboard.press("Escape");
+		await ctx.sleep(250);
+	}
+	await ctx.js(
+		"app.workspace.leftSplit.collapse?.(); app.workspace.rightSplit.collapse?.(); document.activeElement?.blur?.(); for (const n of document.querySelectorAll('.notice')) n.click(); await sleep(500);",
+	);
+}
+/** Settings at a page, as in the mobile app. */
+async function mobileSettings(ctx: Ctx, page: string): Promise<void> {
+	await mobileClear(ctx);
+	await asMobileApp(ctx);
+	await ctx.js("app.setting.open(); await sleep(1200);");
+	if (page)
+		await ctx.js(
+			"app.setting.openTabById(arg); app.setting.activeTab.update?.(); await sleep(1200);",
+			page,
+		);
+}
+async function tapRow(ctx: Ctx, name: string, sel = ""): Promise<void> {
+	const r = await markRow(ctx, name);
+	await press(ctx, sel ? `${r} ${sel}` : r);
+	await ctx.sleep(900);
+}
+
+function mobileButtons(size: "phone" | "tablet"): Scene {
+	const phone = size === "phone";
+	const where = (slug: string) => `${slug}-${size}$`;
+	const full: Partial<ItemDef> = { full: true, surface: `mobile-${size}` };
+	const note = async (ctx: Ctx, file: string, mode: "live" | "reading") => {
+		await mobileClear(ctx);
+		await ctx.open(file, mode);
+		await ctx.js("document.activeElement?.blur?.(); await sleep(900);");
+	};
+	const item = (
+		id: string,
+		before: (ctx: Ctx) => Promise<void>,
+		places: Record<string, Target> | string,
+		extra: Partial<ItemDef> = {},
+	): ItemDef => ({
+		id: `buttons.${size}.${id}`,
+		component: "workspace",
+		target: "body",
+		...full,
+		before,
+		...(typeof places === "string" ? { auto: places } : { places }),
+		...extra,
+	});
+	const prompt = (id: string, place: string, before: (ctx: Ctx) => Promise<void>): ItemDef =>
+		item(
+			id,
+			async (ctx) => {
+				await before(ctx);
+				await waitFor(ctx, ".prompt");
+				await ctx.page.keyboard.type("e", { delay: 40 });
+				await ctx.sleep(800);
+			},
+			{ [`${place}-${size}`]: ".prompt .search-input-clear-button" },
+			{ target: ".prompt" },
+		);
+	const modal: Partial<ItemDef> = { target: { sel: ".modal", in: "modal" } };
+	const drawer = async (ctx: Ctx, type: string, file: string) => {
+		await note(ctx, file, "live");
+		await ctx.js(
+			"let l = app.workspace.getLeavesOfType(arg)[0]; if (!l) { l = app.workspace.getRightLeaf(false); await l.setViewState({ type: arg, active: true }); } await app.workspace.revealLeaf(l); await sleep(1500);",
+			type,
+		);
+	};
+	return {
+		id: `buttons.${size}`,
+		surface: `mobile-${size}`,
+		source: "buttons:mobile",
+		mobile: size,
+		setup: async (ctx) => {
+			await ctx.sleep(500);
+			// Dark whatever the platform reports ("Adapt to system" asks the device on a phone).
+			await ctx.js(
+				"app.vault.setConfig('theme', 'obsidian'); app.updateTheme?.(); await sleep(500);",
+			);
+			await contextNotes(ctx);
+			await ctx.js(
+				`${makeNote("Buttons/Phone note.md", "## A heading\n\nText under it.\n\n> [!note] A callout\n> Text in it.\n\n| A | B |\n| - | - |\n| 1 | 2 |\n\n```js\nconst wind = 1;\n```\n\nText after.\n")} await sleep(1000);`,
+			);
+		},
+		items: [
+			item(
+				"backlinks-search",
+				async (ctx) => {
+					await drawer(ctx, "backlink", "Markdown/Headings.md");
+					await press(ctx, `${pane("backlink")} .clickable-icon[aria-label='Show search filter']`);
+					await typeIn(ctx, `${pane("backlink")} .search-input-container input`);
+				},
+				where("^clear-x-search-field-backlinks-pane"),
+			),
+			item(
+				"pane-list",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await ctx.js("app.workspace.rightSplit.expand(); await sleep(1000);");
+					await press(
+						ctx,
+						".workspace-drawer.mod-right .workspace-tab-header-inner-chevron, .workspace-drawer.mod-right .workspace-drawer-active-tab-header",
+					);
+					await ctx.sleep(500);
+				},
+				where("-entry-in-the-pane-list-right-drawer"),
+			),
+			item(
+				"base-search",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await ctx.js(
+						"await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Buttons/V list.base')); await sleep(1500);",
+					);
+					await press(ctx, ".workspace-leaf.mod-active .bases-toolbar-search");
+					await typeIn(ctx, ".bases-search-row input, .document-search-input input");
+				},
+				where("^clear-x-search-field-base-search-row"),
+			),
+			item(
+				phone ? "display-sheet" : "properties-popup",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await ctx.js(
+						"await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Buttons/V list.base')); await sleep(1500);",
+					);
+					await press(
+						ctx,
+						phone
+							? ".workspace-leaf.mod-active .bases-toolbar-display-menu"
+							: ".workspace-leaf.mod-active .bases-toolbar-properties-menu",
+					);
+					await ctx.sleep(700);
+					const field = ".menu .search-input-container input";
+					if (!(await ctx.js<boolean>(`${SHOWN} return !!shown(arg);`, field))) {
+						const at = await ctx.js<[number, number] | null>(
+							"const e = [...document.querySelectorAll('.menu *')].find((x) => x.getClientRects().length && /^Properties\\d*$/.test(x.textContent.trim())); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];",
+						);
+						if (at) await ctx.page.mouse.click(at[0], at[1]);
+						await ctx.sleep(900);
+					}
+					await typeIn(ctx, field);
+				},
+				where(
+					phone
+						? "^clear-x-search-field-display-sheet-of-a-base"
+						: "^clear-x-search-field-properties-popup-of-a-base",
+				),
+			),
+			item(
+				"reading-folds",
+				async (ctx) => {
+					await note(ctx, "Buttons/Phone note.md", "reading");
+					await ctx.js(
+						"const e = document.querySelector('.workspace-leaf.mod-active .markdown-reading-view .heading-collapse-indicator'); if (!e.closest('.is-collapsed')) e.click(); await sleep(700);",
+					);
+				},
+				where("^(fold-arrow-on-every-heading|copy-code-button)-note-reading-view"),
+				{
+					note: "A folded heading: a touch screen does not hover, so its arrow only shows while folded.",
+				},
+			),
+			item(
+				"reading-properties",
+				async (ctx) => {
+					await note(ctx, "Buttons/P props.md", "reading");
+					await ctx.js(
+						"const e = document.querySelector('.workspace-leaf.mod-active .markdown-reading-view .metadata-properties-heading'); if (!e.parentElement.classList.contains('is-collapsed')) e.click(); await sleep(700);",
+					);
+				},
+				where("^fold-arrow-on-the-properties-heading-note-reading-view-properties"),
+			),
+			item(
+				"reading-warning",
+				(ctx) => note(ctx, "Markdown/Gaps.md", "reading"),
+				where("^wrong-type-warning-icon-on-a-property-note-reading-view-properties"),
+			),
+			item(
+				"live-folds",
+				async (ctx) => {
+					await note(ctx, "Buttons/Phone note.md", "live");
+					await ctx.js(
+						"const e = app.workspace.activeEditor.editor; e.setCursor({ line: 0, ch: 3 }); if (!document.querySelector('.workspace-leaf.mod-active .cm-fold-indicator.is-collapsed')) app.commands.executeCommandById('editor:toggle-fold'); document.activeElement?.blur?.(); await sleep(800);",
+					);
+				},
+				where("^fold-arrow-on-every-heading-note-live-preview"),
+				{
+					note: "A folded heading: a touch screen does not hover, so its arrow only shows while folded.",
+				},
+			),
+			item(
+				"live-table",
+				async (ctx) => {
+					await note(ctx, "Buttons/P table.md", "live");
+					await press(ctx, ".workspace-leaf.mod-active .cm-table-widget td");
+					await ctx.sleep(900);
+				},
+				where("-note-live-preview"),
+			),
+			item(
+				"live-callout",
+				(ctx) => note(ctx, "Buttons/P callout.md", "live"),
+				where("^edit-this-block-icon-on-a-callout-note-live-preview"),
+			),
+			item(
+				"live-properties",
+				async (ctx) => {
+					await note(ctx, "Buttons/P props.md", "live");
+					await ctx.js(
+						"const e = document.querySelector('.workspace-leaf.mod-active .cm-sizer .metadata-properties-heading'); if (e.parentElement.classList.contains('is-collapsed')) e.click(); document.activeElement?.blur?.(); await sleep(700);",
+					);
+				},
+				where("-note-live-preview-properties"),
+			),
+			item(
+				"live-properties-folded",
+				async (ctx) => {
+					await note(ctx, "Buttons/P props.md", "live");
+					await ctx.js(
+						"const e = document.querySelector('.workspace-leaf.mod-active .cm-sizer .metadata-properties-heading'); if (!e.parentElement.classList.contains('is-collapsed')) e.click(); document.activeElement?.blur?.(); await sleep(700);",
+					);
+				},
+				where("^fold-arrow-on-the-properties-heading-note-live-preview-properties"),
+			),
+			item(
+				"settings-search",
+				async (ctx) => {
+					await mobileSettings(ctx, "");
+					await typeIn(
+						ctx,
+						".setting-search-container input, .modal.mod-settings .search-input-container input",
+					);
+				},
+				where("^clear-x-settings-window-search-field"),
+				modal,
+			),
+			...(phone
+				? [
+						item(
+							"settings-page",
+							(ctx) => mobileSettings(ctx, "editor"),
+							where("^back-arrow-settings-window"),
+							modal,
+						),
+					]
+				: []),
+			item("settings-general", (ctx) => mobileSettings(ctx, "about"), where("-settings-general"), {
+				...modal,
+				note: "Obsidian's Platform reports the mobile app here, so the page is the mobile one.",
+			}),
+			item(
+				"settings-language",
+				async (ctx) => {
+					await mobileSettings(ctx, "about");
+					await choose(ctx, `${await markRow(ctx, "Language")} select`, 1);
+					await markRow(ctx, "Language");
+				},
+				where("^relaunch-button-language-row-settings-general"),
+				modal,
+			),
+			item(
+				"settings-interface",
+				async (ctx) => {
+					await mobileSettings(ctx, "interface");
+					await markRow(ctx, "Mobile quick action").catch(() => undefined);
+				},
+				where("-settings-interface"),
+				modal,
+			),
+			item(
+				"settings-toolbar",
+				async (ctx) => {
+					await mobileSettings(ctx, "interface");
+					await tapRow(ctx, "Configure mobile toolbar").catch(() => tapRow(ctx, "Mobile toolbar"));
+				},
+				{
+					[`remove-x-icon-on-a-toolbar-row-settings-interface-configure-mobile-toolbar-${size}`]:
+						"",
+					[`add-a-command-row-settings-interface-configure-mobile-toolbar-${size}`]: {
+						sel: ".setting-page-content .setting-item",
+						text: "Add a command",
+					},
+				},
+				modal,
+			),
+			prompt("add-command", "clear-x-add-command-prompt", async (ctx) => {
+				await mobileSettings(ctx, "interface");
+				await tapRow(ctx, "Configure mobile toolbar").catch(() => tapRow(ctx, "Mobile toolbar"));
+				await ctx.js(
+					"const e = [...document.querySelectorAll('.setting-page-content .setting-item')].find((x) => /^Add a command/.test(x.textContent.trim())); e.scrollIntoView({ block: 'center' }); await sleep(300); e.click(); await sleep(800);",
+				);
+			}),
+			prompt("quick-action", "clear-x-mobile-quick-action-prompt", async (ctx) => {
+				await mobileClear(ctx);
+				await ctx.command("mobile:quick-action");
+				await ctx.sleep(800);
+			}),
+			prompt("change-vault", "clear-x-change-vault-prompt", async (ctx) => {
+				await mobileClear(ctx);
+				await ctx.js(
+					"const c = Object.values(app.commands.commands).find((x) => /^Change vault/.test(x.name)); app.commands.executeCommandById(c.id); await sleep(800);",
+				);
+			}),
+			item(
+				"settings-palette",
+				(ctx) => mobileSettings(ctx, "command-palette"),
+				{
+					[`add-a-command-row-settings-command-palette-${size}`]: {
+						sel: ".modal.mod-settings .setting-item",
+						text: "Add a command",
+					},
+				},
+				modal,
+			),
+			item(
+				"settings-excluded",
+				async (ctx) => {
+					await mobileSettings(ctx, "file");
+					await tapRow(ctx, "Excluded files");
+				},
+				{
+					[`add-exclusion-row-settings-files-and-links-excluded-files-${size}`]: {
+						sel: ".setting-page-content .setting-item",
+						text: "Add exclusion",
+					},
+				},
+				modal,
+			),
+			...(phone
+				? [
+						item(
+							"add-exclusion",
+							async (ctx) => {
+								await mobileSettings(ctx, "file");
+								await tapRow(ctx, "Excluded files");
+								await ctx.js(
+									"const e = [...document.querySelectorAll('.setting-page-content .setting-item')].find((x) => /^Add exclusion/.test(x.textContent.trim())); e.click(); await sleep(1200);",
+								);
+							},
+							where("-form-sheet-add-exclusion"),
+							modal,
+						),
+						item(
+							"bookmark",
+							async (ctx) => {
+								await note(ctx, "Markdown/Links.md", "live");
+								await ctx.command("bookmarks:bookmark-current-view");
+								await ctx.sleep(1200);
+							},
+							where("-in-the-title-bar-bookmark-dialog"),
+							modal,
+						),
+						item(
+							"bookmark-again",
+							async (ctx) => {
+								await note(ctx, "Markdown/Kitchen sink.md", "live");
+								await ctx.command("bookmarks:bookmark-current-view");
+								await ctx.sleep(1200);
+							},
+							where("^remove-button-bookmark-dialog"),
+							modal,
+						),
+						item(
+							"file-recovery",
+							async (ctx) => {
+								await mobileClear(ctx);
+								await ctx.js(
+									"const p = app.internalPlugins.getEnabledPluginById('file-recovery'); const f = app.vault.getAbstractFileByPath('Markdown/Links.md'); await p.forceAdd(f.path, 'An older text of this note.'); await sleep(500); app.commands.executeCommandById('file-recovery:open'); await sleep(1500);",
+								);
+								await ctx.js(
+									"const at = (re) => [...document.querySelectorAll('.modal *')].filter((x) => x.getClientRects().length && re.test(x.textContent.trim())).at(-1); (at(/^Markdown\\/Links/) ?? at(/^Links/))?.click(); await sleep(1000); at(/^\\w+, \\w+ \\d+, 2026/)?.click(); await sleep(1200);",
+								);
+							},
+							where("^back-arrow-file-recovery-window"),
+							modal,
+						),
+						item(
+							"community-plugin",
+							async (ctx) => {
+								await mobileSettings(ctx, "community-plugins");
+								await press(ctx, ".modal.mod-settings button", "Browse");
+								await waitFor(ctx, ".community-item", 20000);
+								await ctx.js(
+									"document.querySelector('.community-item').click(); await sleep(3000);",
+								);
+							},
+							where("^back-arrow-community-plugins-browser"),
+							{ ...modal, trim: LIST },
+						),
+						item(
+							"community-theme",
+							async (ctx) => {
+								await mobileSettings(ctx, "appearance");
+								await press(ctx, ".modal.mod-settings button", "Manage");
+								await waitFor(ctx, ".community-item", 20000);
+								await ctx.js(
+									"document.querySelectorAll('.community-item')[1].click(); await sleep(3000);",
+								);
+							},
+							where("^back-arrow-community-themes-browser"),
+							{ ...modal, trim: LIST },
+						),
+						item(
+							"pdf-annotation",
+							async (ctx) => {
+								await mobileClear(ctx);
+								await ctx.js(
+									"await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath('Attachments/annotations.pdf')); await sleep(3000);",
+								);
+								await press(
+									ctx,
+									".annotationLayer section[data-annotation-id], .annotationLayer .highlightAnnotation, .annotationLayer section",
+								);
+								await ctx.sleep(900);
+							},
+							where("-pdf-annotation-sheet"),
+							modal,
+						),
+					]
+				: []),
+			item(
+				"tab-switcher",
+				async (ctx) => {
+					await note(ctx, "Markdown/Links.md", "reading");
+					await ctx.js(
+						"const l = app.workspace.getLeaf('tab'); await l.openFile(app.vault.getAbstractFileByPath('Markdown/Headings.md')); await sleep(800); app.mobileTabSwitcher.show(); await sleep(1800);",
+					);
+				},
+				where("^close-x-on-every-tab-card-tab-switcher"),
+			),
+			item(
+				"search-options",
+				async (ctx) => {
+					await mobileClear(ctx);
+					await ctx.command("global-search:open");
+					await ctx.sleep(1500);
+					await press(ctx, `${pane("search")} .search-input-container input`);
+				},
+				where("^search-options-arrow-search-pane"),
+			),
+			item(
+				"quick-action-notice",
+				async (ctx) => {
+					await note(ctx, "Markdown/Links.md", "reading");
+					await ctx.js(
+						"window.__capPull ??= app.vault.getConfig('mobilePullAction'); app.vault.setConfig('mobilePullAction', 'missing:command'); await sleep(300); const c = app.workspace.containerEl; const v = document.querySelector('.workspace-leaf.mod-active .view-content .markdown-preview-view') ?? c; const r = v.getBoundingClientRect(); const x = r.x + r.width / 2; const t = (y) => new Touch({ identifier: 1, target: v, clientX: x, clientY: y, pageX: x, pageY: y, screenX: x, screenY: y }); const fire = (type, y) => v.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t(y)], targetTouches: type === 'touchend' ? [] : [t(y)], changedTouches: [t(y)] })); navigator.vibrate ??= () => true; fire('touchstart', 120); for (let y = 125; y < 480; y += 12) { fire('touchmove', y); await sleep(16); } await sleep(100); fire('touchend', 480); await sleep(800);",
+					);
+				},
+				where("^configure-button-on-the-missing-quick-action-notice-notice"),
+				{ target: ".notice" },
+			),
+		],
+		teardown: async (ctx) => {
+			await mobileClear(ctx);
+			await ctx.js(
+				"if (window.__capPull) app.vault.setConfig('mobilePullAction', window.__capPull); localStorage.removeItem('language');",
+			);
+		},
+	};
+}
+
+/** Throwaway plugins that make a start slow, hang or fail (JS of their onload). */
+const PLATFORM =
+	"Object.assign(require('obsidian').Platform, { isDesktopApp: false, isMobileApp: true, isAndroidApp: true });";
+const START: Record<string, Record<string, string>> = {
+	hang: { "capture-hang": "await new Promise(() => {});" },
+	slow: {
+		"capture-slow": "const t = Date.now(); while (Date.now() - t < 9000);",
+	},
+	fail: {
+		"capture-fail":
+			"this.app.vault.load = async () => { throw new Error('a sample failure'); }; this.app.workspace.loadLayout = this.app.vault.load;",
+	},
+	// The mobile app's own start screen, shown after 20 seconds; then a second plugin hangs.
+	mobile: {
+		"capture-a": `${PLATFORM} await new Promise((r) => setTimeout(r, 21500));`,
+		"capture-b": "await new Promise(() => {});",
+	},
+	mobilefail: {
+		"capture-fail": `${PLATFORM} this.app.vault.load = async () => { throw new Error('a sample failure'); };`,
+	},
+};
+async function startWith(ctx: Ctx, kind: string): Promise<void> {
+	await ctx.js(
+		"const a = app.vault.adapter; const ids = Object.keys(arg); const list = JSON.parse(await a.read('.obsidian/community-plugins.json')).filter((x) => !/^capture-/.test(x)); for (const [id, body] of Object.entries(arg)) { const dir = '.obsidian/plugins/' + id; if (!(await a.exists(dir))) await a.mkdir(dir); await a.write(dir + '/manifest.json', JSON.stringify({ id, name: 'Sample plugin', version: '1.0.0', minAppVersion: '1.0.0', description: '', author: '' })); await a.write(dir + '/main.js', \"module.exports = class extends require('obsidian').Plugin { async onload() { \" + body + ' } };'); } await a.write('.obsidian/community-plugins.json', JSON.stringify([...list, ...ids])); app.saveLocalStorage('slow-startup-check', '1');",
+		START[kind],
+	);
+	await ctx.page.evaluate("setTimeout(() => location.reload(), 50)");
+	await ctx.sleep(2500);
+	await ctx.page.evaluate(INPAGE);
+}
+/** Back to a normal start: the plugins go through Node, whatever state the app is in. */
+async function startNormally(ctx: Ctx): Promise<void> {
+	await ctx.page.evaluate(
+		"(() => { const fs = require('fs'), path = require('path'); const root = app.vault.adapter.basePath; const f = path.join(root, '.obsidian/community-plugins.json'); const list = JSON.parse(fs.readFileSync(f, 'utf8')).filter((x) => !/^capture-/.test(x)); fs.writeFileSync(f, JSON.stringify(list)); for (const d of fs.readdirSync(path.join(root, '.obsidian/plugins'))) if (/^capture-(hang|slow|fail|a|b|platform)$/.test(d)) fs.rmSync(path.join(root, '.obsidian/plugins', d), { recursive: true }); setTimeout(() => location.reload(), 50); })()",
+	);
+	await ctx.sleep(1500);
+	await ctx.page.waitForFunction("window.app?.workspace?.layoutReady === true", null, {
+		timeout: 60000,
+	});
+	await ctx.page.evaluate(INPAGE);
+	await ctx.sleep(500);
+}
+const startItem = (
+	id: string,
+	kind: string,
+	wait: string,
+	ms: number,
+	auto: string,
+	extra: Partial<ItemDef>,
+): ItemDef => ({
+	id: `buttons.start.${id}`,
+	component: "modal",
+	surface: "startup",
+	target: { sel: ".modal", in: "modal" },
+	// The page keeps starting by design.
+	changing: true,
+	before: async (ctx) => {
+		if (kind) await startWith(ctx, kind);
+		await ctx.page.waitForSelector(wait, { timeout: ms });
+		await ctx.page.evaluate(INPAGE);
+		await ctx.js(
+			"if (arg) for (let i = 0; i < 100 && !cap.find(arg); i++) await sleep(150); await sleep(600);",
+			extra.target ?? null,
+		);
+	},
+	auto,
+	note: "A throwaway plugin makes this start slow, hang or fail; the screen is Obsidian's own.",
+	...extra,
+});
+const dialogButtons = (where: string): Record<string, Target> =>
+	Object.fromEntries(
+		Object.entries({
+			"reload-app-button": "Reload app",
+			"reload-app-in-restricted-mode-button": "Reload app in Restricted Mode",
+			"open-another-vault-button": "Open another vault",
+		}).map(([k, text]) => [`${k}-${where}`, { sel: ".modal button", text, in: "modal" } as Target]),
+	);
+const noticeTarget = (place: string, text: string): Partial<ItemDef> => ({
+	target: { sel: ".notice-cta", text, closest: ".notice" },
+	component: "notice",
+	places: { [place]: { sel: ".notice-cta", text } },
+});
+const startup: Scene = {
+	id: "buttons.startup",
+	surface: "startup",
+	source: "buttons:startup",
+	setup: baseLayout,
+	items: [
+		startItem(
+			"hang-notice",
+			"hang",
+			".notice .notice-cta",
+			20000,
+			"^$",
+			noticeTarget("disable-button-on-the-hanging-plugin-notice-notice", "Disable"),
+		),
+		startItem("slow", "", ".modal button", 40000, "^close-x-slow-start-dialog$", {
+			places: dialogButtons("slow-start-dialog"),
+		}),
+		startItem("error", "fail", ".modal button", 30000, "^close-x-startup-error-dialog$", {
+			places: dialogButtons("startup-error-dialog"),
+		}),
+		{
+			...startItem(
+				"manual-update",
+				"",
+				".notice .notice-cta",
+				40000,
+				"^$",
+				noticeTarget("download-button-on-the-manual-update-notice-notice", "Download"),
+			),
+			before: async (ctx) => {
+				await startNormally(ctx);
+				// Obsidian asks itself whether updates are off (they are, here): the answer is no once.
+				await ctx.page.addInitScript(
+					"try { if (localStorage.getItem('capManual')) { localStorage.removeItem('capManual'); const ipc = require('electron').ipcRenderer; const o = ipc.sendSync; ipc.sendSync = function (c, ...a) { return c === 'disable-update' && !a.length ? false : o.call(ipc, c, ...a); }; } } catch {}",
+				);
+				await ctx.page.evaluate(
+					"localStorage.setItem('capManual', '1'); setTimeout(() => location.reload(), 50)",
+				);
+				await ctx.sleep(1500);
+				await ctx.page.waitForFunction(
+					"[...document.querySelectorAll('.notice-cta')].some((e) => e.textContent === 'Download')",
+					null,
+					{ timeout: 40000 },
+				);
+				await ctx.page.evaluate(INPAGE);
+				await ctx.sleep(600);
+			},
+			synthetic: "the app is told that updates are not off",
+			note: "Shown at every start of an installer this old with updates on.",
+		},
+		startItem(
+			"slow-notice",
+			"slow",
+			".notice .notice-cta",
+			40000,
+			"^$",
+			noticeTarget("view-button-on-the-slow-startup-notice-notice", "View"),
+		),
+	],
+	teardown: startNormally,
+};
+const mobileStartup = (size: "phone" | "tablet"): Scene => ({
+	id: `buttons.startup-${size}`,
+	surface: `mobile-${size}`,
+	source: "buttons:startup",
+	mobile: size,
+	setup: async (ctx) => {
+		await ctx.js(
+			"app.vault.setConfig('theme', 'obsidian'); app.updateTheme?.(); await sleep(300);",
+		);
+	},
+	items: [
+		startItem(`${size}-slow`, "mobile", ".progress-bar-button-container button", 40000, "^$", {
+			target: ".progress-bar-container",
+			component: "progress-bar",
+			places: Object.fromEntries(
+				Object.entries({
+					"reload-app-button": "Reload app",
+					"reload-app-in-restricted-mode-button": "Reload app in Restricted Mode",
+					"open-another-vault-button": "Open another vault",
+				}).map(([k, text]) => [
+					`${k}-startup-screen-${size}`,
+					{ sel: ".progress-bar-button-container button", text },
+				]),
+			),
+		}),
+		startItem(
+			`${size}-hang`,
+			"",
+			".progress-bar-context-button button",
+			20000,
+			`^disable-button-startup-screen-${size}$`,
+			{ target: ".progress-bar-container", component: "progress-bar" },
+		),
+		startItem(`${size}-fail`, "mobilefail", ".progress-bar-button-container button", 30000, "^$", {
+			target: ".progress-bar-container",
+			component: "progress-bar",
+			places: Object.fromEntries(
+				Object.entries({
+					"reload-app-button": "Reload app",
+					"reload-app-in-restricted-mode-button": "Reload app in Restricted Mode",
+					"open-another-vault-button": "Open another vault",
+				}).map(([k, text]) => [
+					`${k}-startup-failure-screen-${size}`,
+					{ sel: ".progress-bar-button-container button", text },
+				]),
+			),
+		}),
+	],
+	teardown: startNormally,
+});
+
+const chooserPage = (id: string, before: (ctx: Ctx) => Promise<void>, auto: string): ItemDef => ({
+	id: `buttons.chooser.${id}`,
+	component: "starter",
+	surface: "vault-chooser",
+	target: "body",
+	full: true,
+	before,
+	auto,
+});
+const chooser: Scene = {
+	id: "buttons.chooser",
+	surface: "vault-chooser",
+	source: "buttons:vault-chooser",
+	window: "starter",
+	opener: async (main) => {
+		await main.command("app:open-vault");
+	},
+	setup: async (ctx) => {
+		await ctx.sleep(1500);
+	},
+	items: [
+		chooserPage(
+			"create",
+			async (ctx) => {
+				await press(ctx, ".mod-open-vault button", "Create");
+				await ctx.sleep(1200);
+			},
+			"-vault-chooser-create-vault-page$",
+		),
+		chooserPage(
+			"sign-in",
+			async (ctx) => {
+				await press(ctx, ".mod-create-vault .back-button");
+				await ctx.sleep(1000);
+				await press(ctx, ".mod-open-vault button", "Sign in");
+				await ctx.sleep(1200);
+			},
+			"-vault-chooser-sign-in-page$",
+		),
+		{
+			...chooserPage(
+				"no-vault",
+				async (ctx) => {
+					await ctx.page.addInitScript(
+						"try { const ipc = require('electron').ipcRenderer; const o = ipc.sendSync; ipc.sendSync = function (c, ...a) { return c === 'vault-list' ? {} : o.call(ipc, c, ...a); }; } catch {}",
+					);
+					await ctx.page.reload();
+					await ctx.sleep(2500);
+					await ctx.page.evaluate(INPAGE);
+				},
+				"^quick-start-button-vault-chooser$",
+			),
+			synthetic: "the chooser's vault list answers empty, as on a first start",
+		},
+	],
+};
+
 export function buttonScenes(): Scene[] {
 	return [
 		communityOffline,
@@ -3002,5 +3778,11 @@ export function buttonScenes(): Scene[] {
 		newNote,
 		footnotes,
 		rest,
+		chooser,
+		startup,
+		mobileButtons("phone"),
+		mobileButtons("tablet"),
+		mobileStartup("phone"),
+		mobileStartup("tablet"),
 	];
 }
