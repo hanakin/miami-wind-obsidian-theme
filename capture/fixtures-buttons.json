@@ -28988,112 +28988,6 @@
 			]
 		},
 		{
-			"id": "buttons.hover.down-arrow-slides-presentation",
-			"file": "../fixtures-buttons/buttons.hover.down-arrow-slides-presentation.html",
-			"screenshot": "screenshots/buttons.hover.down-arrow-slides-presentation.png",
-			"component": "slides",
-			"surface": "slides",
-			"state": "hover",
-			"covers": [
-				"buttons.hover.down-arrow-slides-presentation"
-			],
-			"obsidianVersion": "1.15.1",
-			"contains": [
-				"button",
-				"callout"
-			],
-			"viewport": [
-				1600,
-				1000
-			],
-			"styles": [
-				"runtime",
-				"app",
-				"theme"
-			],
-			"runtimeStyles": [
-				"64631d2d5fd49f136a79",
-				"823c7dbeaed2998298a0",
-				"d6b3fa4b76551e354f87",
-				"app",
-				"e48b35cbf8991ae214e9",
-				"theme",
-				"8fd76dc226b0513a11f8",
-				"37a9e3445bc44d57b671",
-				"4347ae04f06b178136ec",
-				"2c11858cea6dd48ac24b",
-				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394"
-			],
-			"evidence": {
-				"box": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"inView": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"unobscured": 1,
-				"marks": {
-					"hover": 8,
-					"focus-within": 17,
-					"focus": 1,
-					"focus-visible": 1
-				},
-				"forced": [
-					"hover"
-				],
-				"via": "devtools",
-				"painted": {
-					"hover": 0
-				},
-				"verified": [
-					"hover"
-				],
-				"styleChanged": 0,
-				"styleProps": [],
-				"live": [
-					"3:0",
-					"281:0"
-				],
-				"domOnly": [],
-				"textStyles": {
-					"\"Source Sans Pro\", Helvetica, sans-serif|42px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"Source Sans Pro\", Helvetica, sans-serif|42px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
-				},
-				"seen": 23,
-				"clip": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"inputMedia": {
-					"hover": true,
-					"finePointer": true,
-					"dark": false,
-					"canvas": "rgb(18, 18, 18)"
-				},
-				"screenshot": {
-					"sha256": "8404c38076e5f4084435e2d23de36e621f456618a8531c250e727c68f1d8a202",
-					"width": 1600,
-					"height": 1000,
-					"colors": 656
-				}
-			},
-			"places": [
-				"down-arrow-slides-presentation"
-			],
-			"visible": [
-				"down-arrow-slides-presentation"
-			]
-		},
-		{
 			"id": "buttons.hover.edit-link-icon-in-a-cell-base-card-on-a-canvas-table",
 			"file": "../fixtures-buttons/buttons.hover.edit-link-icon-in-a-cell-base-card-on-a-canvas-table.html",
 			"screenshot": "screenshots/buttons.hover.edit-link-icon-in-a-cell-base-card-on-a-canvas-table.png",
@@ -37737,112 +37631,6 @@
 			]
 		},
 		{
-			"id": "buttons.hover.up-arrow-slides-presentation",
-			"file": "../fixtures-buttons/buttons.hover.up-arrow-slides-presentation.html",
-			"screenshot": "screenshots/buttons.hover.up-arrow-slides-presentation.png",
-			"component": "slides",
-			"surface": "slides",
-			"state": "hover",
-			"covers": [
-				"buttons.hover.up-arrow-slides-presentation"
-			],
-			"obsidianVersion": "1.15.1",
-			"contains": [
-				"button",
-				"callout"
-			],
-			"viewport": [
-				1600,
-				1000
-			],
-			"styles": [
-				"runtime",
-				"app",
-				"theme"
-			],
-			"runtimeStyles": [
-				"64631d2d5fd49f136a79",
-				"823c7dbeaed2998298a0",
-				"d6b3fa4b76551e354f87",
-				"app",
-				"e48b35cbf8991ae214e9",
-				"theme",
-				"8fd76dc226b0513a11f8",
-				"37a9e3445bc44d57b671",
-				"4347ae04f06b178136ec",
-				"2c11858cea6dd48ac24b",
-				"aa98560f1d348c2fb999",
-				"0ac92200de440ef61394"
-			],
-			"evidence": {
-				"box": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"inView": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"unobscured": 1,
-				"marks": {
-					"hover": 8,
-					"focus-within": 17,
-					"focus": 1,
-					"focus-visible": 1
-				},
-				"forced": [
-					"hover"
-				],
-				"via": "devtools",
-				"painted": {
-					"hover": 0
-				},
-				"verified": [
-					"hover"
-				],
-				"styleChanged": 0,
-				"styleProps": [],
-				"live": [
-					"3:0",
-					"281:0"
-				],
-				"domOnly": [],
-				"textStyles": {
-					"\"Source Sans Pro\", Helvetica, sans-serif|42px|400|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 4,
-					"\"Source Sans Pro\", Helvetica, sans-serif|42px|600|normal|100%|normal|normal|normal|normal|0px|none|none|0px|": 1
-				},
-				"seen": 26,
-				"clip": [
-					0,
-					0,
-					1600,
-					1000
-				],
-				"inputMedia": {
-					"hover": true,
-					"finePointer": true,
-					"dark": false,
-					"canvas": "rgb(18, 18, 18)"
-				},
-				"screenshot": {
-					"sha256": "22556eabffdcc85fe429b361d2e5df52665bdb268f5f35c2b26d20439cbb848f",
-					"width": 1600,
-					"height": 1000,
-					"colors": 623
-				}
-			},
-			"places": [
-				"up-arrow-slides-presentation"
-			],
-			"visible": [
-				"up-arrow-slides-presentation"
-			]
-		},
-		{
 			"id": "buttons.hover.zoom-in-icon-on-every-embedded-image-footnotes-pane-editing",
 			"file": "../fixtures-buttons/buttons.hover.zoom-in-icon-on-every-embedded-image-footnotes-pane-editing.html",
 			"screenshot": "screenshots/buttons.hover.zoom-in-icon-on-every-embedded-image-footnotes-pane-editing.png",
@@ -41516,7 +41304,6 @@
 				}
 			},
 			"places": [
-				"fold-arrow-on-every-result-outgoing-links-pane",
 				"link-button-on-a-result-outgoing-links-pane-unlinked-mentions",
 				"show-more-context-above-on-every-result-outgoing-links-pane",
 				"show-more-context-below-on-every-result-outgoing-links-pane"
@@ -44252,9 +44039,7 @@
 					"colors": 996
 				}
 			},
-			"places": [
-				"edit-this-block-icon-on-a-callout-note-live-preview-phone"
-			],
+			"places": [],
 			"visible": []
 		},
 		{
@@ -44493,7 +44278,6 @@
 			},
 			"places": [
 				"add-property-button-note-live-preview-properties-phone",
-				"edit-link-icon-on-every-link-property-note-live-preview-properties-phone",
 				"fold-arrow-on-the-properties-heading-note-live-preview-properties-phone",
 				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-phone",
 				"properties-heading-note-live-preview-properties-phone",
@@ -45792,9 +45576,7 @@
 					"colors": 1547
 				}
 			},
-			"places": [
-				"search-options-arrow-search-pane-phone"
-			],
+			"places": [],
 			"visible": []
 		},
 		{
@@ -52069,9 +51851,7 @@
 				}
 			},
 			"places": [
-				"down-arrow-slides-presentation",
-				"fold-arrow-on-every-foldable-callout-slides-presentation",
-				"up-arrow-slides-presentation"
+				"fold-arrow-on-every-foldable-callout-slides-presentation"
 			],
 			"visible": [
 				"fold-arrow-on-every-foldable-callout-slides-presentation"
@@ -54044,9 +53824,7 @@
 					"colors": 953
 				}
 			},
-			"places": [
-				"edit-this-block-icon-on-a-callout-note-live-preview-tablet"
-			],
+			"places": [],
 			"visible": []
 		},
 		{
@@ -54287,7 +54065,6 @@
 			},
 			"places": [
 				"add-property-button-note-live-preview-properties-tablet",
-				"edit-link-icon-on-every-link-property-note-live-preview-properties-tablet",
 				"fold-arrow-on-the-properties-heading-note-live-preview-properties-tablet",
 				"open-daily-note-icon-on-a-date-property-note-live-preview-properties-tablet",
 				"properties-heading-note-live-preview-properties-tablet",
@@ -55623,9 +55400,7 @@
 					"colors": 1423
 				}
 			},
-			"places": [
-				"search-options-arrow-search-pane-tablet"
-			],
+			"places": [],
 			"visible": []
 		},
 		{
@@ -57536,10 +57311,6 @@
 		"done-check-mark-right-corner-form-sheet-add-exclusion-phone": [
 			"buttons.phone.add-exclusion"
 		],
-		"down-arrow-slides-presentation": [
-			"buttons.hover.down-arrow-slides-presentation",
-			"buttons.slides.callout"
-		],
 		"download-button-download-attachments-dialog": [
 			"buttons.dialog.download-attachments"
 		],
@@ -57589,12 +57360,6 @@
 		"edit-link-icon-on-every-link-property-note-card-on-a-canvas-editing": [
 			"buttons.card.note-edit.props"
 		],
-		"edit-link-icon-on-every-link-property-note-live-preview-properties-phone": [
-			"buttons.phone.live-properties"
-		],
-		"edit-link-icon-on-every-link-property-note-live-preview-properties-tablet": [
-			"buttons.tablet.live-properties"
-		],
 		"edit-link-icon-on-every-link-property-note-reading-view-properties": [
 			"buttons.hover.edit-link-icon-on-every-link-property-note-reading-view-properties",
 			"buttons.ctx.note-reading.props"
@@ -57635,12 +57400,6 @@
 			"buttons.hover.edit-this-block-icon-on-a-callout-note-live-preview",
 			"buttons.ctx.note-live.callout",
 			"buttons.ctx.note-live.calloutcode"
-		],
-		"edit-this-block-icon-on-a-callout-note-live-preview-phone": [
-			"buttons.phone.live-callout"
-		],
-		"edit-this-block-icon-on-a-callout-note-live-preview-tablet": [
-			"buttons.tablet.live-callout"
 		],
 		"edit-this-block-icon-on-a-callout-page-preview-editing": [
 			"buttons.hover.edit-this-block-icon-on-a-callout-page-preview-editing",
@@ -57950,9 +57709,6 @@
 		],
 		"fold-arrow-on-every-outline-entry-pdf-outline-sidebar": [
 			"buttons.pdf.outline"
-		],
-		"fold-arrow-on-every-result-outgoing-links-pane": [
-			"buttons.outgoing.results"
 		],
 		"fold-arrow-on-every-result-search-results-query-block-in-a-note-live-preview": [
 			"buttons.ctx.note-live.mermaid"
@@ -58892,12 +58648,6 @@
 		"search-button-base-toolbar": [
 			"buttons.ctx.base-tab.table"
 		],
-		"search-options-arrow-search-pane-phone": [
-			"buttons.phone.search-options"
-		],
-		"search-options-arrow-search-pane-tablet": [
-			"buttons.tablet.search-options"
-		],
 		"search-settings-icon-pdf-embedded-in-a-note-live-preview-find-bar": [
 			"buttons.pdf-embed-find.live"
 		],
@@ -59091,10 +58841,6 @@
 		],
 		"unlink-x-on-the-linked-secret-settings-page-of-a-community-plugin": [
 			"buttons.settings.secret-setting"
-		],
-		"up-arrow-slides-presentation": [
-			"buttons.hover.up-arrow-slides-presentation",
-			"buttons.slides.callout"
 		],
 		"update-button-change-property-type-dialog": [
 			"buttons.dialog.change-property-type"
