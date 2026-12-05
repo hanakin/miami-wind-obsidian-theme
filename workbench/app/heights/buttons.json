@@ -1,4 +1,60 @@
 {
+	"demo/defaults-1": [
+		526,
+		68
+	],
+	"demo/defaults-10": [
+		90,
+		33
+	],
+	"demo/defaults-11": [
+		216,
+		35
+	],
+	"demo/defaults-12": [
+		170,
+		30
+	],
+	"demo/defaults-13": [
+		170,
+		25
+	],
+	"demo/defaults-14": [
+		170,
+		29
+	],
+	"demo/defaults-2": [
+		170,
+		65
+	],
+	"demo/defaults-3": [
+		164,
+		82
+	],
+	"demo/defaults-4": [
+		170,
+		40
+	],
+	"demo/defaults-5": [
+		170,
+		30
+	],
+	"demo/defaults-6": [
+		84,
+		38
+	],
+	"demo/defaults-7": [
+		170,
+		24
+	],
+	"demo/defaults-8": [
+		170,
+		24
+	],
+	"demo/defaults-9": [
+		28,
+		84
+	],
 	"demo/dialogs-delete-file-1": [
 		584,
 		282

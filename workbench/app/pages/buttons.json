@@ -104680,6 +104680,259 @@
 	],
 	"demos": [
 		{
+			"id": "defaults-1",
+			"area": "Defaults",
+			"fixture": "qc.migration.results",
+			"container": ":has(> [data-mw-item])",
+			"trim": ":has(> [data-mw-item]) > *",
+			"grafts": [
+				{
+					"fixture": "command.app:migrate-frontmatter",
+					"into": ":has(> [data-mw-item])"
+				},
+				{
+					"fixture": "command.app:migrate-frontmatter",
+					"into": ":has(> [data-mw-item])"
+				},
+				{
+					"fixture": "command.app:show-debug-info",
+					"into": ":has(> [data-mw-item])"
+				},
+				{
+					"fixture": "command.bookmarks:bookmark-current-view",
+					"into": ":has(> [data-mw-item])"
+				},
+				{
+					"fixture": "qc.dialog.unlinked-attachments",
+					"into": ":has(> [data-mw-item])"
+				},
+				{
+					"markup": "<button class=\"mod-warning\">Delete</button>",
+					"into": ":has(> [data-mw-item])"
+				}
+			],
+			"types": true,
+			"items": [
+				{
+					"place": "button.default",
+					"pick": ".mod-warning + button"
+				},
+				{
+					"place": "button.main-action",
+					"pick": ".modal-content .mod-cancel + button",
+					"graft": 0
+				},
+				{
+					"place": "button.cancel",
+					"pick": ".modal-content button.mod-cancel",
+					"graft": 1
+				},
+				{
+					"place": "button.secondary",
+					"pick": ".modal-button-container button.mod-secondary:not(.mod-destructive)",
+					"graft": 2
+				},
+				{
+					"place": "button.destructive",
+					"pick": ".mod-destructive.mod-secondary",
+					"graft": 3
+				},
+				{
+					"place": "button.main-destructive",
+					"pick": ".mod-file-browser button.mod-cta",
+					"graft": 4
+				},
+				{
+					"place": "button.warning",
+					"pick": "body > *",
+					"graft": 5
+				}
+			]
+		},
+		{
+			"id": "defaults-2",
+			"area": "Defaults",
+			"fixture": "buttons.ctx.note-live.props",
+			"container": ".metadata-properties > :last-child, [data-mw-item]",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.text-icon",
+					"pick": "[data-capture-place~=\"add-property-button-note-live-preview-properties\"]"
+				}
+			]
+		},
+		{
+			"id": "defaults-3",
+			"area": "Defaults",
+			"fixture": "view.empty",
+			"container": "[data-mw-item], [data-mw-item] + *",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.text-icon-pill",
+					"pick": ".empty-state-action-list .text-icon-button[aria-label='New note']"
+				}
+			]
+		},
+		{
+			"id": "defaults-4",
+			"area": "Defaults",
+			"fixture": "chrome.root-split",
+			"container": ".mod-root .workspace-tab-header-container",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.icon-only",
+					"pick": "body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon"
+				}
+			]
+		},
+		{
+			"id": "defaults-5",
+			"area": "Defaults",
+			"fixture": "command.app:migrate-frontmatter",
+			"container": ".modal-header, [data-mw-item]",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.dialog-corner",
+					"pick": "body:not(.is-mobile) .modal-container .modal-header-button"
+				}
+			]
+		},
+		{
+			"id": "defaults-6",
+			"area": "Defaults",
+			"fixture": "chrome.view-header",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.header-action",
+					"pick": "body:not(.is-mobile) .view-action.mod-bookmark"
+				}
+			]
+		},
+		{
+			"id": "defaults-7",
+			"area": "Defaults",
+			"fixture": "chrome.file-explorer",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.pane-action",
+					"pick": ".workspace-tab-container .clickable-icon[aria-label='New note']"
+				}
+			]
+		},
+		{
+			"id": "defaults-8",
+			"area": "Defaults",
+			"fixture": "settings.community-plugins",
+			"container": ".setting-item:has([data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.settings-row-icon",
+					"pick": ".setting-item-control .clickable-icon[aria-label='Reload plugins']"
+				}
+			]
+		},
+		{
+			"id": "defaults-9",
+			"area": "Defaults",
+			"fixture": "chrome.ribbon",
+			"container": ".side-dock-actions > :nth-child(-n + 3)",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.ribbon-icon",
+					"pick": ".workspace-ribbon .clickable-icon[aria-label='Open quick switcher']"
+				}
+			]
+		},
+		{
+			"id": "defaults-10",
+			"area": "Defaults",
+			"fixture": "chrome.left-split",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.sidebar-tab",
+					"pick": ".workspace-split.mod-left-split .workspace-tab-header-container-inner .workspace-tab-header[data-type='file-explorer']"
+				}
+			]
+		},
+		{
+			"id": "defaults-11",
+			"area": "Defaults",
+			"fixture": "qc.tab.pinned-header",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.note-tab",
+					"pick": "body:not(.is-mobile, .is-popout-window, .starter) .workspace-split.mod-root .workspace-tab-header",
+					"match": 1
+				}
+			]
+		},
+		{
+			"id": "defaults-12",
+			"area": "Defaults",
+			"fixture": "extra.search-explain",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.field-clear",
+					"pick": ".search-row .search-input-clear-button"
+				}
+			]
+		},
+		{
+			"id": "defaults-13",
+			"area": "Defaults",
+			"fixture": "chrome.file-explorer",
+			"container": ":has(> [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.fold-arrow",
+					"pick": ".workspace-tab-container .nav-folder-title .tree-item-icon"
+				}
+			]
+		},
+		{
+			"id": "defaults-14",
+			"area": "Defaults",
+			"fixture": "buttons.ctx.note-live.props",
+			"container": ":has(> * > [data-mw-item])",
+			"around": 170,
+			"types": true,
+			"items": [
+				{
+					"place": "button.entry-remove",
+					"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties\"]"
+				}
+			]
+		},
+		{
 			"id": "top-bar-tab-bar-1",
 			"area": "Top bar",
 			"subarea": "Tab bar",

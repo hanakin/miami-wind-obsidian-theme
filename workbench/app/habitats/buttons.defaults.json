@@ -1,0 +1,40 @@
+[
+	{
+		"types": [
+			"button.default",
+			"button.main-action",
+			"button.cancel",
+			"button.secondary",
+			"button.destructive",
+			"button.main-destructive",
+			"button.warning"
+		],
+		"container": ":has(> [data-mw-item])",
+		"trim": ":has(> [data-mw-item]) > *"
+	},
+	{
+		"types": ["button.text-icon"],
+		"container": ".metadata-properties > :last-child, [data-mw-item]"
+	},
+	{ "types": ["button.text-icon-pill"], "container": "[data-mw-item], [data-mw-item] + *" },
+	{
+		"types": ["button.icon-only"],
+		"container": ".mod-root .workspace-tab-header-container"
+	},
+	{
+		"types": ["button.dialog-corner"],
+		"container": ".modal-header, [data-mw-item]"
+	},
+	{ "types": ["button.header-action"] },
+	{ "types": ["button.pane-action"] },
+	{
+		"types": ["button.settings-row-icon"],
+		"container": ".setting-item:has([data-mw-item])"
+	},
+	{ "types": ["button.ribbon-icon"], "container": ".side-dock-actions > :nth-child(-n + 3)" },
+	{ "types": ["button.sidebar-tab"] },
+	{ "types": ["button.note-tab"] },
+	{ "types": ["button.field-clear"] },
+	{ "types": ["button.fold-arrow"] },
+	{ "types": ["button.entry-remove"], "container": ":has(> * > [data-mw-item])" }
+]

@@ -362,22 +362,62 @@ main h3 {
 	font-size: 13px;
 	text-align: left;
 	overflow-wrap: anywhere;
-	cursor: pointer;
 }
 
 .item.lit .item-name,
-.item-name:hover,
-.item-name:focus-visible {
+.item:hover .item-name {
 	color: var(--text);
 }
 
-.where-button {
-	display: grid;
-	place-items: center;
-	width: 30px;
+/* Copy and Where read as a pair: the same size, side by side. */
+.item .copy,
+.item .where-button {
+	min-width: 58px;
 	height: 30px;
-	padding: 0;
+	padding: 0 10px;
+	text-align: center;
 }
+
+.copy:active,
+.where-button:active,
+.viewer button:active {
+	transform: translateY(1px);
+}
+
+/* The generic kinds shown one at a time: its name and Copy over its two strips, a few to a row. */
+.kinds {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+	gap: 10px 32px;
+	margin: 0 0 12px;
+}
+
+.demo.small {
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+.demo.small .items {
+	order: -1;
+	grid-template-rows: auto;
+	grid-auto-columns: minmax(0, 1fr);
+	width: 100%;
+	margin: 0;
+}
+
+.demo.small .item {
+	padding-left: 0;
+}
+
+.demo.small .stage {
+	padding: 8px;
+}
+
+.demo.small .stage-name {
+	display: none;
+}
+
 
 /* While it is being drawn, a picture is held at the corner of the window, unseen: the browser
    pauses a picture that is off screen, and this one may be for a row further down. */
@@ -570,9 +610,7 @@ main h3 {
 	height: 100%;
 }
 
-.viewer.pinned .picture {
-	cursor: zoom-in;
-}
+
 
 /* The ring around the place, drawn in the picture's own pixels as the capture agent designed
    it: 5 px of pure red over a 7 px white edge. It grows and shrinks with the picture, so it
@@ -607,9 +645,7 @@ main h3 {
 	overflow: auto;
 }
 
-.viewer.full .picture {
-	cursor: zoom-out;
-}
+
 
 /* The page's own controls sit on whatever color the theme's page is, so their surface is a
    shade of the words' color laid over it, not a color of their own. */

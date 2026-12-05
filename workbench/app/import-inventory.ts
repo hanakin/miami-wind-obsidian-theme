@@ -404,7 +404,7 @@ function demos(id: string, all: Place[]): Demo[] {
 			listed.flatMap((d) => [
 				d.fixture,
 				...(d.also ?? []),
-				...(d.grafts ?? []).map((g) => g.fixture),
+				...(d.grafts ?? []).flatMap((g) => g.fixture ?? []),
 			]),
 		);
 		// A place whose capture no demo names gets a demo of its own capture.
@@ -452,6 +452,73 @@ function demos(id: string, all: Place[]): Demo[] {
 	return out;
 }
 
+/**
+ * The demos of the generic kinds of button, shown first on a page (habitats/<page>.defaults.json).
+ * Each entry is one small demo: one kind where it normally sits, or several kinds together (the
+ * plain, main-action and destructive buttons in one row of buttons). The first kind's capture is
+ * the demo's own; the others are brought into it beside the first.
+ */
+interface Default {
+	types: string[];
+	container?: string;
+	trim?: string;
+	around?: number;
+}
+const BESIDE = ":has(> [data-mw-item])";
+const ALONE = 170;
+function defaults(id: string, kinds: Type[]): Demo[] {
+	const file = `${APP}/habitats/${id}.defaults.json`;
+	if (!existsSync(file)) return [];
+	const byKind = new Map(kinds.map((t) => [t.id, t]));
+	const out: Demo[] = [];
+	for (const entry of JSON.parse(readFileSync(file, "utf8")) as Default[]) {
+		const [host, ...rest] = entry.types.map((t) => byKind.get(t));
+		if (!host?.fixture || rest.some((t) => !t)) {
+			wrong.push(
+				`habitats/${id}.defaults.json: ${entry.types.join(", ")}: not all are kinds a capture shows.`,
+			);
+			continue;
+		}
+		const grafts: Graft[] = [];
+		const items: Demo["items"] = [
+			{
+				place: host.id,
+				pick: host.pick ?? host.selector,
+				...(host.match ? { match: host.match } : {}),
+			},
+		];
+		for (const t of rest as Type[]) {
+			if (t.markup) {
+				grafts.push({ markup: t.markup, into: BESIDE });
+				items.push({ place: t.id, pick: "body > *", graft: grafts.length - 1 });
+			} else {
+				grafts.push({ fixture: t.fixture ?? "", into: BESIDE });
+				items.push({
+					place: t.id,
+					pick: t.pick ?? t.selector,
+					...(t.match ? { match: t.match } : {}),
+					graft: grafts.length - 1,
+				});
+			}
+		}
+		out.push({
+			id: `defaults-${out.length + 1}`,
+			area: "Defaults",
+			fixture: host.fixture,
+			container: entry.container ?? BESIDE,
+			...(entry.trim ? { trim: entry.trim } : {}),
+			// A kind shown on its own is a small piece of its bar, so its two themes fit side by side.
+			...((entry.around ?? (rest.length === 0 ? ALONE : 0)) > 0
+				? { around: entry.around ?? ALONE }
+				: {}),
+			...(grafts.length > 0 ? { grafts } : {}),
+			types: true,
+			items,
+		});
+	}
+	return out;
+}
+
 const written: [file: string, page: Page][] = [];
 for (const p of pages) {
 	const components = p.components.flatMap((id) => byId.get(id) ?? []);
@@ -459,14 +526,15 @@ for (const p of pages) {
 	// The page's title is the inventory's: the name its components share, or the one component's.
 	const title = components[0]?.group ?? components[0]?.name ?? p.id;
 	const all = components.flatMap(places);
-	const shown = demos(p.id, all);
+	const kinds = components.flatMap(types);
+	const shown = [...defaults(p.id, kinds), ...demos(p.id, all)];
 	written.push([
 		`${APP}/pages/${p.id}.json`,
 		{
 			id: p.id,
 			title,
 			section: p.section,
-			types: components.flatMap(types),
+			types: kinds,
 			places: all,
 			...(shown.length > 0 ? { demos: shown } : {}),
 		},

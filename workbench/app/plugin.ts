@@ -326,9 +326,14 @@ export function frameHandler(
 			const scene: Scene = {
 				container: found.container,
 				trim: found.trim,
+				around: found.around,
 				items: found.items.map(({ place, ...how }) => ({ id: place, ...how })),
-				grafts: (found.grafts ?? []).flatMap((g) => {
-					const from = captures.get(g.fixture);
+				grafts: (found.grafts ?? []).flatMap((g): Scene["grafts"] => {
+					// A piece the inventory writes out itself, where no capture shows that kind.
+					if (g.markup) {
+						return [{ html: sanitize(g.markup), xml: false, take: g.take, into: g.into }];
+					}
+					const from = captures.get(g.fixture ?? "");
 					if (!from) return [];
 					return [
 						{

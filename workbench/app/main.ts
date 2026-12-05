@@ -10,7 +10,7 @@
 import { latest } from "./latest.ts";
 import type { Where } from "./pages.ts";
 import type { SideChoice } from "./sides.ts";
-import type { DemoData, PageData, PlaceData, ResolvedSide, ViewerData, Which } from "./types.ts";
+import type { DemoData, PageData, ResolvedSide, ViewerData, Which } from "./types.ts";
 
 type Child = Node | string | false | null | undefined;
 type Rect = [number, number, number, number];
@@ -350,6 +350,8 @@ function cell(
 // The place that is pointed at, in a list or in a demo: its ring is drawn on every demo that
 // holds it, and its entry in the list is lit.
 let lit: string | undefined;
+/** True while the lit place was pointed at in a list, not in a demo. */
+let litByList = false;
 function ring(el: HTMLElement): void {
 	const spot = lit ? spots.get(el)?.[lit] : undefined;
 	let mark = el.parentElement?.querySelector<HTMLElement>(".mark");
@@ -370,6 +372,7 @@ function ring(el: HTMLElement): void {
 }
 /** Lights a place, or none. `show` also asks the demos to draw it as when its row is pointed at. */
 function light(place: string | undefined, show: boolean): void {
+	litByList = show && place !== undefined;
 	if (lit === place) return;
 	const was = lit;
 	lit = place;
@@ -417,8 +420,12 @@ addEventListener(
 		const el = frame?.parentElement;
 		if (!frame || !el) return;
 		// The pointer is on one of the demo's places, or has left it.
+		// (Its word that the pointer has left can come after the pointer has already reached an
+		// entry in the list: it only puts out a light the demo itself lit.)
 		if ("mwOver" in e.data) {
-			return light(typeof e.data.mwOver === "string" ? e.data.mwOver : undefined, false);
+			if (typeof e.data.mwOver === "string") light(e.data.mwOver, false);
+			else if (!litByList) light(undefined, false);
+			return;
 		}
 		if (!("mwRect" in e.data)) return;
 		finished(frame);
@@ -547,23 +554,19 @@ function preload(place: string): void {
 
 // One viewer for the whole page: the screenshot of the screen a place is on, as large as the
 // window allows and never cropped, a red circle around the place, and the place's name and the
-// way there in a thin strip above it. Pointing at "Where" shows it; it ignores the pointer, so
-// it cannot flicker or get in the way, and goes when the pointer leaves. A click pins it: then
-// the picture can be shown at its full size and scrolled, the other places its selector changes
-// are listed, and Escape or a click beside the picture closes it.
+// way there in a thin strip above it. It opens when "Where" is pressed, never by pointing, and
+// closes on a click anywhere or Escape; focus goes back to the button it was opened from. Beside
+// the picture, the other places its selector changes are listed.
 const viewer = h("div", { class: "viewer", hidden: "" });
 document.body.append(viewer);
-let viewerTimer: ReturnType<typeof setTimeout> | undefined;
 /** The control the pinned viewer was opened from: focus goes back there when it closes. */
 let pinnedFrom: HTMLElement | undefined;
-let returning = false;
 /** The place the pinned viewer was opened for, while another is looked at from its list. */
 let pinnedPlace: string | undefined;
 /** The place the viewer shows right now. */
 let shownPlace: string | undefined;
 
 function closeViewer(): void {
-	clearTimeout(viewerTimer);
 	viewer.hidden = true;
 	viewer.classList.remove("pinned", "full");
 	viewer.replaceChildren();
@@ -573,9 +576,7 @@ function closeViewer(): void {
 	pinnedFrom = undefined;
 	if (back) {
 		// Focus goes back where it came from, and that is not a request to look again.
-		returning = true;
 		back.focus();
-		returning = false;
 	}
 }
 
@@ -662,7 +663,6 @@ addEventListener("resize", refit);
 function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	const found = places.get(place);
 	if (!found) return;
-	clearTimeout(viewerTimer);
 	const { where, page } = found;
 	if (pinned && pinnedPlace === undefined) pinnedPlace = place;
 	shownPlace = place;
@@ -680,11 +680,6 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 		refit();
 	};
 	size.addEventListener("click", zoom);
-	stage.addEventListener("click", (e) => {
-		if (!viewer.classList.contains("pinned") || !(e.target as Element).closest(".picture")) return;
-		e.stopPropagation();
-		zoom();
-	});
 	const close = h("button", { type: "button" }, "Close (Esc)");
 	close.addEventListener("click", closeViewer);
 	// Only when the selector cannot be unique, and only in the pinned view: the other places it
@@ -697,14 +692,12 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 			{ type: "button", class: "place-link" },
 			places.get(other)?.name ?? other,
 		);
-		const look = () => {
-			preload(other);
+		// Pressed, it shows that place; pressed again, the place the view was opened for.
+		control.addEventListener("click", () => {
 			if (other !== shownPlace) showViewer(other, true);
-		};
-		control.addEventListener("pointerenter", look);
-		control.addEventListener("focus", () => {
-			if (control.matches(":focus-visible")) look();
+			else if (pinnedPlace) showViewer(pinnedPlace, true);
 		});
+		control.addEventListener("pointerenter", () => preload(other));
 		control.dataset.place = other;
 		return control;
 	};
@@ -713,7 +706,7 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	// A slim column beside the picture, with its own scroll: the picture stays the main thing.
 	// It is built once for the place the view was opened for and then left alone: looking at
 	// another place from it changes the picture and the strip only, so the list never moves under
-	// the pointer. Leaving the column goes back to the place the view was opened for.
+	// the pointer. A place is shown by pressing its name.
 	const old = viewer.querySelector<HTMLElement>(".viewer-also");
 	let also = pinned && old?.dataset.about === about ? old : undefined;
 	if (pinned && !also) {
@@ -723,9 +716,6 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 		];
 		if (lists.length > 0) {
 			also = h("aside", { class: "viewer-also", "data-about": about }, ...lists);
-			also.addEventListener("pointerleave", () => {
-				if (pinnedPlace && pinnedPlace !== shownPlace) showViewer(pinnedPlace, true);
-			});
 		}
 	}
 	for (const control of also?.querySelectorAll<HTMLElement>(".place-link") ?? []) {
@@ -759,9 +749,8 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 
 // A click beside the picture, or Escape, closes the pinned viewer; Tab stays inside it.
 viewer.addEventListener("click", (e) => {
-	if (viewer.classList.contains("pinned") && !(e.target as Element).closest("button, .picture")) {
-		closeViewer();
-	}
+	// A click anywhere closes it, the picture included; only its own buttons do something else.
+	if (!(e.target as Element).closest("button")) closeViewer();
 });
 addEventListener("keydown", (e: KeyboardEvent) => {
 	if (viewer.hidden) return;
@@ -775,85 +764,48 @@ addEventListener("keydown", (e: KeyboardEvent) => {
 
 /** "Where": shows the screen the place is on, the place circled, with the way there. */
 function whereButton(place: string): HTMLElement {
-	const control = h("button", {
-		type: "button",
-		class: "where-button",
-		"aria-haspopup": "dialog",
-		"aria-label": `Where is ${places.get(place)?.name ?? place}`,
-	});
-	control.innerHTML =
-		'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
-	const pinned = () => viewer.classList.contains("pinned");
-	// After a short wait while pointed at (so sweeping down the rows shows nothing), at once on
-	// keyboard focus, and pinned on a click.
-	control.addEventListener("pointerenter", () => {
-		preload(place);
-		if (pinned()) return;
-		clearTimeout(viewerTimer);
-		showViewer(place, false);
-	});
-	control.addEventListener("pointerleave", () => {
-		if (!pinned()) closeViewer();
-	});
-	control.addEventListener("focus", () => {
-		// Focus that the pointer brought (a click) is not a request to look.
-		if (!pinned() && !returning && control.matches(":focus-visible")) showViewer(place, false);
-	});
-	control.addEventListener("blur", () => {
-		if (!pinned()) closeViewer();
-	});
+	const control = h(
+		"button",
+		{ type: "button", class: "where-button", "aria-haspopup": "dialog" },
+		"Where",
+	);
 	control.addEventListener("click", () => showViewer(place, true, control));
 	return control;
 }
 
 // --- Component page -----------------------------------------------------------------------
 
-/** One place in a demo's list: its name, Copy, and where it is. */
-function itemRow(place: PlaceData): HTMLElement {
-	const name = h("button", { type: "button", class: "item-name" }, place.name);
+/**
+ * One entry of a demo's list: a name, Copy for its selector, and, for a place, Where. Pointing
+ * at it (or moving the keyboard into it) rings its button in the demo.
+ */
+function entry(id: string, name: string, selector: string, place: boolean): HTMLElement {
 	const row = h(
 		"li",
-		{
-			class: "item",
-			id: `item-${place.id.replace("/", "--")}`,
-			"data-label": place.name.toLowerCase(),
-		},
-		name,
-		copyButton(place.selector),
-		whereButton(place.id),
+		{ class: "item", id: `item-${id.replace("/", "--")}`, "data-label": name.toLowerCase() },
+		h("span", { class: "item-name" }, name),
+		copyButton(selector),
+		place && whereButton(id),
 	);
-	const pinned = () => viewer.classList.contains("pinned");
-	// Pointing at the entry rings its button in the demo at once, and shows the screen it is on
-	// after a moment's rest (sweeping down the list only moves the ring).
 	row.addEventListener("pointerenter", () => {
-		light(place.id, true);
-		preload(place.id);
+		light(id, true);
+		// Its screenshot is fetched now, so it is there when "Where" is pressed.
+		if (place) preload(id);
 	});
 	row.addEventListener("pointerleave", () => light(undefined, false));
-	name.addEventListener("pointerenter", () => {
-		if (pinned()) return;
-		clearTimeout(viewerTimer);
-		viewerTimer = setTimeout(() => showViewer(place.id, false), 320);
-	});
-	name.addEventListener("pointerleave", () => {
-		if (!pinned()) closeViewer();
-	});
-	name.addEventListener("focus", () => {
-		light(place.id, true);
-		if (!pinned() && !returning && name.matches(":focus-visible")) showViewer(place.id, false);
-	});
-	name.addEventListener("blur", () => {
-		light(undefined, false);
-		if (!pinned()) closeViewer();
-	});
-	name.addEventListener("click", () => showViewer(place.id, true, name));
+	row.addEventListener("focusin", () => light(id, true));
+	row.addEventListener("focusout", () => light(undefined, false));
 	return row;
 }
+
+/** A demo of one generic kind on its own: shown small. */
+const alone = (demo: DemoData) => Boolean(demo.types) && demo.items.length === 1;
 
 /** One demo: the piece of Obsidian under each theme, and the list of its places. */
 function demoBlock(page: PageData, demo: DemoData): HTMLElement {
 	const what = `demo/${demo.id}`;
 	const byId = new Map(page.places.map((p) => [p.id, p]));
+	const kinds = new Map(page.types.map((t) => [t.id, t]));
 	const stage = (which: Which) =>
 		h(
 			"div",
@@ -873,14 +825,17 @@ function demoBlock(page: PageData, demo: DemoData): HTMLElement {
 		);
 	return h(
 		"div",
-		{ class: "demo", "data-what": what },
+		// One generic kind on its own is shown small: its name over its two strips.
+		{ class: alone(demo) ? "demo small" : "demo", "data-what": what },
 		h("div", { class: "stages" }, stage("left"), stage("right")),
 		h(
 			"ul",
 			{ class: "items" },
 			...demo.items.flatMap((item) => {
+				const kind = demo.types ? kinds.get(item.place) : undefined;
+				if (kind) return [entry(kind.id, kind.name, kind.selector, false)];
 				const place = byId.get(item.place);
-				return place ? [itemRow(place)] : [];
+				return place ? [entry(place.id, place.name, place.selector, true)] : [];
 			}),
 		),
 	);
@@ -1053,7 +1008,14 @@ function renderPage(): void {
 								"div",
 								{ class: "subarea" },
 								sub && h("h3", {}, sub),
-								...demos.map((d) => demoBlock(page, d)),
+								...demos.filter((d) => !alone(d)).map((d) => demoBlock(page, d)),
+								// The kinds shown one at a time stand side by side, a few to a row.
+								demos.some(alone) &&
+									h(
+										"div",
+										{ class: "kinds" },
+										...demos.filter(alone).map((d) => demoBlock(page, d)),
+									),
 							),
 						),
 					),

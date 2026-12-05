@@ -342,7 +342,9 @@ export interface Scene {
 	trim?: string;
 	items: { id: string; pick: string; match?: number; graft?: number; first?: boolean }[];
 	/** Pieces of other captures: their markup (already made safe), read as XML when `xml`. */
-	grafts: { html: string; xml: boolean; take: string; into: string; plain?: string[] }[];
+	/** Shown this wide around the first item, when the container is a long bar. */
+	around?: number;
+	grafts: { html: string; xml: boolean; take?: string; into: string; plain?: string[] }[];
 }
 
 /**
@@ -368,13 +370,17 @@ const scene = (o: Scene, page: string) => `
 	};
 	rest(document);
 	const mark = (el, id) => el?.setAttribute("data-mw-item", ((el.getAttribute("data-mw-item") ?? "") + " " + id).trim());
+	for (const item of SCENE.items) {
+		if (item.graft === undefined && !item.first) mark(document.querySelectorAll(item.pick)[item.match ?? 0], item.id);
+	}
 	// Pieces of other captures are found there, with their places, and put where they belong.
 	SCENE.grafts.forEach((graft, at) => {
 		const other = new DOMParser().parseFromString(graft.html, graft.xml ? "application/xhtml+xml" : "text/html");
 		for (const item of SCENE.items) {
 			if (item.graft === at) mark(other.querySelectorAll(item.pick)[item.match ?? 0], item.id);
 		}
-		const piece = other.querySelector(graft.take);
+		// The piece: what the graft names, or the marked thing itself.
+		const piece = other.querySelector(graft.take ?? "[data-mw-item]");
 		const into = document.querySelector(graft.into);
 		if (!piece || !into) return;
 		rest(piece);
@@ -390,9 +396,6 @@ const scene = (o: Scene, page: string) => `
 		}
 		into.append(document.importNode(piece, true));
 	});
-	for (const item of SCENE.items) {
-		if (item.graft === undefined && !item.first) mark(document.querySelectorAll(item.pick)[item.match ?? 0], item.id);
-	}
 	const seen = (e) => e.getClientRects().length > 0;
 	// A place whose own capture is another one: the first thing its selector matches.
 	for (const item of SCENE.items) {
@@ -440,7 +443,14 @@ const scene = (o: Scene, page: string) => `
 	const around = () => {
 		const all = boxes.filter(seen).map((e) => e.getBoundingClientRect());
 		const [l, t] = [Math.min(...all.map((r) => r.left)), Math.min(...all.map((r) => r.top))];
-		return [l, t, Math.max(...all.map((r) => r.right)) - l, Math.max(...all.map((r) => r.bottom)) - t];
+		const [w, h] = [Math.max(...all.map((r) => r.right)) - l, Math.max(...all.map((r) => r.bottom)) - t];
+		// Of a long bar, only the part around its first item.
+		const first = SCENE.around && w > SCENE.around ? document.querySelector("[data-mw-item]")?.getBoundingClientRect() : null;
+		if (!first) return [l, t, w, h];
+		// Never less than the item itself, with a little beside it.
+		const wide = Math.min(w, Math.max(SCENE.around, first.width + 16));
+		const from = Math.min(Math.max(l, first.left + first.width / 2 - wide / 2), l + w - wide);
+		return [from, t, wide, h];
 	};
 	let told = "";
 	const report = () => {

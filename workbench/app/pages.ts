@@ -111,9 +111,11 @@ export interface Place extends Shown {
  */
 export interface Graft {
 	/** The capture the piece comes from. */
-	fixture: string;
-	/** The piece, in that capture. */
-	take: string;
+	fixture?: string;
+	/** Or the piece itself, as the inventory writes a kind of button no capture shows. */
+	markup?: string;
+	/** The piece, in that capture. Left out, it is the place or kind found there itself. */
+	take?: string;
 	/** What it is put at the end of, in the demo's own capture. */
 	into: string;
 	/**
@@ -162,6 +164,13 @@ export interface Demo {
 	 */
 	trim?: string;
 	grafts?: Graft[];
+	/**
+	 * How wide a piece of the container is shown, around its first item, when the container is a
+	 * long bar and only the surroundings of one button are wanted.
+	 */
+	around?: number;
+	/** True when its items are the page's generic kinds (types), not places. */
+	types?: boolean;
 	items: Item[];
 }
 
@@ -252,18 +261,19 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		if (!text(d?.id) || !/^[a-z0-9-]+$/.test(d.id) || !text(d.area) || !text(d.container)) {
 			return `${at}: needs an id, the part of Obsidian it shows and its container`;
 		}
-		for (const capture of [d.fixture, ...(d.grafts ?? []).map((g) => g?.fixture)]) {
+		for (const capture of [d.fixture, ...(d.grafts ?? []).flatMap((g) => g?.fixture ?? [])]) {
 			if (!text(capture) || !fixtures.has(capture))
 				return `${at}: there is no capture "${capture}"`;
 		}
 		for (const g of d.grafts ?? []) {
-			if (!text(g.take) || !text(g.into))
-				return `${at}: a graft needs what to take and where to put it`;
+			if (!text(g.into) || (!text(g.fixture) && !text(g.markup)))
+				return `${at}: a graft needs where it comes from and where to put it`;
 		}
 		if (!Array.isArray(d.items) || d.items.length === 0) return `${at}: has no places`;
+		const known = d.types ? new Set((p.types as Type[]).map((t) => t.id)) : ids;
 		for (const item of d.items) {
-			if (!ids.has(item?.place) || !text(item.pick))
-				return `${at}: "${item?.place}" is not a place with a selector`;
+			if (!known.has(item?.place) || !text(item.pick))
+				return `${at}: "${item?.place}" is not known, or has no selector`;
 		}
 	}
 	return undefined;
