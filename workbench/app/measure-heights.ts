@@ -29,7 +29,7 @@ for (const sides of SIDES) {
 	for (const { id } of data.pages) {
 		await page.goto(`${address}/#${id}`);
 		await page.reload();
-		await page.waitForSelector(".demo[data-what]");
+		await page.waitForSelector(".entry[data-what]");
 		const found = need.get(id) ?? new Map<string, [number, number]>();
 		need.set(id, found);
 		// To the very bottom: the page gets longer as rows turn out to need more, so its length is

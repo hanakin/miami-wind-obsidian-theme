@@ -51,6 +51,8 @@ export interface Type extends Shown {
 	name: string;
 	/** The selector that styles every element of this type. */
 	selector: string;
+	/** The place its example is: a real button of this kind, whose screen can be shown. */
+	place?: string;
 	states: State[];
 }
 

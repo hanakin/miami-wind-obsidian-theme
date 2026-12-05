@@ -21,6 +21,7 @@
 	--yellow: #fef08a;
 	--purple: #c084fc;
 	--border: color-mix(in srgb, #ffffff 7%, transparent);
+	--line: color-mix(in srgb, currentcolor 12%, transparent);
 	--radius: 6px;
 	--mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
 }
@@ -174,21 +175,31 @@ h1 {
 	background: var(--interactive);
 }
 
-/* Focus shows as a surface and border shift, never a ring. */
+/* Focus shows as a shift of the surface only: no ring, and no border comes or goes. */
 .jump:focus-visible,
 .filter:focus,
 .side select:focus-visible,
 .side input:focus {
 	background: var(--interactive);
-	border-color: var(--grey-500);
 }
 
-/* The two sides. */
-.sides {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 32px;
-	margin: 20px 0 0;
+/* The two columns every sample stands in: the left side's theme, then the right's. Each is
+   headed by its side's picker, and the heads stay in sight while the page is read. */
+.columns,
+.samples {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0 24px;
+}
+
+.columns {
+	position: sticky;
+	top: 65px;
+	z-index: 2;
+	margin: 0 -32px;
+	padding: 12px 32px;
+	background: var(--ground-right, var(--crust));
+	border-bottom: 1px solid var(--line);
 }
 
 .side {
@@ -199,8 +210,6 @@ h1 {
 	min-width: 0;
 }
 
-.side-name,
-.stage-name,
 main h2,
 main h3 {
 	color: var(--grey-400);
@@ -243,53 +252,35 @@ main h3 {
 	font-size: 13px;
 }
 
-/* A demo: the piece of Obsidian under each theme, and beside it the list of its places. */
-.demo {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 40px;
-	align-items: flex-start;
-	margin: 0 0 28px;
-	scroll-margin-top: 120px;
+/* One sample with its buttons. A line parts it from the one before. */
+.entry {
+	padding: 16px 0 20px;
+	border-top: 1px solid var(--line);
+	scroll-margin-top: 140px;
 }
 
-.demo[hidden],
+.entry[hidden],
 .area[hidden],
 .subarea[hidden],
 .item[hidden] {
 	display: none;
 }
 
-/* The two themes side by side when both fit, one over the other when the piece is wide. */
-.stages {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px 24px;
-	align-items: flex-start;
-	max-width: 100%;
-}
-
-/* The room a demo keeps from the start (main.ts): nothing moves when it is drawn. */
-.room {
-	position: relative;
-}
-
-/* One theme's demo, on that theme's own page color. No frame: the piece itself is all there is. */
+/* One theme's sample, on that theme's own page color. No frame: the piece is all there is. */
 .stage {
-	position: relative;
-	padding: 4px 16px 16px;
+	padding: 12px;
 }
 
 .stage.left {
 	background: var(--ground-left, transparent);
 }
 
-.stage-name {
-	display: block;
-	margin: 0 0 6px;
+/* The room a sample keeps from the start (main.ts): nothing moves when it is drawn. */
+.room {
+	position: relative;
 }
 
-/* The piece itself: sized by the page (main.ts) to what it was measured to need, never cut. */
+/* The piece itself: sized by the page (main.ts) to what it is drawn as, never cut. */
 .cell {
 	position: relative;
 	overflow: hidden;
@@ -308,65 +299,44 @@ main h3 {
 	visibility: visible;
 }
 
-/* The ring around the place that is pointed at, in the list or in the demo. It takes no
-   clicks: the button under it is still the one that is pressed. */
-.mark {
-	position: absolute;
-	z-index: 1;
-	border-radius: 4px;
-	outline: 2px solid var(--pink);
-	outline-offset: 2px;
-	pointer-events: none;
-}
-
-/* The demo's places: name, Copy, and where it is. */
-/* Beside its demo when it fits there, otherwise below: the same rule everywhere. Three to a
-   column, so a long list is short and wide and leaves no empty space beside a small demo. */
+/* A sample's buttons, one to a line: name, the selector that reaches it, Copy, Where. The same
+   four columns on every line of the page. */
 .items {
-	display: grid;
-	grid-template-rows: repeat(3, auto);
-	grid-auto-columns: 300px;
-	grid-auto-flow: column;
-	gap: 2px 24px;
-	max-width: 100%;
-	margin: 22px 0 0;
-	padding: 0;
-	list-style: none;
+	margin-top: 10px;
 }
 
 .item {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto auto;
-	gap: 6px;
-	align-items: start;
-	padding: 2px 0 2px 8px;
-	border-radius: var(--radius);
+	grid-template-columns: minmax(160px, 300px) minmax(0, 1fr) auto auto;
+	gap: 4px 12px;
+	align-items: center;
+	min-height: 38px;
+	padding: 4px 0;
 }
 
-.item.lit,
-.item:hover {
-	background: color-mix(in srgb, currentcolor 7%, transparent);
-}
-
-.item.arrived .item-name {
-	color: var(--pink);
+.item + .item {
+	border-top: 1px solid color-mix(in srgb, currentcolor 5%, transparent);
 }
 
 /* Never cut short: a long name wraps. */
 .item-name {
-	padding: 5px 0;
-	background: none;
-	border: 0;
-	color: var(--subtext);
-	font: inherit;
+	display: flex;
+	flex-direction: column;
+	color: var(--text);
 	font-size: 13px;
-	text-align: left;
 	overflow-wrap: anywhere;
 }
 
-.item.lit .item-name,
-.item:hover .item-name {
-	color: var(--text);
+.item-full {
+	color: var(--grey-400);
+	font-size: 12px;
+}
+
+/* What Copy takes, in sight: small, plain, and whole (it wraps). */
+.item-selector {
+	color: var(--grey-400);
+	font-size: 12px;
+	overflow-wrap: anywhere;
 }
 
 /* Copy and Where read as a pair: the same size, side by side. */
@@ -383,62 +353,6 @@ main h3 {
 .viewer button:active {
 	transform: translateY(1px);
 }
-
-/* The generic kinds shown one at a time: its name and Copy over its two strips, a few to a row. */
-.kinds {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-	gap: 6px 32px;
-	margin: 0 0 12px;
-}
-
-.demo.small {
-	flex-direction: column;
-	gap: 4px;
-	margin: 0;
-}
-
-/* In Defaults a name and its Copy stand together, right by the example: no long list. */
-.demo.small .items,
-.demo.kinds-row .items {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 2px 20px;
-	width: 100%;
-	margin: 0;
-}
-
-.demo.small .items {
-	order: -1;
-}
-
-.demo.kinds-row {
-	gap: 6px;
-	margin-bottom: 20px;
-}
-
-.demo.small .item,
-.demo.kinds-row .item {
-	grid-template-columns: auto auto;
-	padding-left: 0;
-}
-
-.demo.kinds-row .item {
-	padding-left: 8px;
-}
-
-.demo.small .stage {
-	padding: 8px;
-}
-
-.demo.small .stages {
-	gap: 8px 12px;
-}
-
-.demo.small .stage-name {
-	display: none;
-}
-
 
 /* While it is being drawn, a picture is held at the corner of the window, unseen: the browser
    pauses a picture that is off screen, and this one may be for a row further down. */
@@ -476,7 +390,6 @@ main h3 {
 .viewer button:hover,
 .viewer button:focus-visible {
 	background: var(--interactive);
-	border-color: var(--grey-500);
 	color: var(--text);
 }
 
@@ -494,19 +407,45 @@ main h3 {
 	font-size: 12px;
 }
 
-/* The parts of Obsidian, and the parts of those. */
+/* The parts of Obsidian, and the parts of those: each under a heading of its own. */
 .area {
-	margin-top: 36px;
+	margin-top: 44px;
 }
 
 main h2 {
-	margin: 0 0 4px;
-	scroll-margin-top: 120px;
+	margin: 0;
+	padding: 0 0 10px;
+	color: var(--text);
+	font-size: 15px;
+	letter-spacing: 0.04em;
+	scroll-margin-top: 140px;
+}
+
+.subarea {
+	margin-top: 8px;
 }
 
 main h3 {
-	margin: 18px 0 10px;
-	color: var(--grey-500);
+	margin: 0;
+	padding: 14px 0 0;
+	border-top: 1px solid var(--line);
+	color: var(--subtext);
+	font-size: 12px;
+}
+
+/* A heading owns the line above it: the sample under it does not draw a second one. */
+main h3 + .entry,
+.entry:has(> h3) {
+	border-top: 0;
+}
+
+.entry > h3 {
+	padding: 0 0 12px;
+	border-top: 0;
+}
+
+.entry:has(> h3) {
+	border-top: 1px solid var(--line);
 }
 
 .place-link[aria-pressed="true"] {
@@ -676,4 +615,15 @@ main :is(.jump, .filter, .side select, .side input, .copy, .where-button) {
 
 main :is(.jump, .filter, .side select, .side input, .copy, .where-button):is(:hover, :focus-visible) {
 	background: color-mix(in srgb, currentcolor 18%, transparent);
+}
+
+/* A narrow window: the list of pages gives its room to the samples. */
+@media (max-width: 1100px) {
+	body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	nav#nav {
+		display: none;
+	}
 }

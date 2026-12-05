@@ -9,6 +9,7 @@
 			"selector": "button",
 			"fixture": "qc.migration.results",
 			"pick": ".mod-warning + button",
+			"place": "button/go-back-button-frontmatter-migration-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -41,6 +42,7 @@
 			"selector": "button.mod-cta",
 			"fixture": "command.app:migrate-frontmatter",
 			"pick": ".modal-content .mod-cancel + button",
+			"place": "button/start-conversion-button-frontmatter-migration-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -73,6 +75,7 @@
 			"selector": "button.mod-cancel",
 			"fixture": "command.app:migrate-frontmatter",
 			"pick": ".modal-content button.mod-cancel",
+			"place": "button/cancel-button-frontmatter-migration-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -105,6 +108,7 @@
 			"selector": "button.mod-secondary",
 			"fixture": "command.app:show-debug-info",
 			"pick": ".modal-button-container button.mod-secondary:not(.mod-destructive)",
+			"place": "button/copy-to-clipboard-button-debug-info-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -137,6 +141,7 @@
 			"selector": "button.mod-destructive",
 			"fixture": "command.bookmarks:bookmark-current-view",
 			"pick": ".mod-destructive.mod-secondary",
+			"place": "button/remove-button-edit-bookmark-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -169,6 +174,7 @@
 			"selector": "button.mod-destructive.mod-cta",
 			"fixture": "qc.dialog.unlinked-attachments",
 			"pick": ".mod-file-browser button.mod-cta",
+			"place": "button/delete-button-delete-file-attachments-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -234,6 +240,7 @@
 			"selector": ".text-icon-button",
 			"fixture": "buttons.ctx.note-live.props",
 			"pick": "[data-capture-place~=\"add-property-button-note-live-preview-properties\"]",
+			"place": "button/add-property-button-note-live-preview-properties",
 			"states": [
 				{
 					"term": ":hover",
@@ -267,6 +274,7 @@
 			"selector": ".text-icon-button.mod-pill",
 			"fixture": "view.empty",
 			"pick": ".empty-state-action-list .text-icon-button[aria-label='New note']",
+			"place": "button/new-note-button-new-tab",
 			"states": [
 				{
 					"term": ":hover",
@@ -300,6 +308,7 @@
 			"selector": ".clickable-icon",
 			"fixture": "chrome.root-split",
 			"pick": "body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon",
+			"place": "button/new-tab-icon-tab-bar",
 			"states": [
 				{
 					"term": ":hover",
@@ -329,6 +338,7 @@
 			"selector": ".modal-header-button",
 			"fixture": "command.app:migrate-frontmatter",
 			"pick": "body:not(.is-mobile) .modal-container .modal-header-button",
+			"place": "button/close-x-frontmatter-migration-dialog",
 			"states": [
 				{
 					"term": ":hover",
@@ -358,6 +368,7 @@
 			"selector": ".view-action",
 			"fixture": "chrome.view-header",
 			"pick": "body:not(.is-mobile) .view-action.mod-bookmark",
+			"place": "button/bookmarked-icon-note-header",
 			"states": [
 				{
 					"term": ":hover",
@@ -394,6 +405,7 @@
 			"selector": ".nav-action-button",
 			"fixture": "chrome.file-explorer",
 			"pick": ".workspace-tab-container .clickable-icon[aria-label='New note']",
+			"place": "button/new-note-icon-files-pane",
 			"states": [
 				{
 					"term": ":hover",
@@ -423,6 +435,7 @@
 			"selector": ".extra-setting-button",
 			"fixture": "settings.community-plugins",
 			"pick": ".setting-item-control .clickable-icon[aria-label='Reload plugins']",
+			"place": "button/reload-plugins-icon-settings-community-plugins",
 			"states": [
 				{
 					"term": ":hover",
@@ -452,6 +465,7 @@
 			"selector": ".side-dock-ribbon-action",
 			"fixture": "chrome.ribbon",
 			"pick": ".workspace-ribbon .clickable-icon[aria-label='Open quick switcher']",
+			"place": "button/open-quick-switcher-icon-ribbon",
 			"states": [
 				{
 					"term": ":hover",
@@ -481,6 +495,7 @@
 			"selector": ".mod-left-split .workspace-tab-header, .mod-right-split .workspace-tab-header",
 			"fixture": "chrome.left-split",
 			"pick": ".workspace-split.mod-left-split .workspace-tab-header-container-inner .workspace-tab-header[data-type='file-explorer']",
+			"place": "button/files-tab-icon-left-sidebar-tab-icons",
 			"states": [
 				{
 					"term": ":hover",
@@ -511,6 +526,7 @@
 			"fixture": "qc.tab.pinned-header",
 			"pick": "body:not(.is-mobile, .is-popout-window, .starter) .workspace-split.mod-root .workspace-tab-header",
 			"match": 1,
+			"place": "button/tab-on-every-open-tab-tab-bar",
 			"states": [
 				{
 					"term": ":hover",
@@ -540,6 +556,7 @@
 			"selector": ".search-input-clear-button",
 			"fixture": "extra.search-explain",
 			"pick": ".search-row .search-input-clear-button",
+			"place": "button/clear-x-search-field-search-pane",
 			"states": [
 				{
 					"term": ":hover",
@@ -561,6 +578,7 @@
 			"selector": ".collapse-icon",
 			"fixture": "chrome.file-explorer",
 			"pick": ".workspace-tab-container .nav-folder-title .tree-item-icon",
+			"place": "button/fold-arrow-on-every-folder-files-pane",
 			"states": [
 				{
 					"term": ":hover",
@@ -582,6 +600,7 @@
 			"selector": ".multi-select-pill-remove-button",
 			"fixture": "buttons.ctx.note-live.props",
 			"pick": "[data-capture-place~=\"remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties\"]",
+			"place": "button/remove-x-on-every-list-entry-tags-aliases-note-live-preview-properties",
 			"states": [
 				{
 					"term": ":hover",
@@ -104685,68 +104704,12 @@
 			"fixture": "qc.migration.results",
 			"container": ":has(> [data-mw-item])",
 			"trim": ":has(> [data-mw-item]) > *",
-			"style": ".modal { width: max-content !important; max-width: none !important; } :has(> [data-mw-item]) { flex-wrap: nowrap !important; width: max-content !important; } :has(> [data-mw-item]) > * { margin-inline: 0 !important; }",
-			"grafts": [
-				{
-					"fixture": "command.app:migrate-frontmatter",
-					"into": ":has(> [data-mw-item])"
-				},
-				{
-					"fixture": "command.app:migrate-frontmatter",
-					"into": ":has(> [data-mw-item])"
-				},
-				{
-					"fixture": "command.app:show-debug-info",
-					"into": ":has(> [data-mw-item])"
-				},
-				{
-					"fixture": "command.bookmarks:bookmark-current-view",
-					"into": ":has(> [data-mw-item])"
-				},
-				{
-					"fixture": "qc.dialog.unlinked-attachments",
-					"into": ":has(> [data-mw-item])"
-				},
-				{
-					"markup": "<button class=\"mod-warning\">Delete</button>",
-					"into": ":has(> [data-mw-item])"
-				}
-			],
+			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
 			"types": true,
 			"items": [
 				{
 					"place": "button.default",
 					"pick": ".mod-warning + button"
-				},
-				{
-					"place": "button.main-action",
-					"pick": ".modal-content .mod-cancel + button",
-					"graft": 0
-				},
-				{
-					"place": "button.cancel",
-					"pick": ".modal-content button.mod-cancel",
-					"graft": 1
-				},
-				{
-					"place": "button.secondary",
-					"pick": ".modal-button-container button.mod-secondary:not(.mod-destructive)",
-					"graft": 2
-				},
-				{
-					"place": "button.destructive",
-					"pick": ".mod-destructive.mod-secondary",
-					"graft": 3
-				},
-				{
-					"place": "button.main-destructive",
-					"pick": ".mod-file-browser button.mod-cta",
-					"graft": 4
-				},
-				{
-					"place": "button.warning",
-					"pick": "body > *",
-					"graft": 5
 				}
 			]
 		},
@@ -104768,21 +104731,6 @@
 		{
 			"id": "defaults-3",
 			"area": "Defaults",
-			"fixture": "view.empty",
-			"container": ":has(> [data-mw-item])",
-			"trim": ":has(> [data-mw-item]) > :nth-child(n + 2)",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
-			"types": true,
-			"items": [
-				{
-					"place": "button.text-icon-pill",
-					"pick": ".empty-state-action-list .text-icon-button[aria-label='New note']"
-				}
-			]
-		},
-		{
-			"id": "defaults-4",
-			"area": "Defaults",
 			"fixture": "chrome.root-split",
 			"container": ".mod-root .workspace-tab-header-container",
 			"trim": ".mod-root .workspace-tab-header-container-inner, .mod-root .workspace-tab-header-spacer",
@@ -104796,12 +104744,12 @@
 			]
 		},
 		{
-			"id": "defaults-5",
+			"id": "defaults-4",
 			"area": "Defaults",
 			"fixture": "command.app:migrate-frontmatter",
 			"container": ".modal",
 			"trim": ".modal-content, .modal-button-container",
-			"style": ".modal { width: 150px !important; min-height: 0 !important; height: auto !important; }",
+			"style": ".modal { width: 320px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104811,7 +104759,7 @@
 			]
 		},
 		{
-			"id": "defaults-6",
+			"id": "defaults-5",
 			"area": "Defaults",
 			"fixture": "chrome.view-header",
 			"container": ":has(> [data-mw-item])",
@@ -104825,7 +104773,7 @@
 			]
 		},
 		{
-			"id": "defaults-7",
+			"id": "defaults-6",
 			"area": "Defaults",
 			"fixture": "chrome.file-explorer",
 			"container": ":has(> [data-mw-item])",
@@ -104839,7 +104787,7 @@
 			]
 		},
 		{
-			"id": "defaults-8",
+			"id": "defaults-7",
 			"area": "Defaults",
 			"fixture": "settings.community-plugins",
 			"container": ":has(> [data-mw-item])",
@@ -104853,10 +104801,10 @@
 			]
 		},
 		{
-			"id": "defaults-9",
+			"id": "defaults-8",
 			"area": "Defaults",
 			"fixture": "chrome.ribbon",
-			"container": ".side-dock-actions > :nth-child(-n + 2)",
+			"container": ".side-dock-actions > :nth-child(-n + 3)",
 			"types": true,
 			"items": [
 				{
@@ -104866,7 +104814,7 @@
 			]
 		},
 		{
-			"id": "defaults-10",
+			"id": "defaults-9",
 			"area": "Defaults",
 			"fixture": "chrome.left-split",
 			"container": ":has(> [data-mw-item])",
@@ -104880,12 +104828,12 @@
 			]
 		},
 		{
-			"id": "defaults-11",
+			"id": "defaults-10",
 			"area": "Defaults",
 			"fixture": "qc.tab.pinned-header",
 			"container": ":has(> [data-mw-item])",
 			"trim": ":has(> [data-mw-item]) > *",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 150px !important; }",
+			"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 170px !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104896,7 +104844,7 @@
 			]
 		},
 		{
-			"id": "defaults-12",
+			"id": "defaults-11",
 			"area": "Defaults",
 			"fixture": "extra.search-explain",
 			"container": ":has(> [data-mw-item])",
@@ -104909,11 +104857,11 @@
 			]
 		},
 		{
-			"id": "defaults-13",
+			"id": "defaults-12",
 			"area": "Defaults",
 			"fixture": "chrome.file-explorer",
 			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: 170px !important; }",
+			"style": ":has(> [data-mw-item]) { width: 200px !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104923,7 +104871,7 @@
 			]
 		},
 		{
-			"id": "defaults-14",
+			"id": "defaults-13",
 			"area": "Defaults",
 			"fixture": "buttons.ctx.note-live.props",
 			"container": ":has(> * > [data-mw-item])",
@@ -105222,6 +105170,7 @@
 			"subarea": "Delete file",
 			"fixture": "buttons.dialog.delete-file",
 			"container": ".modal",
+			"style": ".modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
 			"items": [
 				{
 					"place": "button/cancel-button-delete-file-dialog",

@@ -58,7 +58,12 @@
 		"subarea": "Bookmarks",
 		"container": ".mod-left-split .nav-header, .search-input-container:has([data-mw-item]), .tree-item:has([data-mw-item])"
 	},
-	{ "area": "Dialogs", "subarea": "Delete file", "container": ".modal" },
+	{
+		"area": "Dialogs",
+		"subarea": "Delete file",
+		"container": ".modal",
+		"style": ".modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }"
+	},
 	{
 		"area": "Settings",
 		"subarea": "General",

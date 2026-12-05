@@ -1,20 +1,6 @@
 [
-	{
-		"types": [
-			"button.default",
-			"button.main-action",
-			"button.cancel",
-			"button.secondary",
-			"button.destructive",
-			"button.main-destructive",
-			"button.warning"
-		],
-		"container": ":has(> [data-mw-item])",
-		"trim": ":has(> [data-mw-item]) > *",
-		"style": ".modal { width: max-content !important; max-width: none !important; } :has(> [data-mw-item]) { flex-wrap: nowrap !important; width: max-content !important; } :has(> [data-mw-item]) > * { margin-inline: 0 !important; }"
-	},
+	{ "types": ["button.default"], "trim": ":has(> [data-mw-item]) > *" },
 	{ "types": ["button.text-icon"], "trim": ":has(> [data-mw-item]) > *" },
-	{ "types": ["button.text-icon-pill"], "trim": ":has(> [data-mw-item]) > :nth-child(n + 2)" },
 	{
 		"types": ["button.icon-only"],
 		"container": ".mod-root .workspace-tab-header-container",
@@ -25,23 +11,20 @@
 		"types": ["button.dialog-corner"],
 		"container": ".modal",
 		"trim": ".modal-content, .modal-button-container",
-		"style": ".modal { width: 150px !important; min-height: 0 !important; height: auto !important; }"
+		"style": ".modal { width: 320px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }"
 	},
 	{ "types": ["button.header-action"] },
 	{ "types": ["button.pane-action"] },
 	{ "types": ["button.settings-row-icon"] },
-	{ "types": ["button.ribbon-icon"], "container": ".side-dock-actions > :nth-child(-n + 2)", "style": "" },
+	{ "types": ["button.ribbon-icon"], "container": ".side-dock-actions > :nth-child(-n + 3)", "style": "" },
 	{ "types": ["button.sidebar-tab"] },
 	{
 		"types": ["button.note-tab"],
 		"trim": ":has(> [data-mw-item]) > *",
-		"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 150px !important; }"
+		"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 170px !important; }"
 	},
 	{ "types": ["button.field-clear"], "style": "" },
-	{
-		"types": ["button.fold-arrow"],
-		"style": ":has(> [data-mw-item]) { width: 170px !important; }"
-	},
+	{ "types": ["button.fold-arrow"], "style": ":has(> [data-mw-item]) { width: 200px !important; }" },
 	{
 		"types": ["button.entry-remove"],
 		"container": ":has(> * > [data-mw-item])",

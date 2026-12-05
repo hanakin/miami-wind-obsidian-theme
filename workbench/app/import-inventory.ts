@@ -307,6 +307,7 @@ function types(c: Component): Type[] {
 			name: t.name,
 			selector: t.selector,
 			...drawn(example ?? host),
+			...(example ? { place: `${c.id}/${example.id}` } : {}),
 			...(!example && host && t.markup ? { markup: t.markup } : {}),
 			states: terms.flatMap((term) => state(term) ?? []),
 		};
@@ -379,10 +380,12 @@ interface Habitat {
 	subarea?: string;
 	container: string;
 	trim?: string;
+	style?: string;
 	demos?: {
 		fixture: string;
 		container?: string;
 		trim?: string;
+		style?: string;
 		grafts?: Graft[];
 		/** Captures whose places are in this demo too, found by their selector. */
 		also?: string[];
@@ -441,6 +444,7 @@ function demos(id: string, all: Place[]): Demo[] {
 				fixture: d.fixture,
 				container: d.container ?? part.container,
 				...((d.trim ?? part.trim) ? { trim: d.trim ?? part.trim } : {}),
+				...((d.style ?? part.style) ? { style: d.style ?? part.style } : {}),
 				...(d.grafts ? { grafts: d.grafts } : {}),
 				items,
 			});

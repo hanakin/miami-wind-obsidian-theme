@@ -256,7 +256,6 @@ for (const which of ["left", "right"] as const)
 /** Per cell: the demo's box in its window, how far its shadow reaches, and where its places are. */
 const rects = new WeakMap<Element, Rect>();
 const reaches = new WeakMap<Element, number>();
-const spots = new WeakMap<Element, Record<string, Rect>>();
 
 // A demo keeps one size from the moment it is made: the most it was measured to need under any
 // theme (heights/<page>.json, written by measure-heights.ts). So nothing on the page moves while
@@ -275,10 +274,12 @@ main.addEventListener("pointerleave", () => {
 	pointerY = undefined;
 });
 
-/** How much a demo is scaled to fit the room its stages have: never up, and whole. */
+// Every sample stands in one of two equal columns: the left side's theme, then the right's.
+const GAP = 24;
+const PAD = 12;
+/** How much a demo is scaled to fit its column: never up, and whole. */
 function scaleOf(width: number): number {
-	// The widest a stage can be: the page's own width, less its padding and the stage's.
-	const room = main.clientWidth - 64 - 32;
+	const room = (main.clientWidth - 64 - GAP) / 2 - 2 * PAD;
 	return room > 0 ? Math.min(1, room / width) : 1;
 }
 
@@ -311,11 +312,6 @@ function layout(el: HTMLElement): void {
 	const [left, top] = [Math.max(0, r[0] - reach), Math.max(0, r[1] - reach)];
 	const frame = el.querySelector("iframe");
 	if (frame) frame.style.transform = `scale(${scale}) translate(${-left}px, ${-top}px)`;
-	// The rings around its places, in the cell's own measure.
-	el.dataset.scale = String(scale);
-	el.dataset.left = String(left);
-	el.dataset.top = String(top);
-	ring(el);
 }
 
 /** One demo under one side's theme. */
@@ -347,50 +343,6 @@ function cell(
 	return el;
 }
 
-// The place that is pointed at, in a list or in a demo: its ring is drawn on every demo that
-// holds it, and its entry in the list is lit.
-let lit: string | undefined;
-/** True while the lit place was pointed at in a list, not in a demo. */
-let litByList = false;
-function ring(el: HTMLElement): void {
-	const spot = lit ? spots.get(el)?.[lit] : undefined;
-	let mark = el.parentElement?.querySelector<HTMLElement>(".mark");
-	if (!spot) return void mark?.remove();
-	if (!mark) {
-		mark = h("div", { class: "mark" });
-		el.after(mark);
-	}
-	const [scale, left, top] = [
-		Number(el.dataset.scale),
-		Number(el.dataset.left),
-		Number(el.dataset.top),
-	];
-	mark.style.left = `${(spot[0] - left) * scale}px`;
-	mark.style.top = `${(spot[1] - top) * scale}px`;
-	mark.style.width = `${spot[2] * scale}px`;
-	mark.style.height = `${spot[3] * scale}px`;
-}
-/** Lights a place, or none. `show` also asks the demos to draw it as when its row is pointed at. */
-function light(place: string | undefined, show: boolean): void {
-	litByList = show && place !== undefined;
-	if (lit === place) return;
-	const was = lit;
-	lit = place;
-	for (const id of [was, place]) {
-		if (!id) continue;
-		document.getElementById(`item-${id.replace("/", "--")}`)?.classList.toggle("lit", id === place);
-	}
-	for (const el of document.querySelectorAll<HTMLElement>(".cell")) {
-		ring(el);
-		if (show || was) {
-			el.querySelector("iframe")?.contentWindow?.postMessage(
-				{ mwShow: show ? (place ?? null) : null },
-				data.frameOrigin,
-			);
-		}
-	}
-}
-
 // The redraw after a theme edit that is under way: when it began, and how many demos are still
 // to answer. How long it took is kept on the page's root for measuring, not shown.
 let redraw: { started: number; left: number; after: () => void } | undefined;
@@ -419,14 +371,6 @@ addEventListener(
 		);
 		const el = frame?.parentElement;
 		if (!frame || !el) return;
-		// The pointer is on one of the demo's places, or has left it.
-		// (Its word that the pointer has left can come after the pointer has already reached an
-		// entry in the list: it only puts out a light the demo itself lit.)
-		if ("mwOver" in e.data) {
-			if (typeof e.data.mwOver === "string") light(e.data.mwOver, false);
-			else if (!litByList) light(undefined, false);
-			return;
-		}
 		if (!("mwRect" in e.data)) return;
 		finished(frame);
 		if (redraw && frame.dataset.redrawing) {
@@ -450,11 +394,6 @@ addEventListener(
 		rects.set(el, r);
 		const reach = typeof e.data.mwReach === "number" ? e.data.mwReach : 0;
 		reaches.set(el, reach);
-		const found: Record<string, Rect> = {};
-		for (const [id, spot] of Object.entries((e.data.mwItems ?? {}) as Record<string, unknown>)) {
-			if (isRect(spot)) found[id] = spot;
-		}
-		spots.set(el, found);
 		// The page takes the right side's page color, and the left side's demos stand on its own.
 		const ground = e.data.mwGround;
 		if (typeof ground === "string" && (el.dataset.side === "left" || el.dataset.side === "right")) {
@@ -776,69 +715,83 @@ function whereButton(place: string): HTMLElement {
 // --- Component page -----------------------------------------------------------------------
 
 /**
- * One entry of a demo's list: a name, Copy for its selector, and, for a place, Where. Pointing
- * at it (or moving the keyboard into it) rings its button in the demo.
+ * One button under a sample: its name, where it is in plain words, the selector that reaches it
+ * (shown, so what Copy takes is seen), Copy, and Where when there is a screen to show.
  */
-function entry(id: string, name: string, selector: string, place: boolean): HTMLElement {
-	const row = h(
-		"li",
-		{ class: "item", id: `item-${id.replace("/", "--")}`, "data-label": name.toLowerCase() },
-		h("span", { class: "item-name" }, name),
-		copyButton(selector),
-		place && whereButton(id),
+function entry(o: {
+	id: string;
+	name: string;
+	/** Its full name with the place it is in, when that says more than the name. */
+	full?: string;
+	selector: string;
+	/** The place whose screen "Where" shows. */
+	where?: string;
+}): HTMLElement {
+	return h(
+		"div",
+		{ class: "item", id: `item-${o.id.replace("/", "--")}`, "data-label": o.name.toLowerCase() },
+		h(
+			"div",
+			{ class: "item-name" },
+			h("span", {}, o.name),
+			o.full && o.full !== o.name && h("span", { class: "item-full" }, o.full),
+		),
+		h("code", { class: "item-selector" }, o.selector),
+		copyButton(o.selector),
+		o.where ? whereButton(o.where) : h("span", {}),
 	);
-	row.addEventListener("pointerenter", () => {
-		light(id, true);
-		// Its screenshot is fetched now, so it is there when "Where" is pressed.
-		if (place) preload(id);
-	});
-	row.addEventListener("pointerleave", () => light(undefined, false));
-	row.addEventListener("focusin", () => light(id, true));
-	row.addEventListener("focusout", () => light(undefined, false));
-	return row;
 }
 
-/** A demo of one generic kind on its own: shown small. */
-const alone = (demo: DemoData) => Boolean(demo.types) && demo.items.length === 1;
-
-/** One demo: the piece of Obsidian under each theme, and the list of its places. */
-function demoBlock(page: PageData, demo: DemoData): HTMLElement {
+/**
+ * One sample: a small piece of Obsidian under the left side's theme and, beside it, under the
+ * right side's; and under them its buttons. `title` heads a sample that has no heading above it.
+ */
+function block(page: PageData, demo: DemoData): HTMLElement {
 	const what = `demo/${demo.id}`;
 	const byId = new Map(page.places.map((p) => [p.id, p]));
 	const kinds = new Map(page.types.map((t) => [t.id, t]));
+	const said = `${demo.area}${demo.subarea ? `, ${demo.subarea}` : ""}`;
 	const stage = (which: Which) =>
 		h(
 			"div",
 			{ class: `stage ${which}` },
-			h("span", { class: "stage-name" }, labelOf(which)),
-			h(
-				"div",
-				{ class: "room" },
-				cell(
-					page.id,
-					what,
-					demo.window,
-					`${demo.area}${demo.subarea ? `, ${demo.subarea}` : ""}`,
-					which,
-				),
-			),
+			h("div", { class: "room" }, cell(page.id, what, demo.window, said, which)),
 		);
+	const kind = demo.types ? kinds.get(demo.items[0]?.place ?? "") : undefined;
 	return h(
-		"div",
-		// One generic kind on its own is shown small: its name over its two strips.
-		{
-			class: alone(demo) ? "demo small" : demo.types ? "demo kinds-row" : "demo",
-			"data-what": what,
-		},
-		h("div", { class: "stages" }, stage("left"), stage("right")),
+		"article",
+		{ class: "entry", "data-what": what },
+		kind && h("h3", {}, kind.name),
+		h("div", { class: "samples" }, stage("left"), stage("right")),
 		h(
-			"ul",
+			"div",
 			{ class: "items" },
 			...demo.items.flatMap((item) => {
-				const kind = demo.types ? kinds.get(item.place) : undefined;
-				if (kind) return [entry(kind.id, kind.name, kind.selector, false)];
+				const of = kinds.get(item.place);
+				if (demo.types && of) {
+					// A generic kind: named above; here, the real place the sample is.
+					const at = of.place ? byId.get(of.place) : undefined;
+					return [
+						entry({
+							id: of.id,
+							name: at ? (at.title ?? at.name) : of.name,
+							selector: of.selector,
+							where: at?.id,
+						}),
+					];
+				}
 				const place = byId.get(item.place);
-				return place ? [entry(place.id, place.name, place.selector, true)] : [];
+				return place
+					? [
+							entry({
+								id: place.id,
+								name: place.name,
+								full: place.title,
+								selector: place.selector,
+								where: place.id,
+							}),
+						]
+					: [];
 			}),
 		),
 	);
@@ -956,7 +909,7 @@ function renderPage(): void {
 		for (const row of main.querySelectorAll<HTMLElement>(".item[data-label]")) {
 			row.hidden = q !== "" && !(row.dataset.label ?? "").includes(q);
 		}
-		for (const part of main.querySelectorAll<HTMLElement>(".area, .subarea, .demo")) {
+		for (const part of main.querySelectorAll<HTMLElement>(".area, .subarea, .entry")) {
 			part.hidden = !part.querySelector(".item:not([hidden])");
 		}
 	});
@@ -981,7 +934,8 @@ function renderPage(): void {
 			page && jump,
 			page && filter,
 		),
-		h("div", { class: "sides" }, sidePicker("left"), sidePicker("right")),
+		// The two columns every sample stands in, each headed by its side's picker.
+		h("div", { class: "columns" }, sidePicker("left"), sidePicker("right")),
 		!data.appCss &&
 			h(
 				"p",
@@ -1011,21 +965,13 @@ function renderPage(): void {
 								"div",
 								{ class: "subarea" },
 								sub && h("h3", {}, sub),
-								...demos.filter((d) => !alone(d)).map((d) => demoBlock(page, d)),
-								// The kinds shown one at a time stand side by side, a few to a row.
-								demos.some(alone) &&
-									h(
-										"div",
-										{ class: "kinds" },
-										...demos.filter(alone).map((d) => demoBlock(page, d)),
-									),
+								...demos.map((d) => block(page, d)),
 							),
 						),
 					),
 				)
 			: []),
 	];
-	lit = undefined;
 	main.replaceChildren(...parts.filter((c): c is Node | string => Boolean(c)));
 	main.scrollTop = 0;
 	// Now that the stages have their width, each demo takes its size.
