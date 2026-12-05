@@ -344,6 +344,8 @@ export interface Scene {
 	/** Pieces of other captures: their markup (already made safe), read as XML when `xml`. */
 	/** Shown this wide around the first item, when the container is a long bar. */
 	around?: number;
+	/** Layout for the sample's own container, as CSS (pages.ts, Demo.style). */
+	style?: string;
 	grafts: { html: string; xml: boolean; take?: string; into: string; plain?: string[] }[];
 }
 
@@ -407,6 +409,11 @@ const scene = (o: Scene, page: string) => `
 		for (const e of document.querySelectorAll(SCENE.trim)) {
 			if (!e.matches("[data-mw-item]") && !e.querySelector("[data-mw-item]")) e.remove();
 		}
+	}
+	if (SCENE.style) {
+		const layout = document.createElement("style");
+		layout.textContent = SCENE.style;
+		document.head.append(layout);
 	}
 	// The container: one element, or several whose common box is shown.
 	const boxes = [...document.querySelectorAll(SCENE.container)].filter(seen);

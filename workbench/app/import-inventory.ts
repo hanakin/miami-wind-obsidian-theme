@@ -463,9 +463,11 @@ interface Default {
 	container?: string;
 	trim?: string;
 	around?: number;
+	style?: string;
 }
 const BESIDE = ":has(> [data-mw-item])";
-const ALONE = 170;
+// A kind shown on its own: what it sits in, made only as wide as what is in it.
+const SNUG = `${BESIDE} { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }`;
 function defaults(id: string, kinds: Type[]): Demo[] {
 	const file = `${APP}/habitats/${id}.defaults.json`;
 	if (!existsSync(file)) return [];
@@ -507,10 +509,8 @@ function defaults(id: string, kinds: Type[]): Demo[] {
 			fixture: host.fixture,
 			container: entry.container ?? BESIDE,
 			...(entry.trim ? { trim: entry.trim } : {}),
-			// A kind shown on its own is a small piece of its bar, so its two themes fit side by side.
-			...((entry.around ?? (rest.length === 0 ? ALONE : 0)) > 0
-				? { around: entry.around ?? ALONE }
-				: {}),
+			...(entry.around ? { around: entry.around } : {}),
+			...((entry.style ?? (rest.length === 0 ? SNUG : "")) ? { style: entry.style ?? SNUG } : {}),
 			...(grafts.length > 0 ? { grafts } : {}),
 			types: true,
 			items,

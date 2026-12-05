@@ -169,6 +169,12 @@ export interface Demo {
 	 * long bar and only the surroundings of one button are wanted.
 	 */
 	around?: number;
+	/**
+	 * Layout for the sample's own container, as CSS: its width, or what of it is left out. It
+	 * makes a neat small sample of a kind (a button row on one line, a dialog's top corner) and
+	 * never styles the button itself.
+	 */
+	style?: string;
 	/** True when its items are the page's generic kinds (types), not places. */
 	types?: boolean;
 	items: Item[];

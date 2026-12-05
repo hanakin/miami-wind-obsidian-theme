@@ -327,6 +327,7 @@ export function frameHandler(
 				container: found.container,
 				trim: found.trim,
 				around: found.around,
+				style: found.style,
 				items: found.items.map(({ place, ...how }) => ({ id: place, ...how })),
 				grafts: (found.grafts ?? []).flatMap((g): Scene["grafts"] => {
 					// A piece the inventory writes out itself, where no capture shows that kind.

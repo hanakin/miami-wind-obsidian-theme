@@ -826,7 +826,10 @@ function demoBlock(page: PageData, demo: DemoData): HTMLElement {
 	return h(
 		"div",
 		// One generic kind on its own is shown small: its name over its two strips.
-		{ class: alone(demo) ? "demo small" : "demo", "data-what": what },
+		{
+			class: alone(demo) ? "demo small" : demo.types ? "demo kinds-row" : "demo",
+			"data-what": what,
+		},
 		h("div", { class: "stages" }, stage("left"), stage("right")),
 		h(
 			"ul",

@@ -388,7 +388,7 @@ main h3 {
 .kinds {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-	gap: 10px 32px;
+	gap: 6px 32px;
 	margin: 0 0 12px;
 }
 
@@ -398,20 +398,41 @@ main h3 {
 	margin: 0;
 }
 
-.demo.small .items {
-	order: -1;
-	grid-template-rows: auto;
-	grid-auto-columns: minmax(0, 1fr);
+/* In Defaults a name and its Copy stand together, right by the example: no long list. */
+.demo.small .items,
+.demo.kinds-row .items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 20px;
 	width: 100%;
 	margin: 0;
 }
 
-.demo.small .item {
+.demo.small .items {
+	order: -1;
+}
+
+.demo.kinds-row {
+	gap: 6px;
+	margin-bottom: 20px;
+}
+
+.demo.small .item,
+.demo.kinds-row .item {
+	grid-template-columns: auto auto;
 	padding-left: 0;
+}
+
+.demo.kinds-row .item {
+	padding-left: 8px;
 }
 
 .demo.small .stage {
 	padding: 8px;
+}
+
+.demo.small .stages {
+	gap: 8px 12px;
 }
 
 .demo.small .stage-name {
