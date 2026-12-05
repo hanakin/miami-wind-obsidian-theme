@@ -16,6 +16,11 @@ it("reads every component page on disk without a problem", () => {
 		}
 		// Every row is a place of its own.
 		expect(new Set(page.places.map((p) => p.id)).size).toBe(page.places.length);
+		// Every demo's places are places of the page, and none is in two demos.
+		const ids = new Set(page.places.map((p) => p.id));
+		const shownIn = (page.demos ?? []).flatMap((d) => d.items.map((i) => i.place));
+		for (const place of shownIn) expect(ids.has(place), place).toBe(true);
+		expect(new Set(shownIn).size).toBe(shownIn.length);
 	}
 });
 

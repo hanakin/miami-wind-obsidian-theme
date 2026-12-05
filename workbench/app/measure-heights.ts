@@ -1,12 +1,12 @@
-// Measures the height every row of the workbench's pages needs, and writes it down
-// (heights/<page>.json), so that rows keep that height from the start and nothing moves while
-// their elements are drawn.
+// Measures the size every demo of the workbench's pages needs, and writes it down
+// (heights/<page>.json), so that demos keep that room from the start and nothing moves while
+// they are drawn.
 //
 //   bun run workbench:heights [address of a running workbench]
 //
-// Every row is drawn under default Obsidian, the released theme and the current build, and the
-// most any of them needs is kept. Run it again when the pages or the captures change; a row
-// whose element later needs more still grows, without moving what is under the pointer.
+// Every demo is drawn under default Obsidian, the released theme and the current build, and the
+// most any of them needs is kept. Run it again when the pages or the captures change; a demo
+// that later needs more still grows, without moving what is under the pointer.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import type { ViewerData } from "./types.ts";
@@ -17,7 +17,7 @@ const SIDES = [
 	{ left: { kind: "build" }, right: { kind: "build" } },
 ];
 const browser = await chromium.launch();
-const need = new Map<string, Map<string, number>>();
+const need = new Map<string, Map<string, [number, number]>>();
 for (const sides of SIDES) {
 	const context = await browser.newContext({ viewport: { width: 2560, height: 1200 } });
 	await context.addInitScript((chosen) => {
@@ -29,8 +29,8 @@ for (const sides of SIDES) {
 	for (const { id } of data.pages) {
 		await page.goto(`${address}/#${id}`);
 		await page.reload();
-		await page.waitForSelector(".row[data-what]");
-		const found = need.get(id) ?? new Map<string, number>();
+		await page.waitForSelector(".demo[data-what]");
+		const found = need.get(id) ?? new Map<string, [number, number]>();
 		need.set(id, found);
 		// To the very bottom: the page gets longer as rows turn out to need more, so its length is
 		// asked again at every step.
@@ -49,12 +49,20 @@ for (const sides of SIDES) {
 				null,
 				{ timeout: 120_000 },
 			);
-			const rows = await page.evaluate(() =>
-				[...document.querySelectorAll<HTMLElement>(".row[data-need]")].map(
-					(r) => [r.dataset.what ?? "", Number(r.dataset.need)] as [string, number],
+			const sizes = await page.evaluate(() =>
+				[...document.querySelectorAll<HTMLElement>(".cell[data-drawn-w]")].map(
+					(c) =>
+						[c.dataset.what ?? "", Number(c.dataset.drawnW), Number(c.dataset.drawnH)] as [
+							string,
+							number,
+							number,
+						],
 				),
 			);
-			for (const [what, height] of rows) found.set(what, Math.max(found.get(what) ?? 0, height));
+			for (const [what, w, h] of sizes) {
+				const [oldW, oldH] = found.get(what) ?? [0, 0];
+				found.set(what, [Math.max(oldW, w), Math.max(oldH, h)]);
+			}
 		}
 	}
 	await context.close();
@@ -62,13 +70,10 @@ for (const sides of SIDES) {
 await browser.close();
 mkdirSync(`${import.meta.dirname}/heights`, { recursive: true });
 for (const [id, found] of need) {
-	// Only rows taller than the plain row are written down.
-	const tall = [...found]
-		.filter(([, height]) => height > 46)
-		.sort(([a], [b]) => a.localeCompare(b));
+	const sizes = [...found].sort(([a], [b]) => a.localeCompare(b));
 	writeFileSync(
 		`${import.meta.dirname}/heights/${id}.json`,
-		`${JSON.stringify(Object.fromEntries(tall), null, "\t")}\n`,
+		`${JSON.stringify(Object.fromEntries(sizes), null, "\t")}\n`,
 	);
-	console.log(`${id}: ${found.size} rows measured, ${tall.length} need more than the plain row.`);
+	console.log(`${id}: ${found.size} demos measured.`);
 }

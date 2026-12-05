@@ -29,7 +29,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readCaptures, readRebuilt } from "./captures.ts";
-import type { Also, Page, Place, State, Type, Where } from "./pages.ts";
+import type { Also, Demo, Graft, Page, Place, State, Type, Where } from "./pages.ts";
 import { readIndex, readNoPicture, shots, WHERE_FOLDER } from "./where.ts";
 
 const args = process.argv.slice(2);
@@ -368,12 +368,98 @@ function places(c: Component): Place[] {
 	return all.toSorted((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0));
 }
 
+/**
+ * The parts of Obsidian a page shows whole (habitats/<page>.json): which container each part is,
+ * and, where the captures of its places differ, which capture each demo of it is drawn from. A
+ * part's places go to the demo drawn from their own capture; a place whose capture has no demo
+ * gets one, with the part's container.
+ */
+interface Habitat {
+	area: string;
+	subarea?: string;
+	container: string;
+	trim?: string;
+	demos?: {
+		fixture: string;
+		container?: string;
+		trim?: string;
+		grafts?: Graft[];
+		/** Captures whose places are in this demo too, found by their selector. */
+		also?: string[];
+	}[];
+}
+function demos(id: string, all: Place[]): Demo[] {
+	const file = `${APP}/habitats/${id}.json`;
+	if (!existsSync(file)) return [];
+	const out: Demo[] = [];
+	for (const part of JSON.parse(readFileSync(file, "utf8")) as Habitat[]) {
+		const here = all.filter(
+			(p) => p.area === part.area && (p.subarea ?? "") === (part.subarea ?? ""),
+		);
+		const at = `${part.area}${part.subarea ? ` > ${part.subarea}` : ""}`;
+		if (here.length === 0)
+			wrong.push(`habitats/${id}.json: "${at}" has no places in the inventory.`);
+		const listed = part.demos ?? [];
+		const covered = new Set(
+			listed.flatMap((d) => [
+				d.fixture,
+				...(d.also ?? []),
+				...(d.grafts ?? []).map((g) => g.fixture),
+			]),
+		);
+		// A place whose capture no demo names gets a demo of its own capture.
+		const own = [...new Set(here.map((p) => p.fixture ?? ""))].filter((f) => f && !covered.has(f));
+		for (const d of [
+			...listed,
+			...own.map((fixture) => ({ fixture }) as NonNullable<Habitat["demos"]>[number]),
+		]) {
+			const items = here.flatMap((p): Demo["items"] => {
+				const found = {
+					place: p.id,
+					pick: p.pick ?? p.selector,
+					...(p.match ? { match: p.match } : {}),
+				};
+				if (p.fixture === d.fixture) return [found];
+				const graft = (d.grafts ?? []).findIndex((g) => g.fixture === p.fixture);
+				if (graft >= 0) return [{ ...found, graft }];
+				if (d.also?.includes(p.fixture ?? ""))
+					return [{ place: p.id, pick: p.selector, first: true }];
+				return [];
+			});
+			if (items.length === 0) {
+				wrong.push(`habitats/${id}.json: "${at}", the demo from ${d.fixture} has no places.`);
+				continue;
+			}
+			const slug = at
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "");
+			out.push({
+				id: `${slug}-${out.filter((o) => o.id.startsWith(`${slug}-`)).length + 1}`,
+				area: part.area,
+				...(part.subarea ? { subarea: part.subarea } : {}),
+				fixture: d.fixture,
+				container: d.container ?? part.container,
+				...((d.trim ?? part.trim) ? { trim: d.trim ?? part.trim } : {}),
+				...(d.grafts ? { grafts: d.grafts } : {}),
+				items,
+			});
+		}
+		for (const p of here) {
+			if (!p.fixture) wrong.push(`${p.id}: it is in "${at}" but no capture shows it.`);
+		}
+	}
+	return out;
+}
+
 const written: [file: string, page: Page][] = [];
 for (const p of pages) {
 	const components = p.components.flatMap((id) => byId.get(id) ?? []);
 	if (components.length === 0) continue;
 	// The page's title is the inventory's: the name its components share, or the one component's.
 	const title = components[0]?.group ?? components[0]?.name ?? p.id;
+	const all = components.flatMap(places);
+	const shown = demos(p.id, all);
 	written.push([
 		`${APP}/pages/${p.id}.json`,
 		{
@@ -381,7 +467,8 @@ for (const p of pages) {
 			title,
 			section: p.section,
 			types: components.flatMap(types),
-			places: components.flatMap(places),
+			places: all,
+			...(shown.length > 0 ? { demos: shown } : {}),
 		},
 	]);
 }

@@ -335,6 +335,170 @@ const live = (pick: string | null, page: string, match: number, markup: string |
 	document.addEventListener("load", again, true);
 	addEventListener("load", again);`;
 
+/** What a demo's picture is told: its container, its places, and the pieces brought into it. */
+export interface Scene {
+	container: string;
+	/** Repeated things to take out when they hold none of the demo's places. */
+	trim?: string;
+	items: { id: string; pick: string; match?: number; graft?: number; first?: boolean }[];
+	/** Pieces of other captures: their markup (already made safe), read as XML when `xml`. */
+	grafts: { html: string; xml: boolean; take: string; into: string }[];
+}
+
+/**
+ * Runs after the replay, in a demo's picture: a whole part of Obsidian (a tab bar, a dialog, a
+ * sidebar), live. Nothing is hidden: the window is drawn as it was captured and the workbench
+ * shows the part of it the container takes up, so the container sits on its real background.
+ * Pointing, pressing and the keyboard work as in Obsidian.
+ *
+ * It tells the workbench where the container is and where each of its places is, and which place
+ * the pointer is on. It takes the workbench's word on a place to show as pointed at (one that is
+ * only there while its row is pointed at), and on a new stylesheet after a theme edit.
+ */
+const scene = (o: Scene, page: string) => `
+	const PAGE = ${asData(page)};
+	const SCENE = ${asData(o)};
+	const tell = (message) => {
+		document.documentElement.dataset.mw = JSON.stringify(message);
+		if (parent !== window) parent.postMessage(message, PAGE);
+	};
+	// The picture starts at rest: a capture taken while pointed at carries that state's marks.
+	const rest = (root) => {
+		for (const e of root.querySelectorAll("[data-capture-state]")) e.removeAttribute("data-capture-state");
+	};
+	rest(document);
+	const mark = (el, id) => el?.setAttribute("data-mw-item", ((el.getAttribute("data-mw-item") ?? "") + " " + id).trim());
+	// Pieces of other captures are found there, with their places, and put where they belong.
+	SCENE.grafts.forEach((graft, at) => {
+		const other = new DOMParser().parseFromString(graft.html, graft.xml ? "application/xhtml+xml" : "text/html");
+		for (const item of SCENE.items) {
+			if (item.graft === at) mark(other.querySelectorAll(item.pick)[item.match ?? 0], item.id);
+		}
+		const piece = other.querySelector(graft.take);
+		const into = document.querySelector(graft.into);
+		if (!piece || !into) return;
+		rest(piece);
+		// The capture kept a tab's title as its label and left the title's own text out: it is
+		// put back, so the tab reads as it did.
+		for (const title of piece.querySelectorAll("[data-capture-placeholder][class$='-title']")) {
+			if (title.textContent || !piece.getAttribute("aria-label")) continue;
+			title.textContent = piece.getAttribute("aria-label");
+			title.removeAttribute("data-capture-placeholder");
+		}
+		into.append(document.importNode(piece, true));
+	});
+	for (const item of SCENE.items) {
+		if (item.graft === undefined && !item.first) mark(document.querySelectorAll(item.pick)[item.match ?? 0], item.id);
+	}
+	const seen = (e) => e.getClientRects().length > 0;
+	// A place whose own capture is another one: the first thing its selector matches.
+	for (const item of SCENE.items) {
+		if (item.first) mark([...document.querySelectorAll(item.pick)].find((e) => seen(e) && !e.hasAttribute("data-mw-item")), item.id);
+	}
+	// The demo is kept small: of the repeated things named to trim (rows of a Settings page),
+	// those that hold none of its places are taken out.
+	if (SCENE.trim) {
+		for (const e of document.querySelectorAll(SCENE.trim)) {
+			if (!e.matches("[data-mw-item]") && !e.querySelector("[data-mw-item]")) e.remove();
+		}
+	}
+	// The container: one element, or several whose common box is shown.
+	const boxes = [...document.querySelectorAll(SCENE.container)].filter(seen);
+	const box = boxes[0];
+	if (!box) return tell({ mwRect: null });
+	const ground = getComputedStyle(document.body).getPropertyValue("--background-primary").trim();
+	if (ground) document.documentElement.style.setProperty("background", ground, "important");
+	// Whatever is still moving is taken to where it lands before it is measured.
+	const settle = () => {
+		for (const moving of document.getAnimations()) {
+			try {
+				moving.finish();
+			} catch {}
+		}
+	};
+	// How far the container's shadow and outline reach beyond its box.
+	const reach = () => {
+		const style = getComputedStyle(box);
+		let far = 0;
+		for (const shadow of style.boxShadow.split(/,(?![^(]*\\))/)) {
+			if (/inset|none/.test(shadow)) continue;
+			const n = shadow.replace(/rgba?\\([^)]*\\)|#\\w+/g, "").match(/-?[\\d.]+px/g)?.map(parseFloat) ?? [];
+			const [x = 0, y = 0, blur = 0, spread = 0] = n;
+			far = Math.max(far, Math.max(Math.abs(x), Math.abs(y)) + blur + spread);
+		}
+		return Math.min(48, Math.ceil(far));
+	};
+	const rect = (e) => {
+		const r = e.getBoundingClientRect();
+		return [r.left, r.top, r.width, r.height];
+	};
+	const around = () => {
+		const all = boxes.filter(seen).map((e) => e.getBoundingClientRect());
+		const [l, t] = [Math.min(...all.map((r) => r.left)), Math.min(...all.map((r) => r.top))];
+		return [l, t, Math.max(...all.map((r) => r.right)) - l, Math.max(...all.map((r) => r.bottom)) - t];
+	};
+	let told = "";
+	const report = () => {
+		settle();
+		const items = {};
+		for (const e of document.querySelectorAll("[data-mw-item]")) {
+			if (!seen(e)) continue;
+			for (const id of e.getAttribute("data-mw-item").split(" ")) items[id] = rect(e);
+		}
+		const message = { mwRect: around(), mwReach: reach(), mwGround: ground, mwItems: items };
+		// Said again only when something has changed.
+		if (JSON.stringify(message) === told) return;
+		told = JSON.stringify(message);
+		tell(message);
+	};
+	// Which place the pointer is on.
+	let over = null;
+	const point = (id) => {
+		if (id === over) return;
+		over = id;
+		if (parent !== window) parent.postMessage({ mwOver: id }, PAGE);
+	};
+	document.addEventListener("pointerover", (e) => point(e.target.closest?.("[data-mw-item]")?.getAttribute("data-mw-item").split(" ")[0] ?? null));
+	document.documentElement.addEventListener("pointerleave", () => point(null));
+	addEventListener("message", (e) => {
+		if (e.source !== parent || e.origin !== PAGE || !e.data) return;
+		// After a theme edit: the same picture, with the new stylesheet in place of the old.
+		if (Array.isArray(e.data.mwSheet)) {
+			const links = [...document.querySelectorAll("link[data-replay]")];
+			if (links.length !== e.data.mwSheet.length) return tell({ mwRect: null });
+			const changed = links.filter((link, i) => link.getAttribute("href") !== e.data.mwSheet[i]);
+			told = "";
+			if (changed.length === 0) return report();
+			let waiting = changed.length;
+			for (const link of changed) {
+				const next = link.cloneNode();
+				next.href = e.data.mwSheet[links.indexOf(link)];
+				next.addEventListener("load", () => {
+					link.remove();
+					if (--waiting === 0) report();
+				});
+				next.addEventListener("error", () => tell({ mwRect: null }));
+				link.after(next);
+			}
+			return;
+		}
+		// A place pointed at in the workbench's list is shown as when its row is pointed at, so a
+		// button that is only there then can be seen.
+		if ("mwShow" in e.data) {
+			rest(document);
+			const shown = typeof e.data.mwShow === "string" ? document.querySelector('[data-mw-item~="' + CSS.escape(e.data.mwShow) + '"]') : null;
+			for (let a = shown; a; a = a.parentElement) a.setAttribute("data-capture-state", "hover");
+			report();
+		}
+	});
+	report();
+	// Said again when the container or anything in it changes size or place.
+	const watch = new ResizeObserver(report);
+	for (let a = box; a; a = a.parentElement) watch.observe(a);
+	for (const done of ["transitionend", "animationend", "scroll"]) document.addEventListener(done, report, true);
+	document.fonts.addEventListener("loadingdone", report);
+	document.addEventListener("load", report, true);`;
+
 /**
  * The frame's document: an empty page with the stylesheet, and one script that installs
  * capture's page helpers, runs the shared replay on the fixture, then makes the picture live
@@ -351,6 +515,8 @@ export function frameDocument(o: {
 	match?: number;
 	/** Markup to draw in place of the picked element (pages.ts, Shown.markup). */
 	markup?: string;
+	/** A demo: a whole container and its places, in place of one picked element. */
+	scene?: Scene;
 	nonce: string;
 	quirks: boolean;
 }): string {
@@ -374,7 +540,7 @@ addEventListener("load", async () => {
 	}
 	delete document.elementsFromPoint;
 	await document.fonts.ready;
-	${live(o.pick, o.page, o.match ?? 0, o.markup ? sanitize(o.markup) : null)}
+	${o.scene ? scene(o.scene, o.page) : live(o.pick, o.page, o.match ?? 0, o.markup ? sanitize(o.markup) : null)}
 });`;
 	return `${o.quirks ? "" : "<!doctype html>"}<html><head><meta charset="utf-8">${o.stylesheets.map((href) => `<link data-replay rel="stylesheet" href="${href}">`).join("")}<script nonce="${o.nonce}">${inScript(script)}</script></head><body></body></html>`;
 }

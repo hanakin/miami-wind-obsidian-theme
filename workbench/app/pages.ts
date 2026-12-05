@@ -105,6 +105,61 @@ export interface Place extends Shown {
 	where: Where;
 }
 
+/**
+ * A piece of another capture brought into a demo: the pinned tab of one capture, put among the
+ * tabs of another, so one tab bar shows every kind of tab. Real markup, moved, never written.
+ */
+export interface Graft {
+	/** The capture the piece comes from. */
+	fixture: string;
+	/** The piece, in that capture. */
+	take: string;
+	/** What it is put at the end of, in the demo's own capture. */
+	into: string;
+}
+
+/** One of a demo's places, and how its element is found in the demo. */
+export interface Item {
+	/** The place's id: "button/dialog-cancel". */
+	place: string;
+	/** The element's selector, and which match of it, counted from 0. */
+	pick: string;
+	match?: number;
+	/** Found in this graft (counted from 0) before it is brought in, not in the demo's capture. */
+	graft?: number;
+	/**
+	 * True for a place whose own capture is another one: here it is whatever its selector
+	 * matches first inside the demo's container.
+	 */
+	first?: boolean;
+}
+
+/**
+ * A part of Obsidian shown whole and live: the tab bar with its tabs, a dialog, a sidebar. Its
+ * places are the buttons in it. A part may have more than one demo, when some of its buttons
+ * only exist in another state (a "Relaunch" button that shows after a setting was changed).
+ */
+export interface Demo {
+	id: string;
+	/** The part of Obsidian, and the part of that part: the headings it is listed under. */
+	area: string;
+	subarea?: string;
+	/** The capture it is drawn from. */
+	fixture: string;
+	/**
+	 * What is shown, in that capture: the element's own bar or row. Where it matches several
+	 * things (two rows of a Settings page), their common box is shown.
+	 */
+	container: string;
+	/**
+	 * Repeated things (the rows of a Settings page) to take out of the demo when they hold none
+	 * of its places, so it stays small.
+	 */
+	trim?: string;
+	grafts?: Graft[];
+	items: Item[];
+}
+
 export interface Page {
 	id: string;
 	title: string;
@@ -112,11 +167,20 @@ export interface Page {
 	section: string;
 	types: Type[];
 	places: Place[];
+	/** The parts of Obsidian shown whole, each with the places in it. */
+	demos?: Demo[];
+}
+
+/** The demo a picture's address names on a page: ["demo", "top-bar-tab-bar-1"]. */
+export function demo(pages: Page[], page: string, id: string): Demo | undefined {
+	return pages.find((p) => p.id === page)?.demos?.find((d) => d.id === id);
 }
 
 /** What a picture's address names on a page: ["type", "button.cta"] or ["place", "button/x"]. */
 export function shown(pages: Page[], page: string, kind: string, id: string): Shown | undefined {
 	const found = pages.find((p) => p.id === page);
+	// A demo is drawn from one capture too, which is all that is asked of it here.
+	if (kind === "demo") return found?.demos?.find((d) => d.id === id);
 	if (kind === "type") return found?.types.find((t) => t.id === id);
 	if (kind === "place") return found?.places.find((p) => p.id === id);
 	return undefined;
@@ -177,6 +241,25 @@ export function problem(page: unknown, fixtures: Set<string>): string | undefine
 		}
 		const bad = drawn(at, x);
 		if (bad) return bad;
+	}
+	for (const d of p.demos ?? []) {
+		const at = `${p.id}, demo ${d?.id}`;
+		if (!text(d?.id) || !/^[a-z0-9-]+$/.test(d.id) || !text(d.area) || !text(d.container)) {
+			return `${at}: needs an id, the part of Obsidian it shows and its container`;
+		}
+		for (const capture of [d.fixture, ...(d.grafts ?? []).map((g) => g?.fixture)]) {
+			if (!text(capture) || !fixtures.has(capture))
+				return `${at}: there is no capture "${capture}"`;
+		}
+		for (const g of d.grafts ?? []) {
+			if (!text(g.take) || !text(g.into))
+				return `${at}: a graft needs what to take and where to put it`;
+		}
+		if (!Array.isArray(d.items) || d.items.length === 0) return `${at}: has no places`;
+		for (const item of d.items) {
+			if (!ids.has(item?.place) || !text(item.pick))
+				return `${at}: "${item?.place}" is not a place with a selector`;
+		}
 	}
 	return undefined;
 }

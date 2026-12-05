@@ -104677,5 +104677,429 @@
 				]
 			}
 		}
+	],
+	"demos": [
+		{
+			"id": "top-bar-tab-bar-1",
+			"area": "Top bar",
+			"subarea": "Tab bar",
+			"fixture": "chrome.root-split",
+			"container": ".mod-root .workspace-tab-header-container",
+			"grafts": [
+				{
+					"fixture": "qc.tab.pinned",
+					"take": ".mod-root .workspace-tab-header:has(.mod-pinned)",
+					"into": ".mod-root .workspace-tab-header-container-inner"
+				},
+				{
+					"fixture": "qc.tab.linked",
+					"take": ".mod-root .workspace-tab-header:has(.mod-linked)",
+					"into": ".mod-root .workspace-tab-header-container-inner"
+				}
+			],
+			"items": [
+				{
+					"place": "button/new-tab-icon-tab-bar",
+					"pick": "body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon"
+				},
+				{
+					"place": "button/tab-list-arrow-tab-bar",
+					"pick": "body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon"
+				},
+				{
+					"place": "button/right-sidebar-toggle-tab-bar",
+					"pick": "body:not(.is-mobile) .mod-secondary .clickable-icon"
+				},
+				{
+					"place": "button/tab-on-every-open-tab-tab-bar",
+					"pick": "body:not(.is-mobile, .is-popout-window, .starter) .workspace-split.mod-root .workspace-tab-header",
+					"first": true
+				},
+				{
+					"place": "button/close-x-on-every-tab-tab-bar",
+					"pick": "body:not(.is-mobile, .is-popout-window, .starter) .workspace-tab-header-inner .workspace-tab-header-inner-close-button",
+					"match": 2
+				},
+				{
+					"place": "button/unpin-icon-on-every-pinned-tab-tab-bar",
+					"pick": ".workspace-tab-header-status-icon.mod-pinned",
+					"graft": 0
+				},
+				{
+					"place": "button/unlink-icon-on-every-linked-tab-tab-bar",
+					"pick": ".workspace-tab-header-status-icon.mod-linked",
+					"graft": 1
+				}
+			]
+		},
+		{
+			"id": "top-bar-tab-bar-2",
+			"area": "Top bar",
+			"subarea": "Tab bar",
+			"fixture": "command.app:toggle-ribbon",
+			"container": ".mod-left-split .workspace-tab-header-container",
+			"items": [
+				{
+					"place": "button/left-sidebar-toggle-tab-bar",
+					"pick": ".mod-primary-split .sidebar-toggle-button .clickable-icon"
+				}
+			]
+		},
+		{
+			"id": "top-bar-window-buttons-1",
+			"area": "Top bar",
+			"subarea": "Window buttons",
+			"fixture": "chrome.titlebar",
+			"container": ".titlebar-button-container.mod-right",
+			"items": [
+				{
+					"place": "button/minimize-icon-top-bar-window-buttons",
+					"pick": "body:not(.is-popout-window, .starter) .titlebar-button.mod-minimize"
+				},
+				{
+					"place": "button/maximize-icon-top-bar-window-buttons",
+					"pick": "body:not(.is-popout-window, .starter) .titlebar-button.mod-maximize"
+				},
+				{
+					"place": "button/close-window-x-top-bar-window-buttons",
+					"pick": "body:not(.is-popout-window, .starter) .titlebar-button.mod-close"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-vault-profile-bar-1",
+			"area": "Left sidebar",
+			"subarea": "Vault profile bar",
+			"fixture": "chrome.left-split",
+			"container": ".workspace-sidedock-vault-profile",
+			"items": [
+				{
+					"place": "button/help-icon-vault-profile-bar",
+					"pick": ".workspace-drawer-vault-actions .clickable-icon:where(:nth-child(1))"
+				},
+				{
+					"place": "button/settings-gear-vault-profile-bar",
+					"pick": ".workspace-drawer-vault-actions .clickable-icon + .clickable-icon"
+				},
+				{
+					"place": "button/vault-name-vault-profile-bar",
+					"pick": ".workspace-drawer-vault-switcher"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-files-1",
+			"area": "Left sidebar",
+			"subarea": "Files",
+			"fixture": "chrome.file-explorer",
+			"container": ".mod-left-split .nav-header, .mod-left-split .nav-folder:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/new-note-icon-files-pane",
+					"pick": ".workspace-tab-container .clickable-icon[aria-label='New note']"
+				},
+				{
+					"place": "button/new-folder-icon-files-pane",
+					"pick": ".workspace-tab-container .clickable-icon[aria-label='New folder']"
+				},
+				{
+					"place": "button/change-sort-order-icon-files-pane",
+					"pick": ".mod-primary-split .clickable-icon[aria-label='Change sort order']"
+				},
+				{
+					"place": "button/auto-reveal-current-file-icon-files-pane",
+					"pick": ".workspace-tab-container .clickable-icon[aria-label='Auto-reveal current file']"
+				},
+				{
+					"place": "button/collapse-all-or-expand-all-icon-files-pane",
+					"pick": ".workspace-tab-container .nav-action-button:where(:nth-child(5))"
+				},
+				{
+					"place": "button/fold-arrow-on-every-folder-files-pane",
+					"pick": ".workspace-tab-container .nav-folder-title .tree-item-icon"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-tab-icons-1",
+			"area": "Left sidebar",
+			"subarea": "Tab icons",
+			"fixture": "chrome.left-split",
+			"container": ".mod-left-split .workspace-tab-header-container",
+			"items": [
+				{
+					"place": "button/files-tab-icon-left-sidebar-tab-icons",
+					"pick": ".workspace-split.mod-left-split .workspace-tab-header-container-inner .workspace-tab-header[data-type='file-explorer']"
+				},
+				{
+					"place": "button/search-tab-icon-left-sidebar-tab-icons",
+					"pick": ".workspace-split.mod-left-split .workspace-tab-header[data-type='search']"
+				},
+				{
+					"place": "button/bookmarks-tab-icon-left-sidebar-tab-icons",
+					"pick": ".workspace-split.mod-left-split .workspace-tab-header[data-type='bookmarks']"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-search-1",
+			"area": "Left sidebar",
+			"subarea": "Search",
+			"fixture": "sidebar.search-results",
+			"container": ".search-row, .search-results-info, .search-result:has([data-mw-item]), .suggestion-container",
+			"items": [
+				{
+					"place": "button/match-case-icon-search-pane",
+					"pick": ".search-row .input-right-decorator"
+				},
+				{
+					"place": "button/search-settings-icon-search-pane",
+					"pick": ".search-row .clickable-icon:not(.input-right-decorator)"
+				},
+				{
+					"place": "button/result-count-and-options-button-search-pane",
+					"pick": ".search-results-result-count"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-search-2",
+			"area": "Left sidebar",
+			"subarea": "Search",
+			"fixture": "extra.search-explain",
+			"container": ".search-row, .search-results-info, .search-result:has([data-mw-item]), .suggestion-container",
+			"items": [
+				{
+					"place": "button/clear-x-search-field-search-pane",
+					"pick": ".search-row .search-input-clear-button"
+				},
+				{
+					"place": "button/fold-arrow-on-every-result-search-pane",
+					"pick": ".mod-global-search .tree-item-icon"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-search-3",
+			"area": "Left sidebar",
+			"subarea": "Search",
+			"fixture": "extra.search-suggest",
+			"container": ".search-row, .search-results-info, .search-result:has([data-mw-item]), .suggestion-container",
+			"items": [
+				{
+					"place": "button/read-more-icon-search-suggestions",
+					"pick": ".list-item-part.search-suggest-icon"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-search-4",
+			"area": "Left sidebar",
+			"subarea": "Search",
+			"fixture": "buttons.more-context.search",
+			"container": ".search-row, .search-results-info, .search-result:has([data-mw-item]), .suggestion-container",
+			"items": [
+				{
+					"place": "button/show-more-context-above-on-every-result-search-pane",
+					"pick": "[data-capture-place~=\"show-more-context-above-on-every-result-search-pane\"]"
+				},
+				{
+					"place": "button/show-more-context-below-on-every-result-search-pane",
+					"pick": "[data-capture-place~=\"show-more-context-below-on-every-result-search-pane\"]"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-bookmarks-1",
+			"area": "Left sidebar",
+			"subarea": "Bookmarks",
+			"fixture": "sidebar.bookmarks",
+			"container": ".mod-left-split .nav-header, .search-input-container:has([data-mw-item]), .tree-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/bookmark-the-active-tab-icon-bookmarks-pane",
+					"pick": ".nav-buttons-container .clickable-icon[aria-label='Bookmark the active tab...']"
+				},
+				{
+					"place": "button/new-group-icon-bookmarks-pane",
+					"pick": ".nav-buttons-container .clickable-icon[aria-label='New group']"
+				},
+				{
+					"place": "button/collapse-all-or-expand-all-icon-bookmarks-pane",
+					"pick": "[data-type='bookmarks'] .clickable-icon[aria-label='Collapse all']"
+				},
+				{
+					"place": "button/show-search-filter-icon-bookmarks-pane",
+					"pick": "[data-type='bookmarks'] .clickable-icon[aria-label='Show search filter']"
+				},
+				{
+					"place": "button/fold-arrow-on-every-group-bookmarks-pane",
+					"pick": ".bookmark .collapse-icon"
+				}
+			]
+		},
+		{
+			"id": "left-sidebar-bookmarks-2",
+			"area": "Left sidebar",
+			"subarea": "Bookmarks",
+			"fixture": "buttons.pane-clear.bookmarks",
+			"container": ".mod-left-split .nav-header, .search-input-container:has([data-mw-item]), .tree-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/clear-x-search-field-bookmarks-pane",
+					"pick": "[data-capture-place~=\"clear-x-search-field-bookmarks-pane\"]"
+				}
+			]
+		},
+		{
+			"id": "dialogs-delete-file-1",
+			"area": "Dialogs",
+			"subarea": "Delete file",
+			"fixture": "buttons.dialog.delete-file",
+			"container": ".modal",
+			"items": [
+				{
+					"place": "button/cancel-button-delete-file-dialog",
+					"pick": "[data-capture-place~=\"cancel-button-delete-file-dialog\"]"
+				},
+				{
+					"place": "button/delete-button-delete-file-dialog",
+					"pick": "[data-capture-place~=\"delete-button-delete-file-dialog\"]"
+				},
+				{
+					"place": "button/close-x-delete-file-dialog",
+					"pick": "[data-capture-place~=\"close-x-delete-file-dialog\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-1",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "settings.about",
+			"container": ".vertical-tab-content .setting-group",
+			"trim": ".setting-item, .setting-group",
+			"items": [
+				{
+					"place": "button/check-for-updates-button-settings-general",
+					"pick": ".setting-group:where(:first-child) .setting-item:where(:nth-last-child(6)) button:not(.mod-cta):where(:nth-child(1))"
+				},
+				{
+					"place": "button/download-button-settings-general",
+					"pick": ".setting-items:where(:nth-child(2)) .setting-item:where(:nth-last-child(5)) button:where(:nth-child(1))"
+				},
+				{
+					"place": "button/open-button-settings-general",
+					"pick": ".setting-items:where(:nth-child(2)) .setting-item:where(:nth-child(6)) button:where(:nth-child(1))"
+				},
+				{
+					"place": "button/log-in-button-settings-general",
+					"pick": "body:not(.is-mobile) .vertical-tabs-container button:not(.mod-cta):not(.mod-destructive)",
+					"match": 3
+				},
+				{
+					"place": "button/sign-up-button-settings-general",
+					"pick": "body:not(.is-mobile) .setting-item:where(:nth-last-child(3)) button:not(.mod-cta):not(.mod-destructive):where(:nth-child(2))"
+				},
+				{
+					"place": "button/activate-button-settings-general",
+					"pick": "body:not(.is-mobile) .setting-item:where(:nth-child(3)) button:not(.mod-cta):where(:nth-last-child(2))"
+				},
+				{
+					"place": "button/purchase-button-commercial-license-row-settings-general",
+					"pick": "body:not(.is-mobile) .setting-item:where(:nth-child(3)) button:not(.mod-cta):where(:nth-child(2))"
+				},
+				{
+					"place": "button/check-now-icon-settings-general",
+					"pick": "body:not(.is-mobile) .setting-item-control .clickable-icon[aria-label='Check now']"
+				}
+			]
+		},
+		{
+			"id": "settings-general-2",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "buttons.settings.language",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/relaunch-button-language-row-settings-general",
+					"pick": "[data-capture-place~=\"relaunch-button-language-row-settings-general\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-3",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "buttons.settings.hardware",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/relaunch-button-hardware-acceleration-row-settings-general",
+					"pick": "[data-capture-place~=\"relaunch-button-hardware-acceleration-row-settings-general\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-4",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "buttons.settings.version-relaunch",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/relaunch-button-version-row-settings-general",
+					"pick": "[data-capture-place~=\"relaunch-button-version-row-settings-general\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-5",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "rebuilt.settings-general-s1",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/manage-button-settings-general",
+					"pick": "[data-capture-place~=\"manage-button-settings-general\"]"
+				},
+				{
+					"place": "button/log-out-button-settings-general",
+					"pick": "[data-capture-place~=\"log-out-button-settings-general\"]"
+				},
+				{
+					"place": "button/upgrade-button-settings-general",
+					"pick": "[data-capture-place~=\"upgrade-button-settings-general\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-6",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "rebuilt.settings-general-s2",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/purchase-button-catalyst-license-row-settings-general",
+					"pick": "[data-capture-place~=\"purchase-button-catalyst-license-row-settings-general\"]"
+				}
+			]
+		},
+		{
+			"id": "settings-general-7",
+			"area": "Settings",
+			"subarea": "General",
+			"fixture": "rebuilt.settings-general-s3",
+			"container": ".setting-item:has([data-mw-item])",
+			"items": [
+				{
+					"place": "button/remove-button-settings-general",
+					"pick": "[data-capture-place~=\"remove-button-settings-general\"]"
+				}
+			]
+		}
 	]
 }

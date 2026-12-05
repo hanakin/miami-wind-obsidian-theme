@@ -1,0 +1,72 @@
+[
+	{
+		"area": "Top bar",
+		"subarea": "Tab bar",
+		"container": ".mod-root .workspace-tab-header-container",
+		"demos": [
+			{
+				"fixture": "chrome.root-split",
+				"also": ["qc.tab.pinned-header"],
+				"grafts": [
+					{
+						"fixture": "qc.tab.pinned",
+						"take": ".mod-root .workspace-tab-header:has(.mod-pinned)",
+						"into": ".mod-root .workspace-tab-header-container-inner"
+					},
+					{
+						"fixture": "qc.tab.linked",
+						"take": ".mod-root .workspace-tab-header:has(.mod-linked)",
+						"into": ".mod-root .workspace-tab-header-container-inner"
+					}
+				]
+			},
+			{
+				"fixture": "command.app:toggle-ribbon",
+				"container": ".mod-left-split .workspace-tab-header-container"
+			}
+		]
+	},
+	{
+		"area": "Top bar",
+		"subarea": "Window buttons",
+		"container": ".titlebar-button-container.mod-right"
+	},
+	{
+		"area": "Left sidebar",
+		"subarea": "Vault profile bar",
+		"container": ".workspace-sidedock-vault-profile"
+	},
+	{
+		"area": "Left sidebar",
+		"subarea": "Files",
+		"container": ".mod-left-split .nav-header, .mod-left-split .nav-folder:has([data-mw-item])"
+	},
+	{
+		"area": "Left sidebar",
+		"subarea": "Tab icons",
+		"container": ".mod-left-split .workspace-tab-header-container"
+	},
+	{
+		"area": "Left sidebar",
+		"subarea": "Search",
+		"container": ".search-row, .search-results-info, .search-result:has([data-mw-item]), .suggestion-container"
+	},
+	{
+		"area": "Left sidebar",
+		"subarea": "Bookmarks",
+		"container": ".mod-left-split .nav-header, .search-input-container:has([data-mw-item]), .tree-item:has([data-mw-item])"
+	},
+	{ "area": "Dialogs", "subarea": "Delete file", "container": ".modal" },
+	{
+		"area": "Settings",
+		"subarea": "General",
+		"container": ".setting-item:has([data-mw-item])",
+		"demos": [
+			{
+				"fixture": "settings.about",
+				"container": ".vertical-tab-content .setting-group",
+				"trim": ".setting-item, .setting-group"
+			}
+		]
+	}
+]

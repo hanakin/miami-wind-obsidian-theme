@@ -8,9 +8,9 @@
 // Nothing on the page describes, compares or judges: every name comes from the inventory
 // (pages/*.json), and the rest is controls.
 import { latest } from "./latest.ts";
-import type { State, Where } from "./pages.ts";
+import type { Where } from "./pages.ts";
 import type { SideChoice } from "./sides.ts";
-import type { PageData, PlaceData, ResolvedSide, TypeData, ViewerData, Which } from "./types.ts";
+import type { DemoData, PageData, PlaceData, ResolvedSide, ViewerData, Which } from "./types.ts";
 
 type Child = Node | string | false | null | undefined;
 type Rect = [number, number, number, number];
@@ -22,8 +22,6 @@ const SECTIONS: [id: string, name: string][] = [
 	["sections", "Sections"],
 	["components", "Components"],
 ];
-// Room kept around an element until its picture says how far its shadow reaches.
-const REACH = 8;
 
 function h(tag: string, attrs: Record<string, string> = {}, ...children: Child[]): HTMLElement {
 	const el = document.createElement(tag);
@@ -249,43 +247,25 @@ function setGround(which: Which, color: string): void {
 for (const which of ["left", "right"] as const)
 	setGround(which, stored(`mw-ground-${which}`) ?? "");
 
-/** Per cell: the element's box in its window, and how far its shadow reaches beyond it. */
+// --- Demos ---------------------------------------------------------------------------------
+//
+// A demo is a small, live piece of Obsidian: a tab bar, a sidebar's row of icons, a dialog, a
+// row or two of a Settings page. It is drawn from a whole captured window, and only the piece
+// is shown, on the background it really sits on, under each side's theme.
+
+/** Per cell: the demo's box in its window, how far its shadow reaches, and where its places are. */
 const rects = new WeakMap<Element, Rect>();
 const reaches = new WeakMap<Element, number>();
+const spots = new WeakMap<Element, Record<string, Rect>>();
 
-/** Sizes a cell to its element and the reach of its shadow: never cut, never framed. */
-function layout(el: HTMLElement): void {
-	const r = rects.get(el);
-	if (!r) return;
-	const reach = reaches.get(el) ?? REACH;
-	const [winW, winH] = [Number(el.dataset.w), Number(el.dataset.h)];
-	// The element and its reach, kept inside the window it was drawn in.
-	const left = Math.max(0, r[0] - reach);
-	const top = Math.max(0, r[1] - reach);
-	const width = Math.min(winW, r[0] + r[2] + reach) - left;
-	const height = Math.min(winH, r[1] + r[3] + reach) - top;
-	// Shown at its real size; only one wider than its column is scaled down, whole.
-	const live = el.parentElement;
-	const pad = live ? Number.parseFloat(getComputedStyle(live).paddingLeft) * 2 : 0;
-	const room = live && live.clientWidth > pad ? live.clientWidth - pad : width;
-	const scale = Math.min(1, room / width);
-	el.style.width = `${width * scale}px`;
-	el.style.height = `${height * scale}px`;
-	const frame = el.querySelector("iframe");
-	if (frame) frame.style.transform = `scale(${scale}) translate(${-left}px, ${-top}px)`;
-}
-
-// --- Rows that never move ------------------------------------------------------------------
-//
-// A row keeps one height from the moment it is made: the height its tallest element was
-// measured to need (heights/<page>.json, written by measure-heights.ts), and never less than
-// the plain row. So nothing on the page moves while elements are drawn, and "Copy" and "Where"
-// stay under the pointer. Should an element need more after all (a theme edit made it taller),
-// its row grows downward only, and the page is scrolled by as much when that row is above the
-// pointer: what is under the pointer still does not move.
-const ROW = 46;
-const reserved = (page: string, what: string) =>
-	Math.max(ROW, Math.ceil(data.heights?.[page]?.[what] ?? 0));
+// A demo keeps one size from the moment it is made: the most it was measured to need under any
+// theme (heights/<page>.json, written by measure-heights.ts). So nothing on the page moves while
+// demos are drawn. Should one need more after all (a theme edit made it taller), it grows
+// downward, and the page is scrolled by as much when it is above the pointer: what is under the
+// pointer does not move.
+const FALLBACK: [number, number] = [320, 48];
+const reserved = (page: string, what: string): [number, number] =>
+	data.heights?.[page]?.[what] ?? FALLBACK;
 /** Where the pointer is over the page, top to bottom, while it is over it. */
 let pointerY: number | undefined;
 main.addEventListener("pointermove", (e) => {
@@ -295,105 +275,152 @@ main.addEventListener("pointerleave", () => {
 	pointerY = undefined;
 });
 
-/** A new row of the height kept for it. */
-function rowOf(page: string, what: string, attrs: Record<string, string>): HTMLElement {
-	const height = reserved(page, what);
-	const row = h("div", { ...attrs, "data-what": what, "data-h": String(height) });
-	row.style.setProperty("--row-h", `${height}px`);
-	return row;
+/** How much a demo is scaled to fit the room its stages have: never up, and whole. */
+function scaleOf(width: number): number {
+	// The widest a stage can be: the page's own width, less its padding and the stage's.
+	const room = main.clientWidth - 64 - 32;
+	return room > 0 ? Math.min(1, room / width) : 1;
 }
 
-/** Gives a row the room its elements turned out to need, when that is more than it has. */
-function reserve(el: HTMLElement): void {
-	const row = el.closest<HTMLElement>(".row");
-	if (!row) return;
-	const need = Math.ceil(
-		Math.max(
-			ROW,
-			...[...row.querySelectorAll<HTMLElement>(".cell")].map(
-				(c) => Number.parseFloat(c.style.height) || 0,
-			),
-		),
-	);
-	// What it has needed at most, for measure-heights.ts to read.
-	row.dataset.need = String(Math.max(Number(row.dataset.need ?? 0), need));
-	const have = Number(row.dataset.h);
-	if (need <= have) return;
-	const bottom = row.getBoundingClientRect().bottom;
-	row.dataset.h = String(need);
-	row.style.setProperty("--row-h", `${need}px`);
-	if (bottom <= (pointerY ?? main.getBoundingClientRect().top)) main.scrollTop += need - have;
+/**
+ * Sizes a cell. Its room (the box around it) keeps the size the demo was measured to need at
+ * most, so nothing moves; the cell itself is exactly as large as the demo is drawn now, so
+ * nothing beside the demo shows.
+ */
+function layout(el: HTMLElement): void {
+	const room = el.parentElement as HTMLElement;
+	const need = [Number(el.dataset.needW), Number(el.dataset.needH)] as [number, number];
+	const scale = scaleOf(need[0]);
+	const before = room.getBoundingClientRect();
+	room.style.width = `${need[0] * scale}px`;
+	room.style.height = `${need[1] * scale}px`;
+	// It grew: what is under the pointer stays where it is.
+	const grew = need[1] * scale - before.height;
+	if (
+		grew > 0.5 &&
+		before.height > 0 &&
+		before.bottom <= (pointerY ?? main.getBoundingClientRect().top)
+	) {
+		main.scrollTop += grew;
+	}
+	el.style.width = `${Number(el.dataset.drawnW ?? 0) * scale}px`;
+	el.style.height = `${Number(el.dataset.drawnH ?? 0) * scale}px`;
+	const r = rects.get(el);
+	if (!r) return;
+	const reach = reaches.get(el) ?? 0;
+	const [left, top] = [Math.max(0, r[0] - reach), Math.max(0, r[1] - reach)];
+	const frame = el.querySelector("iframe");
+	if (frame) frame.style.transform = `scale(${scale}) translate(${-left}px, ${-top}px)`;
+	// The rings around its places, in the cell's own measure.
+	el.dataset.scale = String(scale);
+	el.dataset.left = String(left);
+	el.dataset.top = String(top);
+	ring(el);
 }
 
-/** One live element under one side's theme. `size` is its known size, to hold its room. */
+/** One demo under one side's theme. */
 function cell(
 	page: string,
 	what: string,
-	shown: { window: [number, number]; name: string; size?: [number, number]; fixture?: string },
+	window: [number, number],
+	name: string,
 	which: Which,
 ): HTMLElement {
+	const [w, hgt] = reserved(page, what);
 	const el = h("div", {
 		class: "cell",
 		"data-page": page,
 		"data-what": what,
 		"data-side": which,
-		"data-title": `${shown.name}, ${labelOf(which)}`,
-		"data-w": String(shown.window[0]),
-		"data-h": String(shown.window[1]),
+		"data-title": `${name}, ${labelOf(which)}`,
+		"data-w": String(window[0]),
+		"data-h": String(window[1]),
+		"data-need-w": String(w),
+		"data-need-h": String(hgt),
 	});
-	if (!hashOf(which) || !shown.fixture) {
-		// Nothing to draw, and the cell says why: the side cannot be read, or no capture of
-		// Obsidian shows this one yet.
-		el.dataset.note = hashOf(which) ? "no capture yet" : "this side cannot be read";
-		return h("div", { class: `live ${which}` }, el);
+	if (!hashOf(which)) el.dataset.note = "this side cannot be read";
+	else {
+		onScreen.observe(el);
+		ahead.observe(el);
+		nearby.observe(el);
 	}
-	// Until it is drawn it holds a little room, inside the row's own.
-	const [w, hgt] = shown.size ?? [96, 30];
-	el.style.width = `${w + 2 * REACH}px`;
-	el.style.height = `${Math.min(hgt + 2 * REACH, reserved(page, what))}px`;
-	onScreen.observe(el);
-	ahead.observe(el);
-	nearby.observe(el);
-	return h("div", { class: `live ${which}` }, el);
+	return el;
 }
 
-// --- States (on the types at the top only) -------------------------------------------------
-
-/** The states held on each type's example, by type id: the CSS names switched on. */
-const held = new Map<string, Set<string>>();
-/** What each frame was last told, so it is told again only when that changes. */
-const told = new WeakMap<HTMLIFrameElement, string>();
-
-/** Tells one type's picture what to hold. */
-function tell(frame: HTMLIFrameElement, type: TypeData): void {
-	const on = held.get(type.id) ?? new Set<string>();
-	const set = {
-		states: type.states.flatMap((s) => (s.hold && on.has(s.term) ? [s.hold] : [])),
-		toggles: type.states.flatMap((s: State) =>
-			s.hold ? [] : [{ class: s.class, attr: s.attr, on: on.has(s.term) }],
-		),
-	};
-	const text = JSON.stringify(set);
-	// Nothing held and nothing told yet: the picture is already as it should be.
-	if (told.get(frame) === text || (told.get(frame) === undefined && on.size === 0)) return;
-	told.set(frame, text);
-	frame.contentWindow?.postMessage({ mwSet: set }, data.frameOrigin);
+// The place that is pointed at, in a list or in a demo: its ring is drawn on every demo that
+// holds it, and its entry in the list is lit.
+let lit: string | undefined;
+function ring(el: HTMLElement): void {
+	const spot = lit ? spots.get(el)?.[lit] : undefined;
+	let mark = el.parentElement?.querySelector<HTMLElement>(".mark");
+	if (!spot) return void mark?.remove();
+	if (!mark) {
+		mark = h("div", { class: "mark" });
+		el.after(mark);
+	}
+	const [scale, left, top] = [
+		Number(el.dataset.scale),
+		Number(el.dataset.left),
+		Number(el.dataset.top),
+	];
+	mark.style.left = `${(spot[0] - left) * scale}px`;
+	mark.style.top = `${(spot[1] - top) * scale}px`;
+	mark.style.width = `${spot[2] * scale}px`;
+	mark.style.height = `${spot[3] * scale}px`;
+}
+/** Lights a place, or none. `show` also asks the demos to draw it as when its row is pointed at. */
+function light(place: string | undefined, show: boolean): void {
+	if (lit === place) return;
+	const was = lit;
+	lit = place;
+	for (const id of [was, place]) {
+		if (!id) continue;
+		document.getElementById(`item-${id.replace("/", "--")}`)?.classList.toggle("lit", id === place);
+	}
+	for (const el of document.querySelectorAll<HTMLElement>(".cell")) {
+		ring(el);
+		if (show || was) {
+			el.querySelector("iframe")?.contentWindow?.postMessage(
+				{ mwShow: show ? (place ?? null) : null },
+				data.frameOrigin,
+			);
+		}
+	}
 }
 
-// The redraw after a theme edit that is under way: when it began, and how many elements are
-// still to answer. How long it took is kept on the page's root for measuring, not shown.
+// The redraw after a theme edit that is under way: when it began, and how many demos are still
+// to answer. How long it took is kept on the page's root for measuring, not shown.
 let redraw: { started: number; left: number; after: () => void } | undefined;
+
+const isRect = (r: unknown): r is Rect =>
+	Array.isArray(r) &&
+	r.length === 4 &&
+	r.every((n) => Number.isFinite(n)) &&
+	r[2] >= 0 &&
+	r[3] >= 0;
 
 addEventListener(
 	"message",
-	(e: MessageEvent<{ mwRect?: unknown; mwReach?: unknown; mwGround?: unknown }>) => {
-		if (e.origin !== data.frameOrigin) return;
-		if (typeof e.data !== "object" || e.data === null || !("mwRect" in e.data)) return;
+	(
+		e: MessageEvent<{
+			mwRect?: unknown;
+			mwReach?: unknown;
+			mwGround?: unknown;
+			mwItems?: unknown;
+			mwOver?: unknown;
+		}>,
+	) => {
+		if (e.origin !== data.frameOrigin || typeof e.data !== "object" || e.data === null) return;
 		const frame = [...document.querySelectorAll("iframe")].find(
 			(f) => f.contentWindow === e.source,
 		);
 		const el = frame?.parentElement;
 		if (!frame || !el) return;
+		// The pointer is on one of the demo's places, or has left it.
+		if ("mwOver" in e.data) {
+			return light(typeof e.data.mwOver === "string" ? e.data.mwOver : undefined, false);
+		}
+		if (!("mwRect" in e.data)) return;
 		finished(frame);
 		if (redraw && frame.dataset.redrawing) {
 			delete frame.dataset.redrawing;
@@ -407,37 +434,37 @@ addEventListener(
 			}
 		}
 		const r = e.data.mwRect;
-		if (
-			!(
-				Array.isArray(r) &&
-				r.length === 4 &&
-				r.every((n) => Number.isFinite(n)) &&
-				r[2] >= 0 &&
-				r[3] >= 0
-			)
-		) {
-			// Not found or hidden in this capture: the cell says so plainly.
-			el.dataset.note = "hidden in this capture";
+		if (!isRect(r)) {
+			// Not found in this capture: the cell says so plainly.
+			el.dataset.note = "not in this capture";
 			el.classList.remove("ready");
 			return;
 		}
-		rects.set(el, r as Rect);
-		if (typeof e.data.mwReach === "number") reaches.set(el, e.data.mwReach);
-		// Each side has one ground for every element: the page color of that side's theme.
+		rects.set(el, r);
+		const reach = typeof e.data.mwReach === "number" ? e.data.mwReach : 0;
+		reaches.set(el, reach);
+		const found: Record<string, Rect> = {};
+		for (const [id, spot] of Object.entries((e.data.mwItems ?? {}) as Record<string, unknown>)) {
+			if (isRect(spot)) found[id] = spot;
+		}
+		spots.set(el, found);
+		// The page takes the right side's page color, and the left side's demos stand on its own.
 		const ground = e.data.mwGround;
 		if (typeof ground === "string" && (el.dataset.side === "left" || el.dataset.side === "right")) {
 			setGround(el.dataset.side, ground);
 		}
+		// What it needs now: its box and the reach of its shadow. Kept at least as large as before.
+		const need = [
+			Math.min(Number(el.dataset.w), r[0] + r[2] + reach) - Math.max(0, r[0] - reach),
+			Math.min(Number(el.dataset.h), r[1] + r[3] + reach) - Math.max(0, r[1] - reach),
+		];
+		el.dataset.drawnW = String(Math.ceil(need[0]));
+		el.dataset.drawnH = String(Math.ceil(need[1]));
+		el.dataset.needW = String(Math.max(Number(el.dataset.needW), Math.ceil(need[0])));
+		el.dataset.needH = String(Math.max(Number(el.dataset.needH), Math.ceil(need[1])));
 		delete el.dataset.note;
 		layout(el);
-		reserve(el);
 		el.classList.add("ready");
-		// A type's picture that has just drawn holds what its switches say.
-		const what = el.dataset.what ?? "";
-		const type = what.startsWith("type/")
-			? currentPage()?.types.find((t) => `type/${t.id}` === what)
-			: undefined;
-		if (type) tell(frame, type);
 	},
 );
 
@@ -561,9 +588,9 @@ function goTo(place: string): void {
 		return;
 	}
 	history.replaceState(null, "", `#${page}/${place}`);
-	const row = document.getElementById(`row-${place.replace("/", "--")}`);
+	const row = document.getElementById(`item-${place.replace("/", "--")}`);
 	if (!row) return;
-	// A row the filter hides is brought back first.
+	// An entry the filter hides is brought back first.
 	if (row.hidden) clearFilter();
 	row.scrollIntoView({ block: "center" });
 	row.classList.add("arrived");
@@ -748,11 +775,14 @@ addEventListener("keydown", (e: KeyboardEvent) => {
 
 /** "Where": shows the screen the place is on, the place circled, with the way there. */
 function whereButton(place: string): HTMLElement {
-	const control = h(
-		"button",
-		{ type: "button", class: "where-button", "aria-haspopup": "dialog" },
-		"Where",
-	);
+	const control = h("button", {
+		type: "button",
+		class: "where-button",
+		"aria-haspopup": "dialog",
+		"aria-label": `Where is ${places.get(place)?.name ?? place}`,
+	});
+	control.innerHTML =
+		'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
 	const pinned = () => viewer.classList.contains("pinned");
 	// After a short wait while pointed at (so sweeping down the rows shows nothing), at once on
 	// keyboard focus, and pinned on a click.
@@ -760,7 +790,7 @@ function whereButton(place: string): HTMLElement {
 		preload(place);
 		if (pinned()) return;
 		clearTimeout(viewerTimer);
-		viewerTimer = setTimeout(() => showViewer(place, false), 220);
+		showViewer(place, false);
 	});
 	control.addEventListener("pointerleave", () => {
 		if (!pinned()) closeViewer();
@@ -778,55 +808,82 @@ function whereButton(place: string): HTMLElement {
 
 // --- Component page -----------------------------------------------------------------------
 
-/** One generic type: its example under each theme, its selector to copy, and its states. */
-function typeRow(page: PageData, type: TypeData): HTMLElement {
-	const what = `type/${type.id}`;
-	const on = held.get(type.id) ?? new Set<string>();
-	held.set(type.id, on);
-	const row = rowOf(page.id, what, { class: "row type" });
-	const states = type.states.map((s) => {
-		// Named exactly as CSS names it: ":hover", ":disabled", ".is-active".
-		const chip = h(
-			"button",
-			{ type: "button", class: "state", "aria-pressed": String(on.has(s.term)) },
-			s.term,
-		);
-		chip.addEventListener("click", () => {
-			const next = !on.has(s.term);
-			if (next) on.add(s.term);
-			else on.delete(s.term);
-			chip.setAttribute("aria-pressed", String(next));
-			for (const frame of row.querySelectorAll<HTMLIFrameElement>("iframe")) tell(frame, type);
-		});
-		return chip;
-	});
-	row.append(
-		h("span", { class: "label" }, type.name),
-		cell(page.id, what, type, "left"),
-		cell(page.id, what, type, "right"),
-		copyButton(type.selector),
-		h("div", { class: "states", role: "group", "aria-label": `States of ${type.name}` }, ...states),
-	);
-	return row;
-}
-
-/** One use of the component: label, the live element under each theme, Copy, Where. */
-function placeRow(page: PageData, place: PlaceData): HTMLElement {
-	const row = rowOf(page.id, `place/${place.id}`, {
-		class: "row",
-		id: `row-${place.id.replace("/", "--")}`,
-		"data-label": place.name.toLowerCase(),
-	});
-	row.append(
-		h("span", { class: "label" }, place.name),
-		cell(page.id, `place/${place.id}`, place, "left"),
-		cell(page.id, `place/${place.id}`, place, "right"),
+/** One place in a demo's list: its name, Copy, and where it is. */
+function itemRow(place: PlaceData): HTMLElement {
+	const name = h("button", { type: "button", class: "item-name" }, place.name);
+	const row = h(
+		"li",
+		{
+			class: "item",
+			id: `item-${place.id.replace("/", "--")}`,
+			"data-label": place.name.toLowerCase(),
+		},
+		name,
 		copyButton(place.selector),
 		whereButton(place.id),
 	);
-	// Its screenshot is fetched once the row is pointed at, so it is there when "Where" is.
-	row.addEventListener("pointerenter", () => preload(place.id), { once: true });
+	const pinned = () => viewer.classList.contains("pinned");
+	// Pointing at the entry rings its button in the demo at once, and shows the screen it is on
+	// after a moment's rest (sweeping down the list only moves the ring).
+	row.addEventListener("pointerenter", () => {
+		light(place.id, true);
+		preload(place.id);
+	});
+	row.addEventListener("pointerleave", () => light(undefined, false));
+	name.addEventListener("pointerenter", () => {
+		if (pinned()) return;
+		clearTimeout(viewerTimer);
+		viewerTimer = setTimeout(() => showViewer(place.id, false), 320);
+	});
+	name.addEventListener("pointerleave", () => {
+		if (!pinned()) closeViewer();
+	});
+	name.addEventListener("focus", () => {
+		light(place.id, true);
+		if (!pinned() && !returning && name.matches(":focus-visible")) showViewer(place.id, false);
+	});
+	name.addEventListener("blur", () => {
+		light(undefined, false);
+		if (!pinned()) closeViewer();
+	});
+	name.addEventListener("click", () => showViewer(place.id, true, name));
 	return row;
+}
+
+/** One demo: the piece of Obsidian under each theme, and the list of its places. */
+function demoBlock(page: PageData, demo: DemoData): HTMLElement {
+	const what = `demo/${demo.id}`;
+	const byId = new Map(page.places.map((p) => [p.id, p]));
+	const stage = (which: Which) =>
+		h(
+			"div",
+			{ class: `stage ${which}` },
+			h("span", { class: "stage-name" }, labelOf(which)),
+			h(
+				"div",
+				{ class: "room" },
+				cell(
+					page.id,
+					what,
+					demo.window,
+					`${demo.area}${demo.subarea ? `, ${demo.subarea}` : ""}`,
+					which,
+				),
+			),
+		);
+	return h(
+		"div",
+		{ class: "demo", "data-what": what },
+		h("div", { class: "stages" }, stage("left"), stage("right")),
+		h(
+			"ul",
+			{ class: "items" },
+			...demo.items.flatMap((item) => {
+				const place = byId.get(item.place);
+				return place ? [itemRow(place)] : [];
+			}),
+		),
+	);
 }
 
 /** "Settings window" → "area-settings-window": a part of Obsidian, as a place to jump to. */
@@ -926,31 +983,31 @@ function renderPage(): void {
 	renderNav();
 	const page = currentPage();
 	const ready = data.appCss && data.cmCss;
-	// The parts of Obsidian, in the inventory's order.
-	const areas = page ? [...Map.groupBy(page.places, (p) => p.area)] : [];
+	// The parts of Obsidian that have demos, in order.
+	const areas = page ? [...Map.groupBy(page.demos ?? [], (d) => d.area)] : [];
+	const count = (list: DemoData[]) => list.reduce((n, d) => n + d.items.length, 0);
 	const filter = h("input", {
 		type: "search",
 		class: "filter",
 		placeholder: "Filter by label",
-		"aria-label": "Filter rows by label",
+		"aria-label": "Filter by label",
 		spellcheck: "false",
 	}) as HTMLInputElement;
 	filter.addEventListener("input", () => {
 		const q = filter.value.trim().toLowerCase();
-		for (const row of main.querySelectorAll<HTMLElement>(".row[data-label]")) {
+		for (const row of main.querySelectorAll<HTMLElement>(".item[data-label]")) {
 			row.hidden = q !== "" && !(row.dataset.label ?? "").includes(q);
 		}
-		for (const part of main.querySelectorAll<HTMLElement>(".area, .subarea")) {
-			part.hidden = !part.querySelector(".row:not([hidden])");
+		for (const part of main.querySelectorAll<HTMLElement>(".area, .subarea, .demo")) {
+			part.hidden = !part.querySelector(".item:not([hidden])");
 		}
 	});
 	const jump = h(
 		"select",
 		{ class: "jump", "aria-label": "Jump to a part of Obsidian" },
 		h("option", { value: "" }, "Jump to…"),
-		h("option", { value: "types" }, "Types"),
 		...areas.map(([area, list]) =>
-			h("option", { value: areaId(area) }, `${area} (${list.length})`),
+			h("option", { value: areaId(area) }, `${area} (${count(list)})`),
 		),
 	) as HTMLSelectElement;
 	jump.addEventListener("change", () => {
@@ -962,7 +1019,7 @@ function renderPage(): void {
 			"header",
 			{ class: "top" },
 			h("h1", {}, page?.title ?? "Miami Wind workbench"),
-			page && h("span", { class: "count" }, `${page.places.length} in Obsidian`),
+			page && h("span", { class: "count" }, `${count(page.demos ?? [])} in Obsidian`),
 			page && jump,
 			page && filter,
 		),
@@ -985,34 +1042,29 @@ function renderPage(): void {
 				" and this page reloads.",
 			),
 		...data.problems.map((p) => h("p", { class: "message" }, `A page could not be read. ${p}`)),
-		ready &&
-			page &&
-			h(
-				"section",
-				{ class: "types", id: "types" },
-				h("h2", {}, "Types"),
-				...page.types.map((t) => typeRow(page, t)),
-			),
 		...(ready && page
 			? areas.map(([area, list]) =>
 					h(
 						"section",
 						{ class: "area", id: areaId(area) },
 						h("h2", {}, area),
-						...[...Map.groupBy(list, (p) => p.subarea ?? "")].map(([sub, rows]) =>
+						...[...Map.groupBy(list, (d) => d.subarea ?? "")].map(([sub, demos]) =>
 							h(
 								"div",
 								{ class: "subarea" },
 								sub && h("h3", {}, sub),
-								...rows.map((p) => placeRow(page, p)),
+								...demos.map((d) => demoBlock(page, d)),
 							),
 						),
 					),
 				)
 			: []),
 	];
+	lit = undefined;
 	main.replaceChildren(...parts.filter((c): c is Node | string => Boolean(c)));
 	main.scrollTop = 0;
+	// Now that the stages have their width, each demo takes its size.
+	for (const el of main.querySelectorAll<HTMLElement>(".cell")) layout(el);
 }
 
 renderPage();

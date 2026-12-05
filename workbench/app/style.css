@@ -96,27 +96,14 @@ nav#nav {
 }
 
 /* Page */
-/* Each side is one plain column of its theme's own page color, from under the header to the
-   bottom, with no gaps; everything else takes the right side's color. When both sides are the
-   same theme the page is one plain surface. (--side is the width of one side's column: what is
-   left after the page's padding, the label column and the two button columns.) */
+/* The page takes the right side's page color (main.ts is told it by the demos); a left side's
+   demo stands on its own theme's page color. With the same theme on both sides the page is one
+   plain surface. */
 main {
-	--label: 200px;
-	--buttons: 76px;
-	--side: calc((100% - 64px - var(--label) - 2 * var(--buttons)) / 2);
-	--left: calc(32px + var(--label));
 	padding: 0 32px 96px;
 	/* The page keeps what is under the pointer still itself (main.ts). */
 	overflow-anchor: none;
-	background:
-		linear-gradient(
-			to right,
-			transparent var(--left),
-			var(--ground-left, transparent) var(--left),
-			var(--ground-left, transparent) calc(var(--left) + var(--side)),
-			transparent calc(var(--left) + var(--side))
-		),
-		var(--ground-right, var(--crust));
+	background: var(--ground-right, var(--crust));
 	overflow-y: auto;
 	scrollbar-width: thin;
 	scrollbar-color: var(--interactive) transparent;
@@ -196,28 +183,24 @@ h1 {
 	border-color: var(--grey-500);
 }
 
-/* The two sides: each picker stands at the top of its own column. */
+/* The two sides. */
 .sides {
-	display: grid;
-	grid-template-columns: var(--label) minmax(0, 1fr) minmax(0, 1fr);
-	align-items: start;
-	margin: 20px calc(2 * var(--buttons)) 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 32px;
+	margin: 20px 0 0;
 }
 
 .side {
 	display: flex;
-	grid-column: 2;
 	flex-wrap: wrap;
 	gap: 8px;
 	align-items: center;
 	min-width: 0;
-	padding: 0 16px;
 }
 
-.side.right {
-	grid-column: 3;
-}
-
+.side-name,
+.stage-name,
 main h2,
 main h3 {
 	color: var(--grey-400);
@@ -260,47 +243,53 @@ main h3 {
 	font-size: 13px;
 }
 
-/* One row: label, the live element under each side, Copy, Where. Nothing else. */
-.row {
-	display: grid;
-	grid-template-columns: var(--label) minmax(0, 1fr) minmax(0, 1fr) var(--buttons) var(--buttons);
-	/* Everything starts at the row's top, and the row's height is kept from the start (--row-h,
-	   main.ts): nothing in a row moves while its elements are drawn, or if it has to grow. */
-	align-items: start;
+/* A demo: the piece of Obsidian under each theme, and beside it the list of its places. */
+.demo {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 40px;
+	align-items: flex-start;
+	margin: 0 0 28px;
 	scroll-margin-top: 120px;
 }
 
-.row[hidden],
+.demo[hidden],
 .area[hidden],
-.subarea[hidden] {
+.subarea[hidden],
+.item[hidden] {
 	display: none;
 }
 
-/* Never cut short: a long label wraps. */
-.label {
-	padding: 13px 12px 13px 0;
-	line-height: 20px;
-	color: var(--subtext);
-	font-size: 13px;
-	overflow-wrap: anywhere;
-}
-
-/* Where a jump from a place's name lands. */
-.row.arrived .label {
-	color: var(--pink);
-}
-
-/* The element's own space in the row: nothing of its own to see, only the side's column behind. */
-.live {
+/* The two themes side by side when both fit, one over the other when the piece is wide. */
+.stages {
 	display: flex;
-	align-items: center;
-	height: var(--row-h, 46px);
-	min-width: 0;
-	padding: 0 16px;
+	flex-wrap: wrap;
+	gap: 16px 24px;
+	align-items: flex-start;
+	max-width: 100%;
 }
 
-/* A live element: the element itself and the reach of its shadow, straight on its side's page
-   color. No frame, no panel. */
+/* The room a demo keeps from the start (main.ts): nothing moves when it is drawn. */
+.room {
+	position: relative;
+}
+
+/* One theme's demo, on that theme's own page color. No frame: the piece itself is all there is. */
+.stage {
+	position: relative;
+	padding: 4px 16px 16px;
+}
+
+.stage.left {
+	background: var(--ground-left, transparent);
+}
+
+.stage-name {
+	display: block;
+	margin: 0 0 6px;
+}
+
+/* The piece itself: sized by the page (main.ts) to what it was measured to need, never cut. */
 .cell {
 	position: relative;
 	overflow: hidden;
@@ -319,6 +308,73 @@ main h3 {
 	visibility: visible;
 }
 
+/* The ring around the place that is pointed at, in the list or in the demo. It takes no
+   clicks: the button under it is still the one that is pressed. */
+.mark {
+	position: absolute;
+	z-index: 1;
+	border-radius: 4px;
+	outline: 2px solid var(--pink);
+	outline-offset: 2px;
+	pointer-events: none;
+}
+
+/* The demo's places: name, Copy, and where it is. */
+.items {
+	display: flex;
+	flex: 0 0 320px;
+	flex-direction: column;
+	gap: 2px;
+	margin: 22px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	gap: 6px;
+	align-items: start;
+	padding: 2px 0 2px 8px;
+	border-radius: var(--radius);
+}
+
+.item.lit,
+.item:hover {
+	background: color-mix(in srgb, currentcolor 7%, transparent);
+}
+
+.item.arrived .item-name {
+	color: var(--pink);
+}
+
+/* Never cut short: a long name wraps. */
+.item-name {
+	padding: 5px 0;
+	background: none;
+	border: 0;
+	color: var(--subtext);
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.item.lit .item-name,
+.item-name:hover,
+.item-name:focus-visible {
+	color: var(--text);
+}
+
+.where-button {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+}
+
 /* While it is being drawn, a picture is held at the corner of the window, unseen: the browser
    pauses a picture that is off screen, and this one may be for a row further down. */
 .cell iframe.drawing {
@@ -328,21 +384,15 @@ main h3 {
 }
 
 /* Nothing to draw: the cell says why, in a few words. */
-.cell[data-note] {
-	width: auto !important;
-	height: auto !important;
-}
-
 .cell[data-note]::before {
 	color: var(--grey-500);
 	font-size: 12px;
 	content: attr(data-note);
 }
 
-/* Copy and Where, and the states of a type. */
+/* Copy and Where. */
 .copy,
 .where-button,
-.state,
 .viewer button {
 	padding: 5px 10px;
 	background: var(--grey-900);
@@ -354,18 +404,10 @@ main h3 {
 	cursor: pointer;
 }
 
-.row > .copy,
-.row > .where-button {
-	margin-top: 8px;
-	margin-left: 12px;
-}
-
 .copy:hover,
 .copy:focus-visible,
 .where-button:hover,
 .where-button:focus-visible,
-.state:hover,
-.state:focus-visible,
 .viewer button:hover,
 .viewer button:focus-visible {
 	background: var(--interactive);
@@ -387,39 +429,21 @@ main h3 {
 	font-size: 12px;
 }
 
-/* The generic types, at the top. */
-.types,
+/* The parts of Obsidian, and the parts of those. */
 .area {
-	margin-top: 28px;
+	margin-top: 36px;
 }
 
 main h2 {
-	margin: 0 0 6px;
+	margin: 0 0 4px;
 	scroll-margin-top: 120px;
 }
 
 main h3 {
-	margin: 14px 0 2px;
+	margin: 18px 0 10px;
 	color: var(--grey-500);
 }
 
-/* A type's states sit under its row, named as CSS names them. */
-/* One row of them under both sides, clear of the element above and inside the two columns. */
-.states {
-	display: flex;
-	flex-wrap: wrap;
-	grid-column: 2 / 4;
-	gap: 6px;
-	padding: 10px 16px 22px;
-}
-
-.state {
-	padding: 3px 8px;
-	font-family: var(--mono);
-	font-size: 12px;
-}
-
-.state[aria-pressed="true"],
 .place-link[aria-pressed="true"] {
 	background: var(--interactive);
 	color: var(--pink);
@@ -585,11 +609,10 @@ main h3 {
 
 /* The page's own controls sit on whatever color the theme's page is, so their surface is a
    shade of the words' color laid over it, not a color of their own. */
-main :is(.jump, .filter, .side select, .side input, .copy, .where-button, .state) {
+main :is(.jump, .filter, .side select, .side input, .copy, .where-button) {
 	background: color-mix(in srgb, currentcolor 9%, transparent);
 }
 
-main :is(.jump, .filter, .side select, .side input, .copy, .where-button, .state):is(:hover, :focus-visible),
-main .state[aria-pressed="true"] {
+main :is(.jump, .filter, .side select, .side input, .copy, .where-button):is(:hover, :focus-visible) {
 	background: color-mix(in srgb, currentcolor 18%, transparent);
 }

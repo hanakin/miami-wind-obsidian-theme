@@ -1,5 +1,5 @@
 // Shapes shared by the workbench's server and page.
-import type { Page, Place, Type } from "./pages.ts";
+import type { Demo, Page, Place, Type } from "./pages.ts";
 import type { Shot } from "./where.ts";
 
 /** The window size the capture was taken at: the picture's document is exactly this big. */
@@ -8,8 +8,13 @@ interface Windowed {
 }
 
 export type TypeData = Type & Windowed;
+export type DemoData = Demo & Windowed;
 export type PlaceData = Place & Windowed;
-export type PageData = Omit<Page, "types" | "places"> & { types: TypeData[]; places: PlaceData[] };
+export type PageData = Omit<Page, "types" | "places" | "demos"> & {
+	types: TypeData[];
+	places: PlaceData[];
+	demos?: DemoData[];
+};
 
 export interface ViewerData {
 	/** False until `bun run capture:extract-app-css` has run. */
@@ -22,11 +27,11 @@ export interface ViewerData {
 	/** The screenshot on hand for each place, by place id. */
 	where: Record<string, Shot>;
 	/**
-	 * The height each row was measured to need, by page and then by what the row shows
-	 * ("place/button/x", "type/button.cta"): rows keep it from the start, so nothing moves while
-	 * elements are drawn.
+	 * The size each demo was measured to need (width, height), by page and then by what it shows
+	 * ("demo/top-bar-tab-bar-1"): it keeps that room from the start, so nothing moves while demos
+	 * are drawn.
 	 */
-	heights?: Record<string, Record<string, number>>;
+	heights?: Record<string, Record<string, [number, number]>>;
 	/** Page files that could not be used, each with the reason. */
 	problems: string[];
 }

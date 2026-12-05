@@ -22,9 +22,9 @@ import { resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 import { type Addresses, addresses } from "./address.ts";
 import { type Captured, readCaptures } from "./captures.ts";
-import { frameCsp, frameDocument, replayCall } from "./frame.ts";
+import { frameCsp, frameDocument, replayCall, type Scene, sanitize } from "./frame.ts";
 import { liveCss } from "./live-css.ts";
-import { type Page, problem, shown } from "./pages.ts";
+import { demo, type Page, problem, shown } from "./pages.ts";
 import { parseChoice, resolveSide, type Side, sha256 } from "./sides.ts";
 import type { ViewerData } from "./types.ts";
 import { available, picture } from "./where.ts";
@@ -119,7 +119,7 @@ function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 			pages.flatMap((page) => {
 				const file = `${HEIGHTS}/${page.id}.json`;
 				return existsSync(file)
-					? [[page.id, JSON.parse(readFileSync(file, "utf8")) as Record<string, number>]]
+					? [[page.id, JSON.parse(readFileSync(file, "utf8")) as Record<string, [number, number]>]]
 					: [];
 			}),
 		),
@@ -127,6 +127,7 @@ function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 			...page,
 			types: page.types.map(windowed),
 			places: page.places.map(windowed),
+			demos: page.demos?.map(windowed),
 		})),
 	};
 }
@@ -315,6 +316,52 @@ export function frameHandler(
 		}
 		const url = new URL(req.url ?? "/", origin);
 		const [, area, a, b, c, d, e] = url.pathname.split("/").map(decodeURIComponent);
+		if (area === "frame" && a && sheets.has(a) && b && c === "demo" && d) {
+			// A demo: a whole part of Obsidian, with the pieces of other captures brought into it.
+			const found = demo(pages(), b, d);
+			const fixture = found && captures.get(found.fixture);
+			if (!found || !fixture) return void send(res, 404, "text/plain", "Not found");
+			const nonce = randomUUID();
+			const { stylesheets, input } = replayInput(fixture, a, origin);
+			const scene: Scene = {
+				container: found.container,
+				trim: found.trim,
+				items: found.items.map(({ place, ...how }) => ({ id: place, ...how })),
+				grafts: (found.grafts ?? []).flatMap((g) => {
+					const from = captures.get(g.fixture);
+					if (!from) return [];
+					return [
+						{
+							html: sanitize(readFileSync(`${from.dir}/${from.file}`, "utf8")),
+							xml: from.file.endsWith(".xhtml"),
+							take: g.take,
+							into: g.into,
+						},
+					];
+				}),
+			};
+			replayCall(input)
+				.then((call) => {
+					res.setHeader("Content-Security-Policy", frameCsp(origin, at.page, nonce));
+					res.setHeader("Cache-Control", "no-store");
+					send(
+						res,
+						200,
+						"text/html; charset=utf-8",
+						frameDocument({
+							call,
+							stylesheets: stylesheets.map((hash) => `${origin}/css/replay/${hash}.css`),
+							pick: null,
+							page: at.page,
+							scene,
+							nonce,
+							quirks: Boolean(fixture.quirks),
+						}),
+					);
+				})
+				.catch((e) => send(res, 500, "text/plain", String(e)));
+			return;
+		}
 		if (area === "frame" && a && sheets.has(a) && b && c && d) {
 			const place = shown(pages(), b, c, e ? `${d}/${e}` : d);
 			const fixture = place && captures.get(place.fixture ?? "");
