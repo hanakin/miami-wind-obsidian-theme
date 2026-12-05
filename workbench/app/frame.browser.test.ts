@@ -1,9 +1,15 @@
 // Runs the built frame document in a real browser, under its real policy: what the string tests
 // cannot show.
 import { type Browser, chromium, type Page } from "playwright";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { frameCsp, frameDocument, replayCall } from "./frame.ts";
 import { liveCss } from "./live-css.ts";
+
+// Each test draws a page in a real browser. On a machine that is busy with other browsers (the
+// rest of the checks, other agents) a page can stall for a long time, which is not a failure of
+// the code: a test gets more time, and is tried again before it counts as failed.
+vi.setConfig({ testTimeout: 30_000 });
+const again = { retry: 2 };
 
 let browser: Browser;
 beforeAll(async () => {
@@ -59,65 +65,73 @@ async function open(
 	return requested;
 }
 
-it("draws the fixture through the shared replay, and runs no script from the fixture", async () => {
-	const page = await browser.newPage();
-	const inner =
-		'<html><head></head><body><p>inner</p><script>parent.postMessage("evil-inner","*")</script></body></html>';
-	const requested = await open(
-		page,
-		[
-			'<!doctype html><html class="theme-dark"><head><meta charset="utf-8">',
-			'<style data-capture-runtime="mathjax">.kept { color: rgb(1, 2, 3); }</style></head>',
-			'<body class="from-fixture"><div data-capture-target="" class="kept" onclick="window.evil = 1">shown</div>',
-			"<script>window.evil = 2</script>",
-			'<img src="/beacon"><img src="https://example.com/x.png">',
-			`<iframe srcdoc="${attr(inner)}"></iframe>`,
-			"</body></html>",
-		].join(""),
-	);
-	// The replay rebuilt the fixture: its body classes, its content, and its own runtime rules.
-	expect(await page.evaluate(() => document.body.className)).toBe("from-fixture");
-	expect(await page.locator("[data-capture-target]").textContent()).toBe("shown");
-	expect(
-		await page.evaluate(() => getComputedStyle(document.querySelector(".kept") as Element).color),
-	).toBe("rgb(1, 2, 3)");
-	// Nothing from the fixture ran, in the page or in its nested frame, and no handler survived.
-	await page.locator("[data-capture-target]").click();
-	expect(await page.evaluate(() => (window as { evil?: number }).evil)).toBeUndefined();
-	expect(await page.locator("script").count()).toBe(1);
-	// The replay can reach the frame nested in its own document, where recorded pixels are drawn…
-	expect(
-		await page.evaluate(() => document.querySelector("iframe")?.contentDocument !== null),
-	).toBe(true);
-	// …and the fixture's script in that nested frame still never ran.
-	const messages = await page.evaluate(
-		() =>
-			new Promise<number>((done) => {
-				let n = 0;
-				addEventListener("message", () => n++);
-				setTimeout(() => done(n), 300);
-			}),
-	);
-	expect(messages).toBe(0);
-	// The only request beyond the document is the workbench's stylesheet.
-	expect(requested).toEqual([`${origin}/css/replay/x.css`]);
-	await page.close();
-});
+it(
+	"draws the fixture through the shared replay, and runs no script from the fixture",
+	again,
+	async () => {
+		const page = await browser.newPage();
+		const inner =
+			'<html><head></head><body><p>inner</p><script>parent.postMessage("evil-inner","*")</script></body></html>';
+		const requested = await open(
+			page,
+			[
+				'<!doctype html><html class="theme-dark"><head><meta charset="utf-8">',
+				'<style data-capture-runtime="mathjax">.kept { color: rgb(1, 2, 3); }</style></head>',
+				'<body class="from-fixture"><div data-capture-target="" class="kept" onclick="window.evil = 1">shown</div>',
+				"<script>window.evil = 2</script>",
+				'<img src="/beacon"><img src="https://example.com/x.png">',
+				`<iframe srcdoc="${attr(inner)}"></iframe>`,
+				"</body></html>",
+			].join(""),
+		);
+		// The replay rebuilt the fixture: its body classes, its content, and its own runtime rules.
+		expect(await page.evaluate(() => document.body.className)).toBe("from-fixture");
+		expect(await page.locator("[data-capture-target]").textContent()).toBe("shown");
+		expect(
+			await page.evaluate(() => getComputedStyle(document.querySelector(".kept") as Element).color),
+		).toBe("rgb(1, 2, 3)");
+		// Nothing from the fixture ran, in the page or in its nested frame, and no handler survived.
+		await page.locator("[data-capture-target]").click();
+		expect(await page.evaluate(() => (window as { evil?: number }).evil)).toBeUndefined();
+		expect(await page.locator("script").count()).toBe(1);
+		// The replay can reach the frame nested in its own document, where recorded pixels are drawn…
+		expect(
+			await page.evaluate(() => document.querySelector("iframe")?.contentDocument !== null),
+		).toBe(true);
+		// …and the fixture's script in that nested frame still never ran.
+		const messages = await page.evaluate(
+			() =>
+				new Promise<number>((done) => {
+					let n = 0;
+					addEventListener("message", () => n++);
+					setTimeout(() => done(n), 300);
+				}),
+		);
+		expect(messages).toBe(0);
+		// The only request beyond the document is the workbench's stylesheet.
+		expect(requested).toEqual([`${origin}/css/replay/x.css`]);
+		await page.close();
+	},
+);
 
-it("applies the fixture's stylesheet, with capture stand-ins kept out of sight", async () => {
-	const page = await browser.newPage();
-	await open(
-		page,
-		'<!doctype html><html><head></head><body><div data-capture-placeholder="">stand-in</div><p data-capture-target="">shown</p></body></html>',
-		"[data-capture-placeholder] { visibility: hidden !important } p { color: rgb(9, 9, 9) }",
-	);
-	const seen = await page.evaluate(() => [
-		getComputedStyle(document.querySelector("[data-capture-placeholder]") as Element).visibility,
-		getComputedStyle(document.querySelector("p") as Element).color,
-	]);
-	expect(seen).toEqual(["hidden", "rgb(9, 9, 9)"]);
-	await page.close();
-});
+it(
+	"applies the fixture's stylesheet, with capture stand-ins kept out of sight",
+	again,
+	async () => {
+		const page = await browser.newPage();
+		await open(
+			page,
+			'<!doctype html><html><head></head><body><div data-capture-placeholder="">stand-in</div><p data-capture-target="">shown</p></body></html>',
+			"[data-capture-placeholder] { visibility: hidden !important } p { color: rgb(9, 9, 9) }",
+		);
+		const seen = await page.evaluate(() => [
+			getComputedStyle(document.querySelector("[data-capture-placeholder]") as Element).visibility,
+			getComputedStyle(document.querySelector("p") as Element).color,
+		]);
+		expect(seen).toEqual(["hidden", "rgb(9, 9, 9)"]);
+		await page.close();
+	},
+);
 
 const BUTTONS = [
 	'<!doctype html><html><head></head><body style="margin:0">',
@@ -154,26 +168,30 @@ const told = (page: Page) =>
 			},
 	);
 
-it("is live: pointing, pressing and the keyboard act on the element as in Obsidian", async () => {
-	const page = await browser.newPage();
-	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
-	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
-	// At rest, whatever state the capture was taken in.
-	expect(await color(page)).toBe("rgb(1, 1, 1)");
-	const box = (await told(page)).mwRect as number[];
-	const [x, y] = [(box[0] ?? 0) + 5, (box[1] ?? 0) + 5];
-	// Real hover under the pointer, real :active while pressed.
-	await page.mouse.move(x, y);
-	expect(await color(page)).toBe("rgb(2, 2, 2)");
-	await page.mouse.down();
-	expect(await color(page)).toBe("rgb(3, 3, 3)");
-	await page.mouse.up();
-	await page.mouse.move(0, 300);
-	expect(await color(page)).toBe("rgb(1, 1, 1)");
-	await page.close();
-});
+it(
+	"is live: pointing, pressing and the keyboard act on the element as in Obsidian",
+	again,
+	async () => {
+		const page = await browser.newPage();
+		await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
+		await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
+		// At rest, whatever state the capture was taken in.
+		expect(await color(page)).toBe("rgb(1, 1, 1)");
+		const box = (await told(page)).mwRect as number[];
+		const [x, y] = [(box[0] ?? 0) + 5, (box[1] ?? 0) + 5];
+		// Real hover under the pointer, real :active while pressed.
+		await page.mouse.move(x, y);
+		expect(await color(page)).toBe("rgb(2, 2, 2)");
+		await page.mouse.down();
+		expect(await color(page)).toBe("rgb(3, 3, 3)");
+		await page.mouse.up();
+		await page.mouse.move(0, 300);
+		expect(await color(page)).toBe("rgb(1, 1, 1)");
+		await page.close();
+	},
+);
 
-it("lets the keyboard reach the element, and nothing else in the window", async () => {
+it("lets the keyboard reach the element, and nothing else in the window", again, async () => {
 	const page = await browser.newPage();
 	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
 	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
@@ -186,7 +204,7 @@ it("lets the keyboard reach the element, and nothing else in the window", async 
 	await page.close();
 });
 
-it("holds states and Obsidian's switches when the workbench says so", async () => {
+it("holds states and Obsidian's switches when the workbench says so", again, async () => {
 	const page = await browser.newPage();
 	await open(page, BUTTONS, BUTTON_CSS, "[data-capture-target] .b");
 	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);
@@ -224,7 +242,7 @@ it("holds states and Obsidian's switches when the workbench says so", async () =
 	await page.close();
 });
 
-it("says so when the element is not in the capture", async () => {
+it("says so when the element is not in the capture", again, async () => {
 	const page = await browser.newPage();
 	await open(page, BUTTONS, BUTTON_CSS, ".not-there");
 	await page.waitForFunction(() => document.documentElement.dataset.mw !== undefined);

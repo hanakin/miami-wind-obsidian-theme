@@ -116,6 +116,11 @@ export interface Graft {
 	take: string;
 	/** What it is put at the end of, in the demo's own capture. */
 	into: string;
+	/**
+	 * State classes it had in its own capture that it must not bring along ("is-active": there
+	 * it was the open tab, and the demo already has one).
+	 */
+	plain?: string[];
 }
 
 /** One of a demo's places, and how its element is found in the demo. */

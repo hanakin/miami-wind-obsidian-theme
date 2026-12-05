@@ -247,7 +247,7 @@ main h3 {
 .demo {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px 40px;
+	gap: 0 40px;
 	align-items: flex-start;
 	margin: 0 0 28px;
 	scroll-margin-top: 120px;
@@ -320,11 +320,15 @@ main h3 {
 }
 
 /* The demo's places: name, Copy, and where it is. */
+/* Beside its demo when it fits there, otherwise below: the same rule everywhere. Three to a
+   column, so a long list is short and wide and leaves no empty space beside a small demo. */
 .items {
-	display: flex;
-	flex: 0 0 320px;
-	flex-direction: column;
-	gap: 2px;
+	display: grid;
+	grid-template-rows: repeat(3, auto);
+	grid-auto-columns: 300px;
+	grid-auto-flow: column;
+	gap: 2px 24px;
+	max-width: 100%;
 	margin: 22px 0 0;
 	padding: 0;
 	list-style: none;

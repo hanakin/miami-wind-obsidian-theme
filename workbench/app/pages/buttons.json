@@ -104689,12 +104689,20 @@
 				{
 					"fixture": "qc.tab.pinned",
 					"take": ".mod-root .workspace-tab-header:has(.mod-pinned)",
-					"into": ".mod-root .workspace-tab-header-container-inner"
+					"into": ".mod-root .workspace-tab-header-container-inner",
+					"plain": [
+						"is-active",
+						"mod-active"
+					]
 				},
 				{
 					"fixture": "qc.tab.linked",
 					"take": ".mod-root .workspace-tab-header:has(.mod-linked)",
-					"into": ".mod-root .workspace-tab-header-container-inner"
+					"into": ".mod-root .workspace-tab-header-container-inner",
+					"plain": [
+						"is-active",
+						"mod-active"
+					]
 				}
 			],
 			"items": [

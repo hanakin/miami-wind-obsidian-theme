@@ -342,7 +342,7 @@ export interface Scene {
 	trim?: string;
 	items: { id: string; pick: string; match?: number; graft?: number; first?: boolean }[];
 	/** Pieces of other captures: their markup (already made safe), read as XML when `xml`. */
-	grafts: { html: string; xml: boolean; take: string; into: string }[];
+	grafts: { html: string; xml: boolean; take: string; into: string; plain?: string[] }[];
 }
 
 /**
@@ -378,6 +378,9 @@ const scene = (o: Scene, page: string) => `
 		const into = document.querySelector(graft.into);
 		if (!piece || !into) return;
 		rest(piece);
+		// It comes in as one more of its kind, not as the one that is open: in its own capture it
+		// was the active tab, and a tab bar has one of those.
+		for (const name of graft.plain ?? []) piece.classList.remove(name);
 		// The capture kept a tab's title as its label and left the title's own text out: it is
 		// put back, so the tab reads as it did.
 		for (const title of piece.querySelectorAll("[data-capture-placeholder][class$='-title']")) {
@@ -426,7 +429,9 @@ const scene = (o: Scene, page: string) => `
 			const [x = 0, y = 0, blur = 0, spread = 0] = n;
 			far = Math.max(far, Math.max(Math.abs(x), Math.abs(y)) + blur + spread);
 		}
-		return Math.min(48, Math.ceil(far));
+		// A small margin of it is shown, not all: a dialog's wide shadow would put it in a large
+		// empty box.
+		return Math.min(12, Math.ceil(far));
 	};
 	const rect = (e) => {
 		const r = e.getBoundingClientRect();

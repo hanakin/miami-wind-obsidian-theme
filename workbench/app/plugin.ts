@@ -336,6 +336,7 @@ export function frameHandler(
 							xml: from.file.endsWith(".xhtml"),
 							take: g.take,
 							into: g.into,
+							plain: g.plain,
 						},
 					];
 				}),
