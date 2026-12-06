@@ -352,7 +352,7 @@ main h3 {
 /* Copy and Where read as a pair: the same size, side by side. */
 .item .copy,
 .item .where-button {
-	min-width: 58px;
+	width: 60px;
 	height: 30px;
 	padding: 0 10px;
 	text-align: center;
@@ -360,7 +360,7 @@ main h3 {
 
 /* An entry with no screen to show keeps the room Where would take, so every Copy lines up. */
 .item > span:last-child {
-	min-width: 58px;
+	width: 60px;
 }
 
 .copy:active,
