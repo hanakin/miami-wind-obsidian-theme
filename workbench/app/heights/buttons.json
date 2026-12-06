@@ -1,7 +1,7 @@
 {
 	"demo/defaults-1": [
-		73,
-		30
+		364,
+		144
 	],
 	"demo/defaults-10": [
 		182,
@@ -20,8 +20,8 @@
 		29
 	],
 	"demo/defaults-2": [
-		113,
-		37
+		400,
+		212
 	],
 	"demo/defaults-3": [
 		114,
@@ -40,7 +40,7 @@
 		24
 	],
 	"demo/defaults-7": [
-		56,
+		420,
 		24
 	],
 	"demo/defaults-8": [
@@ -52,7 +52,7 @@
 		33
 	],
 	"demo/dialogs-delete-file-1": [
-		584,
+		424,
 		282
 	],
 	"demo/left-sidebar-bookmarks-1": [
@@ -92,35 +92,35 @@
 		42
 	],
 	"demo/settings-general-1": [
-		611,
-		585
+		420,
+		637
 	],
 	"demo/settings-general-2": [
-		611,
-		93
+		420,
+		108
 	],
 	"demo/settings-general-3": [
-		611,
-		93
+		420,
+		124
 	],
 	"demo/settings-general-4": [
-		611,
+		420,
 		108
 	],
 	"demo/settings-general-5": [
-		611,
-		163
+		420,
+		194
 	],
 	"demo/settings-general-6": [
-		611,
+		420,
 		70
 	],
 	"demo/settings-general-7": [
-		611,
+		420,
 		93
 	],
 	"demo/top-bar-tab-bar-1": [
-		956,
+		420,
 		40
 	],
 	"demo/top-bar-tab-bar-2": [

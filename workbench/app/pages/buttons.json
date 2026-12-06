@@ -104702,9 +104702,9 @@
 			"id": "defaults-1",
 			"area": "Defaults",
 			"fixture": "qc.migration.results",
-			"container": ":has(> [data-mw-item])",
-			"trim": ":has(> [data-mw-item]) > *",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": ".modal",
+			"trim": ".modal-content p, .changelog-item",
+			"style": ".modal { width: 340px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104717,9 +104717,8 @@
 			"id": "defaults-2",
 			"area": "Defaults",
 			"fixture": "buttons.ctx.note-live.props",
-			"container": ":has(> [data-mw-item])",
-			"trim": ":has(> [data-mw-item]) > *",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": ".metadata-container",
+			"style": ".metadata-container { width: 400px !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104790,8 +104789,8 @@
 			"id": "defaults-7",
 			"area": "Defaults",
 			"fixture": "settings.community-plugins",
-			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104890,6 +104889,8 @@
 			"subarea": "Tab bar",
 			"fixture": "chrome.root-split",
 			"container": ".mod-root .workspace-tab-header-container",
+			"trim": ".mod-root .workspace-tab-header",
+			"style": ".mod-root .workspace-tab-header-container { width: 420px !important; }",
 			"grafts": [
 				{
 					"fixture": "qc.tab.pinned",
@@ -105170,7 +105171,7 @@
 			"subarea": "Delete file",
 			"fixture": "buttons.dialog.delete-file",
 			"container": ".modal",
-			"style": ".modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
+			"style": ".modal { width: 400px !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
 			"items": [
 				{
 					"place": "button/cancel-button-delete-file-dialog",
@@ -105193,6 +105194,7 @@
 			"fixture": "settings.about",
 			"container": ".vertical-tab-content .setting-group",
 			"trim": ".setting-item, .setting-group",
+			"style": ".vertical-tab-content .setting-group { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/check-for-updates-button-settings-general",
@@ -105235,6 +105237,7 @@
 			"subarea": "General",
 			"fixture": "buttons.settings.language",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/relaunch-button-language-row-settings-general",
@@ -105248,6 +105251,7 @@
 			"subarea": "General",
 			"fixture": "buttons.settings.hardware",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/relaunch-button-hardware-acceleration-row-settings-general",
@@ -105261,6 +105265,7 @@
 			"subarea": "General",
 			"fixture": "buttons.settings.version-relaunch",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/relaunch-button-version-row-settings-general",
@@ -105274,6 +105279,7 @@
 			"subarea": "General",
 			"fixture": "rebuilt.settings-general-s1",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/manage-button-settings-general",
@@ -105295,6 +105301,7 @@
 			"subarea": "General",
 			"fixture": "rebuilt.settings-general-s2",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/purchase-button-catalyst-license-row-settings-general",
@@ -105308,6 +105315,7 @@
 			"subarea": "General",
 			"fixture": "rebuilt.settings-general-s3",
 			"container": ".setting-item:has([data-mw-item])",
+			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
 			"items": [
 				{
 					"place": "button/remove-button-settings-general",

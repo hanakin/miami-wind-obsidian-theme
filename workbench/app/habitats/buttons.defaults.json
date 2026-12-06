@@ -1,32 +1,87 @@
 [
-	{ "types": ["button.default"], "trim": ":has(> [data-mw-item]) > *" },
-	{ "types": ["button.text-icon"], "trim": ":has(> [data-mw-item]) > *" },
 	{
-		"types": ["button.icon-only"],
+		"types": [
+			"button.default"
+		],
+		"container": ".modal",
+		"trim": ".modal-content p, .changelog-item",
+		"style": ".modal { width: 340px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }"
+	},
+	{
+		"types": [
+			"button.text-icon"
+		],
+		"container": ".metadata-container",
+		"style": ".metadata-container { width: 400px !important; }"
+	},
+	{
+		"types": [
+			"button.icon-only"
+		],
 		"container": ".mod-root .workspace-tab-header-container",
 		"trim": ".mod-root .workspace-tab-header-container-inner, .mod-root .workspace-tab-header-spacer",
 		"style": ".mod-root .workspace-tab-header-container { width: max-content !important; padding-inline: 8px !important; }"
 	},
 	{
-		"types": ["button.dialog-corner"],
+		"types": [
+			"button.dialog-corner"
+		],
 		"container": ".modal",
 		"trim": ".modal-content, .modal-button-container",
 		"style": ".modal { width: 320px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }"
 	},
-	{ "types": ["button.header-action"] },
-	{ "types": ["button.pane-action"] },
-	{ "types": ["button.settings-row-icon"] },
-	{ "types": ["button.ribbon-icon"], "container": ".side-dock-actions > :nth-child(-n + 3)", "style": "" },
-	{ "types": ["button.sidebar-tab"] },
 	{
-		"types": ["button.note-tab"],
+		"types": [
+			"button.header-action"
+		]
+	},
+	{
+		"types": [
+			"button.pane-action"
+		]
+	},
+	{
+		"types": [
+			"button.settings-row-icon"
+		],
+		"container": ".setting-item:has([data-mw-item])",
+		"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }"
+	},
+	{
+		"types": [
+			"button.ribbon-icon"
+		],
+		"container": ".side-dock-actions > :nth-child(-n + 3)",
+		"style": ""
+	},
+	{
+		"types": [
+			"button.sidebar-tab"
+		]
+	},
+	{
+		"types": [
+			"button.note-tab"
+		],
 		"trim": ":has(> [data-mw-item]) > *",
 		"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 170px !important; }"
 	},
-	{ "types": ["button.field-clear"], "style": "" },
-	{ "types": ["button.fold-arrow"], "style": ":has(> [data-mw-item]) { width: 200px !important; }" },
 	{
-		"types": ["button.entry-remove"],
+		"types": [
+			"button.field-clear"
+		],
+		"style": ""
+	},
+	{
+		"types": [
+			"button.fold-arrow"
+		],
+		"style": ":has(> [data-mw-item]) { width: 200px !important; }"
+	},
+	{
+		"types": [
+			"button.entry-remove"
+		],
 		"container": ":has(> * > [data-mw-item])",
 		"style": ":has(> * > [data-mw-item]) { width: max-content !important; flex: none !important; }"
 	}
