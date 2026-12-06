@@ -3,6 +3,10 @@
 // Always the whole window (the whole screen on phone and tablet); Settings open in their own window.
 // Places on the same screen share one image.
 // Usage: bun run capture:where [--component <id>]... [--only <component/placement prefix>]... [--ids <JSON list of places>] [--live] [--input <workbench-components.json>] [--out <dir>] [--preview <dir>] [--plan]
+//   [--pair <index.json> --theme <dir with theme.css and manifest.json>]
+// --pair takes each place of a default-look index again, in the capture it was taken in, twice at the
+// same moment: in the default look, then in the theme. Both go to <out>/<theme version>/; the
+// theme's ring is the place's "theme" entry, and its crop fits both.
 // Runs the scenes the fixtures come from in its own isolated Obsidian (CAPTURE_INSTANCE=where-app) and
 // touches no fixture. Output: <out>/<Obsidian version>/ (default <work dir>/where): <screen>.png and
 // index.json. Not committed. --preview also writes each place with its ring drawn, to check by eye.
@@ -32,6 +36,30 @@ const RED = "#ff0000";
 /** The main window: big enough for every panel, small enough that a panel is not tiny in it. */
 const WINDOW: [number, number] = [1400, 900];
 const POPUPS = ".modal:not(.mod-settings), .menu, .popover, .prompt, .suggestion-container";
+/** Notices close on a timer: put back any the look switch outlasted, as they were. */
+const KEEP_NOTICES =
+	"window.__notices = [...document.querySelectorAll('.notice')].map((n) => [n, n.parentElement, n.nextSibling])";
+const RESTORE_NOTICES =
+	"for (const [n, parent, next] of window.__notices ?? []) if (!n.isConnected && parent?.isConnected) parent.insertBefore(n, next?.isConnected ? next : null)";
+
+/** What a place is shown in, to orient: the innermost dialog, popup, bar or pane around it. */
+const CONTAINERS = [
+	".modal",
+	".prompt",
+	".menu",
+	".popover",
+	".suggestion-container",
+	".notice",
+	".mobile-toolbar",
+	".mobile-navbar",
+	".workspace-tab-header-container",
+	".titlebar",
+	".status-bar",
+	".workspace-ribbon",
+	".workspace-drawer",
+	".workspace-leaf",
+	".community-modal",
+].join(", ");
 /** The ring, in CSS px: red, with a thin white edge on both sides. */
 const RING = { red: 2.5, edge: 0.5 };
 const px = (v: number) => Math.round(v * SCALE);
@@ -56,6 +84,21 @@ const components = args("--component").length ? args("--component") : ["button"]
 const only = args("--only");
 const outRoot = args("--out")[0] ?? join(WORK, "where");
 const previewDir = args("--preview")[0];
+const pairPath = args("--pair")[0];
+const pair = pairPath
+	? (JSON.parse(readFileSync(pairPath, "utf8")) as {
+			places: Record<string, { capture: string; takenIn?: string; box: number[] }>;
+		})
+	: undefined;
+const themeDir = args("--theme")[0];
+const themeManifest = themeDir
+	? (JSON.parse(readFileSync(join(themeDir, "manifest.json"), "utf8")) as {
+			name: string;
+			version: string;
+		})
+	: undefined;
+const themeCss = themeDir ? readFileSync(join(themeDir, "theme.css"), "utf8") : "";
+if (!!pair !== !!themeManifest) throw new Error("--pair and --theme go together");
 /** Take places from the extra button scenes alone, where they have one. */
 const liveOnly = process.argv.includes("--live");
 const idsFile = args("--ids")[0];
@@ -117,6 +160,8 @@ interface Picture {
 	screen: string;
 	/** The middle of the ring's line: x, y, width, height, and its corner radius. */
 	circle: number[];
+	/** What to show around it: the whole panel, dialog, bar or page it is in, with a margin. */
+	crop: number[];
 	round: number;
 	/** Space between the element's own paint and the ring, in image pixels (smaller where something is close). */
 	clear: number;
@@ -131,6 +176,18 @@ interface Picture {
 	label: string;
 	/** The capture whose scene the picture was taken in, when it is not the example's. */
 	takenIn?: string;
+	/** In a paired run: the same place in the theme, taken at the same moment. */
+	theme?: {
+		screen: string;
+		circle: number[];
+		round: number;
+		clear: number;
+		touches: number;
+		box: number[];
+		label: string;
+		/** A window no theme reaches (the vault chooser): the same look as without one. */
+		unthemed?: true;
+	};
 	/** Set when the element only shows on hover and the picture holds that state. */
 	revealedBy?: "hover";
 }
@@ -171,7 +228,7 @@ const ids = new Set(
 			]),
 		),
 );
-for (const id of [...ids].sort()) {
+for (const id of pair ? Object.keys(pair.places).sort() : [...ids].sort()) {
 	if (only.length && !only.some((p) => id.startsWith(p))) continue;
 	if (wantedIds && !wantedIds.has(id)) continue;
 	const v = all.get(id);
@@ -227,6 +284,13 @@ for (const p of todo)
 		p.fixtures.length > 1
 	)
 		p.fixtures = p.fixtures.filter((f) => f !== p.capture);
+
+// Paired: the very capture the default picture was taken in, nothing else.
+if (pair)
+	for (const p of todo) {
+		const was = pair.places[p.id];
+		p.fixtures = was ? [was.takenIn ?? was.capture] : [];
+	}
 
 if (liveOnly)
 	for (const p of todo) if (p.live.size) p.fixtures = p.fixtures.filter((f) => p.live.has(f));
@@ -333,6 +397,7 @@ const checklist = JSON.parse(readFileSync(`${CAPTURE}checklist.json`, "utf8")) a
 };
 /** The last shot of the screen as it now is; a scroll, steps or a forced hover since drop it. */
 const taken: { item?: string; page?: Page; shot?: Buffer; state?: string } = {};
+const takenThemed: typeof taken = {};
 const pictures: Record<string, Picture> = {};
 const screens: Record<string, Screen> = {};
 const errors = new Map<string, string[]>();
@@ -409,7 +474,9 @@ const places = byId({
 	),
 	...pictures,
 });
-const used = new Set(Object.values(places).map((p) => p.screen));
+const used = new Set(
+	Object.values(places).flatMap((p) => [p.screen, ...(p.theme ? [p.theme.screen] : [])]),
+);
 const keptScreens = byId(
 	Object.fromEntries(
 		Object.entries({ ...before.screens, ...screens }).filter(([id]) => used.has(id)),
@@ -418,7 +485,19 @@ const keptScreens = byId(
 const index = {
 	schema: 2,
 	obsidianVersion: version,
-	look: "default Obsidian: no theme, dark",
+	look: themeManifest
+		? `${themeManifest.name} ${themeManifest.version}, dark`
+		: "default Obsidian: no theme, dark",
+	...(themeManifest
+		? {
+				theme: {
+					name: themeManifest.name,
+					version: themeManifest.version,
+					sha256: new Bun.CryptoHasher("sha256").update(themeCss).digest("hex"),
+				},
+				pairedWith: pairPath,
+			}
+		: {}),
 	generated: new Date().toISOString(),
 	/** The component list the pictures were taken from. */
 	inventory: {
@@ -497,12 +576,21 @@ async function runPass(mode: "desktop" | "phone" | "tablet", mine: Placement[]):
 		version = (await main.evaluate(
 			'require("electron").ipcRenderer.sendSync("version")',
 		)) as string;
-		outDir = join(outRoot, version);
-		mkdirSync(outDir, { recursive: true });
+		if (!themeManifest) {
+			outDir = join(outRoot, version);
+			mkdirSync(outDir, { recursive: true });
+		}
 		if (previewDir) mkdirSync(previewDir, { recursive: true });
-		await main.evaluate(
-			'(async () => { app.customCss.setTheme(""); await new Promise((r) => setTimeout(r, 800)); })()',
-		);
+		if (themeManifest) {
+			outDir = join(outRoot, themeManifest.version);
+			mkdirSync(outDir, { recursive: true });
+			// The released theme, into the throwaway vault (in place of the one the launch copied).
+			await main.evaluate(
+				`(async () => { const a = app.vault.adapter, d = ".obsidian/themes/" + ${JSON.stringify(themeManifest.name)}; if (!(await a.exists(d))) await a.mkdir(d); await a.write(d + "/theme.css", ${JSON.stringify(themeCss)}); await a.write(d + "/manifest.json", ${JSON.stringify(readFileSync(join(themeDir ?? "", "manifest.json"), "utf8"))}); app.customCss.setTheme(""); await new Promise((r) => setTimeout(r, 500)); })()`,
+			);
+			await setLook(main, themeManifest.name);
+			await setLook(main, "");
+		} else await setLook(main, "");
 		const layout = await snapshotLayout(main);
 		const scenes = scenesFor(layout);
 		// Scenes that show many places first, so they share screens; what one does not show is tried
@@ -610,6 +698,43 @@ interface Found {
 	near: [number, number, number, number][];
 	label: string;
 	window: [number, number];
+	/** The panel, dialog, bar or page it lives in. */
+	container: [number, number, number, number];
+}
+
+/** Switches the look (a theme's name, or "" for none) and waits until every window has it. */
+async function setLook(main: Page, name: string): Promise<void> {
+	const has = async () => {
+		const on = ((await main.evaluate("app.customCss.styleEl.textContent")) as string).trim();
+		return name ? on === themeCss.trim() : !on;
+	};
+	if (await has()) return;
+	// (A theme still loading can land after the switch back: checked again after a while.)
+	for (let attempt = 0; attempt < 4; attempt++) {
+		await main.evaluate(
+			`(async () => { app.customCss.setTheme(${JSON.stringify(name)}); for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 100)); if (!!app.customCss.styleEl.textContent.trim() === ${!!name}) break; } await new Promise((r) => setTimeout(r, 700)); })()`,
+		);
+		if (await has()) return;
+	}
+	throw new Error(`the look did not switch to "${name}"`);
+}
+
+/** The container with a margin, at least a size that orients, inside the window. */
+function cropOf(f: Found): Box {
+	const [ww, wh] = f.window;
+	const margin = 16;
+	const [minW, minH] = [Math.min(ww, 360), Math.min(wh, 240)];
+	let [x, y, w, h] = f.container;
+	x -= margin;
+	y -= margin;
+	w += 2 * margin;
+	h += 2 * margin;
+	if (w < minW) [x, w] = [x - (minW - w) / 2, minW];
+	if (h < minH) [y, h] = [y - (minH - h) / 2, minH];
+	const x0 = Math.max(0, Math.min(x, ww - w));
+	const y0 = Math.max(0, Math.min(y, wh - h));
+	const r = [x0, y0, Math.min(w, ww - x0), Math.min(h, wh - y0)];
+	return r.map((v) => Math.round(v)) as Box;
 }
 
 /**
@@ -728,7 +853,7 @@ async function pick(
 			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
-			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight] };
+			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight], container: (() => { let x = e; while (x) { const c = x.closest(${JSON.stringify(CONTAINERS)}); if (c) return x.ownerDocument === document ? rect(c) : move(rect(c)); const f = x.ownerDocument.defaultView.frameElement; x = f ?? null; } return [0, 0, innerWidth, innerHeight]; })() };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live, p.on].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
@@ -783,6 +908,7 @@ async function shoot(
 		// Removing another notice moves this one up.
 		await Bun.sleep(300);
 		found = (await pick(page, p, strict, fixture)) ?? found;
+		if (themeManifest) await setLook(main, "");
 		const look = (await page.evaluate(
 			`({ dark: document.body.classList.contains("theme-dark"), themed: [...document.querySelectorAll("style")].some((s) => /Miami Wind/.test(s.textContent)) })`,
 		)) as { dark: boolean; themed: boolean };
@@ -805,7 +931,55 @@ async function shoot(
 			return fail(p, fixture, "it moved or went while the picture was taken");
 		// (What a forced hover showed is gone for the next place.)
 		if (!hover) Object.assign(taken, { item: fixture, page, shot, state });
-		pictures[p.id] = await record(shot, p, fixture, found, hover);
+		const picture = await record(shot, p, fixture, found, hover);
+		if (themeManifest) {
+			// The same moment in the theme, then back.
+			await page.evaluate(KEEP_NOTICES);
+			await setLook(main, themeManifest.name);
+			try {
+				await page.evaluate(RESTORE_NOTICES);
+				const themed = await pick(page, p, strict, fixture);
+				if (!themed?.visible)
+					return fail(p, fixture, `${themeManifest.name}: ${themed?.why ?? "gone"}`);
+				const on = (await page.evaluate(
+					`[...document.querySelectorAll("style")].some((s) => /Miami Wind/.test(s.textContent))`,
+				)) as boolean;
+				// The vault chooser is Obsidian's own start page: no theme ever reaches it.
+				const unthemed = !on && ((await page.evaluate("typeof app === 'undefined'")) as boolean);
+				if (!on && !unthemed) throw new Error(`${themeManifest.name} did not reach this window`);
+				const state2 = (await page.evaluate(LAYOUT)) as string;
+				const same2 =
+					takenThemed.item === fixture && takenThemed.page === page && takenThemed.state === state2;
+				const shot2 =
+					same2 && takenThemed.shot && !hover ? takenThemed.shot : await page.screenshot();
+				const after2 = await pick(page, p, strict, fixture);
+				if (!after2?.visible || after2.box.some((v, i) => Math.abs(v - (themed.box[i] ?? 0)) > 1))
+					return fail(p, fixture, `${themeManifest.name}: it moved while the picture was taken`);
+				if (!hover) Object.assign(takenThemed, { item: fixture, page, shot: shot2, state: state2 });
+				const t = await record(shot2, p, fixture, themed, hover);
+				const [a, b] = [picture.crop, t.crop];
+				const x0 = Math.min(a[0] ?? 0, b[0] ?? 0);
+				const y0 = Math.min(a[1] ?? 0, b[1] ?? 0);
+				const x1 = Math.max((a[0] ?? 0) + (a[2] ?? 0), (b[0] ?? 0) + (b[2] ?? 0));
+				const y1 = Math.max((a[1] ?? 0) + (a[3] ?? 0), (b[1] ?? 0) + (b[3] ?? 0));
+				picture.crop = [x0, y0, x1 - x0, y1 - y0];
+				picture.theme = {
+					screen: t.screen,
+					circle: t.circle,
+					round: t.round,
+					clear: t.clear,
+					touches: t.touches,
+					box: t.box,
+					label: t.label,
+					...(unthemed ? { unthemed: true as const } : {}),
+				};
+			} finally {
+				await setLook(main, "");
+				await page.evaluate(RESTORE_NOTICES).catch(() => undefined);
+				taken.item = undefined;
+			}
+		}
+		pictures[p.id] = picture;
 	} finally {
 		for (const nodeId of forced)
 			await cdp
@@ -943,6 +1117,7 @@ async function record(
 	const image = (b: Box) => b.map(px);
 	const picture: Picture = {
 		screen: await keep(shot, f),
+		crop: image(cropOf(f)),
 		circle: image(ring.box),
 		round: px(ring.round),
 		clear: px(ring.gap),
