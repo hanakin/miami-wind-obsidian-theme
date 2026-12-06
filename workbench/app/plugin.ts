@@ -25,7 +25,7 @@ import { type Captured, readCaptures } from "./captures.ts";
 import { frameCsp, frameDocument, replayCall, type Scene, sanitize } from "./frame.ts";
 import { liveCss } from "./live-css.ts";
 import { demo, type Page, problem, shown } from "./pages.ts";
-import { parseChoice, resolveSide, type Side, sha256 } from "./sides.ts";
+import { parseChoice, resolveSide, type Side, sha256, versions } from "./sides.ts";
 import type { ViewerData } from "./types.ts";
 import { available, picture } from "./where.ts";
 
@@ -115,6 +115,7 @@ function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 		cmCss: existsSync(`${APP}/runtime`),
 		problems,
 		where: available(),
+		versions: versions(ROOT),
 		heights: Object.fromEntries(
 			pages.flatMap((page) => {
 				const file = `${HEIGHTS}/${page.id}.json`;

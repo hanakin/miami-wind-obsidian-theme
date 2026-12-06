@@ -456,71 +456,38 @@ function demos(id: string, all: Place[]): Demo[] {
 	return out;
 }
 
-/**
- * The demos of the generic kinds of button, shown first on a page (habitats/<page>.defaults.json).
- * Each entry is one small demo: one kind where it normally sits, or several kinds together (the
- * plain, main-action and destructive buttons in one row of buttons). The first kind's capture is
- * the demo's own; the others are brought into it beside the first.
- */
-interface Default {
-	types: string[];
-	container?: string;
-	trim?: string;
-	around?: number;
-	style?: string;
-}
-const BESIDE = ":has(> [data-mw-item])";
-// A kind shown on its own: what it sits in, made only as wide as what is in it.
-const SNUG = `${BESIDE} { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }`;
-function defaults(id: string, kinds: Type[]): Demo[] {
-	const file = `${APP}/habitats/${id}.defaults.json`;
-	if (!existsSync(file)) return [];
-	const byKind = new Map(kinds.map((t) => [t.id, t]));
-	const out: Demo[] = [];
-	for (const entry of JSON.parse(readFileSync(file, "utf8")) as Default[]) {
-		const [host, ...rest] = entry.types.map((t) => byKind.get(t));
-		if (!host?.fixture || rest.some((t) => !t)) {
-			wrong.push(
-				`habitats/${id}.defaults.json: ${entry.types.join(", ")}: not all are kinds a capture shows.`,
-			);
-			continue;
-		}
-		const grafts: Graft[] = [];
-		const items: Demo["items"] = [
+// The generic kinds of button, shown first on a page: each kind bare, by itself, on the theme's
+// page color. Only the button is left to see; what it sits in is still there, so every rule that
+// reaches the button through it still applies.
+const BARE =
+	"body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }";
+function defaults(kinds: Type[]): Demo[] {
+	return kinds.flatMap((t, at): Demo[] => {
+		if (!t.fixture) return [];
+		// A kind no capture shows is drawn from the inventory's markup, put beside the button it
+		// is drawn in place of.
+		const drawn: Pick<Demo, "items" | "grafts"> = t.markup
+			? {
+					grafts: [{ markup: t.markup, into: `:has(> ${t.pick ?? t.selector})` }],
+					items: [{ place: t.id, pick: "body > *", graft: 0 }],
+				}
+			: {
+					items: [
+						{ place: t.id, pick: t.pick ?? t.selector, ...(t.match ? { match: t.match } : {}) },
+					],
+				};
+		return [
 			{
-				place: host.id,
-				pick: host.pick ?? host.selector,
-				...(host.match ? { match: host.match } : {}),
+				id: `defaults-${at + 1}`,
+				area: "Defaults",
+				fixture: t.fixture,
+				container: "[data-mw-item]",
+				style: BARE,
+				types: true,
+				...drawn,
 			},
 		];
-		for (const t of rest as Type[]) {
-			if (t.markup) {
-				grafts.push({ markup: t.markup, into: BESIDE });
-				items.push({ place: t.id, pick: "body > *", graft: grafts.length - 1 });
-			} else {
-				grafts.push({ fixture: t.fixture ?? "", into: BESIDE });
-				items.push({
-					place: t.id,
-					pick: t.pick ?? t.selector,
-					...(t.match ? { match: t.match } : {}),
-					graft: grafts.length - 1,
-				});
-			}
-		}
-		out.push({
-			id: `defaults-${out.length + 1}`,
-			area: "Defaults",
-			fixture: host.fixture,
-			container: entry.container ?? BESIDE,
-			...(entry.trim ? { trim: entry.trim } : {}),
-			...(entry.around ? { around: entry.around } : {}),
-			...((entry.style ?? (rest.length === 0 ? SNUG : "")) ? { style: entry.style ?? SNUG } : {}),
-			...(grafts.length > 0 ? { grafts } : {}),
-			types: true,
-			items,
-		});
-	}
-	return out;
+	});
 }
 
 const written: [file: string, page: Page][] = [];
@@ -531,7 +498,7 @@ for (const p of pages) {
 	const title = components[0]?.group ?? components[0]?.name ?? p.id;
 	const all = components.flatMap(places);
 	const kinds = components.flatMap(types);
-	const shown = [...defaults(p.id, kinds), ...demos(p.id, all)];
+	const shown = [...defaults(kinds), ...demos(p.id, all)];
 	written.push([
 		`${APP}/pages/${p.id}.json`,
 		{

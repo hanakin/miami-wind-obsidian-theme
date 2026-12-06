@@ -81,15 +81,47 @@ function git(root: string, ref: string, label: string): Side {
 	}
 }
 
+/**
+ * The versions the two usual sides are: the released theme's (its manifest at the released
+ * commit) and the one being worked on (the manifest in the working folder). Read once.
+ */
+const known = new Map<string, { release: string; build: string }>();
+export function versions(root: string): { release: string; build: string } {
+	const kept = known.get(root);
+	if (kept) return kept;
+	const of = (text: string) => String((JSON.parse(text) as { version?: unknown }).version ?? "");
+	let release = "";
+	try {
+		release = of(
+			execFileSync("git", ["show", `${RELEASE_REF}:manifest.json`], {
+				cwd: root,
+				encoding: "utf8",
+				stdio: ["ignore", "pipe", "ignore"],
+			}),
+		);
+	} catch {
+		// No history to read (a bare copy): the side is named without a version.
+	}
+	let build = "";
+	try {
+		build = of(readFileSync(join(root, "manifest.json"), "utf8"));
+	} catch {
+		// No manifest: named without a version.
+	}
+	known.set(root, { release, build });
+	return { release, build };
+}
+const named = (version: string) => (version ? `Miami Wind ${version}` : "Miami Wind");
+
 /** Reads the CSS a choice points at. Throws a plain sentence when it cannot. */
 export function resolveSide(root: string, choice: SideChoice): Side {
 	switch (choice.kind) {
 		case "default":
 			return side("Default Obsidian", "");
 		case "release":
-			return git(root, RELEASE_REF, "Miami Wind 1.x");
+			return git(root, RELEASE_REF, named(versions(root).release));
 		case "build":
-			return file(join(root, "theme.css"), "Current build");
+			return file(join(root, "theme.css"), named(versions(root).build));
 		case "git":
 			return git(root, choice.ref, `Miami Wind ${choice.ref}`);
 		case "path": {

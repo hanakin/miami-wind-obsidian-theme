@@ -1,55 +1,83 @@
 {
 	"demo/defaults-1": [
-		364,
-		144
+		85,
+		42
 	],
 	"demo/defaults-10": [
-		182,
-		35
+		24,
+		24
 	],
 	"demo/defaults-11": [
-		244,
-		30
+		24,
+		24
 	],
 	"demo/defaults-12": [
-		200,
-		25
+		28,
+		24
 	],
 	"demo/defaults-13": [
-		144,
-		29
+		28,
+		24
+	],
+	"demo/defaults-14": [
+		24,
+		24
+	],
+	"demo/defaults-15": [
+		28,
+		24
+	],
+	"demo/defaults-16": [
+		28,
+		25
+	],
+	"demo/defaults-17": [
+		202,
+		36
+	],
+	"demo/defaults-18": [
+		28,
+		30
+	],
+	"demo/defaults-19": [
+		16,
+		17
 	],
 	"demo/defaults-2": [
-		400,
-		212
+		130,
+		42
+	],
+	"demo/defaults-20": [
+		14,
+		14
 	],
 	"demo/defaults-3": [
-		114,
-		40
+		77,
+		42
 	],
 	"demo/defaults-4": [
-		344,
-		91
+		138,
+		42
 	],
 	"demo/defaults-5": [
-		84,
-		38
+		85,
+		42
 	],
 	"demo/defaults-6": [
-		148,
-		24
+		74,
+		42
 	],
 	"demo/defaults-7": [
-		420,
-		24
+		74,
+		42
 	],
 	"demo/defaults-8": [
-		28,
-		84
+		113,
+		29
 	],
 	"demo/defaults-9": [
-		90,
-		33
+		164,
+		39
 	],
 	"demo/dialogs-delete-file-1": [
 		424,

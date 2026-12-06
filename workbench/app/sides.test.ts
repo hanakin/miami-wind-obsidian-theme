@@ -25,7 +25,8 @@ it("reads a theme folder or a .css file, and names it by its folder", () => {
 		css,
 	);
 	expect(resolveSide(root, { kind: "build" })).toMatchObject({
-		label: "Current build",
+		// Named with the manifest's version when the folder has one; this one has none.
+		label: "Miami Wind",
 		css: ".build { color: blue; }",
 	});
 });

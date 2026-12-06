@@ -808,13 +808,19 @@ function clearFilter(): void {
 }
 
 // The kinds of side a picker offers, in plain words.
+const named = (version: string) => (version ? `Miami Wind ${version}` : "Miami Wind");
 const KINDS: [SideChoice["kind"], string][] = [
 	["default", "Default Obsidian"],
-	["release", "Miami Wind 1.x (released)"],
-	["build", "Current build (theme.css)"],
+	["release", named(data.versions.release)],
+	["build", named(data.versions.build)],
 	["git", "Miami Wind version…"],
 	["path", "Folder or file…"],
 ];
+// What each column is, said above its picker.
+const HEADS: Record<Which, string> = {
+	left: "Current installed theme",
+	right: "Development theme",
+};
 
 /** Points both sides at the current choices, then redraws the page. */
 async function applySides(): Promise<void> {
@@ -870,6 +876,7 @@ function sidePicker(which: Which): HTMLElement {
 	return h(
 		"div",
 		{ class: `side ${which}` },
+		h("span", { class: "side-head" }, HEADS[which]),
 		kind,
 		typed && detail,
 		choice.kind === "path" &&

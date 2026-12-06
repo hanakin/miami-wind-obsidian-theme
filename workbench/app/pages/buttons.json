@@ -104702,9 +104702,8 @@
 			"id": "defaults-1",
 			"area": "Defaults",
 			"fixture": "qc.migration.results",
-			"container": ".modal",
-			"trim": ".modal-content p, .changelog-item",
-			"style": ".modal { width: 340px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104716,9 +104715,100 @@
 		{
 			"id": "defaults-2",
 			"area": "Defaults",
+			"fixture": "command.app:migrate-frontmatter",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.main-action",
+					"pick": ".modal-content .mod-cancel + button"
+				}
+			]
+		},
+		{
+			"id": "defaults-3",
+			"area": "Defaults",
+			"fixture": "command.app:migrate-frontmatter",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.cancel",
+					"pick": ".modal-content button.mod-cancel"
+				}
+			]
+		},
+		{
+			"id": "defaults-4",
+			"area": "Defaults",
+			"fixture": "command.app:show-debug-info",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.secondary",
+					"pick": ".modal-button-container button.mod-secondary:not(.mod-destructive)"
+				}
+			]
+		},
+		{
+			"id": "defaults-5",
+			"area": "Defaults",
+			"fixture": "command.bookmarks:bookmark-current-view",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.destructive",
+					"pick": ".mod-destructive.mod-secondary"
+				}
+			]
+		},
+		{
+			"id": "defaults-6",
+			"area": "Defaults",
+			"fixture": "qc.dialog.unlinked-attachments",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.main-destructive",
+					"pick": ".mod-file-browser button.mod-cta"
+				}
+			]
+		},
+		{
+			"id": "defaults-7",
+			"area": "Defaults",
+			"fixture": "qc.migration.results",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"grafts": [
+				{
+					"markup": "<button class=\"mod-warning\">Delete</button>",
+					"into": ":has(> .mod-warning + button)"
+				}
+			],
+			"items": [
+				{
+					"place": "button.warning",
+					"pick": "body > *",
+					"graft": 0
+				}
+			]
+		},
+		{
+			"id": "defaults-8",
+			"area": "Defaults",
 			"fixture": "buttons.ctx.note-live.props",
-			"container": ".metadata-container",
-			"style": ".metadata-container { width: 400px !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104728,12 +104818,25 @@
 			]
 		},
 		{
-			"id": "defaults-3",
+			"id": "defaults-9",
+			"area": "Defaults",
+			"fixture": "view.empty",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
+			"types": true,
+			"items": [
+				{
+					"place": "button.text-icon-pill",
+					"pick": ".empty-state-action-list .text-icon-button[aria-label='New note']"
+				}
+			]
+		},
+		{
+			"id": "defaults-10",
 			"area": "Defaults",
 			"fixture": "chrome.root-split",
-			"container": ".mod-root .workspace-tab-header-container",
-			"trim": ".mod-root .workspace-tab-header-container-inner, .mod-root .workspace-tab-header-spacer",
-			"style": ".mod-root .workspace-tab-header-container { width: max-content !important; padding-inline: 8px !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104743,12 +104846,11 @@
 			]
 		},
 		{
-			"id": "defaults-4",
+			"id": "defaults-11",
 			"area": "Defaults",
 			"fixture": "command.app:migrate-frontmatter",
-			"container": ".modal",
-			"trim": ".modal-content, .modal-button-container",
-			"style": ".modal { width: 320px !important; min-height: 0 !important; height: auto !important; } .modal-bg { display: none !important; } .app-container, .titlebar { visibility: hidden !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104758,11 +104860,11 @@
 			]
 		},
 		{
-			"id": "defaults-5",
+			"id": "defaults-12",
 			"area": "Defaults",
 			"fixture": "chrome.view-header",
-			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104772,11 +104874,11 @@
 			]
 		},
 		{
-			"id": "defaults-6",
+			"id": "defaults-13",
 			"area": "Defaults",
 			"fixture": "chrome.file-explorer",
-			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104786,11 +104888,11 @@
 			]
 		},
 		{
-			"id": "defaults-7",
+			"id": "defaults-14",
 			"area": "Defaults",
 			"fixture": "settings.community-plugins",
-			"container": ".setting-item:has([data-mw-item])",
-			"style": ".setting-item:has([data-mw-item]) { width: 420px !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104800,10 +104902,11 @@
 			]
 		},
 		{
-			"id": "defaults-8",
+			"id": "defaults-15",
 			"area": "Defaults",
 			"fixture": "chrome.ribbon",
-			"container": ".side-dock-actions > :nth-child(-n + 3)",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104813,11 +104916,11 @@
 			]
 		},
 		{
-			"id": "defaults-9",
+			"id": "defaults-16",
 			"area": "Defaults",
 			"fixture": "chrome.left-split",
-			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; min-width: 0 !important; max-width: none !important; flex: none !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104827,12 +104930,11 @@
 			]
 		},
 		{
-			"id": "defaults-10",
+			"id": "defaults-17",
 			"area": "Defaults",
 			"fixture": "qc.tab.pinned-header",
-			"container": ":has(> [data-mw-item])",
-			"trim": ":has(> [data-mw-item]) > *",
-			"style": ":has(> [data-mw-item]) { width: max-content !important; } [data-mw-item] { width: 170px !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104843,10 +104945,11 @@
 			]
 		},
 		{
-			"id": "defaults-11",
+			"id": "defaults-18",
 			"area": "Defaults",
 			"fixture": "extra.search-explain",
-			"container": ":has(> [data-mw-item])",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104856,11 +104959,11 @@
 			]
 		},
 		{
-			"id": "defaults-12",
+			"id": "defaults-19",
 			"area": "Defaults",
 			"fixture": "chrome.file-explorer",
-			"container": ":has(> [data-mw-item])",
-			"style": ":has(> [data-mw-item]) { width: 200px !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{
@@ -104870,11 +104973,11 @@
 			]
 		},
 		{
-			"id": "defaults-13",
+			"id": "defaults-20",
 			"area": "Defaults",
 			"fixture": "buttons.ctx.note-live.props",
-			"container": ":has(> * > [data-mw-item])",
-			"style": ":has(> * > [data-mw-item]) { width: max-content !important; flex: none !important; }",
+			"container": "[data-mw-item]",
+			"style": "body { visibility: hidden !important; } [data-mw-item] { visibility: visible !important; }",
 			"types": true,
 			"items": [
 				{

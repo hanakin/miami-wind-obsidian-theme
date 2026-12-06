@@ -32,6 +32,8 @@ export interface ViewerData {
 	 * are drawn.
 	 */
 	heights?: Record<string, Record<string, [number, number]>>;
+	/** The released theme's version and the one being worked on: "1.2.2", "2.0.0". */
+	versions: { release: string; build: string };
 	/** Page files that could not be used, each with the reason. */
 	problems: string[];
 }

@@ -210,6 +210,16 @@ h1 {
 	min-width: 0;
 }
 
+/* What the column is, above its picker. */
+.side-head {
+	width: 100%;
+	color: var(--grey-400);
+	font-weight: 600;
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
 main h2,
 main h3 {
 	color: var(--grey-400);
@@ -256,7 +266,7 @@ main h3 {
 .entry {
 	padding: 16px 0 20px;
 	border-top: 1px solid var(--line);
-	scroll-margin-top: 140px;
+	scroll-margin-top: 170px;
 }
 
 .entry[hidden],
@@ -418,7 +428,7 @@ main h2 {
 	color: var(--text);
 	font-size: 15px;
 	letter-spacing: 0.04em;
-	scroll-margin-top: 140px;
+	scroll-margin-top: 170px;
 }
 
 .subarea {
