@@ -358,6 +358,11 @@ main h3 {
 	text-align: center;
 }
 
+/* An entry with no screen to show keeps the room Where would take, so every Copy lines up. */
+.item > span:last-child {
+	min-width: 58px;
+}
+
 .copy:active,
 .where-button:active,
 .viewer button:active {
