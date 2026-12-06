@@ -38,9 +38,9 @@ const WINDOW: [number, number] = [1400, 900];
 const POPUPS = ".modal:not(.mod-settings), .menu, .popover, .prompt, .suggestion-container";
 /** Notices close on a timer: put back any the look switch outlasted, as they were. */
 const KEEP_NOTICES =
-	"window.__notices = [...document.querySelectorAll('.notice')].map((n) => [n, n.parentElement, n.nextSibling])";
+	"window.__notices = [...document.querySelectorAll('.notice')].map((n) => [n, n.parentElement, n.nextSibling, n.parentElement?.parentElement])";
 const RESTORE_NOTICES =
-	"for (const [n, parent, next] of window.__notices ?? []) if (!n.isConnected && parent?.isConnected) parent.insertBefore(n, next?.isConnected ? next : null)";
+	"for (const [n, parent, next, outer] of window.__notices ?? []) { if (parent && !parent.isConnected) outer?.appendChild(parent); if (!n.isConnected && parent?.isConnected) parent.insertBefore(n, next?.isConnected ? next : null); }";
 
 /** What a place is shown in, to orient: the innermost dialog, popup, bar or pane around it. */
 const CONTAINERS = [
