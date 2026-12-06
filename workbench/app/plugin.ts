@@ -27,7 +27,7 @@ import { liveCss } from "./live-css.ts";
 import { demo, type Page, problem, shown } from "./pages.ts";
 import { parseChoice, resolveSide, type Side, sha256, versions } from "./sides.ts";
 import type { ViewerData } from "./types.ts";
-import { available, picture } from "./where.ts";
+import { available, picture, themeOf } from "./where.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const APP = `${ROOT}capture/.app`;
@@ -115,6 +115,7 @@ function data(captures: Map<string, Captured>, at: Addresses): ViewerData {
 		cmCss: existsSync(`${APP}/runtime`),
 		problems,
 		where: available(),
+		whereTheme: themeOf(),
 		versions: versions(ROOT),
 		heights: Object.fromEntries(
 			pages.flatMap((page) => {

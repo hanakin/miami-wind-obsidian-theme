@@ -30,7 +30,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readCaptures, readRebuilt } from "./captures.ts";
 import type { Also, Demo, Graft, Page, Place, State, Type, Where } from "./pages.ts";
-import { readIndex, readNoPicture, shots, WHERE_FOLDER } from "./where.ts";
+import { available, pictured as onHand, readIndex, readNoPicture, WHERE_FOLDER } from "./where.ts";
 
 const args = process.argv.slice(2);
 // Only the pages listed below are written. --all also writes a page for every other component
@@ -150,9 +150,16 @@ if (rebuiltAt >= 0 && !CHECK) {
 const source = readFileSync(SOURCE);
 const inventory = JSON.parse(source.toString("utf8")) as Inventory;
 const index = readIndex(WHERE);
-const pictures = shots(index);
+const pictures = available(WHERE);
 // The places nothing can take a screenshot of: the capture agent's list, beside the pictures.
 const noPicture = readNoPicture(WHERE);
+// A place it could not picture under both themes (one theme hides the button, say) keeps its
+// default picture from the earlier set; without that set it is listed with no picture.
+for (const skipped of index.skipped ?? []) {
+	if (!pictures[skipped.id]) {
+		noPicture.reasons[skipped.id] ??= "It could not be pictured under both themes";
+	}
+}
 const everyCapture = readCaptures(ROOT);
 const captures = new Set(everyCapture.keys());
 // The capture agent's extra set says which places each of its captures shows, and marks each
@@ -522,7 +529,7 @@ for (const id of Object.keys(noPicture.reasons)) {
 }
 for (const id of pictured) {
 	const shot = pictures[id];
-	if (!noPicture.reasons[id] && (!shot || !existsSync(`${WHERE}/${shot.file}`))) {
+	if (!noPicture.reasons[id] && (!shot || !onHand(shot.file, WHERE))) {
 		wrong.push(`${id} ("${everyPlace.get(id)?.name}") has no screenshot.`);
 	}
 }

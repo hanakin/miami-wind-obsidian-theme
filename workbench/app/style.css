@@ -573,24 +573,56 @@ main h3 + .entry,
 	padding: 16px;
 }
 
-/* Sized by the page (main.ts) to fit, whole, whatever the picture's shape. */
-.picture {
-	position: relative;
-	flex-shrink: 0;
+/* The two pictures of a place, side by side: default Obsidian, then the released theme. Each is
+   the part of the screen the place sits in, as large as its half allows (main.ts). */
+.pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 24px;
+	width: 100%;
+	height: 100%;
 }
 
-.picture img {
+.half {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+	min-height: 0;
+}
+
+.half-name {
+	margin: 0;
+	color: var(--subtext);
+	font-weight: 600;
+	font-size: 12px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* The part shown: the picture is moved behind this window onto it (main.ts). */
+.shot {
+	position: relative;
+	flex-shrink: 0;
+	overflow: hidden;
+}
+
+.sheet {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+}
+
+.sheet img {
 	display: block;
 	width: 100%;
 	height: 100%;
 }
 
-
-
 /* The ring around the place, drawn in the picture's own pixels as the capture agent designed
-   it: 5 px of pure red over a 7 px white edge. It grows and shrinks with the picture, so it
-   stays as clear of the element and its neighbors as it was designed to be, and it is never cut
-   where it reaches past the picture's edge. */
+   it: 5 px of pure red over a 7 px white edge. It grows and shrinks with the picture. */
 .ring {
 	position: absolute;
 	inset: 0;
@@ -612,24 +644,6 @@ main h3 + .entry,
 .ring .line {
 	stroke: #f00;
 	stroke-width: 5;
-}
-
-/* Full size: the picture at its own pixels, scrolled to see the rest. */
-.viewer.full .viewer-stage {
-	display: block;
-	overflow: auto;
-}
-
-
-
-/* The page's own controls sit on whatever color the theme's page is, so their surface is a
-   shade of the words' color laid over it, not a color of their own. */
-main :is(.jump, .filter, .side select, .side input, .copy, .where-button) {
-	background: color-mix(in srgb, currentcolor 9%, transparent);
-}
-
-main :is(.jump, .filter, .side select, .side input, .copy, .where-button):is(:hover, :focus-visible) {
-	background: color-mix(in srgb, currentcolor 18%, transparent);
 }
 
 /* A narrow window: the list of pages gives its room to the samples. */

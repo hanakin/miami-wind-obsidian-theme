@@ -26,6 +26,8 @@ export interface ViewerData {
 	pages: PageData[];
 	/** The screenshot on hand for each place, by place id. */
 	where: Record<string, Shot>;
+	/** The theme the right-hand picture of each place was shot under: "Miami Wind 1.2.2". */
+	whereTheme: string;
 	/**
 	 * The size each demo was measured to need (width, height), by page and then by what it shows
 	 * ("demo/top-bar-tab-bar-1"): it keeps that room from the start, so nothing moves while demos

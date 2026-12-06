@@ -507,7 +507,7 @@ let shownPlace: string | undefined;
 
 function closeViewer(): void {
 	viewer.hidden = true;
-	viewer.classList.remove("pinned", "full");
+	viewer.classList.remove("pinned");
 	viewer.replaceChildren();
 	pinnedPlace = undefined;
 	shownPlace = undefined;
@@ -542,61 +542,102 @@ type Picture = HTMLElement & { fit?: () => void };
 
 const SVG = "http://www.w3.org/2000/svg";
 
-/** The picture of one place: the screen it is on, with the ring drawn around the place. */
-function pictureOf(place: string, name: string): HTMLElement {
+/**
+ * One side of the view: the part of a screen the place sits in, with the ring around the place.
+ * The ring is the capture agent's design, in the picture's own pixels, so it grows and shrinks
+ * with the picture.
+ */
+function half(
+	title: string,
+	side: { file: string; size?: [number, number]; circle?: Rect; round?: number } | undefined,
+	crop: Rect | undefined,
+	note: string,
+): Picture {
+	const name = h("p", { class: "half-name" }, title);
+	if (!side) return h("div", { class: "half" }, name, h("p", { class: "aside" }, note));
+	const img = h("img", { src: `/where/${side.file}`, alt: title }) as HTMLImageElement;
+	const sheet = h("div", { class: "sheet" }, img);
+	const shot = h("div", { class: "shot" }, sheet);
+	const pane: Picture = h(
+		"div",
+		{ class: "half" },
+		name,
+		shot,
+		note && h("p", { class: "aside" }, note),
+	);
+	pane.fit = () => {
+		const natural: [number, number] = side.size ?? [img.naturalWidth, img.naturalHeight];
+		if (!natural[0] || !natural[1]) return;
+		if (side.circle && !sheet.querySelector("svg")) {
+			const [x, y, w, hgt] = side.circle;
+			const svg = document.createElementNS(SVG, "svg");
+			svg.setAttribute("viewBox", `0 0 ${natural[0]} ${natural[1]}`);
+			svg.setAttribute("class", "ring");
+			for (const part of ["edge", "line"]) {
+				const shape = document.createElementNS(SVG, "rect");
+				for (const [k, v] of Object.entries({ x, y, width: w, height: hgt, rx: side.round ?? 0 })) {
+					shape.setAttribute(k, String(v));
+				}
+				shape.setAttribute("class", part);
+				svg.append(shape);
+			}
+			sheet.append(svg);
+		}
+		// The part shown, as large as its half of the window allows and never larger than the
+		// picture's own pixels, so it stays sharp.
+		const [cx, cy, cw, ch] = crop ?? [0, 0, natural[0], natural[1]];
+		const room = [pane.clientWidth, pane.clientHeight - name.offsetHeight - 40];
+		const k = Math.min(1, room[0] / cw, room[1] / ch);
+		shot.style.width = `${cw * k}px`;
+		shot.style.height = `${ch * k}px`;
+		sheet.style.width = `${natural[0] * k}px`;
+		sheet.style.height = `${natural[1] * k}px`;
+		sheet.style.transform = `translate(${-cx * k}px, ${-cy * k}px)`;
+	};
+	img.addEventListener("load", () => pane.fit?.());
+	img.addEventListener("error", () =>
+		shot.replaceWith(h("p", { class: "aside" }, "The picture is missing.")),
+	);
+	requestAnimationFrame(() => pane.fit?.());
+	return pane;
+}
+
+/**
+ * The pictures of one place, side by side: the part of Obsidian it sits in under the default
+ * theme, and the same under the released theme, the place ringed on both.
+ */
+function pictureOf(place: string): HTMLElement {
 	const shot = data.where[place];
 	// A place nothing can take a screenshot of says why, plainly; it is not an error.
 	const why = places.get(place)?.where.noPicture;
-	const none = () =>
-		h("p", { class: "aside" }, why ? `No screenshot: ${why}` : "No screenshot of this place yet.");
-	if (!shot) return none();
-	const img = h("img", {
-		src: `/where/${shot.file}`,
-		alt: `${name}, circled in Obsidian`,
-	}) as HTMLImageElement;
-	const frame: Picture = h("div", { class: "picture" }, img);
-	// The ring is the capture agent's design: the middle of its line and its corner radius, in
-	// the picture's own pixels. Pure red with a thin light edge, drawn over the clean picture; it
-	// scales with the picture, and is never cut where it reaches past the picture's edge.
-	const ring = (natural: [number, number]) => {
-		if (!shot.circle || frame.querySelector("svg")) return;
-		const [x, y, w, hgt] = shot.circle;
-		const svg = document.createElementNS(SVG, "svg");
-		svg.setAttribute("viewBox", `0 0 ${natural[0]} ${natural[1]}`);
-		svg.setAttribute("class", "ring");
-		for (const part of ["edge", "line"]) {
-			const shape = document.createElementNS(SVG, "rect");
-			for (const [k, v] of Object.entries({ x, y, width: w, height: hgt, rx: shot.round ?? 0 })) {
-				shape.setAttribute(k, String(v));
-			}
-			shape.setAttribute("class", part);
-			svg.append(shape);
-		}
-		frame.append(svg);
-	};
-	// The picture fits the room it has, whole, whatever its shape; at full size it is shown at
-	// its own pixels.
-	frame.fit = () => {
-		const stage = frame.parentElement;
-		const natural: [number, number] = shot.size ?? [img.naturalWidth, img.naturalHeight];
-		if (!stage || !natural[0] || !natural[1]) return;
-		ring(natural);
-		const full = viewer.classList.contains("full");
-		const k = full
-			? 1
-			: Math.min((stage.clientWidth - 32) / natural[0], (stage.clientHeight - 32) / natural[1]);
-		frame.style.width = `${natural[0] * k}px`;
-		frame.style.height = `${natural[1] * k}px`;
-		if (full)
-			frame.querySelector(".ring .line")?.scrollIntoView({ block: "center", inline: "center" });
-	};
-	img.addEventListener("load", () => frame.fit?.());
-	img.addEventListener("error", () => frame.replaceWith(none()));
-	requestAnimationFrame(() => frame.fit?.());
-	return frame;
+	if (!shot) {
+		return h(
+			"p",
+			{ class: "aside" },
+			why ? `No screenshot: ${why}` : "No screenshot of this place yet.",
+		);
+	}
+	const theme = data.whereTheme || "Miami Wind";
+	return h(
+		"div",
+		{ class: "pair" },
+		half("Obsidian default theme", shot, shot.crop, ""),
+		half(
+			theme,
+			shot.theme,
+			shot.crop,
+			shot.theme?.unthemed
+				? `${theme} does not style this window: both sides look the same.`
+				: shot.theme
+					? ""
+					: `No picture under ${theme}: the capture could not show this button there.`,
+		),
+	);
 }
 
-const refit = () => (viewer.querySelector(".picture") as Picture | null)?.fit?.();
+const refit = () => {
+	for (const pane of viewer.querySelectorAll<Picture>(".half")) pane.fit?.();
+};
 addEventListener("resize", refit);
 
 function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
@@ -605,20 +646,13 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 	const { where, page } = found;
 	if (pinned && pinnedPlace === undefined) pinnedPlace = place;
 	shownPlace = place;
-	const stage = h("div", { class: "viewer-stage" }, pictureOf(place, found.name));
+	const stage = h("div", { class: "viewer-stage" }, pictureOf(place));
 	const go = h("button", { type: "button", class: "viewer-go" }, `Go to ${found.name}`);
 	go.addEventListener("click", () => {
 		pinnedFrom = undefined;
 		closeViewer();
 		goTo(place);
 	});
-	const size = h("button", { type: "button" }, "Full size");
-	const zoom = () => {
-		const full = viewer.classList.toggle("full");
-		size.textContent = full ? "Fit the window" : "Full size";
-		refit();
-	};
-	size.addEventListener("click", zoom);
 	const close = h("button", { type: "button" }, "Close (Esc)");
 	close.addEventListener("click", closeViewer);
 	// Only when the selector cannot be unique, and only in the pinned view: the other places it
@@ -667,7 +701,7 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 		(where.steps ?? []).length > 0 &&
 			h("span", { class: "viewer-steps" }, (where.steps ?? []).join("  →  ")),
 		// "Go to" is offered only for a place that has a row of its own to go to.
-		pinned && h("span", { class: "viewer-actions" }, page && go, size, close),
+		pinned && h("span", { class: "viewer-actions" }, page && go, close),
 	);
 	const kept = also !== undefined && also === old;
 	// Looking from the list keeps the keyboard on the link it is on.
@@ -679,11 +713,10 @@ function showViewer(place: string, pinned: boolean, from?: HTMLElement): void {
 		viewer.replaceChildren(...[also, strip, stage].filter((c): c is HTMLElement => Boolean(c)));
 	}
 	viewer.classList.toggle("pinned", pinned);
-	viewer.classList.remove("full");
 	viewer.hidden = false;
 	if (!pinned) return;
 	if (from && pinnedFrom === undefined) pinnedFrom = from;
-	if (!inList) (page ? go : size).focus();
+	if (!inList) (page ? go : close).focus();
 }
 
 // A click beside the picture, or Escape, closes the pinned viewer; Tab stays inside it.
