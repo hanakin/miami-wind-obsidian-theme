@@ -5,7 +5,7 @@
 .markdown-rendered code {
 	--mw-surface-background: var(--code-background);
 	@mixin surface-background;
-	font-family: var(--font-monospace-theme);
+	font-family: var(--font-monospace);
 	border-radius: 3px;
 	color: var(--markup-code);
 	padding: 2px 4px;

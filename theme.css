@@ -385,7 +385,7 @@
 	 */
 
 	--font-interface-theme: 'Liberation Sans';
-	--font-monospace-theme: 'CaskaydiaMono Nerd Font';
+	--font-monospace-theme: 'JetBrainsMono Nerd Font';
 	--font-text-theme: 'Liberation Sans';
 
 	/*
@@ -1255,7 +1255,7 @@ hr {
  */
 .markdown-rendered code {
 	--mw-surface-background: var(--code-background);
-	font-family: var(--font-monospace-theme);
+	font-family: var(--font-monospace);
 	background-color: var(--mw-surface-background);
 	border-radius: 3px;
 	color: var(--markup-code);
