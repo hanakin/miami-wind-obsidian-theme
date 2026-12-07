@@ -57,8 +57,43 @@ const CONTAINERS = [
 	".status-bar",
 	".workspace-ribbon",
 	".workspace-drawer",
+	".workspace-sidedock-vault-profile",
 	".workspace-leaf",
 	".community-modal",
+].join(", ");
+/** When that is most of the window: the part of it around the place, if there is one. */
+const SECTIONS = [
+	".view-header",
+	".metadata-container",
+	".bases-toolbar",
+	".callout",
+	"pre",
+	"table",
+	".cm-embed-block",
+	".internal-embed",
+	".canvas-node",
+	".canvas-controls",
+	".canvas-card-menu",
+	".canvas-menu",
+	".graph-controls",
+	".pdf-toolbar",
+	".document-search-container",
+	".mobile-toolbar",
+	".mobile-navbar",
+	".tab-switcher-header, .mobile-tab-switcher-header",
+	".modal-header",
+	".vertical-tab-content-container",
+	".vertical-tab-header",
+	".community-modal-sidebar",
+	".community-modal-details",
+	".setting-item",
+	".search-result",
+	".tree-item",
+	".nav-header",
+	".workspace-drawer-header",
+	".workspace-drawer-ribbon",
+	".starter-screen .vault-list, .starter-screen .open-vault-options",
+	".slides-container",
 ].join(", ");
 /** The ring, in CSS px: red, with a thin white edge on both sides. */
 const RING = { red: 2.5, edge: 0.5 };
@@ -719,6 +754,30 @@ async function setLook(main: Page, name: string): Promise<void> {
 	throw new Error(`the look did not switch to "${name}"`);
 }
 
+/** The ring moved in from the window's edges (its whole line shows), tighter if it has to be. */
+function inside(ring: Ring, ww: number, wh: number): Ring {
+	// (Half a pixel more: image pixels are rounded.)
+	const half = RING.red / 2 + RING.edge + 0.5;
+	const [x, y, w, h] = ring.box;
+	const x0 = Math.max(x, half);
+	const y0 = Math.max(y, half);
+	const x1 = Math.min(x + w, ww - half);
+	const y1 = Math.min(y + h, wh - half);
+	const box: Box = [x0, y0, x1 - x0, y1 - y0];
+	return { ...ring, box, round: Math.min(ring.round, box[2] / 2, box[3] / 2) };
+}
+
+/** A crop grown to hold the whole ring, line and edge, inside the window. */
+function around(crop: Box, ring: Ring, ww: number, wh: number): Box {
+	const half = RING.red / 2 + RING.edge;
+	const [rx, ry, rw, rh] = ring.box;
+	const x0 = Math.max(0, Math.min(crop[0], Math.floor(rx - half)));
+	const y0 = Math.max(0, Math.min(crop[1], Math.floor(ry - half)));
+	const x1 = Math.min(ww, Math.max(crop[0] + crop[2], Math.ceil(rx + rw + half)));
+	const y1 = Math.min(wh, Math.max(crop[1] + crop[3], Math.ceil(ry + rh + half)));
+	return [x0, y0, x1 - x0, y1 - y0];
+}
+
 /** The container with a margin, at least a size that orients, inside the window. */
 function cropOf(f: Found): Box {
 	const [ww, wh] = f.window;
@@ -853,7 +912,7 @@ async function pick(
 			// Not a window dimmed by a dialog, nor (at first) one with a menu or suggestions open over it.
 			const behind = !e.closest(".modal-container, .menu, .popover, .prompt, .suggestion-container") && [...document.querySelectorAll(strict ? ".modal-container, .menu, .popover, .prompt, .suggestion-container" : ".modal-container")].some((x) => x.getClientRects().length && !x.contains(e));
 			if (behind) v.visible = false, v.reason = "behind an open dialog or menu";
-			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight], container: (() => { let x = e; while (x) { const c = x.closest(${JSON.stringify(CONTAINERS)}); if (c) return x.ownerDocument === document ? rect(c) : move(rect(c)); const f = x.ownerDocument.defaultView.frameElement; x = f ?? null; } return [0, 0, innerWidth, innerHeight]; })() };
+			return { own: (inner.length ? inner : [[r.x, r.y, r.width, r.height]]).map(move), tight: tight.map(move), near: paints(D.body, e).map(move), whole: (v.unobscured ?? 0) >= 0.95, visible: v.visible && (v.unobscured ?? 0) >= 0.5 && r.x >= (F ? -12 : 0) && r.y >= 0 && r.right <= W.innerWidth && r.bottom <= W.innerHeight, why: v.visible ? "covered or cut off: " + (v.blockers ?? []).join(", ") : v.reason, box: move([r.x, r.y, r.width, r.height]), popups, label: name(e).slice(0, 80), window: [innerWidth, innerHeight], container: (() => { const find = (sel) => { let x = e; while (x) { const c = x.closest(sel); if (c) return x.ownerDocument === document ? rect(c) : move(rect(c)); const f = x.ownerDocument.defaultView.frameElement; x = f ?? null; } return null; }; const c = find(${JSON.stringify(CONTAINERS)}) ?? [0, 0, innerWidth, innerHeight]; if (c[2] * c[3] <= 0.8 * innerWidth * innerHeight) return c; const s = find(${JSON.stringify(SECTIONS)}); return s && s[2] * s[3] > 0 ? s : c; })() };
 		})(${[p.selector, p.label, p.tag, p.box, p.viewport, p.match, p.own, strict, live, p.on].map((x) => JSON.stringify(x)).join(", ")})`,
 	)) as Found | null;
 }
@@ -1113,11 +1172,11 @@ async function record(
 			(x < -1 || y < -1 || x + w > ww + 1 || y + h > wh + 1)
 		)
 			throw new Error("its dialog or menu does not fit in the window");
-	const ring = ringAround(f);
+	const ring = inside(ringAround(f), ww, wh);
 	const image = (b: Box) => b.map(px);
 	const picture: Picture = {
 		screen: await keep(shot, f),
-		crop: image(cropOf(f)),
+		crop: image(around(cropOf(f), ring, ww, wh)),
 		circle: image(ring.box),
 		round: px(ring.round),
 		clear: px(ring.gap),
