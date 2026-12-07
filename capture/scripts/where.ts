@@ -790,6 +790,15 @@ function cropOf(f: Found): Box {
 	h += 2 * margin;
 	if (w < minW) [x, w] = [x - (minW - w) / 2, minW];
 	if (h < minH) [y, h] = [y - (minH - h) / 2, minH];
+	// A long strip (a bar across the window) shows small: the part of it around the place, a third of
+	// the window wide, inside the strip.
+	if (w > 3 * h) {
+		const part = Math.max(minW, ww / 3);
+		const [bx, , bw] = f.box;
+		const mid = bx + bw / 2;
+		const left = Math.max(x, Math.min(mid - part / 2, x + w - part));
+		[x, w] = [left, Math.min(part, w)];
+	}
 	const x0 = Math.max(0, Math.min(x, ww - w));
 	const y0 = Math.max(0, Math.min(y, wh - h));
 	const r = [x0, y0, Math.min(w, ww - x0), Math.min(h, wh - y0)];
